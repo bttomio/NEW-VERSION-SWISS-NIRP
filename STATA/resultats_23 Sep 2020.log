@@ -1,0 +1,2953 @@
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\resultats_23 Sep 2020.log
+  log type:  text
+ opened on:  23 Sep 2020, 21:45:10
+
+. 
+. capture log
+
+. 
+. set more off
+
+. 
+. global data "C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\"
+
+. 
+. cd "$data\"
+C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA
+
+. 
+. import excel "C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF.xlsx", firstrow
+
+. 
+. format Obs %tw
+
+. 
+. tsset Obs
+        time variable:  Obs, 1960w2 to 1991w9
+                delta:  1 week
+
+. 
+. set matsize 11000
+
+. 
+. *Group of variables
+. 
+. global levelvar CTD ER LCTR IRDUSDSPOT VIX SM SMUSD EER IRDEURSPOT SMEUR EURVIX IRDJPYSPOT SMJPY IRDGBPSPOT SMGBP
+
+. 
+. *Generate time dummy, following changes in IR (Switzerland, SNB)
+. 
+. *NI dummy is equal to one in the period of negative interest rates (23 December 
+. *> 2014, onwards). There is also a restriction in the data due to the Covid-19 crisis
+. 
+. gen NI=(Obs>=1321)
+
+. 
+. * COVID crisis
+. 
+. gen CC=(Obs>=1594)
+
+. 
+. *USME dummy is equal to one to the recent ME in the U.S.
+. 
+. gen USME=(Obs>=1562)
+
+. 
+. * ZLBEUR is equal to one when IR reaches 0 (ECB)
+. 
+. gen ZLBEUR=(Obs>=1386)
+
+. 
+. * NIJPY is equal to one when the BOJ placed a NIRP
+. 
+. gen NIJPY=(Obs>=1413)
+
+. 
+. * ZLBGBP
+. 
+. gen ZLBGBP=(Obs>=1406 & Obs<=1470)
+
+. 
+. ***Unit root tests
+. 
+. ** CLEMIO*****
+. 
+. * USD
+. 
+. clemio1 ER if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+ER    T =  270           optimal breakpoint : 1985w48
+
+AR( 9)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00288       -0.10391       0.09890
+t-statistic:           1.004         -2.851    
+P-value:               0.316         -4.270  (5% crit. value)
+
+. putexcel B2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LCTR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LCTR    T =  270         optimal breakpoint : 1990w20
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.14730       -0.09469       0.05731
+t-statistic:          -2.635         -3.300    
+P-value:               0.009         -4.270  (5% crit. value)
+
+. putexcel C2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 IRDUSDSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+IRDUSDSPOT    T =  270   optimal breakpoint : 1990w32
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.06329       -0.01718      -0.03877
+t-statistic:           3.679         -2.917    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel D2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 VIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+VIX    T =  270          optimal breakpoint : 1990w30
+
+AR( 8)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         6.56649       -0.35156       5.34506
+t-statistic:           5.931         -6.899    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel E2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SM    T = 1354           optimal breakpoint : 1982w44
+
+AR( 7)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        27.05633       -0.00628      40.10357
+t-statistic:           2.317         -2.655    
+P-value:               0.021         -4.270  (5% crit. value)
+
+. putexcel F2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SMUSD if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SMUSD    T =  270        optimal breakpoint :  1988w5
+
+AR( 8)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        30.62836       -0.03988      87.84659
+t-statistic:           2.171         -2.197    
+P-value:               0.031         -4.270  (5% crit. value)
+
+. putexcel G2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. * EUR
+. 
+. clemio1 ER if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+ER    T =  270           optimal breakpoint : 1985w48
+
+AR( 9)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00288       -0.10391       0.09890
+t-statistic:           1.004         -2.851    
+P-value:               0.316         -4.270  (5% crit. value)
+
+. putexcel B11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LCTR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LCTR    T =  270         optimal breakpoint : 1990w20
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.14730       -0.09469       0.05731
+t-statistic:          -2.635         -3.300    
+P-value:               0.009         -4.270  (5% crit. value)
+
+. putexcel C11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 IRDEURSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+IRDEURSPOT    T =  270   optimal breakpoint :  1990w8
+
+AR(12)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00754       -0.03155      -0.01065
+t-statistic:           2.479         -2.978    
+P-value:               0.014         -4.270  (5% crit. value)
+
+. putexcel D11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 EURVIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+EURVIX    T =  270       optimal breakpoint : 1987w38
+
+AR( 9)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.59673       -0.16314       1.75471
+t-statistic:          -3.260         -3.926    
+P-value:               0.001         -4.270  (5% crit. value)
+
+. putexcel E11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SM    T = 1354           optimal breakpoint : 1982w44
+
+AR( 7)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        27.05633       -0.00628      40.10357
+t-statistic:           2.317         -2.655    
+P-value:               0.021         -4.270  (5% crit. value)
+
+. putexcel F11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SMEUR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SMEUR    T =  270        optimal breakpoint : 1987w28
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        10.86043       -0.09124      82.97303
+t-statistic:           2.769         -4.074    
+P-value:               0.006         -4.270  (5% crit. value)
+
+. putexcel G11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. * JPY
+. 
+. clemio1 ER if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+ER    T =  270           optimal breakpoint : 1985w48
+
+AR( 9)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00288       -0.10391       0.09890
+t-statistic:           1.004         -2.851    
+P-value:               0.316         -4.270  (5% crit. value)
+
+. putexcel B20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LCTR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LCTR    T =  270         optimal breakpoint : 1990w20
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.14730       -0.09469       0.05731
+t-statistic:          -2.635         -3.300    
+P-value:               0.009         -4.270  (5% crit. value)
+
+. putexcel C20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 IRDJPYSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+IRDJPYSPOT    T =  270   optimal breakpoint : 1988w35
+
+AR( 4)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.04666       -0.67794      -0.52409
+t-statistic:          13.169        -23.477    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel D20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 VIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+VIX    T =  270          optimal breakpoint : 1990w30
+
+AR( 8)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         6.56649       -0.35156       5.34506
+t-statistic:           5.931         -6.899    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel E20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SM    T = 1354           optimal breakpoint : 1982w44
+
+AR( 7)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        27.05633       -0.00628      40.10357
+t-statistic:           2.317         -2.655    
+P-value:               0.021         -4.270  (5% crit. value)
+
+. putexcel F20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SMJPY if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SMJPY    T =  270        optimal breakpoint : 1987w38
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:       290.15326       -0.07869    1444.28875
+t-statistic:           2.981         -3.678    
+P-value:               0.003         -4.270  (5% crit. value)
+
+. putexcel G20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. * GBP
+. 
+. clemio1 ER if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+ER    T =  270           optimal breakpoint : 1985w48
+
+AR( 9)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00288       -0.10391       0.09890
+t-statistic:           1.004         -2.851    
+P-value:               0.316         -4.270  (5% crit. value)
+
+. putexcel B29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LCTR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LCTR    T =  270         optimal breakpoint : 1990w20
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.14730       -0.09469       0.05731
+t-statistic:          -2.635         -3.300    
+P-value:               0.009         -4.270  (5% crit. value)
+
+. putexcel C29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 IRDGBPSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+IRDGBPSPOT    T =  270   optimal breakpoint : 1990w33
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.05602       -0.08879      -0.11416
+t-statistic:           4.608         -5.561    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel D29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 VIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+VIX    T =  270          optimal breakpoint : 1990w30
+
+AR( 8)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         6.56649       -0.35156       5.34506
+t-statistic:           5.931         -6.899    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel E29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SM    T = 1354           optimal breakpoint : 1982w44
+
+AR( 7)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        27.05633       -0.00628      40.10357
+t-statistic:           2.317         -2.655    
+P-value:               0.021         -4.270  (5% crit. value)
+
+. putexcel F29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SMGBP if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SMGBP    T =  270        optimal breakpoint : 1986w46
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        32.18389       -0.04596     295.05714
+t-statistic:           1.478         -2.724    
+P-value:               0.140         -4.270  (5% crit. value)
+
+. putexcel G29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. * TRYING ALTERNATIVES
+. 
+. clemio1 CTD if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+CTD    T =  270          optimal breakpoint :  1987w8
+
+AR(12)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:      1056.00293       -0.06802    -104.81584
+t-statistic:           1.471         -2.514    
+P-value:               0.142         -4.270  (5% crit. value)
+
+. putexcel B38=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 EER if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+EER    T =  270          optimal breakpoint : 1989w41
+
+AR( 7)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.49660       -0.04599       5.62579
+t-statistic:           3.422         -2.382    
+P-value:               0.001         -4.270  (5% crit. value)
+
+. putexcel C38=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. ** CLEMAO*****
+. 
+. * US
+. 
+. clemao1 ER if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, AO model
+
+ER    T =  270           optimal breakpoint : 1990w46
+
+AR( 7)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.05290       -0.13408       0.98024
+t-statistic:          -8.715         -3.591    
+P-value:               0.000         -3.560  (5% crit. value)
+
+. putexcel B2=rscalars using results, sheet("CLEMAO") modify
+file results.xlsx saved
+
+. 
+. clemao1 LCTR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, AO model
+
+LCTR    T =  270         optimal breakpoint : 1990w31
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -1.23875       -0.09443       0.59159
+t-statistic:          -9.051         -3.037    
+P-value:               0.000         -3.560  (5% crit. value)
+
+. putexcel C2=rscalars using results, sheet("CLEMAO") modify
+file results.xlsx saved
+
+. 
+. clemao1 IRDUSDSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, AO model
+
+IRDUSDSPOT    T =  270   optimal breakpoint : 1990w34
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         1.01363       -0.01271      -1.89336
+t-statistic:           6.416         -2.369    
+P-value:               0.000         -3.560  (5% crit. value)
+
+. putexcel D2=rscalars using results, sheet("CLEMAO") modify
+file results.xlsx saved
+
+. 
+. clemao1 VIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, AO model
+
+VIX    T =  270          optimal breakpoint : 1990w33
+
+AR( 6)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        18.93679       -0.17986      15.37250
+t-statistic:          16.437         -4.058    
+P-value:               0.000         -3.560  (5% crit. value)
+
+. putexcel E2=rscalars using results, sheet("CLEMAO") modify
+file results.xlsx saved
+
+. 
+. clemao1 SM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, AO model
+
+SM    T = 1354           optimal breakpoint : 1983w44
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:      3243.98491       -0.00723    5661.11332
+t-statistic:          30.916         -2.669    
+P-value:               0.000         -3.560  (5% crit. value)
+
+. putexcel F2=rscalars using results, sheet("CLEMAO") modify
+file results.xlsx saved
+
+. 
+. clemao1 SMUSD if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, AO model
+
+SMUSD    T =  270        optimal breakpoint : 1988w28
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:       687.43909       -0.04500    2215.89288
+t-statistic:          26.444         -2.421    
+P-value:               0.000         -3.560  (5% crit. value)
+
+. putexcel G2=rscalars using results, sheet("CLEMAO") modify
+file results.xlsx saved
+
+. 
+. * EUR
+. 
+. clemao1 EER if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, AO model
+
+EER    T =  270          optimal breakpoint : 1990w28
+
+AR( 5)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         8.12754       -0.07273     123.18337
+t-statistic:          16.631         -2.838    
+P-value:               0.000         -3.560  (5% crit. value)
+
+. putexcel B11=rscalars using results, sheet("CLEMAO") modify
+file results.xlsx saved
+
+. 
+. clemao1 LCTR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, AO model
+
+LCTR    T =  270         optimal breakpoint : 1990w31
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -1.23875       -0.09443       0.59159
+t-statistic:          -9.051         -3.037    
+P-value:               0.000         -3.560  (5% crit. value)
+
+. putexcel C11=rscalars using results, sheet("CLEMAO") modify
+file results.xlsx saved
+
+. 
+. clemao1 IRDEURSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, AO model
+
+IRDEURSPOT    T =  270   optimal breakpoint : 1986w34
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.23318       -0.02821      -0.55632
+t-statistic:          15.987         -1.582    
+P-value:               0.000         -3.560  (5% crit. value)
+
+. putexcel D11=rscalars using results, sheet("CLEMAO") modify
+file results.xlsx saved
+
+. 
+. clemao1 VIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, AO model
+
+VIX    T =  270          optimal breakpoint : 1990w33
+
+AR( 6)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        18.93679       -0.17986      15.37250
+t-statistic:          16.437         -4.058    
+P-value:               0.000         -3.560  (5% crit. value)
+
+. putexcel E11=rscalars using results, sheet("CLEMAO") modify
+file results.xlsx saved
+
+. 
+. clemao1 SM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, AO model
+
+SM    T = 1354           optimal breakpoint : 1983w44
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:      3243.98491       -0.00723    5661.11332
+t-statistic:          30.916         -2.669    
+P-value:               0.000         -3.560  (5% crit. value)
+
+. putexcel F11=rscalars using results, sheet("CLEMAO") modify
+file results.xlsx saved
+
+. 
+. clemao1 SMEUR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, AO model
+
+SMEUR    T =  270        optimal breakpoint : 1987w37
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:       119.72697       -0.09842     908.22908
+t-statistic:          16.502         -4.174    
+P-value:               0.000         -3.560  (5% crit. value)
+
+. putexcel G11=rscalars using results, sheet("CLEMAO") modify
+file results.xlsx saved
+
+. 
+. *B10 / B18 (OTHER MODELS)
+. 
+. *Descriptive statistics
+. 
+. set more off
+
+. 
+. su ER if NI==1, detail 
+
+                             ER
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     .9056185        .871146
+ 5%     .9304755        .899522
+10%     .9418745        .904838       Obs                 300
+25%      .963756        .906399       Sum of Wgt.         300
+
+50%     .9817775                      Mean            .977597
+                        Largest       Std. Dev.      .0256236
+75%      .994798       1.029057
+90%     1.005294       1.029584       Variance       .0006566
+95%     1.012593       1.030525       Skewness      -.8199689
+99%     1.029321       1.031166       Kurtosis       3.988032
+
+. putexcel B3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su LCTR if NI==1, detail 
+
+                            LCTR
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%    -1.361028      -1.497782
+ 5%    -.9987598      -1.384151
+10%     -.614908      -1.361084       Obs                 300
+25%    -.0673753      -1.360972       Sum of Wgt.         300
+
+50%     .5134497                      Mean           .4677164
+                        Largest       Std. Dev.      .8016568
+75%      1.01697       2.190769
+90%      1.48589       2.202718       Variance       .6426536
+95%      1.79381       2.246331       Skewness      -.0927299
+99%     2.196744        2.36231       Kurtosis       2.643175
+
+. putexcel C3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su IRDUSDSPOT if NI==1, detail 
+
+                         IRDUSDSPOT
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     -3.18543       -3.20995
+ 5%    -3.171305        -3.1984
+10%     -3.14763       -3.18588       Obs                 300
+25%     -2.48768       -3.18498       Sum of Wgt.         300
+
+50%     -1.71329                      Mean          -1.802134
+                        Largest       Std. Dev.      .8341002
+75%    -1.018265         -.1367
+90%      -.88975         -.1337       Variance       .6957232
+95%     -.855855         -.1331       Skewness      -.2632424
+99%       -.1352         -.1316       Kurtosis        1.73421
+
+. putexcel D3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su VIX if NI==1, detail 
+
+                             VIX
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%         9.75           9.43
+ 5%        10.18           9.51
+10%       10.945           9.73       Obs                 300
+25%       12.485           9.77       Sum of Wgt.         300
+
+50%        14.76                      Mean           17.13993
+                        Largest       Std. Dev.      8.001857
+75%        18.93           47.3
+90%        25.82          53.54       Variance       64.02971
+95%        31.43          61.67       Skewness       3.113023
+99%        50.42          75.91       Kurtosis       17.37328
+
+. putexcel E3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su SM if NI==1, detail 
+
+                             SM
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     7707.745        7583.27
+ 5%      7907.98        7638.77
+10%      8139.14        7673.67       Obs                 300
+25%      8589.29        7741.82       Sum of Wgt.         300
+
+50%      8988.34                      Mean            9056.98
+                        Largest       Std. Dev.      737.8403
+75%     9496.185       10800.64
+90%     10157.64       10884.51       Variance       544408.2
+95%     10378.27       11101.17       Skewness       .3782209
+99%     10842.57       11146.28       Kurtosis       2.759696
+
+. putexcel F3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su SMUSD if NI==1, detail 
+
+                            SMUSD
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%      1882.71        1852.21
+ 5%      1979.59        1867.61
+10%     2048.505        1881.33       Obs                 300
+25%     2110.755        1884.09       Sum of Wgt.         300
+
+50%      2540.37                      Mean           2529.823
+                        Largest       Std. Dev.       409.612
+75%     2863.175        3389.78
+90%      3092.52         3401.2       Variance         167782
+95%      3233.98        3443.62       Skewness       .2411417
+99%      3395.49        3526.65       Kurtosis       1.963284
+
+. putexcel G3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su EER if NI==1, detail 
+
+                             EER
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%      114.125         112.79
+ 5%       118.75         113.42
+10%      119.635         114.03       Obs                 300
+25%       121.91         114.22       Sum of Wgt.         300
+
+50%      123.845                      Mean           124.0774
+                        Largest       Std. Dev.      3.671398
+75%       125.48         132.79
+90%      130.065         132.83       Variance       13.47916
+95%      131.865         132.92       Skewness       .3072288
+99%       132.81         133.21       Kurtosis       3.686461
+
+. putexcel H3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su IRDEURSPOT if NI==1, detail 
+
+                         IRDEURSPOT
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     -.799285        -.85243
+ 5%     -.602855        -.85057
+10%        -.596           -.81       Obs                 300
+25%       -.3872        -.78857       Sum of Wgt.         300
+
+50%      -.34731                      Mean          -.3736653
+                        Largest       Std. Dev.       .141614
+75%     -.324945         .10529
+90%      -.21713         .11729       Variance       .0200545
+95%     -.207885         .12929       Skewness      -.4454275
+99%       .11129         .13714       Kurtosis         5.2489
+
+. putexcel I3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su SMEUR if NI==1, detail 
+
+                            SMEUR
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%       809.33         772.34
+ 5%      848.475          790.3
+10%       863.19         805.47       Obs                 300
+25%      901.175         813.19       Sum of Wgt.         300
+
+50%      991.695                      Mean           980.0653
+                        Largest       Std. Dev.      85.02495
+75%     1045.055        1157.63
+90%      1080.92        1161.33       Variance       7229.242
+95%      1110.12        1167.97       Skewness       -.084165
+99%      1159.48        1172.73       Kurtosis         2.2249
+
+. putexcel J3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su IRDEURSPOT if NI==1, detail 
+
+                         IRDEURSPOT
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     -.799285        -.85243
+ 5%     -.602855        -.85057
+10%        -.596           -.81       Obs                 300
+25%       -.3872        -.78857       Sum of Wgt.         300
+
+50%      -.34731                      Mean          -.3736653
+                        Largest       Std. Dev.       .141614
+75%     -.324945         .10529
+90%      -.21713         .11729       Variance       .0200545
+95%     -.207885         .12929       Skewness      -.4454275
+99%       .11129         .13714       Kurtosis         5.2489
+
+. putexcel I3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su SMEUR if NI==1, detail 
+
+                            SMEUR
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%       809.33         772.34
+ 5%      848.475          790.3
+10%       863.19         805.47       Obs                 300
+25%      901.175         813.19       Sum of Wgt.         300
+
+50%      991.695                      Mean           980.0653
+                        Largest       Std. Dev.      85.02495
+75%     1045.055        1157.63
+90%      1080.92        1161.33       Variance       7229.242
+95%      1110.12        1167.97       Skewness       -.084165
+99%      1159.48        1172.73       Kurtosis         2.2249
+
+. putexcel J3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su IRDEURSPOT if NI==1, detail 
+
+                         IRDEURSPOT
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     -.799285        -.85243
+ 5%     -.602855        -.85057
+10%        -.596           -.81       Obs                 300
+25%       -.3872        -.78857       Sum of Wgt.         300
+
+50%      -.34731                      Mean          -.3736653
+                        Largest       Std. Dev.       .141614
+75%     -.324945         .10529
+90%      -.21713         .11729       Variance       .0200545
+95%     -.207885         .12929       Skewness      -.4454275
+99%       .11129         .13714       Kurtosis         5.2489
+
+. putexcel I3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su SMEUR if NI==1, detail 
+
+                            SMEUR
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%       809.33         772.34
+ 5%      848.475          790.3
+10%       863.19         805.47       Obs                 300
+25%      901.175         813.19       Sum of Wgt.         300
+
+50%      991.695                      Mean           980.0653
+                        Largest       Std. Dev.      85.02495
+75%     1045.055        1157.63
+90%      1080.92        1161.33       Variance       7229.242
+95%      1110.12        1167.97       Skewness       -.084165
+99%      1159.48        1172.73       Kurtosis         2.2249
+
+. putexcel J3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. sum $levelvar
+
+    Variable |       Obs        Mean    Std. Dev.       Min        Max
+-------------+--------------------------------------------------------
+         CTD |      1620    5449.049    16248.21     -44644      79331
+          ER |      1620    1.236602    .2565867    .742553   2.087003
+        LCTR |      1611    .4492722     1.56864  -3.908051    8.96252
+  IRDUSDSPOT |      1027   -1.234257    1.174313   -3.97417    1.76042
+         VIX |      1524    19.44699    8.047943       9.43      75.91
+-------------+--------------------------------------------------------
+          SM |      1504    6482.894    2263.186     1296.7   11146.28
+       SMUSD |      1620    1294.291     730.757     208.26    3526.65
+         EER |      1274    99.57643    17.48153      74.41     133.21
+  IRDEURSPOT |      1027   -.9088596    .7554911      -3.15     .16667
+       SMEUR |      1079    812.5882    174.9892     435.47    1172.73
+-------------+--------------------------------------------------------
+      EURVIX |       672    10.37496    3.826265       4.13      27.07
+  IRDJPYSPOT |      1027    .2424684    .9890356    -.96314    3.43958
+       SMJPY |      1620    16430.81    5432.145    7054.98   38915.87
+  IRDGBPSPOT |      1027   -1.831703     1.31308   -4.59469     -.3845
+       SMGBP |      1620    5129.001    1597.248     1390.5     7877.5
+
+. 
+. *Correlation matrix
+. 
+. pwcorr $levelvar, sig
+
+             |      CTD       ER     LCTR IRDUS~OT      VIX       SM    SMUSD
+-------------+---------------------------------------------------------------
+         CTD |   1.0000 
+             |
+             |
+          ER |   0.0180   1.0000 
+             |   0.4679
+             |
+        LCTR |   0.7909   0.1206   1.0000 
+             |   0.0000   0.0000
+             |
+  IRDUSDSPOT |  -0.5230  -0.1515  -0.3480   1.0000 
+             |   0.0000   0.0000   0.0000
+             |
+         VIX |  -0.1931   0.1658  -0.1101   0.3509   1.0000 
+             |   0.0000   0.0000   0.0000   0.0000
+             |
+          SM |   0.2479  -0.4020   0.0268  -0.4682  -0.0038   1.0000 
+             |   0.0000   0.0000   0.2996   0.0000   0.8839
+             |
+       SMUSD |   0.2313  -0.6023   0.0621  -0.3478  -0.1059   0.8782   1.0000 
+             |   0.0000   0.0000   0.0126   0.0000   0.0000   0.0000
+             |
+         EER |  -0.0692  -0.8276  -0.2088   0.0713  -0.2287   0.5709   0.8079 
+             |   0.0135   0.0000   0.0000   0.0224   0.0000   0.0000   0.0000
+             |
+  IRDEURSPOT |   0.0516  -0.7160   0.0755   0.1753  -0.2545   0.4928   0.5872 
+             |   0.0987   0.0000   0.0155   0.0000   0.0000   0.0000   0.0000
+             |
+       SMEUR |   0.3793  -0.0084   0.3039  -0.6003  -0.3888   0.9058   0.7409 
+             |   0.0000   0.7824   0.0000   0.0000   0.0000   0.0000   0.0000
+             |
+      EURVIX |  -0.1798   0.3932  -0.0671   0.4941   0.7142  -0.7202  -0.6783 
+             |   0.0000   0.0000   0.0820   0.0000   0.0000   0.0000   0.0000
+             |
+  IRDJPYSPOT |   0.0442   0.7541   0.0306  -0.0967   0.1766  -0.2696  -0.5715 
+             |   0.1573   0.0000   0.3280   0.0019   0.0000   0.0000   0.0000
+             |
+       SMJPY |   0.1383   0.1650   0.0971  -0.5793  -0.3441   0.0837   0.0424 
+             |   0.0000   0.0000   0.0001   0.0000   0.0000   0.0012   0.0878
+             |
+  IRDGBPSPOT |  -0.1525  -0.6187  -0.1021   0.4891   0.0506   0.2560   0.3638 
+             |   0.0000   0.0000   0.0011   0.0000   0.1052   0.0000   0.0000
+             |
+       SMGBP |   0.2959  -0.5250   0.1484  -0.3595  -0.1051   0.9561   0.8772 
+             |   0.0000   0.0000   0.0000   0.0000   0.0000   0.0000   0.0000
+             |
+
+             |      EER IRDEU~OT    SMEUR   EURVIX IRDJP~OT    SMJPY IRDGB~OT
+-------------+---------------------------------------------------------------
+         EER |   1.0000 
+             |
+             |
+  IRDEURSPOT |   0.7685   1.0000 
+             |   0.0000
+             |
+       SMEUR |   0.2910   0.3065   1.0000 
+             |   0.0000   0.0000
+             |
+      EURVIX |  -0.4812  -0.4942  -0.6778   1.0000 
+             |   0.0000   0.0000   0.0000
+             |
+  IRDJPYSPOT |  -0.8234  -0.6034  -0.1032   0.2811   1.0000 
+             |   0.0000   0.0000   0.0009   0.0000
+             |
+       SMJPY |   0.2988   0.3838   0.9044  -0.6296  -0.3698   1.0000 
+             |   0.0000   0.0000   0.0000   0.0000   0.0000
+             |
+  IRDGBPSPOT |   0.6822   0.8294   0.0761  -0.0077  -0.5172   0.1202   1.0000 
+             |   0.0000   0.0000   0.0147   0.8417   0.0000   0.0001
+             |
+       SMGBP |   0.5918   0.6250   0.8582  -0.7639  -0.3615  -0.1939   0.4243 
+             |   0.0000   0.0000   0.0000   0.0000   0.0000   0.0000   0.0000
+             |
+
+             |    SMGBP
+-------------+---------
+       SMGBP |   1.0000 
+             |
+             |
+
+. 
+. ********************************************************************************
+. 
+. ***************
+. *************NIUSD
+. ***************
+. *IRDUSDSPOT LCTR ER SMUSD SM: I(1)*****
+. *5% CLEMIO*
+. *12 LAGS MAX*
+. 
+. set more off
+
+. 
+. matrix A1 = (1, 0, 0, 0, 0, 0 \ ., 1, 0, 0, 0, 0 \ ., ., 1, 0, 0, 0 \ ., ., ., 1, 0, 0 \ ., ., ., ., 1, 0 \ ., ., ., ., ., 1)
+
+. 
+. matrix B1 = (., 0, 0, 0, 0, 0 \ 0, ., 0, 0, 0, 0 \ 0, 0, ., 0, 0, 0 \ 0, 0, 0, ., 0, 0 \ 0, 0, 0, 0, ., 0 \ 0, 0, 0, 0, 0, .)
+
+. 
+. * GENERATE LAGS
+. 
+. foreach i of varlist $levelvar {
+  2.    forvalues j=1/13 {
+  3.     gen `i'_`j'NI=l`j'.`i' if NI==1
+  4.   }
+  5. }
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+
+. *FIRST STEP (L2, LR; L1, FPE, AIC, HQIC, SBIC)
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(USME) lags(1/12) small aeq(A1) beq(B1) lutstats
+
+. 
+. quietly: varlmar, mlag(12)
+
+. putexcel B3=matrix(r(lm)) using resultsNIUSD, sheet("ROBUST") modify
+file resultsNIUSD.xlsx saved
+
+. 
+. *SECOND STEP
+. 
+. quietly: varsoc
+
+. putexcel B3=matrix(r(stats)) using resultsNIUSD, sheet("LAG-LENGTH") modify
+file resultsNIUSD.xlsx saved
+
+. 
+. *********************************** STABLE BEST
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(USME LCTR_3NI ER_3NI IRDUSDSPOT_3NI SM_3NI SMUSD_3NI) lags(1/2) small aeq(A1) beq(B1) lutstats
+
+. putexcel A1=matrix(e(A), names) using resultsNIUSD, sheet("SVAR-MATRICES") modify
+file resultsNIUSD.xlsx saved
+
+. putexcel A1=matrix(r(table), names) using resultsNIUSD, sheet("SVAR-MATRICES-NIUSD") modify
+file resultsNIUSD.xlsx saved
+
+. 
+. vargranger
+
+   Granger causality Wald tests
+  +------------------------------------------------------------------------+
+  |          Equation           Excluded |     F      df    df_r  Prob > F |
+  |--------------------------------------+---------------------------------|
+  |        IRDUSDSPOT                VIX |  .13778     2     281   0.8714  |
+  |        IRDUSDSPOT               LCTR |  .10418     2     281   0.9011  |
+  |        IRDUSDSPOT                 ER |  .19335     2     281   0.8243  |
+  |        IRDUSDSPOT              SMUSD |  1.4731     2     281   0.2310  |
+  |        IRDUSDSPOT                 SM |  4.2627     2     281   0.0150  |
+  |        IRDUSDSPOT                ALL |  2.3724    10     281   0.0104  |
+  |--------------------------------------+---------------------------------|
+  |               VIX         IRDUSDSPOT |  3.8246     2     281   0.0230  |
+  |               VIX               LCTR |  .82304     2     281   0.4401  |
+  |               VIX                 ER |   .9863     2     281   0.3742  |
+  |               VIX              SMUSD |  1.1053     2     281   0.3326  |
+  |               VIX                 SM |  5.8472     2     281   0.0033  |
+  |               VIX                ALL |  2.4537    10     281   0.0080  |
+  |--------------------------------------+---------------------------------|
+  |              LCTR         IRDUSDSPOT |  1.8003     2     281   0.1672  |
+  |              LCTR                VIX |  .05201     2     281   0.9493  |
+  |              LCTR                 ER |  11.507     2     281   0.0000  |
+  |              LCTR              SMUSD |  .22545     2     281   0.7983  |
+  |              LCTR                 SM |  .40817     2     281   0.6653  |
+  |              LCTR                ALL |  3.1163    10     281   0.0009  |
+  |--------------------------------------+---------------------------------|
+  |                ER         IRDUSDSPOT |  .12128     2     281   0.8858  |
+  |                ER                VIX |  .14441     2     281   0.8656  |
+  |                ER               LCTR |  .73168     2     281   0.4820  |
+  |                ER              SMUSD |  .46663     2     281   0.6276  |
+  |                ER                 SM |  .82492     2     281   0.4393  |
+  |                ER                ALL |   .5112    10     281   0.8818  |
+  |--------------------------------------+---------------------------------|
+  |             SMUSD         IRDUSDSPOT |   2.404     2     281   0.0922  |
+  |             SMUSD                VIX |  2.3076     2     281   0.1014  |
+  |             SMUSD               LCTR |  .11597     2     281   0.8905  |
+  |             SMUSD                 ER |  1.0151     2     281   0.3637  |
+  |             SMUSD                 SM |  4.0734     2     281   0.0180  |
+  |             SMUSD                ALL |  2.4212    10     281   0.0089  |
+  |--------------------------------------+---------------------------------|
+  |                SM         IRDUSDSPOT |  2.5865     2     281   0.0771  |
+  |                SM                VIX |  1.2003     2     281   0.3026  |
+  |                SM               LCTR |  .73265     2     281   0.4815  |
+  |                SM                 ER |  .70907     2     281   0.4930  |
+  |                SM              SMUSD |  1.2854     2     281   0.2782  |
+  |                SM                ALL |  1.3795    10     281   0.1892  |
+  +------------------------------------------------------------------------+
+
+. putexcel C3=matrix(r(gstats)) using resultsNIUSD, sheet("GRANGER_NIUSD") modify
+file resultsNIUSD.xlsx saved
+
+. 
+. varwle
+
+   Equation: IRDUSDSPOT
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  73.4903     6    281   0.0000  |
+  |   2 |  2.93285     6    281   0.0086  |
+  +---------------------------------------+
+
+   Equation: VIX
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  42.5969     6    281   0.0000  |
+  |   2 |  2.56449     6    281   0.0196  |
+  +---------------------------------------+
+
+   Equation: LCTR
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  30.2949     6    281   0.0000  |
+  |   2 |  1.36171     6    281   0.2301  |
+  +---------------------------------------+
+
+   Equation: ER
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  25.3849     6    281   0.0000  |
+  |   2 |  .457859     6    281   0.8391  |
+  +---------------------------------------+
+
+   Equation: SMUSD
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  62.0297     6    281   0.0000  |
+  |   2 |  2.49774     6    281   0.0227  |
+  +---------------------------------------+
+
+   Equation: SM
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  46.7413     6    281   0.0000  |
+  |   2 |  1.82327     6    281   0.0945  |
+  +---------------------------------------+
+
+   Equation: All
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  42.3325    36    281   0.0000  |
+  |   2 |  2.29123    36    281   0.0001  |
+  +---------------------------------------+
+
+. putexcel C3=matrix(r(p)) using resultsNIUSD, sheet("VARWLE_NIUSD") modify
+file resultsNIUSD.xlsx saved
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   .9965175               |   .996518   |
+  |   .8989621 +  .1352083i  |   .909073   |
+  |   .8989621 -  .1352083i  |   .909073   |
+  |   .8712365               |   .871237   |
+  |   .7736969 +   .061547i  |   .776141   |
+  |   .7736969 -   .061547i  |   .776141   |
+  |   .3339902               |    .33399   |
+  |  -.2248533 + .04827108i  |   .229976   |
+  |  -.2248533 - .04827108i  |   .229976   |
+  |  .03816602 +  .1627287i  |   .167144   |
+  |  .03816602 -  .1627287i  |   .167144   |
+  |  -.1117857               |   .111786   |
+  +----------------------------------------+
+   All the eigenvalues lie inside the unit circle.
+   VAR satisfies stability condition.
+
+. graph save Graph "$data\CHF - NIUSD - Stability.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIUSD - Stability.gph saved)
+
+. graph export "$data\CHF - NIUSD - Stability.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIUSD - Stability.pdf written in PDF format)
+
+. 
+. *THIRD STEP
+. 
+. irf create NIUSD, set(newresults) step(20) bs
+(file newresults.irf created)
+(file newresults.irf now active)
+........................................................................................................................................................................................................
+(file newresults.irf updated)
+
+. 
+. irf graph sirf, xlabel(0(4)20) irf(NIUSD) yline(0,lcolor(black)) byopts(yrescale) response(LCTR)
+
+. graph save Graph "$data\CHF - NIUSD - SIRF - Response CT.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIUSD - SIRF - Response CT.gph saved)
+
+. graph export "$data\CHF - NIUSD - SIRF - Response CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIUSD - SIRF - Response CT.pdf written in PDF format)
+
+. 
+. irf graph sirf, xlabel(0(4)20) irf(NIUSD) yline(0,lcolor(black)) byopts(yrescale) impulse(LCTR)
+
+. graph save Graph "$data\CHF - NIUSD - SIRF - Impulse CT.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIUSD - SIRF - Impulse CT.gph saved)
+
+. graph export "$data\CHF - NIUSD - SIRF - Impulse CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIUSD - SIRF - Impulse CT.pdf written in PDF format)
+
+. 
+. irf graph coirf, xlabel(0(4)20) irf(NIUSD) yline(0,lcolor(black)) byopts(yrescale) response(LCTR)
+
+. graph save Graph "$data\CHF - NIUSD - COIRF - Response CT.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIUSD - COIRF - Response CT.gph saved)
+
+. graph export "$data\CHF - NIUSD - COIRF - Response CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIUSD - COIRF - Response CT.pdf written in PDF format)
+
+. 
+. irf graph coirf, xlabel(0(4)20) irf(NIUSD) yline(0,lcolor(black)) byopts(yrescale) impulse(LCTR)
+
+. graph save Graph "$data\CHF - NIUSD - COIRF - Impulse CT.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIUSD - COIRF - Impulse CT.gph saved)
+
+. graph export "$data\CHF - NIUSD - COIRF - Impulse CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIUSD - COIRF - Impulse CT.pdf written in PDF format)
+
+. 
+. irf table sfevd, irf(NIUSD) impulse(IRDUSDSPOT VIX LCTR ER SMUSD SM) response(IRDUSDSPOT VIX LCTR ER SMUSD SM) noci std
+
+                                                                                            Results from NIUSD
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        |    (1)         (1)    |    (2)         (2)    |    (3)         (3)    |    (4)         (4)    |    (5)         (5)    |    (6)         (6)    |    (7)         (7)    |    (8)         (8)    |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | 1           4.5e-17   | .080916     .08122    | .029098     .036025   | .063871     .087348   | .020884     .040733   | .001346     .037737   | 0           5.1e-31   | .919084     .08122    |
+|2       | .97865      .01312    | .120474     .090656   | .02556      .037975   | .076941     .091498   | .055522     .0601     | .01189      .046969   | .007406     .007047   | .854921     .087769   |
+|3       | .950019     .026367   | .116187     .089773   | .022613     .041091   | .077929     .090695   | .061708     .064774   | .010174     .045353   | .027592     .017446   | .853454     .087657   |
+|4       | .909381     .041411   | .100518     .082306   | .018493     .040411   | .074843     .087905   | .053598     .06191    | .009229     .039566   | .060423     .030914   | .859046     .08149    |
+|5       | .85715      .056693   | .092498     .072225   | .015603     .038156   | .072631     .084908   | .043575     .055646   | .015278     .034736   | .103893     .045519   | .850405     .072962   |
+|6       | .797698     .070014   | .098922     .064761   | .015079     .036784   | .072675     .082894   | .03653      .048638   | .029155     .034127   | .152792     .058696   | .821344     .066898   |
+|7       | .735921     .080177   | .118948     .063014   | .016949     .037873   | .07428      .081937   | .033532     .042616   | .049334     .038203   | .202031     .06902    | .775532     .065024   |
+|8       | .675923     .087111   | .147974     .066103   | .020564     .041229   | .076341     .081634   | .034189     .038651   | .073603     .045011   | .247638     .076293   | .720776     .06555    |
+|9       | .620519     .091338   | .18025      .071228   | .025001     .045568   | .078068     .081576   | .037672     .037146   | .099809     .052606   | .287167     .080993   | .665413     .066221   |
+|10      | .571291     .093556   | .210542     .076375   | .029366     .049721   | .079111     .081517   | .04312      .037809   | .126158     .059876   | .319539     .083789   | .616142     .066274   |
+|11      | .528841     .094425   | .235013     .080683   | .032971     .053051   | .079462     .081358   | .049779     .039928   | .15127      .06628    | .344695     .0853     | .577121     .066088   |
+|12      | .493091     .09448    | .251523     .083896   | .035417     .055339   | .07929      .081085   | .057038     .042773   | .174151     .071585   | .363221     .086002   | .549941     .066264   |
+|13      | .463548     .09412    | .259497     .085972   | .036593     .056596   | .078823     .080726   | .06443      .045812   | .194131     .075734   | .376037     .086225   | .534122     .067043   |
+|14      | .439508     .09362    | .259583     .086933   | .036613     .056942   | .078267     .08032    | .071606     .048721   | .21082      .078785   | .384178     .086179   | .527818     .068254   |
+|15      | .420185     .093145   | .253199     .086838   | .035743     .056542   | .077775     .079902   | .078325     .051329   | .224062     .080855   | .388651     .085988   | .528537     .069562   |
+|16      | .404802     .092784   | .242107     .0858     | .034314     .055576   | .077434     .079498   | .084429     .05356    | .2339       .082093   | .390368     .085722   | .533704     .070698   |
+|17      | .392637     .092567   | .22808      .083981   | .032657     .054221   | .07728      .079124   | .08983      .055395   | .240539     .082643   | .3901       .085419   | .541052     .07154    |
+|18      | .383052     .092487   | .212676     .081579   | .031057     .052644   | .077306     .078789   | .094494     .056852   | .244313     .082642   | .388482     .085102   | .548808     .072099   |
+|19      | .375495     .092518   | .197135     .078803   | .029728     .050991   | .077483     .078494   | .098426     .057967   | .245645     .082212   | .386009     .084786   | .555739     .072452   |
+|20      | .369506     .092628   | .182343     .075856   | .028807     .049384   | .077769     .07824    | .101665     .058787   | .245006     .081459   | .383061     .084487   | .561102     .072697   |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        |    (9)         (9)    |    (10)        (10)   |    (11)        (11)   |    (12)        (12)   |    (13)        (13)   |    (14)        (14)   |    (15)        (15)   |    (16)        (16)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | .007306     .015421   | .029073     .022208   | .700928     .049808   | .429382     .054748   | 0           5.6e-32   | 0           7.1e-33   | .963596     .037195   | .001079     .00867    |
+|2       | .004993     .013683   | .023816     .019774   | .707529     .059196   | .463327     .060811   | .000333     .002495   | .001041     .003962   | .932297     .044155   | .002424     .010489   |
+|3       | .006578     .015156   | .023894     .020544   | .703194     .065277   | .488269     .06443    | .001075     .004586   | .002755     .007096   | .884641     .055945   | .00243      .010553   |
+|4       | .011859     .018156   | .025807     .021916   | .702057     .067308   | .515043     .066161   | .00154      .006562   | .006961     .012336   | .832244     .06426    | .003752     .012862   |
+|5       | .02059      .02255    | .028251     .023423   | .69794      .067503   | .528184     .067068   | .001737     .007992   | .012655     .018408   | .781119     .069562   | .006116     .016683   |
+|6       | .033275     .028171   | .030957     .024957   | .688841     .067634   | .526197     .06789    | .001713     .008902   | .019279     .024373   | .733197     .072723   | .008974     .020555   |
+|7       | .050067     .034679   | .033888     .026484   | .675174     .068439   | .511449     .068816   | .001575     .009573   | .025929     .02925    | .688692     .074641   | .011884     .023799   |
+|8       | .0709       .041644   | .036988     .027987   | .658235     .069979   | .488162     .069635   | .001422     .010291   | .031849     .032547   | .647381     .075846   | .01456      .026249   |
+|9       | .095342     .048606   | .04017      .029427   | .6394       .072001   | .460579     .069968   | .001324     .011212   | .036494     .034214   | .60895      .076617   | .016858     .027972   |
+|10      | .122648     .055152   | .043322     .030754   | .619848     .074195   | .432236     .069571   | .001314     .012343   | .039595     .034496   | .573128     .077089   | .01874      .029111   |
+|11      | .151833     .060965   | .046324     .03192    | .600482     .076318   | .405732     .068449   | .001396     .013598   | .041129     .033754   | .539717     .077334   | .020226     .029815   |
+|12      | .181786     .065853   | .049071     .032895   | .581947     .078222   | .382781     .066853   | .001555     .014878   | .041261     .032349   | .508586     .077402   | .021364     .03021    |
+|13      | .211395     .069741   | .051488     .03367    | .564668     .079845   | .364344     .065187   | .001768     .016103   | .04027      .030591   | .479651     .077343   | .022214     .030396   |
+|14      | .239662     .072664   | .053534     .034252   | .548894     .081184   | .350794     .063866   | .002011     .017226   | .038472     .028724   | .452853     .07721    | .022833     .030445   |
+|15      | .265783     .074734   | .055201     .034662   | .534741     .082277   | .342056     .06318    | .002261     .018227   | .036177     .026939   | .428141     .077055   | .023271     .030411   |
+|16      | .289189     .076106   | .056511     .034929   | .522224     .083174   | .337732     .063204   | .002503     .019102   | .033645     .025375   | .405456     .076929   | .023572     .030329   |
+|17      | .309554     .076946   | .057502     .035085   | .511285     .08393    | .337205     .06382    | .002725     .019858   | .031079     .024128   | .38473      .07687    | .02377      .030225   |
+|18      | .326771     .077408   | .058226     .035161   | .501819     .084589   | .339734     .064798   | .00292      .020501   | .028617     .02324    | .365875     .076901   | .023894     .030116   |
+|19      | .340916     .07762    | .058734     .035186   | .493691     .085186   | .344531     .0659     | .003084     .021043   | .026344     .022708   | .348792     .077032   | .023964     .030012   |
+|20      | .352195     .077676   | .059078     .035185   | .486754     .085739   | .350827     .066949   | .003218     .021492   | .024304     .022494   | .333365     .07726    | .023998     .029918   |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        |    (17)        (17)   |    (18)        (18)   |    (19)        (19)   |    (20)        (20)   |    (21)        (21)   |    (22)        (22)   |    (23)        (23)   |    (24)        (24)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | .000345     .003003   | .00703      .008182   | 0           4.9e-35   | 0           2.8e-35   | 0           2.5e-36   | .905977     .095905   | .003601     .003428   | .111427     .037581   |
+|2       | .000197     .00405    | .006207     .008047   | .003073     .005071   | .003033     .006477   | .034028     .017316   | .893562     .098731   | .002491     .0046     | .110489     .042277   |
+|3       | .000151     .005154   | .004592     .00618    | .006459     .011077   | .002594     .005952   | .082429     .031186   | .888512     .095698   | .003322     .006603   | .094806     .04102    |
+|4       | .000361     .007171   | .005362     .009403   | .008171     .015846   | .007074     .007141   | .132848     .044424   | .885453     .091864   | .007143     .010144   | .077879     .036321   |
+|5       | .000863     .009971   | .008529     .015997   | .008297     .018781   | .018343     .013229   | .177136     .055019   | .880745     .088779   | .013405     .014815   | .06676      .031066   |
+|6       | .001565     .013163   | .013222     .023116   | .007537     .01984    | .035274     .021597   | .211321     .062904   | .873465     .086939   | .021505     .020195   | .06316      .027389   |
+|7       | .002381     .016436   | .018645     .029701   | .006724     .019477   | .05529      .029909   | .234713     .068474   | .864533     .085939   | .030773     .025861   | .066353     .027111   |
+|8       | .003228     .019565   | .024092     .035227   | .006585     .018453   | .075197     .036845   | .247991     .072088   | .855241     .085268   | .040579     .031483   | .07445      .030294   |
+|9       | .004048     .022407   | .029097     .039498   | .007571     .0176     | .092176     .041843   | .252644     .07406    | .846535     .084618   | .05039      .03682    | .08529      .03537    |
+|10      | .004797     .024893   | .033395     .042515   | .009837     .017606   | .104357     .044848   | .250508     .074659   | .838892     .083884   | .059796     .041709   | .096966     .04079    |
+|11      | .005454     .027005   | .036879     .044399   | .013298     .018751   | .111002     .046083   | .243486     .074149   | .832434     .083079   | .068513     .046047   | .108038     .045642   |
+|12      | .006009     .028759   | .039547     .045321   | .017721     .02086    | .112379     .0459     | .233356     .072794   | .827076     .082257   | .076361     .049781   | .117558     .049515   |
+|13      | .00646      .030184   | .041459     .045469   | .022805     .02354    | .109457     .044677   | .22164      .070859   | .822647     .081471   | .083253     .052899   | .125016     .052305   |
+|14      | .006816     .031317   | .042708     .045033   | .028242     .026428   | .10356      .042772   | .209546     .068593   | .818959     .080762   | .089168     .055425   | .130244     .054075   |
+|15      | .007085     .032196   | .0434       .044189   | .03376      .029267   | .096053     .040506   | .197952     .066214   | .815847     .080149   | .094137     .05741    | .133329     .054969   |
+|16      | .007281     .032857   | .04364      .043096   | .039133     .031898   | .088124     .038162   | .187427     .063902   | .813179     .079637   | .098227     .058921   | .134526     .055163   |
+|17      | .007415     .033339   | .04353      .04189    | .044197     .034233   | .080675     .035992   | .17828      .061796   | .810859     .079224   | .101524     .060035   | .134191     .054835   |
+|18      | .007499     .033679   | .04316      .04068    | .048842     .036234   | .07429      .034207   | .170617     .059991   | .80882      .078899   | .104128     .060829   | .132722     .054158   |
+|19      | .007545     .03391    | .042607     .039543   | .053002     .037898   | .069268     .032971   | .164403     .058537   | .807013     .078651   | .106139     .061375   | .13051      .053288   |
+|20      | .007562     .034062   | .041938     .038532   | .056654     .039248   | .065688     .032373   | .159509     .057444   | .805409     .078468   | .107654     .061738   | .12791      .052363   |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        |    (25)        (25)   |    (26)        (26)   |    (27)        (27)   |    (28)        (28)   |    (29)        (29)   |    (30)        (30)   |    (31)        (31)   |    (32)        (32)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | 0           1.7e-32   | 0           4.0e-33   | 0           7.3e-35   | 0           2.7e-32   | .274243     .044025   | .042262     .018673   | 0           0         | 0           0         |
+|2       | .00015      .001952   | .000328     .004044   | .001502     .003983   | .000124     .003244   | .222608     .043656   | .032606     .016721   | .010389     .008305   | .020203     .012523   |
+|3       | .001842     .003645   | .000481     .004906   | .001115     .00327    | .000605     .004586   | .214339     .045736   | .036808     .019004   | .013014     .011566   | .024529     .015371   |
+|4       | .006877     .007228   | .000425     .005113   | .000927     .00301    | .001338     .006164   | .217665     .04786    | .044758     .021365   | .013609     .014096   | .025976     .01773    |
+|5       | .015626     .012073   | .000385     .005391   | .001218     .003491   | .002158     .007678   | .224582     .04978    | .053455     .023273   | .013297     .016005   | .025713     .019108   |
+|6       | .027583     .01748    | .00043      .005997   | .002264     .005128   | .003121     .009099   | .232009     .051426   | .060982     .024541   | .012677     .017428   | .024751     .019687   |
+|7       | .041773     .0228     | .000851     .007096   | .004357     .007771   | .004257     .010411   | .238811     .052772   | .066455     .025182   | .011976     .018444   | .023451     .019519   |
+|8       | .057128     .027642   | .002202     .00891    | .007734     .011151   | .005576     .011624   | .244626     .053848   | .069646     .025298   | .011304     .019178   | .022002     .018799   |
+|9       | .072711     .031853   | .005169     .011608   | .012556     .015032   | .007063     .012746   | .249427     .054697   | .070752     .025      | .010708     .019737   | .020498     .017742   |
+|10      | .087807     .035435   | .010376     .015165   | .018879     .019202   | .008682     .013785   | .253324     .055371   | .070183     .024372   | .010212     .020195   | .018989     .016546   |
+|11      | .101944     .038459   | .018225     .019355   | .026649     .023473   | .010386     .014742   | .256477     .055917   | .068425     .02348    | .009826     .020594   | .01751      .015365   |
+|12      | .114859     .041013   | .028812     .023839   | .035707     .02769    | .012122     .015622   | .259048     .056373   | .065961     .022402   | .009553     .020956   | .016084     .014304   |
+|13      | .126448     .043184   | .041919     .028265   | .045813     .03174    | .013838     .016423   | .261184     .056771   | .063224     .021263   | .009393     .021291   | .014735     .013437   |
+|14      | .136719     .045046   | .057084     .032347   | .056675     .035548   | .015492     .017149   | .263012     .05713    | .060576     .020246   | .009342     .021607   | .013482     .012813   |
+|15      | .145751     .04666    | .073693     .03592    | .067987     .039073   | .017049     .0178     | .264636     .057468   | .058307     .019578   | .009392     .021909   | .012342     .012455   |
+|16      | .153659     .048077   | .09109      .038932   | .079452     .0423     | .018485     .018379   | .266138     .057792   | .056622     .019457   | .009536     .022201   | .01133      .012363   |
+|17      | .160577     .049333   | .108659     .041421   | .090811     .045234   | .01979      .018892   | .267579     .05811    | .055653     .019976   | .009763     .022485   | .010455     .012511   |
+|18      | .166641     .050457   | .125885     .043476   | .10185      .047892   | .020958     .019344   | .269002     .058425   | .055462     .021076   | .010065     .022762   | .009724     .012859   |
+|19      | .171982     .051473   | .142376     .045197   | .11241      .050297   | .021994     .01974    | .270438     .058738   | .05605      .02259    | .010428     .023032   | .009138     .013359   |
+|20      | .176717     .052396   | .157868     .046677   | .122384     .052476   | .022906     .020089   | .271904     .059051   | .057368     .024325   | .010844     .023295   | .008695     .013968   |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------------------------+
+|        |    (33)        (33)   |    (34)        (34)   |    (35)        (35)   |    (36)        (36)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | 0           0         | 0           0         | 0           0         | .408553     .050699   |
+|2       | .00162      .004064   | .003132     .00586    | .011653     .00836    | .375481     .052264   |
+|3       | .002624     .004849   | .00663      .009488   | .017285     .012269   | .36535      .054104   |
+|4       | .003629     .006595   | .008806     .012159   | .019176     .01504    | .34773      .054966   |
+|5       | .004334     .008452   | .010099     .01391    | .019634     .017297   | .327793     .055742   |
+|6       | .004864     .010239   | .010808     .014938   | .01955      .019216   | .307284     .05632    |
+|7       | .005221     .011741   | .011159     .015467   | .019329     .02088    | .287765     .056505   |
+|8       | .00543      .012885   | .011294     .015693   | .019143     .022346   | .270047     .05627    |
+|9       | .005507     .01367    | .011306     .015753   | .019063     .023654   | .254473     .055699   |
+|10      | .005471     .014141   | .011252     .015734   | .019114     .024833   | .241063     .054916   |
+|11      | .005344     .014367   | .011168     .015683   | .019295     .025905   | .229655     .054032   |
+|12      | .005148     .014419   | .011076     .015627   | .019597     .026883   | .220002     .053122   |
+|13      | .004909     .014362   | .01099      .015577   | .020006     .027777   | .211826     .052224   |
+|14      | .00465      .014249   | .010915     .015537   | .020504     .028593   | .204857     .051354   |
+|15      | .004394     .014123   | .010858     .015508   | .021075     .029333   | .198847     .05052    |
+|16      | .004161     .014012   | .010819     .015488   | .021701     .030001   | .193581     .049731   |
+|17      | .003969     .013936   | .010799     .015476   | .022367     .030599   | .188882     .048998   |
+|18      | .003829     .013906   | .010797     .015469   | .023058     .031131   | .18461      .048332   |
+|19      | .003751     .013929   | .010811     .015466   | .02376      .031602   | .180658     .047742   |
+|20      | .00374      .014005   | .01084      .015466   | .024461     .032015   | .17695      .047231   |
++--------------------------------------------------------------------------------------------------------+
+(1) irfname = NIUSD, impulse = IRDUSDSPOT, and response = IRDUSDSPOT
+(2) irfname = NIUSD, impulse = IRDUSDSPOT, and response = VIX
+(3) irfname = NIUSD, impulse = IRDUSDSPOT, and response = LCTR
+(4) irfname = NIUSD, impulse = IRDUSDSPOT, and response = ER
+(5) irfname = NIUSD, impulse = IRDUSDSPOT, and response = SMUSD
+(6) irfname = NIUSD, impulse = IRDUSDSPOT, and response = SM
+(7) irfname = NIUSD, impulse = VIX, and response = IRDUSDSPOT
+(8) irfname = NIUSD, impulse = VIX, and response = VIX
+(9) irfname = NIUSD, impulse = VIX, and response = LCTR
+(10) irfname = NIUSD, impulse = VIX, and response = ER
+(11) irfname = NIUSD, impulse = VIX, and response = SMUSD
+(12) irfname = NIUSD, impulse = VIX, and response = SM
+(13) irfname = NIUSD, impulse = LCTR, and response = IRDUSDSPOT
+(14) irfname = NIUSD, impulse = LCTR, and response = VIX
+(15) irfname = NIUSD, impulse = LCTR, and response = LCTR
+(16) irfname = NIUSD, impulse = LCTR, and response = ER
+(17) irfname = NIUSD, impulse = LCTR, and response = SMUSD
+(18) irfname = NIUSD, impulse = LCTR, and response = SM
+(19) irfname = NIUSD, impulse = ER, and response = IRDUSDSPOT
+(20) irfname = NIUSD, impulse = ER, and response = VIX
+(21) irfname = NIUSD, impulse = ER, and response = LCTR
+(22) irfname = NIUSD, impulse = ER, and response = ER
+(23) irfname = NIUSD, impulse = ER, and response = SMUSD
+(24) irfname = NIUSD, impulse = ER, and response = SM
+(25) irfname = NIUSD, impulse = SMUSD, and response = IRDUSDSPOT
+(26) irfname = NIUSD, impulse = SMUSD, and response = VIX
+(27) irfname = NIUSD, impulse = SMUSD, and response = LCTR
+(28) irfname = NIUSD, impulse = SMUSD, and response = ER
+(29) irfname = NIUSD, impulse = SMUSD, and response = SMUSD
+(30) irfname = NIUSD, impulse = SMUSD, and response = SM
+(31) irfname = NIUSD, impulse = SM, and response = IRDUSDSPOT
+(32) irfname = NIUSD, impulse = SM, and response = VIX
+(33) irfname = NIUSD, impulse = SM, and response = LCTR
+(34) irfname = NIUSD, impulse = SM, and response = ER
+(35) irfname = NIUSD, impulse = SM, and response = SMUSD
+(36) irfname = NIUSD, impulse = SM, and response = SM
+
+. 
+. ***************
+. *************NIEUR
+. ***************
+. *IRDUSDSPOT LCTR ER SMUSD SM: I(1)*****
+. *5% CLEMIO*
+. *12 LAGS MAX*
+. 
+. set more off
+
+. 
+. matrix A1 = (1, 0, 0, 0, 0, 0 \ ., 1, 0, 0, 0, 0 \ ., ., 1, 0, 0, 0 \ ., ., ., 1, 0, 0 \ ., ., ., ., 1, 0 \ ., ., ., ., ., 1)
+
+. 
+. matrix B1 = (., 0, 0, 0, 0, 0 \ 0, ., 0, 0, 0, 0 \ 0, 0, ., 0, 0, 0 \ 0, 0, 0, ., 0, 0 \ 0, 0, 0, 0, ., 0 \ 0, 0, 0, 0, 0, .)
+
+. 
+. *FIRST STEP (L2, LR; L1, FPE, AIC, HQIC, SBIC)
+. 
+. quietly: svar IRDEURSPOT VIX LCTR ER SMEUR SM if NI==1, exog(ZLBEUR) lags(1/12) small aeq(A1) beq(B1) lutstats
+
+. 
+. quietly: varlmar, mlag(12)
+
+. putexcel B3=matrix(r(lm)) using resultsNIEUR, sheet("ROBUST") modify
+file resultsNIEUR.xlsx saved
+
+. 
+. *SECOND STEP
+. 
+. quietly: varsoc
+
+. putexcel B3=matrix(r(stats)) using resultsNIEUR, sheet("LAG-LENGTH") modify
+file resultsNIEUR.xlsx saved
+
+. 
+. *********************************** STABLE BEST
+. 
+. quietly: svar IRDEURSPOT VIX LCTR ER SMEUR SM if NI==1, exog(ZLBEUR LCTR_3NI ER_3NI IRDEURSPOT_3NI SM_3NI SMEUR_3NI) lags(1/2) small aeq(A1) beq(B1) lutstats
+
+. putexcel A1=matrix(e(A), names) using resultsNIEUR, sheet("SVAR-MATRICES") modify
+file resultsNIEUR.xlsx saved
+
+. putexcel A1=matrix(r(table), names) using resultsNIEUR, sheet("SVAR-MATRICES-NIEUR") modify
+file resultsNIEUR.xlsx saved
+
+. 
+. vargranger
+
+   Granger causality Wald tests
+  +------------------------------------------------------------------------+
+  |          Equation           Excluded |     F      df    df_r  Prob > F |
+  |--------------------------------------+---------------------------------|
+  |        IRDEURSPOT                VIX |  1.1039     2     281   0.3330  |
+  |        IRDEURSPOT               LCTR |  2.7018     2     281   0.0688  |
+  |        IRDEURSPOT                 ER |  5.7364     2     281   0.0036  |
+  |        IRDEURSPOT              SMEUR |  1.7186     2     281   0.1812  |
+  |        IRDEURSPOT                 SM |  .17426     2     281   0.8402  |
+  |        IRDEURSPOT                ALL |  2.6834    10     281   0.0038  |
+  |--------------------------------------+---------------------------------|
+  |               VIX         IRDEURSPOT |  .28491     2     281   0.7523  |
+  |               VIX               LCTR |  1.6541     2     281   0.1931  |
+  |               VIX                 ER |   .4818     2     281   0.6182  |
+  |               VIX              SMEUR |  3.1892     2     281   0.0427  |
+  |               VIX                 SM |  .03705     2     281   0.9636  |
+  |               VIX                ALL |  1.9489    10     281   0.0389  |
+  |--------------------------------------+---------------------------------|
+  |              LCTR         IRDEURSPOT |  .90425     2     281   0.4060  |
+  |              LCTR                VIX |   .6557     2     281   0.5199  |
+  |              LCTR                 ER |  12.383     2     281   0.0000  |
+  |              LCTR              SMEUR |   2.189     2     281   0.1139  |
+  |              LCTR                 SM |  2.3333     2     281   0.0989  |
+  |              LCTR                ALL |  3.6871    10     281   0.0001  |
+  |--------------------------------------+---------------------------------|
+  |                ER         IRDEURSPOT |  .00668     2     281   0.9933  |
+  |                ER                VIX |  .62391     2     281   0.5366  |
+  |                ER               LCTR |   .6742     2     281   0.5104  |
+  |                ER              SMEUR |  1.0928     2     281   0.3367  |
+  |                ER                 SM |  .91731     2     281   0.4008  |
+  |                ER                ALL |  .57568    10     281   0.8334  |
+  |--------------------------------------+---------------------------------|
+  |             SMEUR         IRDEURSPOT |  .00474     2     281   0.9953  |
+  |             SMEUR                VIX |  .16506     2     281   0.8479  |
+  |             SMEUR               LCTR |  .30927     2     281   0.7342  |
+  |             SMEUR                 ER |  .86985     2     281   0.4201  |
+  |             SMEUR                 SM |  .88044     2     281   0.4157  |
+  |             SMEUR                ALL |  .41175    10     281   0.9405  |
+  |--------------------------------------+---------------------------------|
+  |                SM         IRDEURSPOT |   .0626     2     281   0.9393  |
+  |                SM                VIX |  .97667     2     281   0.3778  |
+  |                SM               LCTR |   .5715     2     281   0.5653  |
+  |                SM                 ER |  .36058     2     281   0.6976  |
+  |                SM              SMEUR |  .33863     2     281   0.7130  |
+  |                SM                ALL |  .63926    10     281   0.7797  |
+  +------------------------------------------------------------------------+
+
+. putexcel C3=matrix(r(gstats)) using resultsNIEUR, sheet("GRANGER_NIEUR") modify
+file resultsNIEUR.xlsx saved
+
+. 
+. varwle
+
+   Equation: IRDEURSPOT
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  73.3862     6    281   0.0000  |
+  |   2 |  6.39745     6    281   0.0000  |
+  +---------------------------------------+
+
+   Equation: VIX
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  41.3172     6    281   0.0000  |
+  |   2 |  2.25486     6    281   0.0384  |
+  +---------------------------------------+
+
+   Equation: LCTR
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  31.9867     6    281   0.0000  |
+  |   2 |  1.76065     6    281   0.1072  |
+  +---------------------------------------+
+
+   Equation: ER
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  27.3716     6    281   0.0000  |
+  |   2 |  .411363     6    281   0.8713  |
+  +---------------------------------------+
+
+   Equation: SMEUR
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |   56.186     6    281   0.0000  |
+  |   2 |  .917977     6    281   0.4823  |
+  +---------------------------------------+
+
+   Equation: SM
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  45.1042     6    281   0.0000  |
+  |   2 |  .602917     6    281   0.7280  |
+  +---------------------------------------+
+
+   Equation: All
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  41.9546    36    281   0.0000  |
+  |   2 |  3.07939    36    281   0.0000  |
+  +---------------------------------------+
+
+. putexcel C3=matrix(r(p)) using resultsNIEUR, sheet("VARWLE_NIEUR") modify
+file resultsNIEUR.xlsx saved
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |    .912639 + .03223772i  |   .913208   |
+  |    .912639 - .03223772i  |   .913208   |
+  |   .8907449 +  .0887257i  |   .895153   |
+  |   .8907449 -  .0887257i  |   .895153   |
+  |   .7167512 + .07883689i  |   .721074   |
+  |   .7167512 - .07883689i  |   .721074   |
+  |   .4292217               |   .429222   |
+  |  -.2830187               |   .283019   |
+  |  .08641953 +  .1497789i  |   .172922   |
+  |  .08641953 -  .1497789i  |   .172922   |
+  |   -.129151 +  .0399955i  |   .135202   |
+  |   -.129151 -  .0399955i  |   .135202   |
+  +----------------------------------------+
+   All the eigenvalues lie inside the unit circle.
+   VAR satisfies stability condition.
+
+. graph save Graph "$data\CHF - NIEUR - Stability.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIEUR - Stability.gph saved)
+
+. graph export "$data\CHF - NIEUR - Stability.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIEUR - Stability.pdf written in PDF format)
+
+. 
+. *THIRD STEP
+. 
+. irf create NIEUR, step(20) bs
+........................................................................................................................................................................................................
+(file newresults.irf updated)
+
+. 
+. irf graph sirf, xlabel(0(4)20) irf(NIEUR) yline(0,lcolor(black)) byopts(yrescale) response(LCTR)
+
+. graph save Graph "$data\CHF - NIEUR - SIRF - Response CT.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIEUR - SIRF - Response CT.gph saved)
+
+. graph export "$data\CHF - NIEUR - SIRF - Response CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIEUR - SIRF - Response CT.pdf written in PDF format)
+
+. 
+. irf graph sirf, xlabel(0(4)20) irf(NIEUR) yline(0,lcolor(black)) byopts(yrescale) impulse(LCTR)
+
+. graph save Graph "$data\CHF - NIEUR - SIRF - Impulse CT.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIEUR - SIRF - Impulse CT.gph saved)
+
+. graph export "$data\CHF - NIEUR - SIRF - Impulse CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIEUR - SIRF - Impulse CT.pdf written in PDF format)
+
+. 
+. irf graph coirf, xlabel(0(4)20) irf(NIEUR) yline(0,lcolor(black)) byopts(yrescale) response(LCTR)
+
+. graph save Graph "$data\CHF - NIEUR - COIRF - Response CT.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIEUR - COIRF - Response CT.gph saved)
+
+. graph export "$data\CHF - NIEUR - COIRF - Response CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIEUR - COIRF - Response CT.pdf written in PDF format)
+
+. 
+. irf graph coirf, xlabel(0(4)20) irf(NIEUR) yline(0,lcolor(black)) byopts(yrescale) impulse(LCTR)
+
+. graph save Graph "$data\CHF - NIEUR - COIRF - Impulse CT.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIEUR - COIRF - Impulse CT.gph saved)
+
+. graph export "$data\CHF - NIEUR - COIRF - Impulse CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIEUR - COIRF - Impulse CT.pdf written in PDF format)
+
+. 
+. irf table sfevd, irf(NIEUR) impulse(IRDEURSPOT VIX LCTR ER SMEUR SM) response(IRDEURSPOT VIX LCTR ER SMEUR SM) noci std
+
+                                                                                            Results from NIEUR
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        |    (1)         (1)    |    (2)         (2)    |    (3)         (3)    |    (4)         (4)    |    (5)         (5)    |    (6)         (6)    |    (7)         (7)    |    (8)         (8)    |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | 1           4.2e-17   | .008261     .013084   | .051673     .047753   | .268794     .162136   | .000996     .009351   | .111246     .0681     | 8.4e-36     1.2e-30   | .991739     .013084   |
+|2       | .983338     .021416   | .007614     .013585   | .071993     .061097   | .261121     .162435   | .000722     .010011   | .102232     .063997   | .00473      .007045   | .961484     .020469   |
+|3       | .980299     .025055   | .007322     .015081   | .079039     .068304   | .248884     .159056   | .000574     .011799   | .090977     .059974   | .004958     .008601   | .956953     .022484   |
+|4       | .962056     .035892   | .007356     .016372   | .075278     .067892   | .237723     .155031   | .000538     .013001   | .081223     .055976   | .004771     .007782   | .948441     .026603   |
+|5       | .916365     .056333   | .007671     .017377   | .068003     .064568   | .229107     .15144    | .000594     .013859   | .073407     .052347   | .009858     .012624   | .935424     .033279   |
+|6       | .848101     .076327   | .008108     .018165   | .06044      .060492   | .223051     .148484   | .000715     .014669   | .067468     .049405   | .020662     .021508   | .917428     .04234    |
+|7       | .769793     .090871   | .008572     .018781   | .053845     .056698   | .218881     .145995   | .000871     .015407   | .063014     .047096   | .034328     .02992    | .895572     .05217    |
+|8       | .692577     .099969   | .008996     .01924    | .048492     .053549   | .215891     .143782   | .001034     .015994   | .059675     .045295   | .047634     .036593   | .871154     .061546   |
+|9       | .622734     .105178   | .009346     .019556   | .044272     .051085   | .213559     .141745   | .001185     .016395   | .057154     .043875   | .058513     .041542   | .845496     .069811   |
+|10      | .562497     .107971   | .009608     .019748   | .040977     .049215   | .211567     .139854   | .001312     .016622   | .055231     .042733   | .066192     .045101   | .81974      .076775   |
+|11      | .51181      .109384   | .009785     .01984    | .038403     .047816   | .209747     .138111   | .00141      .016707   | .05375      .0418     | .070753     .047577   | .794775     .082517   |
+|12      | .46964      .11006    | .009886     .01986    | .036382     .046773   | .208026     .136528   | .001479     .016692   | .052599     .041028   | .072697     .049193   | .771233     .087228   |
+|13      | .43469      .110374   | .009926     .019833   | .034784     .045993   | .206381     .13511    | .001522     .016611   | .051695     .040388   | .072661     .050103   | .74951      .09112    |
+|14      | .405716     .110535   | .009918     .01978    | .033511     .045405   | .20481      .133855   | .001544     .016496   | .050983     .039856   | .071263     .050434   | .729809     .094382   |
+|15      | .381634     .110649   | .009876     .019714   | .03249      .044955   | .203319     .132756   | .001551     .016368   | .050418     .039416   | .069038     .050298   | .71219      .097161   |
+|16      | .361549     .110766   | .009811     .019647   | .031667     .044606   | .201918     .131801   | .001548     .016242   | .049969     .039053   | .066413     .049807   | .696609     .099566   |
+|17      | .344731     .110905   | .009732     .019584   | .030999     .04433    | .200609     .130977   | .00154      .016127   | .049613     .038753   | .063714     .049069   | .682955     .101671   |
+|18      | .330598     .111068   | .009646     .019528   | .030455     .044107   | .199398     .13027    | .00153      .016027   | .04933      .038505   | .061171     .048183   | .671078     .103527   |
+|19      | .318682     .111249   | .009557     .019479   | .03001      .043925   | .198283     .129665   | .001521     .015945   | .049108     .038298   | .058937     .047239   | .660809     .105168   |
+|20      | .308607     .111439   | .009471     .019439   | .029644     .043773   | .197264     .129151   | .001514     .01588    | .048934     .038125   | .057103     .046311   | .651974     .106622   |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        |    (9)         (9)    |    (10)        (10)   |    (11)        (11)   |    (12)        (12)   |    (13)        (13)   |    (14)        (14)   |    (15)        (15)   |    (16)        (16)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | .000026     .006305   | .000965     .010916   | .551456     .047872   | .375518     .056419   | 0           4.9e-34   | 0           3.4e-36   | .948301     .048596   | .001155     .006243   |
+|2       | .001191     .007882   | .002048     .010708   | .535853     .052787   | .412568     .060418   | .000316     .004334   | .003093     .006903   | .891359     .063357   | .000752     .006878   |
+|3       | .000955     .008155   | .002088     .012463   | .5375       .057641   | .41591      .062164   | .005584     .011023   | .005527     .010293   | .828133     .072341   | .002027     .009224   |
+|4       | .002742     .010396   | .001959     .01367    | .543203     .062548   | .418166     .065425   | .01811      .02159    | .009707     .015949   | .76935      .07685    | .004024     .012525   |
+|5       | .007294     .015088   | .002562     .015583   | .547187     .066857   | .416981     .068567   | .036429     .032552   | .014705     .022037   | .713265     .080884   | .006521     .015921   |
+|6       | .013846     .020982   | .00413      .018356   | .548365     .07055    | .413469     .071376   | .056941     .041647   | .020514     .02826    | .662627     .084844   | .009118     .018907   |
+|7       | .021454     .027207   | .006522     .021384   | .546801     .073617   | .408099     .073543   | .076389     .048537   | .026832     .034083   | .618811     .088435   | .011615     .021349   |
+|8       | .029355     .033291   | .009442     .02415    | .542992     .076125   | .401525     .075042   | .093047     .053743   | .033431     .039258   | .581965     .091481   | .013923     .023275   |
+|9       | .037043     .038964   | .012562     .026418   | .537536     .078137   | .394314     .075932   | .106582     .057846   | .040068     .043644   | .551494     .093979   | .016026     .024767   |
+|10      | .044223     .044058   | .015602     .028145   | .531021     .079717   | .386958     .076336   | .11737      .061254   | .046543     .047229   | .526515     .095996   | .017939     .025908   |
+|11      | .050742     .048485   | .01836      .029379   | .523966     .080929   | .379854     .076394   | .125991     .064203   | .052696     .050076   | .506118     .09761    | .019691     .026776   |
+|12      | .056538     .052218   | .020713     .030206   | .516805     .081845   | .373301     .076243   | .132981     .066814   | .058415     .052288   | .48948      .098896   | .021314     .027438   |
+|13      | .061611     .055281   | .022607     .030718   | .509877     .082537   | .367498     .075995   | .138762     .06914    | .063635     .053976   | .475901     .099914   | .02283      .027948   |
+|14      | .06599      .05773    | .024045     .031001   | .503431     .08307    | .362556     .075733   | .143637     .0712     | .068325     .055247   | .464806     .100716   | .024258     .028346   |
+|15      | .069726     .05964    | .025067     .031127   | .497634     .083498   | .358512     .075508   | .147815     .072996   | .072485     .056193   | .455725     .101344   | .025611     .028664   |
+|16      | .072882     .061095   | .025735     .031154   | .492579     .08386    | .355344     .07534    | .151436     .074534   | .076136     .056892   | .448281     .101833   | .026893     .028921   |
+|17      | .075521     .062175   | .02612      .031124   | .488299     .084181   | .352985     .075231   | .154593     .07582    | .07931      .057407   | .44217      .102211   | .028108     .029132   |
+|18      | .077709     .062956   | .026293     .031068   | .484783     .08447    | .351341     .075172   | .157348     .07687    | .08205      .057787   | .437146     .102502   | .029254     .029303   |
+|19      | .079508     .063503   | .026321     .031007   | .481982     .084733   | .350303     .075146   | .159746     .077704   | .084399     .058069   | .433011     .102724   | .030328     .029442   |
+|20      | .080975     .063873   | .026259     .030953   | .479827     .084967   | .349754     .075138   | .16182      .078346   | .086402     .058284   | .429602     .102893   | .031326     .029552   |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        |    (17)        (17)   |    (18)        (18)   |    (19)        (19)   |    (20)        (20)   |    (21)        (21)   |    (22)        (22)   |    (23)        (23)   |    (24)        (24)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | .003647     .005352   | .002625     .005656   | 0           0         | 0           0         | 0           0         | .729086     .160648   | .025391     .013843   | .072721     .02259    |
+|2       | .002034     .004969   | .001503     .004924   | .004944     .007988   | .001333     .004569   | .025909     .016588   | .733844     .16023    | .031331     .018638   | .076452     .026242   |
+|3       | .00142      .005411   | .001617     .006521   | .003578     .006278   | .001368     .005113   | .077077     .032059   | .739552     .15485    | .027402     .019648   | .073294     .029582   |
+|4       | .001234     .00724    | .002863     .011229   | .007153     .009982   | .004695     .009792   | .129138     .048026   | .740542     .148905   | .022871     .018823   | .06704      .0307     |
+|5       | .001436     .010187   | .005036     .016825   | .019062     .020347   | .011777     .017764   | .177139     .061306   | .735937     .143922   | .019582     .01796    | .060795     .030372   |
+|6       | .002008     .013701   | .007714     .022318   | .039795     .03153    | .022013     .026571   | .217377     .071547   | .727911     .140127   | .017585     .017937   | .055555     .029307   |
+|7       | .002926     .017416   | .01066      .027363   | .067053     .0413     | .034578     .034952   | .249499     .079381   | .718727     .137077   | .016633     .019011   | .051532     .028138   |
+|8       | .004151     .021105   | .013685     .031852   | .097403     .049281   | .048617     .042313   | .274523     .085474   | .70992      .134412   | .016458     .020932   | .048645     .027299   |
+|9       | .005632     .024613   | .016661     .035767   | .127841     .05576    | .06335      .0485     | .293853     .090315   | .702238     .131968   | .016831     .023316   | .046701     .027003   |
+|10      | .007306     .027833   | .019498     .039124   | .156391     .061124   | .078132     .053593   | .308805     .094218   | .695883     .129702   | .017565     .025869   | .045481     .027273   |
+|11      | .009104     .030705   | .022132     .041954   | .182027     .065675   | .09247      .057768   | .320453     .097385   | .690763     .127615   | .018519     .028408   | .044779     .028006   |
+|12      | .010959     .033207   | .024521     .044297   | .204386     .069615   | .106021     .061212   | .329624     .099955   | .686671     .125711   | .019581     .030828   | .044426     .029045   |
+|13      | .012805     .035342   | .026641     .0462     | .223504     .073074   | .118569     .064087   | .336935     .102027   | .683379     .12399    | .020671     .033061   | .044285     .030229   |
+|14      | .014588     .037131   | .028481     .047712   | .239621     .076134   | .130002     .066519   | .342839     .103684   | .680692     .122445   | .021728     .035067   | .04426      .031433   |
+|15      | .016261     .038606   | .030043     .048882   | .253068     .078849   | .140287     .068599   | .347668     .104991   | .678451     .121067   | .02271      .036824   | .044282     .032566   |
+|16      | .017792     .039799   | .031338     .04976    | .264195     .081255   | .149445     .070393   | .351665     .106009   | .676542     .119843   | .023592     .038328   | .04431      .033578   |
+|17      | .019158     .040744   | .032384     .050393   | .273337     .083379   | .157533     .071949   | .355009     .106787   | .674881     .118761   | .02436      .039586   | .044318     .034444   |
+|18      | .020348     .041476   | .033207     .050827   | .280798     .085241   | .164628     .073301   | .357831     .107372   | .673411     .117807   | .025007     .040617   | .044297     .03516    |
+|19      | .021362     .042027   | .033833     .051101   | .286845     .086858   | .170818     .074475   | .360231     .1078     | .672091     .11697    | .025536     .041445   | .044248     .035737   |
+|20      | .022205     .042429   | .034293     .051252   | .291709     .088247   | .176195     .075494   | .362283     .108104   | .670894     .116237   | .025955     .0421     | .044174     .036189   |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        |    (25)        (25)   |    (26)        (26)   |    (27)        (27)   |    (28)        (28)   |    (29)        (29)   |    (30)        (30)   |    (31)        (31)   |    (32)        (32)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | 0           6.8e-33   | 0           9.1e-35   | 0           3.0e-33   | 0           2.4e-31   | .418511     .049672   | .238188     .037807   | 0           0         | 0           0         |
+|2       | .00622      .010553   | .026435     .015207   | .000781     .004672   | .000056     .003388   | .429882     .05483    | .235476     .045276   | .000451     .002912   | .00004      .002317   |
+|3       | .004755     .008893   | .028599     .016392   | .00243      .00669    | .000902     .004256   | .432035     .059197   | .248175     .04965    | .000826     .005622   | .000232     .003404   |
+|4       | .00684      .008721   | .028332     .016845   | .007034     .010489   | .004173     .006383   | .427115     .06337    | .2549       .052841   | .00107      .007379   | .001469     .005224   |
+|5       | .017297     .016243   | .026598     .016227   | .014096     .014809   | .009616     .009658   | .419105     .066912   | .258786     .055348   | .00099      .007719   | .003825     .008193   |
+|6       | .03338      .02522    | .02479      .015339   | .022343     .019249   | .016061     .012979   | .409786     .069806   | .259848     .057394   | .001121     .007108   | .007147     .011822   |
+|7       | .049851     .032243   | .023329     .014523   | .030589     .023408   | .022453     .015754   | .400155     .072017   | .258876     .058975   | .002586     .006763   | .011117     .015494   |
+|8       | .062986     .036905   | .022381     .014093   | .038126     .027135   | .028119     .017864   | .390762     .073602   | .256496     .060075   | .006354     .008518   | .015422     .018849   |
+|9       | .071557     .039766   | .021958     .014185   | .04464      .030395   | .032757     .019392   | .381929     .074663   | .253276     .060738   | .012772     .012462   | .019782     .021732   |
+|10      | .075947     .041438   | .021993     .014747   | .050068     .033214   | .036324     .020467   | .37383      .075314   | .249659     .061036   | .021602     .017475   | .023984     .02412    |
+|11      | .077157     .042347   | .022394     .015625   | .054476     .035636   | .038919     .021201   | .366544     .075663   | .245975     .06106    | .032263     .022806   | .02788      .026062   |
+|12      | .076233     .042759   | .023059     .016644   | .057989     .037707   | .040704     .021682   | .360093     .075801   | .242446     .060897   | .044062     .028061   | .031385     .027634   |
+|13      | .074036     .04284    | .023899     .017673   | .060746     .039467   | .041853     .021976   | .354455     .075802   | .239214     .060622   | .056347     .033033   | .034462     .028919   |
+|14      | .071192     .042699   | .024836     .018631   | .062878     .040952   | .042526     .022134   | .349588     .075722   | .236352     .060296   | .06857      .037625   | .037109     .029987   |
+|15      | .068129     .042416   | .025811     .019479   | .064505     .042192   | .042859     .022192   | .34543      .075602   | .233888     .059961   | .080315     .0418     | .03935      .030893   |
+|16      | .065118     .042049   | .026777     .020206   | .06573      .043218   | .042959     .022182   | .341914     .075469   | .231815     .059644   | .091289     .045553   | .041221     .031678   |
+|17      | .062318     .04164    | .027705     .020815   | .066636     .044057   | .042907     .022127   | .33897      .075341   | .230106     .059361   | .101307     .0489     | .042765     .032368   |
+|18      | .059814     .041219   | .028572     .021319   | .067295     .044735   | .042766     .022046   | .336526     .075227   | .228721     .059118   | .11027      .051859   | .044027     .032979   |
+|19      | .057641     .04081    | .029366     .021733   | .067763     .045277   | .042579     .021953   | .334516     .075131   | .227616     .058915   | .118149     .054453   | .045051     .033522   |
+|20      | .0558       .040427   | .030083     .022072   | .068086     .045704   | .042375     .02186    | .332876     .075053   | .226746     .058748   | .124962     .056706   | .045875     .034002   |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------------------------+
+|        |    (33)        (33)   |    (34)        (34)   |    (35)        (35)   |    (36)        (36)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | 0           0         | 0           0         | 0           0         | .199702     .028872   |
+|2       | .008767     .011045   | .002179     .005159   | .000177     .002878   | .171768     .033308   |
+|3       | .012366     .012925   | .006547     .010301   | .001069     .004178   | .170027     .038388   |
+|4       | .016458     .015923   | .011578     .015727   | .005039     .007336   | .175808     .042677   |
+|5       | .020204     .019232   | .016256     .020435   | .012096     .012431   | .184995     .046967   |
+|6       | .023368     .022647   | .019729     .023804   | .021541     .01851    | .195947     .05122    |
+|7       | .025801     .025871   | .021801     .025773   | .032615     .024781   | .207819     .055142   |
+|8       | .027539     .028793   | .022704     .026585   | .044602     .030724   | .219973     .058541   |
+|9       | .028698     .031384   | .022858     .026596   | .056886     .036043   | .231894     .061344   |
+|10      | .029413     .033649   | .022686     .026156   | .068966     .040613   | .243173     .063568   |
+|11      | .029809     .035604   | .02252      .02556    | .080457     .044419   | .253509     .065282   |
+|12      | .029987     .037269   | .022574     .025014   | .091084     .047517   | .262707     .066575   |
+|13      | .030024     .03867    | .022951     .024642   | .10067      .049992   | .270667     .067535   |
+|14      | .029977     .039833   | .023669     .024496   | .109122     .051941   | .277368     .068239   |
+|15      | .029885     .040785   | .024693     .024578   | .116414     .053455   | .282857     .068749   |
+|16      | .029775     .041554   | .025953     .024862   | .122575     .054615   | .287226     .06911    |
+|17      | .029665     .042166   | .027374     .025306   | .127674     .05549    | .290595     .069357   |
+|18      | .029563     .042646   | .028878     .025867   | .131806     .056137   | .293104     .069513   |
+|19      | .029477     .043018   | .030399     .026501   | .135082     .056603   | .294893     .069596   |
+|20      | .029409     .043302   | .031881     .027172   | .137621     .056927   | .296099     .06962    |
++--------------------------------------------------------------------------------------------------------+
+(1) irfname = NIEUR, impulse = IRDEURSPOT, and response = IRDEURSPOT
+(2) irfname = NIEUR, impulse = IRDEURSPOT, and response = VIX
+(3) irfname = NIEUR, impulse = IRDEURSPOT, and response = LCTR
+(4) irfname = NIEUR, impulse = IRDEURSPOT, and response = ER
+(5) irfname = NIEUR, impulse = IRDEURSPOT, and response = SMEUR
+(6) irfname = NIEUR, impulse = IRDEURSPOT, and response = SM
+(7) irfname = NIEUR, impulse = VIX, and response = IRDEURSPOT
+(8) irfname = NIEUR, impulse = VIX, and response = VIX
+(9) irfname = NIEUR, impulse = VIX, and response = LCTR
+(10) irfname = NIEUR, impulse = VIX, and response = ER
+(11) irfname = NIEUR, impulse = VIX, and response = SMEUR
+(12) irfname = NIEUR, impulse = VIX, and response = SM
+(13) irfname = NIEUR, impulse = LCTR, and response = IRDEURSPOT
+(14) irfname = NIEUR, impulse = LCTR, and response = VIX
+(15) irfname = NIEUR, impulse = LCTR, and response = LCTR
+(16) irfname = NIEUR, impulse = LCTR, and response = ER
+(17) irfname = NIEUR, impulse = LCTR, and response = SMEUR
+(18) irfname = NIEUR, impulse = LCTR, and response = SM
+(19) irfname = NIEUR, impulse = ER, and response = IRDEURSPOT
+(20) irfname = NIEUR, impulse = ER, and response = VIX
+(21) irfname = NIEUR, impulse = ER, and response = LCTR
+(22) irfname = NIEUR, impulse = ER, and response = ER
+(23) irfname = NIEUR, impulse = ER, and response = SMEUR
+(24) irfname = NIEUR, impulse = ER, and response = SM
+(25) irfname = NIEUR, impulse = SMEUR, and response = IRDEURSPOT
+(26) irfname = NIEUR, impulse = SMEUR, and response = VIX
+(27) irfname = NIEUR, impulse = SMEUR, and response = LCTR
+(28) irfname = NIEUR, impulse = SMEUR, and response = ER
+(29) irfname = NIEUR, impulse = SMEUR, and response = SMEUR
+(30) irfname = NIEUR, impulse = SMEUR, and response = SM
+(31) irfname = NIEUR, impulse = SM, and response = IRDEURSPOT
+(32) irfname = NIEUR, impulse = SM, and response = VIX
+(33) irfname = NIEUR, impulse = SM, and response = LCTR
+(34) irfname = NIEUR, impulse = SM, and response = ER
+(35) irfname = NIEUR, impulse = SM, and response = SMEUR
+(36) irfname = NIEUR, impulse = SM, and response = SM
+
+. 
+. ***************
+. *************NIJPY
+. ***************
+. *IRDUSDSPOT LCTR ER SMUSD SM: I(1)*****
+. *5% CLEMIO*
+. *12 LAGS MAX*
+. 
+. set more off
+
+. 
+. matrix A1 = (1, 0, 0, 0, 0, 0 \ ., 1, 0, 0, 0, 0 \ ., ., 1, 0, 0, 0 \ ., ., ., 1, 0, 0 \ ., ., ., ., 1, 0 \ ., ., ., ., ., 1)
+
+. 
+. matrix B1 = (., 0, 0, 0, 0, 0 \ 0, ., 0, 0, 0, 0 \ 0, 0, ., 0, 0, 0 \ 0, 0, 0, ., 0, 0 \ 0, 0, 0, 0, ., 0 \ 0, 0, 0, 0, 0, .)
+
+. 
+. *FIRST STEP (L2, LR; L1, FPE, AIC, HQIC, SBIC)
+. 
+. quietly: svar IRDJPYSPOT VIX LCTR ER SMJPY SM if NI==1, exog(NIJPY) lags(1/12) small aeq(A1) beq(B1) lutstats
+
+. 
+. quietly: varlmar, mlag(12)
+
+. putexcel B3=matrix(r(lm)) using resultsNIJPY, sheet("ROBUST") modify
+file resultsNIJPY.xlsx saved
+
+. 
+. *SECOND STEP
+. 
+. quietly: varsoc
+
+. putexcel B3=matrix(r(stats)) using resultsNIJPY, sheet("LAG-LENGTH") modify
+file resultsNIJPY.xlsx saved
+
+. 
+. *********************************** STABLE BEST
+. 
+. quietly: svar IRDJPYSPOT VIX LCTR ER SMJPY SM if NI==1, exog(NIJPY LCTR_3NI ER_3NI SM_3NI SMJPY_3NI) lags(1/2) small aeq(A1) beq(B1) lutstats
+
+. putexcel A1=matrix(e(A), names) using resultsNIJPY, sheet("SVAR-MATRICES") modify
+file resultsNIJPY.xlsx saved
+
+. putexcel A1=matrix(r(table), names) using resultsNIJPY, sheet("SVAR-MATRICES-NIJPY") modify
+file resultsNIJPY.xlsx saved
+
+. 
+. vargranger
+
+   Granger causality Wald tests
+  +------------------------------------------------------------------------+
+  |          Equation           Excluded |     F      df    df_r  Prob > F |
+  |--------------------------------------+---------------------------------|
+  |        IRDJPYSPOT                VIX |  .38019     2     282   0.6841  |
+  |        IRDJPYSPOT               LCTR |  2.3456     2     282   0.0977  |
+  |        IRDJPYSPOT                 ER |  1.5217     2     282   0.2201  |
+  |        IRDJPYSPOT              SMJPY |   .9289     2     282   0.3962  |
+  |        IRDJPYSPOT                 SM |  2.1076     2     282   0.1234  |
+  |        IRDJPYSPOT                ALL |  1.4835    10     282   0.1449  |
+  |--------------------------------------+---------------------------------|
+  |               VIX         IRDJPYSPOT |  .48175     2     282   0.6182  |
+  |               VIX               LCTR |  1.6139     2     282   0.2009  |
+  |               VIX                 ER |  .06564     2     282   0.9365  |
+  |               VIX              SMJPY |  1.0619     2     282   0.3472  |
+  |               VIX                 SM |    5.03     2     282   0.0071  |
+  |               VIX                ALL |  1.4402    10     282   0.1621  |
+  |--------------------------------------+---------------------------------|
+  |              LCTR         IRDJPYSPOT |   3.281     2     282   0.0390  |
+  |              LCTR                VIX |  1.9006     2     282   0.1514  |
+  |              LCTR                 ER |  12.331     2     282   0.0000  |
+  |              LCTR              SMJPY |  .93683     2     282   0.3931  |
+  |              LCTR                 SM |  1.5857     2     282   0.2066  |
+  |              LCTR                ALL |  3.8256    10     282   0.0001  |
+  |--------------------------------------+---------------------------------|
+  |                ER         IRDJPYSPOT |  2.2521     2     282   0.1071  |
+  |                ER                VIX |  .04098     2     282   0.9599  |
+  |                ER               LCTR |  .74085     2     282   0.4776  |
+  |                ER              SMJPY |  .08452     2     282   0.9190  |
+  |                ER                 SM |   .3082     2     282   0.7350  |
+  |                ER                ALL |   .7952    10     282   0.6335  |
+  |--------------------------------------+---------------------------------|
+  |             SMJPY         IRDJPYSPOT |  1.6674     2     282   0.1906  |
+  |             SMJPY                VIX |  1.5159     2     282   0.2214  |
+  |             SMJPY               LCTR |  1.9806     2     282   0.1399  |
+  |             SMJPY                 ER |  .33783     2     282   0.7136  |
+  |             SMJPY                 SM |  4.4534     2     282   0.0125  |
+  |             SMJPY                ALL |  2.4987    10     282   0.0069  |
+  |--------------------------------------+---------------------------------|
+  |                SM         IRDJPYSPOT |  .31711     2     282   0.7285  |
+  |                SM                VIX |  1.2817     2     282   0.2792  |
+  |                SM               LCTR |  1.0116     2     282   0.3649  |
+  |                SM                 ER |  .37536     2     282   0.6874  |
+  |                SM              SMJPY |  .20877     2     282   0.8117  |
+  |                SM                ALL |  .89401    10     282   0.5392  |
+  +------------------------------------------------------------------------+
+
+. putexcel C3=matrix(r(gstats)) using resultsNIJPY, sheet("GRANGER_NIJPY") modify
+file resultsNIJPY.xlsx saved
+
+. 
+. varwle
+
+   Equation: IRDJPYSPOT
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  62.5947     6    282   0.0000  |
+  |   2 |  4.02018     6    282   0.0007  |
+  +---------------------------------------+
+
+   Equation: VIX
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  39.6801     6    282   0.0000  |
+  |   2 |  1.37608     6    282   0.2241  |
+  +---------------------------------------+
+
+   Equation: LCTR
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  31.3874     6    282   0.0000  |
+  |   2 |  1.84815     6    282   0.0898  |
+  +---------------------------------------+
+
+   Equation: ER
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  26.8857     6    282   0.0000  |
+  |   2 |  .370444     6    282   0.8974  |
+  +---------------------------------------+
+
+   Equation: SMJPY
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  53.0131     6    282   0.0000  |
+  |   2 |   2.7968     6    282   0.0117  |
+  +---------------------------------------+
+
+   Equation: SM
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  45.3082     6    282   0.0000  |
+  |   2 |  .763905     6    282   0.5989  |
+  +---------------------------------------+
+
+   Equation: All
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  39.8575    36    282   0.0000  |
+  |   2 |  3.08044    36    282   0.0000  |
+  +---------------------------------------+
+
+. putexcel C3=matrix(r(p)) using resultsNIJPY, sheet("VARWLE_NIJPY") modify
+file resultsNIJPY.xlsx saved
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   .9832815               |   .983282   |
+  |   .9551151               |   .955115   |
+  |   .8738008 + .05442812i  |   .875494   |
+  |   .8738008 - .05442812i  |   .875494   |
+  |   .7776996 +  .1150708i  |   .786167   |
+  |   .7776996 -  .1150708i  |   .786167   |
+  |   .3219179               |   .321918   |
+  |  -.2562184 + .02118133i  |   .257092   |
+  |  -.2562184 - .02118133i  |   .257092   |
+  |   -.203677               |   .203677   |
+  |  .04193537 +   .135036i  |   .141398   |
+  |  .04193537 -   .135036i  |   .141398   |
+  +----------------------------------------+
+   All the eigenvalues lie inside the unit circle.
+   VAR satisfies stability condition.
+
+. graph save Graph "$data\CHF - NIJPY - Stability.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIJPY - Stability.gph saved)
+
+. graph export "$data\CHF - NIJPY - Stability.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIJPY - Stability.pdf written in PDF format)
+
+. 
+. *THIRD STEP
+. 
+. irf create NIJPY, step(20) bs
+........................................................................................................................................................................................................
+(file newresults.irf updated)
+
+. 
+. irf graph sirf, xlabel(0(4)20) irf(NIJPY) yline(0,lcolor(black)) byopts(yrescale) response(LCTR)
+
+. graph save Graph "$data\CHF - NIJPY - SIRF - Response CT.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIJPY - SIRF - Response CT.gph saved)
+
+. graph export "$data\CHF - NIJPY - SIRF - Response CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIJPY - SIRF - Response CT.pdf written in PDF format)
+
+. 
+. irf graph sirf, xlabel(0(4)20) irf(NIJPY) yline(0,lcolor(black)) byopts(yrescale) impulse(LCTR)
+
+. graph save Graph "$data\CHF - NIJPY - SIRF - Impulse CT.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIJPY - SIRF - Impulse CT.gph saved)
+
+. graph export "$data\CHF - NIJPY - SIRF - Impulse CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIJPY - SIRF - Impulse CT.pdf written in PDF format)
+
+. 
+. irf graph coirf, xlabel(0(4)20) irf(NIJPY) yline(0,lcolor(black)) byopts(yrescale) response(LCTR)
+
+. graph save Graph "$data\CHF - NIJPY - COIRF - Response CT.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIJPY - COIRF - Response CT.gph saved)
+
+. graph export "$data\CHF - NIJPY - COIRF - Response CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIJPY - COIRF - Response CT.pdf written in PDF format)
+
+. 
+. irf graph coirf, xlabel(0(4)20) irf(NIJPY) yline(0,lcolor(black)) byopts(yrescale) impulse(LCTR)
+
+. graph save Graph "$data\CHF - NIJPY - COIRF - Impulse CT.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIJPY - COIRF - Impulse CT.gph saved)
+
+. graph export "$data\CHF - NIJPY - COIRF - Impulse CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIJPY - COIRF - Impulse CT.pdf written in PDF format)
+
+. 
+. irf table sfevd, irf(NIJPY) impulse(IRDJPYSPOT VIX LCTR ER SMJPY SM) response(IRDJPYSPOT VIX LCTR ER SMJPY SM) noci std
+
+                                                                                            Results from NIJPY
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        |    (1)         (1)    |    (2)         (2)    |    (3)         (3)    |    (4)         (4)    |    (5)         (5)    |    (6)         (6)    |    (7)         (7)    |    (8)         (8)    |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | 1           4.0e-17   | .000212     .003813   | .050493     .038619   | .315056     .164263   | .000834     .005488   | .075802     .062735   | 5.7e-34     2.6e-29   | .999788     .003813   |
+|2       | .990394     .012264   | .00012      .006223   | .065718     .051112   | .297218     .160192   | .000765     .005468   | .065371     .056649   | .001208     .003747   | .976481     .016809   |
+|3       | .973458     .027701   | .000536     .007886   | .093825     .069729   | .27957      .155988   | .000689     .007032   | .055588     .052157   | .002875     .006889   | .971091     .019271   |
+|4       | .944703     .048014   | .001457     .009568   | .123246     .085501   | .267285     .152311   | .00064      .008332   | .048372     .04899    | .003116     .008127   | .959932     .024622   |
+|5       | .905012     .068503   | .002693     .011688   | .147396     .09643    | .258907     .149192   | .000561     .009388   | .042732     .046245   | .002925     .009327   | .946945     .031407   |
+|6       | .859422     .085437   | .004322     .014127   | .164957     .103233   | .253517     .146702   | .000499     .010433   | .038396     .043743   | .002815     .010945   | .930919     .039846   |
+|7       | .814043     .097833   | .006318     .01662    | .176688     .107039   | .250143     .144741   | .000454     .011468   | .035158     .041479   | .002914     .0125     | .912597     .048679   |
+|8       | .773216     .10646    | .008623     .019001   | .183885     .108846   | .247975     .143149   | .000422     .01244    | .032873     .039562   | .003193     .013711   | .892521     .057135   |
+|9       | .738821     .112422   | .011132     .02115    | .187791     .109401   | .246404     .14178    | .000401     .013304   | .031375     .038033   | .003597     .01459    | .871477     .06469    |
+|10      | .710922     .116591   | .013721     .022996   | .189434     .109229   | .245032     .140534   | .000391     .014043   | .03049      .036865   | .004089     .015247   | .850215     .071133   |
+|11      | .688655     .11955    | .016271     .024507   | .189603     .108683   | .243631     .139356   | .000392     .01466    | .030046     .035989   | .004661     .015792   | .829401     .076446   |
+|12      | .670869     .121683   | .018681     .025689   | .188876     .107987   | .242091     .138222   | .000403     .015169   | .029892     .035327   | .005322     .016303   | .809559     .080727   |
+|13      | .656451     .123252   | .020879     .026569   | .187658     .107273   | .240378     .137128   | .000424     .015586   | .029903     .034811   | .006089     .016821   | .791055     .084123   |
+|14      | .644455     .124441   | .02282      .02719    | .186222     .106612   | .238499     .136078   | .000451     .015927   | .029986     .034391   | .006988     .017355   | .774111     .086788   |
+|15      | .634126     .125379   | .024487     .027596   | .184738     .106032   | .236484     .135077   | .000483     .016208   | .030077     .034031   | .008042     .017898   | .758822     .08887    |
+|16      | .624892     .126158   | .02588      .027833   | .183309     .105539   | .234365     .134132   | .000517     .016438   | .030136     .033709   | .009276     .018442   | .745188     .090493   |
+|17      | .616333     .126837   | .027016     .027941   | .181986     .105125   | .232177     .133244   | .00055      .016628   | .030139     .033412   | .010708     .01899    | .733139     .091761   |
+|18      | .608156     .127454   | .027919     .027955   | .18079      .104779   | .22995      .132415   | .000583     .016785   | .030079     .033135   | .012353     .019554   | .722565     .092758   |
+|19      | .600168     .128034   | .028619     .027906   | .179722     .104486   | .227708     .131642   | .000612     .016915   | .029954     .032874   | .014218     .02015    | .71333      .093548   |
+|20      | .592253     .128588   | .029145     .027816   | .178775     .104235   | .22547      .130924   | .000639     .017023   | .029771     .03263    | .016302     .020796   | .705289     .094183   |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        |    (9)         (9)    |    (10)        (10)   |    (11)        (11)   |    (12)        (12)   |    (13)        (13)   |    (14)        (14)   |    (15)        (15)   |    (16)        (16)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | .00101      .007724   | .004856     .01663    | .457637     .070731   | .400421     .059412   | 0           0         | 0           0         | .948497     .040239   | .001642     .006034   |
+|2       | .000648     .007383   | .003308     .012549   | .530934     .071139   | .432495     .063649   | .001108     .003825   | .003656     .005056   | .89528      .054443   | .001092     .006341   |
+|3       | .001955     .008473   | .002984     .012798   | .54217      .073701   | .427972     .064705   | .009727     .014394   | .00607      .007725   | .824067     .073657   | .001777     .008785   |
+|4       | .004498     .012433   | .002785     .01433    | .545813     .077107   | .419114     .066526   | .027299     .030173   | .010498     .012195   | .746547     .089365   | .002827     .012071   |
+|5       | .00789      .017692   | .002691     .016327   | .545646     .080696   | .405669     .067755   | .050749     .045201   | .015067     .017077   | .678186     .099095   | .004        .015503   |
+|6       | .011864     .023407   | .002668     .018194   | .543972     .084224   | .389767     .068417   | .07523      .056267   | .020002     .022054   | .622144     .104197   | .005024     .018357   |
+|7       | .016279     .029171   | .00273      .019575   | .541565     .087499   | .372271     .068366   | .09685      .06318    | .024867     .026523   | .577709     .10641    | .005811     .020467   |
+|8       | .020989     .03469    | .002917     .020438   | .538833     .090443   | .354067     .067709   | .113659     .067018   | .029476     .030262   | .542973     .106977   | .006348     .021851   |
+|9       | .025853     .039743   | .00328      .020916   | .535982     .093034   | .335872     .066574   | .125482     .06891    | .033638     .033179   | .515976     .106688   | .006674     .022655   |
+|10      | .030734     .044185   | .003861     .021178   | .533126     .095281   | .318283     .065132   | .133089     .069643   | .037245     .035318   | .495031     .106012   | .006845     .023041   |
+|11      | .03551      .047955   | .004689     .021367   | .53033      .097209   | .30175      .063543   | .137521     .069697   | .040249     .036783   | .478765     .105209   | .00691      .023155   |
+|12      | .040079     .051064   | .005771     .021575   | .527632     .098849   | .286579     .06195    | .139736     .069354   | .042656     .037703   | .466096     .104415   | .006912     .023109   |
+|13      | .044364     .053569   | .007103     .021851   | .525058     .100236   | .272946     .060467   | .140477     .068785   | .044509     .038209   | .456179     .103691   | .006878     .022977   |
+|14      | .048315     .055548   | .008667     .022206   | .522619     .101404   | .260914     .059178   | .140277     .068093   | .045872     .038418   | .448359     .10306    | .006826     .022807   |
+|15      | .051906     .057087   | .010437     .022633   | .520325     .102385   | .250467     .058133   | .139489     .067342   | .046821     .038426   | .442136     .102525   | .006765     .022625   |
+|16      | .05513      .058267   | .012383     .023113   | .518178     .103209   | .241527     .057354   | .13834      .066569   | .047431     .038306   | .437128     .102079   | .006701     .022442   |
+|17      | .057998     .059157   | .014475     .023629   | .516177     .103903   | .233982     .056839   | .13697      .065798   | .047772     .038114   | .433047     .101712   | .006635     .022265   |
+|18      | .060531     .059819   | .016682     .024167   | .51432      .104488   | .227698     .05657    | .135459     .065041   | .047907     .037886   | .429673     .101413   | .006569     .022094   |
+|19      | .062756     .060302   | .018978     .024717   | .512602     .104985   | .222535     .056518   | .133858     .064306   | .047887     .037649   | .426844     .10117    | .006503     .021931   |
+|20      | .064706     .060646   | .021338     .025274   | .511018     .10541    | .218355     .056651   | .132195     .063597   | .047757     .037419   | .424436     .100973   | .006438     .021775   |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        |    (17)        (17)   |    (18)        (18)   |    (19)        (19)   |    (20)        (20)   |    (21)        (21)   |    (22)        (22)   |    (23)        (23)   |    (24)        (24)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | .000186     .002941   | .00161      .003576   | 0           0         | 0           0         | 0           0         | .678445     .16053    | .025779     .015159   | .069728     .023176   |
+|2       | .006108     .009118   | .000862     .004327   | .000518     .003068   | .001408     .00453    | .032032     .015818   | .697042     .157786   | .035487     .021077   | .073219     .027393   |
+|3       | .0067       .01128    | .002468     .006169   | .000773     .004372   | .001102     .004899   | .069652     .029276   | .713964     .15357    | .038456     .025704   | .068638     .029866   |
+|4       | .008091     .013918   | .005466     .010363   | .004575     .010774   | .001858     .005966   | .110751     .04376    | .724928     .150023   | .040278     .029947   | .061884     .030805   |
+|5       | .009223     .016364   | .009727     .015735   | .013134     .020241   | .004353     .009038   | .14723      .055855   | .731145     .146876   | .041316     .033768   | .055255     .030345   |
+|6       | .010376     .018738   | .014547     .021107   | .025745     .02962    | .008648     .01366    | .177515     .065286   | .733625     .144206   | .041924     .037089   | .049664     .028815   |
+|7       | .011504     .020905   | .019582     .026037   | .040462     .037559   | .014715     .019012   | .201742     .072407   | .733336     .141816   | .042187     .039863   | .045562     .026832   |
+|8       | .012612     .022837   | .024463     .03023    | .055196     .04381    | .022278     .024497   | .220682     .077678   | .731084     .139584   | .042198     .042159   | .043129     .025128   |
+|9       | .013683     .024507   | .028945     .033612   | .068417     .04857    | .030967     .029745   | .2352       .08151    | .727475     .137441   | .042028     .044062   | .042327     .024342   |
+|10      | .014704     .025916   | .032865     .036202   | .079316     .052102   | .040352     .034543   | .246105     .08424    | .722934     .135383   | .041739     .045655   | .042973     .024794   |
+|11      | .015659     .02708    | .036146     .038084   | .08766      .054631   | .050017     .038798   | .25411      .08614    | .717751     .133423   | .041378     .046999   | .044803     .026396   |
+|12      | .016541     .02802    | .038775     .039368   | .093571     .056334   | .059596     .04249    | .259826     .087426   | .712125     .131585   | .040982     .048142   | .047525     .028798   |
+|13      | .017344     .028765   | .040786     .040174   | .097362     .057362   | .068796     .045644   | .263771     .088273   | .706197     .129883   | .040575     .049119   | .050856     .03162    |
+|14      | .018066     .029345   | .04224      .040612   | .099423     .05785    | .077406     .048305   | .266374     .088814   | .700072     .128322   | .040178     .049955   | .054546     .034572   |
+|15      | .018709     .029788   | .043212     .040777   | .10016      .05792    | .085292     .050525   | .267981     .089152   | .693834     .126903   | .039801     .05067    | .058392     .03747    |
+|16      | .019276     .03012    | .043779     .040749   | .099949     .057681   | .092384     .05236    | .268868     .089358   | .687548     .125618   | .039452     .051281   | .062234     .04021    |
+|17      | .019773     .030365   | .044017     .04059    | .099122     .057229   | .098663     .053862   | .269248     .089482   | .68127      .124458   | .039134     .051801   | .065958     .042743   |
+|18      | .020205     .030542   | .043992     .040347   | .097952     .056646   | .104149     .055081   | .26928      .089556   | .675044     .123413   | .038849     .052241   | .069488     .04505    |
+|19      | .020579     .030667   | .043763     .040056   | .096651     .055999   | .108886     .056062   | .269083     .089601   | .668907     .122475   | .038595     .052613   | .072775     .047135   |
+|20      | .020901     .030754   | .043379     .039742   | .095374     .055339   | .112936     .056846   | .268741     .089629   | .662888     .121635   | .038373     .052924   | .075797     .04901    |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        |    (25)        (25)   |    (26)        (26)   |    (27)        (27)   |    (28)        (28)   |    (29)        (29)   |    (30)        (30)   |    (31)        (31)   |    (32)        (32)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | 0           0         | 0           0         | 0           0         | 0           2.5e-31   | .515563     .07121    | .048572     .019929   | 0           0         | 0           0         |
+|2       | .000907     .003713   | .000326     .003201   | .000834     .004313   | .000399     .00395    | .41349      .069535   | .046506     .021136   | .005865     .007852   | .01801      .0128     |
+|3       | .000691     .003679   | .00049      .004933   | .001416     .004885   | .000764     .005387   | .396448     .071049   | .04309      .020721   | .012475     .013849   | .020712     .014133   |
+|4       | .001647     .004768   | .001348     .008263   | .002022     .005766   | .00128      .007071   | .387841     .072742   | .040273     .02022    | .01866      .018253   | .024907     .016896   |
+|5       | .004571     .007807   | .002553     .012303   | .002605     .006573   | .002057     .009145   | .384757     .074589   | .037245     .019159   | .023609     .020611   | .02839      .019405   |
+|6       | .009447     .011979   | .004253     .016943   | .00323      .007411   | .003172     .011614   | .383835     .076424   | .034373     .017976   | .02734      .021852   | .031856     .022134   |
+|7       | .015771     .016594   | .00633      .0217     | .003908     .008286   | .004687     .014349   | .384157     .078167   | .031742     .016934   | .029959     .022563   | .035174     .024863   |
+|8       | .022976     .021337   | .008736     .026288   | .00464      .009209   | .006629     .017176   | .385154     .079752   | .029466     .016381   | .03176      .023124   | .038365     .027537   |
+|9       | .030627     .02609    | .011388     .030495   | .005414     .010172   | .008997     .019954   | .386536     .081163   | .027625     .016529   | .033056     .02371    | .041398     .030065   |
+|10      | .038481     .030807   | .014215     .034234   | .006216     .011161   | .011762     .022585   | .388125     .082398   | .026271     .017396   | .034103     .024385   | .044252     .032397   |
+|11      | .046424     .035442   | .017148     .037489   | .007032     .012156   | .014876     .025019   | .389812     .083471   | .025429     .018825   | .035079     .025162   | .046914     .034503   |
+|12      | .054414     .039942   | .020129     .040289   | .007847     .013134   | .01828      .027239   | .391526     .084399   | .025099     .020612   | .036089     .026026   | .049379     .036372   |
+|13      | .062434     .044244   | .023112     .042685   | .008649     .014079   | .021911     .029248   | .39322      .085201   | .025262     .022581   | .037186     .026953   | .051649     .038012   |
+|14      | .070466     .048289   | .026058     .044734   | .009428     .014975   | .025706     .03106    | .394867     .085894   | .025887     .024614   | .038392     .02792    | .053732     .03944    |
+|15      | .07848      .05203    | .028939     .04649    | .01018      .015812   | .029608     .032693   | .396445     .086493   | .026932     .026639   | .039703     .028903   | .055638     .040678   |
+|16      | .086435     .055436   | .031736     .047999   | .010899     .016582   | .033565     .034167   | .397945     .087008   | .028351     .028614   | .041108     .029883   | .057381     .041753   |
+|17      | .094283     .058492   | .034434     .049302   | .011587     .017282   | .037533     .035499   | .399358     .08745    | .030097     .030518   | .042585     .030848   | .058975     .042688   |
+|18      | .101969     .061202   | .037026     .050431   | .012242     .017913   | .041477     .036705   | .400683     .087827   | .032126     .032339   | .044111     .031786   | .060434     .043507   |
+|19      | .109443     .063578   | .039507     .051413   | .012867     .018475   | .045366     .0378     | .401918     .088145   | .034393     .034074   | .045662     .032694   | .06177      .044228   |
+|20      | .116659     .065644   | .041875     .05227    | .013464     .018973   | .04918      .038795   | .403065     .08841    | .036861     .03572    | .047217     .03357    | .062997     .044869   |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------------------------+
+|        |    (33)        (33)   |    (34)        (34)   |    (35)        (35)   |    (36)        (36)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | 0           0         | 0           0         | 0           0         | .403867     .05044    |
+|2       | .005489     .007146   | .000941     .003536   | .013217     .009085   | .381546     .053363   |
+|3       | .009086     .008624   | .00094      .003941   | .015536     .011009   | .402245     .058018   |
+|4       | .012935     .011326   | .000894     .004354   | .017337     .013439   | .424891     .062535   |
+|5       | .016692     .013864   | .001202     .005434   | .018496     .015781   | .449373     .066309   |
+|6       | .02029      .016473   | .001994     .007301   | .019395     .018291   | .473253     .06931    |
+|7       | .023674     .019043   | .003293     .009604   | .020135     .020884   | .495685     .071543   |
+|8       | .026832     .021551   | .005047     .012018   | .020782     .023544   | .516001     .073211   |
+|9       | .029766     .023958   | .00717      .014356   | .021369     .026227   | .533856     .074521   |
+|10      | .032479     .026234   | .009566     .016529   | .021915     .028903   | .549118     .075659   |
+|11      | .03498      .028358   | .012143     .018506   | .022429     .031539   | .561826     .076753   |
+|12      | .037276     .030322   | .014821     .020283   | .022916     .034107   | .57213      .077877   |
+|13      | .039379     .032131   | .017532     .021874   | .023379     .036584   | .580247     .079063   |
+|14      | .041302     .033795   | .020229     .023299   | .023819     .038949   | .586426     .080315   |
+|15      | .043059     .035329   | .022872     .024579   | .024237     .04119    | .590921     .08162    |
+|16      | .044665     .03675    | .025438     .025736   | .024632     .043296   | .593974     .082961   |
+|17      | .046135     .038072   | .02791      .026786   | .025007     .04526    | .595808     .084318   |
+|18      | .047485     .039308   | .030278     .027747   | .02536      .047083   | .596619     .085676   |
+|19      | .048728     .04047    | .032537     .028632   | .025693     .048765   | .596579     .087017   |
+|20      | .049878     .041566   | .034686     .029453   | .026005     .050309   | .595837     .088331   |
++--------------------------------------------------------------------------------------------------------+
+(1) irfname = NIJPY, impulse = IRDJPYSPOT, and response = IRDJPYSPOT
+(2) irfname = NIJPY, impulse = IRDJPYSPOT, and response = VIX
+(3) irfname = NIJPY, impulse = IRDJPYSPOT, and response = LCTR
+(4) irfname = NIJPY, impulse = IRDJPYSPOT, and response = ER
+(5) irfname = NIJPY, impulse = IRDJPYSPOT, and response = SMJPY
+(6) irfname = NIJPY, impulse = IRDJPYSPOT, and response = SM
+(7) irfname = NIJPY, impulse = VIX, and response = IRDJPYSPOT
+(8) irfname = NIJPY, impulse = VIX, and response = VIX
+(9) irfname = NIJPY, impulse = VIX, and response = LCTR
+(10) irfname = NIJPY, impulse = VIX, and response = ER
+(11) irfname = NIJPY, impulse = VIX, and response = SMJPY
+(12) irfname = NIJPY, impulse = VIX, and response = SM
+(13) irfname = NIJPY, impulse = LCTR, and response = IRDJPYSPOT
+(14) irfname = NIJPY, impulse = LCTR, and response = VIX
+(15) irfname = NIJPY, impulse = LCTR, and response = LCTR
+(16) irfname = NIJPY, impulse = LCTR, and response = ER
+(17) irfname = NIJPY, impulse = LCTR, and response = SMJPY
+(18) irfname = NIJPY, impulse = LCTR, and response = SM
+(19) irfname = NIJPY, impulse = ER, and response = IRDJPYSPOT
+(20) irfname = NIJPY, impulse = ER, and response = VIX
+(21) irfname = NIJPY, impulse = ER, and response = LCTR
+(22) irfname = NIJPY, impulse = ER, and response = ER
+(23) irfname = NIJPY, impulse = ER, and response = SMJPY
+(24) irfname = NIJPY, impulse = ER, and response = SM
+(25) irfname = NIJPY, impulse = SMJPY, and response = IRDJPYSPOT
+(26) irfname = NIJPY, impulse = SMJPY, and response = VIX
+(27) irfname = NIJPY, impulse = SMJPY, and response = LCTR
+(28) irfname = NIJPY, impulse = SMJPY, and response = ER
+(29) irfname = NIJPY, impulse = SMJPY, and response = SMJPY
+(30) irfname = NIJPY, impulse = SMJPY, and response = SM
+(31) irfname = NIJPY, impulse = SM, and response = IRDJPYSPOT
+(32) irfname = NIJPY, impulse = SM, and response = VIX
+(33) irfname = NIJPY, impulse = SM, and response = LCTR
+(34) irfname = NIJPY, impulse = SM, and response = ER
+(35) irfname = NIJPY, impulse = SM, and response = SMJPY
+(36) irfname = NIJPY, impulse = SM, and response = SM
+
+. 
+. ***************
+. *************NIGBP
+. ***************
+. *IRDUSDSPOT LCTR ER SMUSD SM: I(1)*****
+. *5% CLEMIO*
+. *12 LAGS MAX*
+. 
+. set more off
+
+. 
+. matrix A1 = (1, 0, 0, 0, 0, 0 \ ., 1, 0, 0, 0, 0 \ ., ., 1, 0, 0, 0 \ ., ., ., 1, 0, 0 \ ., ., ., ., 1, 0 \ ., ., ., ., ., 1)
+
+. 
+. matrix B1 = (., 0, 0, 0, 0, 0 \ 0, ., 0, 0, 0, 0 \ 0, 0, ., 0, 0, 0 \ 0, 0, 0, ., 0, 0 \ 0, 0, 0, 0, ., 0 \ 0, 0, 0, 0, 0, .)
+
+. 
+. *FIRST STEP (L2, LR; L1, FPE, AIC, HQIC, SBIC)
+. 
+. quietly: svar IRDGBPSPOT VIX LCTR ER SMGBP SM if NI==1, lags(1/12) small aeq(A1) beq(B1) lutstats
+
+. 
+. quietly: varlmar, mlag(12)
+
+. putexcel B3=matrix(r(lm)) using resultsNIGBP, sheet("ROBUST") modify
+file resultsNIGBP.xlsx saved
+
+. 
+. *SECOND STEP
+. 
+. quietly: varsoc
+
+. putexcel B3=matrix(r(stats)) using resultsNIGBP, sheet("LAG-LENGTH") modify
+file resultsNIGBP.xlsx saved
+
+. 
+. *********************************** STABLE BEST
+. 
+. quietly: svar IRDGBPSPOT VIX LCTR ER SMGBP SM if NI==1, exog(LCTR_2NI ER_2NI SM_2NI SMGBP_2NI) lags(1) small aeq(A1) beq(B1) lutstats
+
+. putexcel A1=matrix(e(A), names) using resultsNIGBP, sheet("SVAR-MATRICES") modify
+file resultsNIGBP.xlsx saved
+
+. putexcel A1=matrix(r(table), names) using resultsNIGBP, sheet("SVAR-MATRICES-NIGBP") modify
+file resultsNIGBP.xlsx saved
+
+. 
+. vargranger
+
+   Granger causality Wald tests
+  +------------------------------------------------------------------------+
+  |          Equation           Excluded |     F      df    df_r  Prob > F |
+  |--------------------------------------+---------------------------------|
+  |        IRDGBPSPOT                VIX |  8.8688     1     289   0.0031  |
+  |        IRDGBPSPOT               LCTR |  .65684     1     289   0.4183  |
+  |        IRDGBPSPOT                 ER |  .73069     1     289   0.3934  |
+  |        IRDGBPSPOT              SMGBP |  2.4585     1     289   0.1180  |
+  |        IRDGBPSPOT                 SM |  .14796     1     289   0.7008  |
+  |        IRDGBPSPOT                ALL |  5.9954     5     289   0.0000  |
+  |--------------------------------------+---------------------------------|
+  |               VIX         IRDGBPSPOT |  1.8526     1     289   0.1745  |
+  |               VIX               LCTR |  2.5185     1     289   0.1136  |
+  |               VIX                 ER |  .34965     1     289   0.5548  |
+  |               VIX              SMGBP |  6.8491     1     289   0.0093  |
+  |               VIX                 SM |  .18776     1     289   0.6651  |
+  |               VIX                ALL |  3.5035     5     289   0.0043  |
+  |--------------------------------------+---------------------------------|
+  |              LCTR         IRDGBPSPOT |  1.1765     1     289   0.2790  |
+  |              LCTR                VIX |  .31622     1     289   0.5743  |
+  |              LCTR                 ER |  14.876     1     289   0.0001  |
+  |              LCTR              SMGBP |  1.2634     1     289   0.2619  |
+  |              LCTR                 SM |  2.4804     1     289   0.1164  |
+  |              LCTR                ALL |  3.3037     5     289   0.0064  |
+  |--------------------------------------+---------------------------------|
+  |                ER         IRDGBPSPOT |  7.9639     1     289   0.0051  |
+  |                ER                VIX |  .34231     1     289   0.5590  |
+  |                ER               LCTR |  .38531     1     289   0.5353  |
+  |                ER              SMGBP |  .10468     1     289   0.7465  |
+  |                ER                 SM |  .61314     1     289   0.4342  |
+  |                ER                ALL |   1.988     5     289   0.0804  |
+  |--------------------------------------+---------------------------------|
+  |             SMGBP         IRDGBPSPOT |  2.5243     1     289   0.1132  |
+  |             SMGBP                VIX |  .06525     1     289   0.7986  |
+  |             SMGBP               LCTR |  .65492     1     289   0.4190  |
+  |             SMGBP                 ER |  1.2069     1     289   0.2729  |
+  |             SMGBP                 SM |  .91319     1     289   0.3401  |
+  |             SMGBP                ALL |  .93407     5     289   0.4592  |
+  |--------------------------------------+---------------------------------|
+  |                SM         IRDGBPSPOT |  .01147     1     289   0.9148  |
+  |                SM                VIX |  1.2177     1     289   0.2707  |
+  |                SM               LCTR |  .10391     1     289   0.7474  |
+  |                SM                 ER |  .24394     1     289   0.6217  |
+  |                SM              SMGBP |  2.7606     1     289   0.0977  |
+  |                SM                ALL |  .70533     5     289   0.6198  |
+  +------------------------------------------------------------------------+
+
+. putexcel C3=matrix(r(gstats)) using resultsNIGBP, sheet("GRANGER_NIGBP") modify
+file resultsNIGBP.xlsx saved
+
+. 
+. varwle
+
+   Equation: IRDGBPSPOT
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  679.237     6    289   0.0000  |
+  +---------------------------------------+
+
+   Equation: VIX
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  103.232     6    289   0.0000  |
+  +---------------------------------------+
+
+   Equation: LCTR
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  30.8938     6    289   0.0000  |
+  +---------------------------------------+
+
+   Equation: ER
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  30.3807     6    289   0.0000  |
+  +---------------------------------------+
+
+   Equation: SMGBP
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |   53.689     6    289   0.0000  |
+  +---------------------------------------+
+
+   Equation: SM
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  47.9676     6    289   0.0000  |
+  +---------------------------------------+
+
+   Equation: All
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  233.661    36    289   0.0000  |
+  +---------------------------------------+
+
+. putexcel C3=matrix(r(p)) using resultsNIGBP, sheet("VARWLE_NIGBP") modify
+file resultsNIGBP.xlsx saved
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   .9792042 +  .0767834i  |    .98221   |
+  |   .9792042 -  .0767834i  |    .98221   |
+  |   .8968007 + .07379851i  |   .899832   |
+  |   .8968007 - .07379851i  |   .899832   |
+  |   .7090908 + .03562838i  |   .709985   |
+  |   .7090908 - .03562838i  |   .709985   |
+  +----------------------------------------+
+   All the eigenvalues lie inside the unit circle.
+   VAR satisfies stability condition.
+
+. graph save Graph "$data\CHF - NIGBP - Stability.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIGBP - Stability.gph saved)
+
+. graph export "$data\CHF - NIGBP - Stability.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIGBP - Stability.pdf written in PDF format)
+
+. 
+. *THIRD STEP
+. 
+. irf create NIGBP, step(20) bs
+........................................................................................................................................................................................................
+(file newresults.irf updated)
+
+. 
+. irf graph sirf, xlabel(0(4)20) irf(NIGBP) yline(0,lcolor(black)) byopts(yrescale) response(LCTR)
+
+. graph save Graph "$data\CHF - NIGBP - SIRF - Response CT.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIGBP - SIRF - Response CT.gph saved)
+
+. graph export "$data\CHF - NIGBP - SIRF - Response CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIGBP - SIRF - Response CT.pdf written in PDF format)
+
+. 
+. irf graph sirf, xlabel(0(4)20) irf(NIGBP) yline(0,lcolor(black)) byopts(yrescale) impulse(LCTR)
+
+. graph save Graph "$data\CHF - NIGBP - SIRF - Impulse CT.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIGBP - SIRF - Impulse CT.gph saved)
+
+. graph export "$data\CHF - NIGBP - SIRF - Impulse CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIGBP - SIRF - Impulse CT.pdf written in PDF format)
+
+. 
+. irf graph coirf, xlabel(0(4)20) irf(NIGBP) yline(0,lcolor(black)) byopts(yrescale) response(LCTR)
+
+. graph save Graph "$data\CHF - NIGBP - COIRF - Response CT.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIGBP - COIRF - Response CT.gph saved)
+
+. graph export "$data\CHF - NIGBP - COIRF - Response CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIGBP - COIRF - Response CT.pdf written in PDF format)
+
+. 
+. irf graph coirf, xlabel(0(4)20) irf(NIGBP) yline(0,lcolor(black)) byopts(yrescale) impulse(LCTR)
+
+. graph save Graph "$data\CHF - NIGBP - COIRF - Impulse CT.gph", replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - NIGBP - COIRF - Impulse CT.gph saved)
+
+. graph export "$data\CHF - NIGBP - COIRF - Impulse CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF - NIGBP - COIRF - Impulse CT.pdf written in PDF format)
+
+. 
+. irf table sfevd, irf(NIGBP) impulse(IRDGBPSPOT VIX LCTR ER SMGBP SM) response(IRDGBPSPOT VIX LCTR ER SMGBP SM) noci std
+
+                                                                                            Results from NIGBP
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        |    (1)         (1)    |    (2)         (2)    |    (3)         (3)    |    (4)         (4)    |    (5)         (5)    |    (6)         (6)    |    (7)         (7)    |    (8)         (8)    |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | 1           3.8e-17   | .033793     .070438   | .002522     .017997   | .243289     .171385   | .00832      .02889    | .033616     .06483    | 0           1.5e-30   | .966207     .070438   |
+|2       | .964078     .022328   | .028203     .064796   | .014799     .03456    | .229691     .164989   | .005757     .025827   | .031766     .060995   | .026085     .016851   | .952056     .062196   |
+|3       | .891315     .058161   | .023991     .059748   | .027191     .047128   | .217057     .158487   | .004267     .023683   | .029734     .057234   | .077738     .042734   | .921325     .05616    |
+|4       | .796679     .090268   | .020714     .055342   | .035958     .053667   | .206316     .15254    | .003347     .022112   | .027677     .053643   | .141736     .064367   | .882974     .054924   |
+|5       | .694862     .111263   | .018094     .051534   | .040562     .055851   | .198012     .147569   | .002746     .020912   | .025691     .050298   | .206191     .077367   | .842487     .057607   |
+|6       | .596908     .121403   | .015951     .048253   | .041898     .055479   | .192289     .143727   | .002332     .019965   | .023834     .047247   | .26335      .083236   | .80292      .062249   |
+|7       | .509079     .123796   | .014173     .045421   | .041187     .053868   | .18898      .140955   | .002035     .019204   | .022132     .044517   | .309799     .084974   | .765806     .067418   |
+|8       | .4337       .121561   | .012684     .042968   | .039491     .051866   | .187731     .139072   | .001813     .018589   | .020596     .042118   | .345177     .084975   | .731781     .072396   |
+|9       | .370657     .116937   | .011434     .040836   | .037557     .049952   | .188103     .137859   | .001643     .018099   | .019226     .040047   | .370708     .08463    | .70099      .076901   |
+|10      | .318654     .111305   | .010388     .038979   | .03583      .048352   | .189656     .137107   | .001509     .01772    | .018014     .038289   | .388159     .084561   | .673321     .080863   |
+|11      | .276011     .105443   | .009519     .037363   | .034515     .047127   | .191981     .136641   | .001403     .017445   | .016948     .036825   | .399285     .084942   | .648546     .0843     |
+|12      | .241077     .099755   | .008804     .035962   | .033659     .046244   | .194728     .136325   | .001317     .017265   | .016017     .035626   | .405599     .085736   | .626399     .087264   |
+|13      | .212395     .094436   | .008226     .034759   | .033221     .045636   | .197604     .136059   | .00125      .017174   | .015205     .034664   | .408319     .086834   | .606613     .089814   |
+|14      | .188754     .089562   | .00777      .033738   | .03312      .045224   | .200374     .135773   | .0012       .017164   | .014501     .033906   | .408386     .088119   | .588941     .092005   |
+|15      | .169173     .08515    | .007422     .032887   | .033267     .044945   | .202856     .13542    | .001165     .017224   | .013891     .03332    | .406517     .089492   | .573163     .093887   |
+|16      | .15287      .081185   | .007171     .032195   | .033579     .044749   | .204918     .134971   | .001147     .017344   | .013364     .032875   | .403248     .09088    | .55909      .0955     |
+|17      | .139226     .077637   | .007007     .03165    | .033992     .044603   | .206471     .134412   | .001146     .017512   | .01291      .032541   | .398982     .09223    | .546559     .096882   |
+|18      | .127752     .074473   | .00692      .031239   | .034453     .044485   | .207467     .13374    | .001163     .017717   | .01252      .032292   | .39402      .09351    | .53543      .09806    |
+|19      | .118059     .071658   | .006903     .03095    | .034928     .044385   | .207889     .13296    | .0012       .017948   | .012186     .032104   | .38859      .094697   | .525587     .09906    |
+|20      | .109841     .069161   | .006949     .030768   | .035392     .044297   | .207752     .132081   | .001258     .018196   | .011901     .031956   | .382861     .095778   | .516928     .099903   |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        |    (9)         (9)    |    (10)        (10)   |    (11)        (11)   |    (12)        (12)   |    (13)        (13)   |    (14)        (14)   |    (15)        (15)   |    (16)        (16)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | .000539     .010419   | .036767     .02171    | .450156     .051738   | .43662      .068187   | 0           1.4e-31   | 0           1.7e-32   | .996939     .021287   | .002257     .005826   |
+|2       | .000394     .010056   | .029834     .018708   | .440376     .053122   | .434798     .067103   | .00104      .002155   | .004621     .004147   | .958425     .039331   | .004194     .00782    |
+|3       | .000641     .009878   | .025696     .016423   | .429287     .057036   | .432464     .067536   | .001606     .004208   | .011791     .009768   | .903193     .055224   | .006445     .010732   |
+|4       | .002523     .011023   | .023712     .01506    | .417867     .06172    | .42971      .068889   | .001463     .005294   | .019294     .015073   | .847227     .065254   | .00874      .0135     |
+|5       | .006879     .013939   | .023113     .014758   | .40658      .066288   | .426588     .070673   | .001079     .005624   | .026149     .019595   | .796661     .071      | .010851     .015729   |
+|6       | .013925     .018063   | .023198     .015167   | .395642     .070387   | .423131     .072568   | .000932     .005655   | .032051     .023329   | .752409     .074415   | .012626     .017366   |
+|7       | .023348     .022656   | .023461     .015813   | .385148     .073917   | .419368     .074394   | .001279     .005869   | .03701      .026402   | .713545     .076739   | .013998     .018492   |
+|8       | .034499     .02722    | .023616     .016393   | .375134     .076886   | .415328     .076063   | .002177     .006581   | .041157     .02895    | .678913     .078574   | .014967     .019219   |
+|9       | .046601     .031483   | .023565     .016786   | .365611     .079344   | .411044     .077543   | .003563     .007803   | .044653     .031092   | .647653     .080147   | .015577     .019649   |
+|10      | .058912     .035317   | .023351     .016971   | .356577     .081348   | .406553     .078831   | .005334     .009372   | .047646     .03292    | .619261     .081527   | .015897     .019865   |
+|11      | .070828     .038679   | .023093     .016982   | .348027     .082959   | .401895     .079939   | .007384     .011125   | .05026      .034503   | .593479     .082729   | .016        .019929   |
+|12      | .081922     .041573   | .022946     .016879   | .339956     .084231   | .397111     .080885   | .009623     .012951   | .052591     .035892   | .570179     .083762   | .015957     .019889   |
+|13      | .091934     .044027   | .023068     .016741   | .33236      .085209   | .392245     .081686   | .011982     .014784   | .054713     .037124   | .54927      .084642   | .015831     .019778   |
+|14      | .100744     .046082   | .023595     .016657   | .32524      .085937   | .387339     .08236    | .014409     .016586   | .056678     .038225   | .530656     .085391   | .015675     .019621   |
+|15      | .108334     .047778   | .024629     .016716   | .318599     .086452   | .382435     .082923   | .016867     .018334   | .058523     .039212   | .51422      .086028   | .015532     .019434   |
+|16      | .114752     .049156   | .026234     .016989   | .312444     .086788   | .377573     .083388   | .019331     .020016   | .060272     .040099   | .49982      .086574   | .015435     .01923    |
+|17      | .120087     .050256   | .028431     .017518   | .306783     .086978   | .372792     .083769   | .021783     .021626   | .061941     .040894   | .487295     .087045   | .015409     .019019   |
+|18      | .124446     .051113   | .031201     .018314   | .301629     .087052   | .368127     .084076   | .02421      .023159   | .063535     .041603   | .476479     .087452   | .015469     .018809   |
+|19      | .127945     .051758   | .034493     .019355   | .296992     .087039   | .363612     .084321   | .026604     .024615   | .065056     .04223    | .467203     .087806   | .015626     .018604   |
+|20      | .130696     .052222   | .038228     .020597   | .292885     .086967   | .359277     .084514   | .028959     .025993   | .066501     .042777   | .459304     .088113   | .015884     .018412   |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        |    (17)        (17)   |    (18)        (18)   |    (19)        (19)   |    (20)        (20)   |    (21)        (21)   |    (22)        (22)   |    (23)        (23)   |    (24)        (24)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | .000047     .002184   | .008358     .007432   | 0           4.7e-34   | 0           9.9e-35   | 0           6.4e-36   | .717687     .174266   | .002456     .006682   | .060167     .021918   |
+|2       | .001748     .003902   | .006192     .007326   | .000484     .001097   | .00064      .001809   | .021709     .010265   | .734979     .168341   | .005383     .00928    | .06229      .023412   |
+|3       | .00434      .006995   | .004687     .007573   | .000575     .0021     | .001291     .003989   | .053642     .022674   | .746456     .160721   | .007797     .012022   | .06343      .026091   |
+|4       | .007322     .010289   | .003668     .007959   | .00042      .003003   | .001712     .005936   | .083261     .032077   | .752263     .15291    | .009504     .014452   | .063823     .02876    |
+|5       | .010443     .013461   | .003025     .008458   | .000357     .004113   | .001922     .007599   | .105399     .037963   | .753244     .146026   | .010569     .016469   | .063653     .031068   |
+|6       | .013577     .016405   | .002692     .00906    | .000537     .005481   | .001992     .009037   | .119324     .041201   | .750594     .14057    | .011126     .01809    | .06306      .032947   |
+|7       | .016665     .019095   | .002621     .009754   | .000939     .006992   | .001982     .010307   | .126279     .042689   | .745537     .13656    | .011311     .019363   | .062154     .034414   |
+|8       | .019676     .021534   | .002781     .010524   | .001469     .008524   | .001931     .011446   | .128098     .043063   | .739101     .133766   | .011239     .020341   | .061019     .035516   |
+|9       | .022599     .023738   | .003146     .011357   | .002033     .009999   | .001862     .012476   | .126556     .042734   | .732038     .131878   | .010998     .021075   | .059722     .036303   |
+|10      | .025428     .025725   | .003695     .012242   | .002562     .011372   | .001787     .013408   | .123098     .041972   | .724819     .130596   | .010655     .021608   | .058318     .036829   |
+|11      | .028159     .027513   | .004406     .013162   | .003016     .012623   | .00171      .014251   | .118773     .040966   | .717686     .12966    | .010259     .02198    | .05685      .03714    |
+|12      | .030791     .029119   | .005262     .014106   | .003377     .013747   | .001636     .015009   | .114274     .039852   | .710707     .128865   | .009847     .022222   | .055355     .037282   |
+|13      | .033318     .030559   | .006242     .01506    | .003645     .014745   | .001564     .015688   | .110011     .038729   | .703842     .12805    | .009445     .022364   | .053863     .03729    |
+|14      | .035738     .031843   | .007328     .016009   | .003824     .015626   | .001496     .016291   | .106193     .037665   | .696987     .1271     | .009071     .022431   | .0524       .037198   |
+|15      | .038044     .032984   | .0085       .016941   | .003925     .016398   | .001432     .016823   | .102896     .036699   | .690015     .12594    | .008739     .022443   | .050985     .037031   |
+|16      | .040229     .033991   | .00974      .017846   | .003961     .01707    | .001374     .01729    | .100121     .035853   | .682803     .124528   | .008458     .022417   | .049637     .03681    |
+|17      | .042286     .034872   | .011028     .018716   | .003942     .017653   | .001323     .017697   | .097824     .035133   | .675253     .122853   | .008235     .022369   | .048367     .036555   |
+|18      | .044205     .035634   | .012346     .019542   | .00388      .018155   | .001282     .018048   | .095945     .034532   | .6673       .120929   | .008073     .022309   | .047186     .036281   |
+|19      | .045978     .036284   | .013678     .020321   | .003786     .018587   | .001254     .01835    | .094418     .034041   | .658919     .118792   | .007974     .022247   | .046102     .035998   |
+|20      | .047596     .036827   | .015006     .021049   | .003669     .018956   | .001242     .018608   | .093182     .033645   | .650123     .116491   | .007939     .022188   | .045118     .035716   |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        |    (25)        (25)   |    (26)        (26)   |    (27)        (27)   |    (28)        (28)   |    (29)        (29)   |    (30)        (30)   |    (31)        (31)   |    (32)        (32)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | 0           1.3e-31   | 0           5.8e-33   | 0           1.4e-33   | 5.3e-32     6.0e-30   | .539022     .053872   | .191518     .035978   | 0           0         | 0           0         |
+|2       | .0081       .006277   | .014192     .00642    | .000036     .000817   | .00011      .001044   | .545409     .054634   | .223851     .040639   | .000214     .000673   | .000287     .000758   |
+|3       | .028433     .019188   | .04065      .016889   | .000032     .001787   | .000434     .003005   | .550171     .058043   | .254846     .04773    | .000333     .001518   | .000952     .002238   |
+|4       | .059421     .034204   | .073327     .028223   | .000275     .003048   | .000996     .005407   | .553807     .062348   | .283999     .0554     | .000281     .002134   | .001978     .004223   |
+|5       | .097296     .04767    | .107998     .038913   | .001274     .005118   | .001754     .007863   | .556519     .066677   | .310989     .06267    | .000214     .002481   | .003351     .006579   |
+|6       | .137917     .058242   | .142029     .048404   | .003552     .008047   | .002606     .010126   | .558406     .070685   | .33564      .069133   | .000356     .002911   | .005057     .009226   |
+|7       | .178014     .06612    | .173941     .056599   | .00749      .011596   | .003435     .012068   | .559528     .074271   | .357883     .074676   | .000891     .003954   | .007089     .012116   |
+|8       | .215551     .072003   | .203008     .063591   | .013254     .015512   | .004132     .013644   | .559945     .077437   | .377729     .079323   | .001926     .005754   | .009438     .015214   |
+|9       | .249537     .076545   | .228964     .069533   | .020788     .019604   | .00463      .014849   | .559714     .080221   | .395249     .083158   | .003502     .008148   | .012097     .01849    |
+|10      | .279679     .080212   | .251805     .074586   | .029856     .023744   | .004907     .015698   | .558896     .082668   | .410554     .086288   | .005612     .010968   | .015054     .02191    |
+|11      | .306079     .083301   | .271671     .078893   | .040114     .027845   | .004993     .016217   | .557555     .08482    | .423784     .088821   | .008226     .0141     | .018295     .025441   |
+|12      | .329024     .085993   | .288771     .082573   | .05117      .031844   | .004963     .016441   | .555752     .086709   | .435091     .090857   | .0113       .017466   | .0218       .029044   |
+|13      | .348872     .088397   | .303338     .085726   | .062644     .035692   | .004924     .016416   | .553549     .088362   | .444639     .092484   | .014788     .021011   | .025546     .03268    |
+|14      | .365982     .090578   | .315611     .088427   | .074195     .039348   | .005002     .016207   | .551002     .089799   | .452591     .09378    | .018644     .024688   | .029505     .036308   |
+|15      | .38069      .092579   | .325817     .090739   | .085537     .042781   | .005332     .015901   | .548168     .091036   | .459107     .094806   | .022827     .028461   | .033643     .039886   |
+|16      | .393294     .094428   | .334171     .092708   | .096445     .045965   | .00604      .015609   | .5451       .092083   | .46434      .095615   | .027296     .032296   | .037922     .043374   |
+|17      | .404053     .096144   | .34087      .094371   | .106749     .048885   | .007236     .015461   | .541848     .092951   | .468437     .096249   | .032014     .036162   | .042301     .046731   |
+|18      | .413192     .097741   | .346099     .095755   | .116329     .051534   | .009001     .015588   | .538461     .093649   | .471534     .096738   | .036946     .040031   | .046734     .049923   |
+|19      | .420901     .099229   | .350026     .096882   | .125107     .05391    | .011385     .016095   | .534987     .094188   | .473756     .097109   | .042059     .043879   | .051174     .052917   |
+|20      | .427346     .100614   | .352811     .09777    | .133039     .056017   | .014403     .017037   | .531472     .094577   | .47522      .097382   | .047324     .047679   | .05557      .055684   |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------------------------+
+|        |    (33)        (33)   |    (34)        (34)   |    (35)        (35)   |    (36)        (36)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         | 0           0         |
+|1       | 0           0         | 0           0         | 0           0         | .269721     .039262   |
+|2       | .004637     .003023   | .001191     .001825   | .001328     .001291   | .241103     .036291   |
+|3       | .015301     .00911    | .003912     .005417   | .004139     .003964   | .21484      .034269   |
+|4       | .030756     .016716   | .007972     .009937   | .008153     .007685   | .191124     .032659   |
+|5       | .049225     .024429   | .013027     .014652   | .013143     .012163   | .170053     .031123   |
+|6       | .068892     .031346   | .018686     .019106   | .018917     .017153   | .151642     .029473   |
+|7       | .088151     .037051   | .024589     .023089   | .025313     .022451   | .135842     .027662   |
+|8       | .105746     .04147    | .030454     .026546   | .032193     .027894   | .122546     .025771   |
+|9       | .120845     .044728   | .036087     .0295     | .039435     .033349   | .111612     .023977   |
+|10      | .133043     .047032   | .04137      .032006   | .046934     .038714   | .102866     .022528   |
+|11      | .142291     .048596   | .046247     .03412    | .054596     .04391    | .096117     .02169    |
+|12      | .148796     .049603   | .050698     .035896   | .062336     .048875   | .091164     .021662   |
+|13      | .15292      .050191   | .054731     .037382   | .070077     .053564   | .087805     .022501   |
+|14      | .155092     .050462   | .058368     .038617   | .077749     .057942   | .085841     .024107   |
+|15      | .155746     .050486   | .061637     .039636   | .085284     .061983   | .085081     .026285   |
+|16      | .155283     .050319   | .064569     .040466   | .092622     .06567    | .085346     .028826   |
+|17      | .154054     .050006   | .0672       .041132   | .099702     .06899    | .086466     .03155    |
+|18      | .152349     .049586   | .069561     .041657   | .106469     .071938   | .088287     .034324   |
+|19      | .1504       .049098   | .071687     .042061   | .112868     .074515   | .090667     .037049   |
+|20      | .148388     .048574   | .07361      .042364   | .11885      .076724   | .093478     .03966    |
++--------------------------------------------------------------------------------------------------------+
+(1) irfname = NIGBP, impulse = IRDGBPSPOT, and response = IRDGBPSPOT
+(2) irfname = NIGBP, impulse = IRDGBPSPOT, and response = VIX
+(3) irfname = NIGBP, impulse = IRDGBPSPOT, and response = LCTR
+(4) irfname = NIGBP, impulse = IRDGBPSPOT, and response = ER
+(5) irfname = NIGBP, impulse = IRDGBPSPOT, and response = SMGBP
+(6) irfname = NIGBP, impulse = IRDGBPSPOT, and response = SM
+(7) irfname = NIGBP, impulse = VIX, and response = IRDGBPSPOT
+(8) irfname = NIGBP, impulse = VIX, and response = VIX
+(9) irfname = NIGBP, impulse = VIX, and response = LCTR
+(10) irfname = NIGBP, impulse = VIX, and response = ER
+(11) irfname = NIGBP, impulse = VIX, and response = SMGBP
+(12) irfname = NIGBP, impulse = VIX, and response = SM
+(13) irfname = NIGBP, impulse = LCTR, and response = IRDGBPSPOT
+(14) irfname = NIGBP, impulse = LCTR, and response = VIX
+(15) irfname = NIGBP, impulse = LCTR, and response = LCTR
+(16) irfname = NIGBP, impulse = LCTR, and response = ER
+(17) irfname = NIGBP, impulse = LCTR, and response = SMGBP
+(18) irfname = NIGBP, impulse = LCTR, and response = SM
+(19) irfname = NIGBP, impulse = ER, and response = IRDGBPSPOT
+(20) irfname = NIGBP, impulse = ER, and response = VIX
+(21) irfname = NIGBP, impulse = ER, and response = LCTR
+(22) irfname = NIGBP, impulse = ER, and response = ER
+(23) irfname = NIGBP, impulse = ER, and response = SMGBP
+(24) irfname = NIGBP, impulse = ER, and response = SM
+(25) irfname = NIGBP, impulse = SMGBP, and response = IRDGBPSPOT
+(26) irfname = NIGBP, impulse = SMGBP, and response = VIX
+(27) irfname = NIGBP, impulse = SMGBP, and response = LCTR
+(28) irfname = NIGBP, impulse = SMGBP, and response = ER
+(29) irfname = NIGBP, impulse = SMGBP, and response = SMGBP
+(30) irfname = NIGBP, impulse = SMGBP, and response = SM
+(31) irfname = NIGBP, impulse = SM, and response = IRDGBPSPOT
+(32) irfname = NIGBP, impulse = SM, and response = VIX
+(33) irfname = NIGBP, impulse = SM, and response = LCTR
+(34) irfname = NIGBP, impulse = SM, and response = ER
+(35) irfname = NIGBP, impulse = SM, and response = SMGBP
+(36) irfname = NIGBP, impulse = SM, and response = SM
+
+. 
+. ***
+. ***
+. 
+. * Combine IRFs
+. 
+. 
+. irf cgraph (NIUSD LCTR ER coirf) (NIEUR LCTR ER coirf)
+
+. 
+. 
+. *quietly: gr combine "CHF - PI - Stability.gph" "CHF - NI - Stability.gph", ycommon saving(CHF_Stability_all, replace)
+. *quietly: graph export "CHF_Stability_all.pdf", replace
+. 
+. ********************************************************************************
+. *******************************************************************************
+. 
+. save Granger.dta, replace
+file Granger.dta saved
+
+. 
+. saveold Granger_stata13.dta, replace
+file Granger_stata13.dta saved
+
+. 
+. save "$data\Granger.dta", replace
+file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\Granger.dta saved
+
+. 
+. log close
+      name:  <unnamed>
+       log:  C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\resultats_23 Sep 2020.log
+  log type:  text
+ closed on:  23 Sep 2020, 22:46:27
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------

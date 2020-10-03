@@ -1,0 +1,522 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  12pt,
+]{article}
+\usepackage{lmodern}
+\usepackage{setspace}
+\usepackage{amssymb,amsmath}
+\usepackage{ifxetex,ifluatex}
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+\urlstyle{same} % disable monospaced font for URLs
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs}
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx,grffile}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\usepackage{subfig}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabu}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{soul}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabu}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+
+\author{}
+\date{\vspace{-2.5em}}
+
+\begin{document}
+
+\setstretch{1.5}
+\hypertarget{introduction}{%
+\section{Introduction}\label{introduction}}
+
+This paper aims to investigate the relationships between the Swiss franc (CHF) carry trade and a set of five financial variables, linked to the financial markets of Switzerland and the United States (US). Whereas most of the literature on the currency carry trade focuses on the estimated returns to currency carry portfolios (e.g.~Clarida et al.~2009), we opt to analyse the carry trade using weekly data released by the U.S. Commodity Futures Trading Commission (CFTC). As a starting point, it should be pointed out that currency carry trade consists of borrowing money in countries with low interest rates (funding currency) and investing in countries with high interest rates (target or investment currency). Although the uncovered interest rate parity hypothesis rests on the idea that the depreciation of the investment currency should offset the gain in interest rate differential, evidence indicates that it is not always the case (Brunnermeier et al.~2008). However, this has been the case for the Swiss franc whose fluctuations earned it the nickname of ``strange animal'' (Jochum and Savioz 2005).
+
+The Swiss franc presents us with a twofold interest. First, it is a safe haven currency and a well-known funding currency, depending on the period under consideration. In times of turmoil, the Swiss franc reverts to its core function as a safe haven currency, leading to a rise in the demand in Swiss franc-denominated assets. In this case, the Swiss franc acts as an investment currency (Ranaldo and Söderlind 2010). However, the Swiss franc can also acquire the status of a funding currency by virtue of the long-established Swiss ``interest rates bonus'' (Kugler and Weder 2002). Historically, such a ``bonus'' usually kept both short and long real interest rates lower than in other countries. Such a monetary framework incentivizes investors to borrow and to contract debts labelled in Swiss francs. Besides this Swiss bonus, another contributing factor is the Swiss National Bank's monetary policy of negative interest rates, whose impact resonates far beyond Switzerland.
+
+We examine two aspects related to carry trade behaviour in contexts of positive and negative policy interest rates. Our first task is to identify the key financial factors accounting for the Swiss franc carry trade. Our research scope encompasses the following five financial variables: nominal exchange rate (USDCHF), interest rate differential between Switzerland and the US, US market sentiment, Swiss stock market index, and US stock market index. We explore the extent to which shocks in these financial variables shape trends in carry trade.
+
+Secondly, we do the reverse by examining the impact of changing trends in the Swiss franc carry trade activity on our set of financial variables. Our overarching goal is to determine the relationship between these variables and carry trade shocks.
+
+There are two types of positions in futures contracts: short and long. A short (long) futures position is an obligation to sell (buy) currencies at an agreed rate and at a specified future date. Because it is a funding currency, carry traders tend to take short positions on Swiss francs. Low-yielding currencies, such as the Swiss franc, are used to fund long positions in currencies with a higher yield (i.e.~a higher policy interest rate) (Donnelly 2019).
+
+Fig. 1 shows the movements of carry trade, the US policy interest rate, and Switzerland's policy rate in both periods of positive (PI) and of negative interest rates (NI). We obtain a carry trade ratio by dividing the short positions by long positions in Swiss franc. Ratios between zero and one (green shaded area in Fig. 1) indicate that long positions exceed short positions. In this case, in line with Gubler's observations (2014), CHF would be acting as a target currency. Conversely, when the carry trade ratio stands above one, CHF becomes the de facto funding currency in the carry trade strategy.
+
+From around the end of 2016, as shown in Fig. 1, the carry trade ratio helps to reveal the Swiss franc's reinforced role as a funding currency. This behaviour characterizes most of the NI period. By setting negative policy rates in Switzerland, the SNB enhanced Swiss franc carry trade activities. Additionally, such singular monetary policy has resulted in an expansion of the Swiss franc's historical scope as a safe haven currency.
+
+\begin{figure}[!ht]
+
+{\centering \includegraphics[width=0.99\columnwidth]{Manuscript---New_files/figure-latex/gct-1} 
+
+}
+
+\caption{Carry trade and LIBOR spot interest based on Swiss franc (CHF), US dollar (USD), British pound (GBP), euro (EUR), and Japanese yen (JPY), 2014-12-23 to 2020-09-15. \newline{} Sources: U.S. Commodity Futures Trading Commission; FRED Economic Data.}\label{fig:gct}
+\end{figure}
+
+By using a structural vector autoregressive model (SVAR), we address two key research questions in this paper: (1) what are the impacts of the financial variables on the carry trade?; (2) what is the impact of the carry trade on the financial variables?
+
+With regard to question (1), we find unprecedented results in the effects of the interest rate differentials on the carry trade. First of all, the contribution of interest rate differentials is more substantial in both short and long-term in the NI (negative interest rate policy) period than in the PI (positive interest rate policy) period. Additionally, an initial positive shock on interest rate differentials has a positive impact on the short-run and a negative in the long-run.
+
+About question (2), evidence of carry trade impact on the financial variables is lacking and inconclusive. More importantly, according to the variance decomposition for NI, the unwinding of the carry trade would impact the market sentiment and both Swiss and US stock markets negatively in the long-run. Moreover, there is evidence of systemic risk in the NI period.
+
+This paper contains four sections. Section 2 provides a review of the literature on our topic of interest. Section 3 contains a description of the data and the estimation methodology of structural vector-autoregressive models (SVAR). Section 4 unveils our empirical results and discusses them. In the final section, we summarize our key findings and suggest some policy implications.
+
+\hypertarget{literature-review}{%
+\section{Literature review}\label{literature-review}}
+
+From the investors' perspective, the usual carry trade strategy is to derive profit from country-to-country interest rate differentials. This is only achievable in situations when the hypothesis of uncovered interest rate parity (UIP) does not apply. The UIP holds that the interest rate differential between one specific country and another country invariably matches the currency depreciation forecast for that particular country. Furthermore, as widely documented by the literature, the UIP has repeatedly been proven invalid (see Farhi and Gabaix 2016). The invalidity of the UIP, on which all carry trade-derived profit relies, is referred to as the ``forward premium puzzle'' (Brunnermeier et al.~2008). In other words, the gaps in the current understanding of international finance theory are what ensures the sustainability of the carry trade.
+
+The literature on carry trade is extensive. A large body of empirical studies of hypothetical portfolios shows evidence of carry trade strategies. Overall, the data used to investigate these portfolios relates to the estimated profitability of carry trade (e.g.~Burnside et al.~2007; Clarida et al.~2009; Darvas 2009; Menkhoff et al.~2012; Cenedese et al.~2014; Doskov and Swinkels 2015). However, excessive attention has been paid to carry trade-generated profits, which has hindered research from exploring other aspects of carry trade such as its impact on domestic economies and on the stability of the international financial system. Of particular interest is the side effect of the above-mentioned ``forward premium puzzle'', which is characterized by dramatic exchange rate fluctuations which disrupt the exchange rate equilibrium. Carry trade no doubt accounts to a large extent for foreign exchange rate puzzles (Spronk et al.~2013). As carry traders constantly seek to evade state regulations affecting their speculative investments, they are incentivized to make their capital as mobile as possible. The likelihood of a crash due to losses in carry trade positions is high, both for investment currencies and for speculators. To that extent, carry trade also increases the global risk (Brunnermeier et al.~2008).
+
+Another strand of research has collected data on broader capital flows to explore the negative impact of carry trade activity (e.g.~Dodd and Griffith-Jones 2007; Spronk et al.~2013; Fritz and Prates 2014; Prates and Paula 2017; Goda and Priewe 2019). This is an arduous undertaking, as the balance of payments makes it impossible to distinguish carry trade from other types of flows. Agrippino and Rey (2013) went down a similar path but relied on the Bank of International Settlements for international banking statistics.
+
+In dealing with the data on speculative positions in the US futures market, our approach is indebted to Nishigaki (2007). Our paper explores the impacts of the carry trade using CFTC data, not estimated carry trade returns. There lies the distinctiveness of our undertaking with regard to previous approaches.
+
+To our knowledge, no research has to this day investigated the Swiss franc carry trade in periods of negative policy interest rates using CFTC data. Hameed and Rose (2018) assert that negative interest rates in Switzerland bear no effect on carry trade returns. They find no sufficient evidence that negative interest rates on exchange rate behaviour. This contradicts the view held by the SNB that the effects of a negative interest rate policy would become apparent in the exchange rate channel (Jordan 2016). More in line with our results, Kay (2018) points out that negative policy interest rates encourage carry trade, which may also increase risks with their unpredictable unwind.
+
+\hypertarget{data-and-svar-methodology}{%
+\section{Data and SVAR Methodology}\label{data-and-svar-methodology}}
+
+\hypertarget{data-specification}{%
+\subsection[Data specification]{\texorpdfstring{Data specification\footnote{Data and command (Stata Do-file) are available at \url{https://bttomio.github.io}.}}{Data specification}}\label{data-specification}}
+
+We collected two samples consisting of data which illustrate SNB monetary policy. We cross-analyzed them against the backdrop of the structural vector autoregressive (SVAR) framework model devised by Nishigaki (2007). It is a five-variable model, as indicated in Table 1. The PI period goes from October 2, 2007, to December 16, 2014. Our starting date coincides the beginning of monetary loosening in the US. Meanwhile, on December 18, 2014, the SNB dropped below the symbolical zero lower bound by setting the policy rate at -0.25\% per year. Our NI period ranges from December 23, 2014, to November 12, 2019. In an effort to factor in the recent change in monetary policy in the US, a dummy variable (ME2) is created (equal to one from August 6, 2019, through November 12, 2019).
+
+\begin{table}[!ht]
+
+\caption{\label{tab:Table1}Description of variables}
+\centering
+\begin{tabular}[t]{c>{\raggedright\arraybackslash}p{11,5cm}c}
+\toprule
+Variable & Definition & Source\\
+\midrule
+\multirow{2}{*}[0pt]{$CT$} & Ratio of short positions over long positions (Short/Long) of \newline non-commercial traders & \multirow{2}{*}[0pt]{CFTC}\\
+$VIX$ & Market sentiment (CBOE DJIA Volatility Index) & FRED\\
+$SM$ & Domestic stock market: Swiss Market Index ($\textasciicircum$SSMI) & Yahoo Finance\\
+\multirow{2}{*}[0pt]{$ER$} & Nominal exchange rates: USDCHF, EURCHF, JPYCHF, \newline GBPCHF & \multirow{2}{*}[0pt]{BIS}\\
+\multirow{3}{*}[0pt]{$IRD$} & Interest rate differential using the spot Next London interbank\newline  offered rate (LIBOR) based on CHF, USD, EUR, JPY, and GBP & \multirow{3}{*}[0pt]{FRED}\\
+\multirow{3}{*}[0pt]{$FSM$} & Foreign stock markets: S$\&$P 500 ($\textasciicircum$GSPC) - USD,\newline  EURONEXT 100 ($\textasciicircum$N100) - EUR, Nikkei 225 ($\textasciicircum$N225) - JPY,\newline  FTSE 100 ($\textasciicircum$FTSE) & \multirow{3}{*}[0pt]{Yahoo Finance}\\
+\bottomrule
+\multicolumn{3}{l}{\rule{0pt}{1em}\textit{Note: } All variables are in logarithms.}\\
+\end{tabular}
+\end{table}
+
+As a proxy of the carry trade, we use weekly data of Swiss franc futures contracts in the US financial market in which non-commercial traders engage in. According to the Commodity Futures Trading Commission (2020), traders are classified either as commercial or non-commercial. After filling a statement and being verified, a trading entity is classified as commercial if it uses futures contracts for hedging, as defined in the CFTC Regulation 1.3, 17 CFR 1.3(z). This categorization drew criticism on alleged grounds of naivete (Hartzmark 1987, p.~1296), as all other traders that do not qualify as hedgers are classified as non-commercial or speculators. Our study benefits from abundant past literature on the behaviour of speculators, prime among which is the CFTC data (e.g.~Houthakker 1957; Chalupa 1982; Goldsteing 1983; Chang et al.~1997; Adrangi and Chatruth 1998; Klitgaard and Weir 2004; Mogford and Pain 2006; Galati et al.~2007; Nishigaki 2007; Brunnermeier et al.~2008; Gubler 2014; Mulligan and Steenkamp 2018; Kang et al.~2020).
+
+In the present study, we use a ratio of short to long positions (\(CT\)). On day \(t\) of a specific week, we divide the given number of contracts for each type of position. This ratio facilitates comparative analysis between countries. In this framework, a higher (lower) \(CT\) would indicate an increase (decrease) in Swiss franc carry trade activity. Additionally, the reporting day \(t\) of the CFTC data is used as the reference for the other variables.
+
+Nevertheless, any results derived from the use of our proxy of carry trade should be weighed against its own shortcomings, as previously highlighted by Galati et al.~(2007), Curcuru et al.~(2011), and Bank for International Settlements (2015). The first caveat relates to the restrictiveness of the official definition of trading activity, as contracts classified as a speculator (non-commercial) may not be used in carry trade strategy. Second, over-the-counter contracts, which are not subject to CFTC reporting requirements, are largely used in carry trade activities. Third, only a small fraction of the overall foreign exchange market activity is executed through exchanges, as pointed out by the BIS Triennial Bank Survey of Foreign Exchange and Derivative Market Activity (Galati et al.~2007).
+
+As acknowledged by market participants, CFTC data is a reliable indicator of carry trade trends (Bank for International Settlements 2015). This is, in large part, because it features robust, extensive publicly accessible data on speculative traders.
+
+\hypertarget{the-svar-model}{%
+\subsection{The SVAR model}\label{the-svar-model}}
+
+In response to Becketti's call for ``stronger statements about causation and timing'' (2013, p.~372), we design a SVAR model with a view to investigating the impacts of carry trade in Switzerland. Our model follows the equation:
+\begin{equation}
+y_t = \phi_1y_{t-1} + \cdots + \phi_py_{t-p} + A^{-1}Bv_t
+\end{equation}
+
+The first element, \(y_t\), represents a vector of the endogenous variables in our system of equations. With regard to constants, we exclude its vector for simplicity's sake. The matrices of coefficients are given by \(\phi_i\). Matrices \(A\) and \(B\) are introduced to add structural parameters. In matrix \(A\), we introduce additional contemporaneous endogenous variables to each equation. Matrix \(B\) simplifies the error structure. In this sense, the matrix of random disturbances is transformed into \(v_t\), with uncorrelated elements.
+The SVAR model follows this specification:
+\begin{equation}
+A\epsilon_t = Bv_t
+\end{equation}
+
+Alternatively, in line with Nishigaki (2007), we have:
+\begin{equation}
+\resizebox{.92\hsize}{!}
+{$\left[\begin{array}{cccccc} 
+1 & 0 & 0 & 0 & 0 & 0\\
+g(VIX,IRD) & 1 & 0 & 0 & 0 & 0\\
+g(CT,IRD) & g(CT,VIX) & 1 & 0 & 0 & 0\\
+g(ER,IRD) & g(ER,VIX) & g(ER,CT) & 1 & 0 & 0\\
+g(FSM,IRD) & g(FSM,VIX) & g(FSM,CT) & g(FSM,ER) & 1 & 0\\
+g(SM,IRD) & g(SM,VIX) & g(SM,CT) & g(SM,ER) & g(SM,FSM) & 1
+\end{array}\right]
+\left[\begin{array}{c} 
+\epsilon_{IRD,t}\\ 
+\epsilon_{VIX,t}\\ 
+\epsilon_{CT,t}\\ 
+\epsilon_{ER,t}\\ 
+\epsilon_{SM,t}\\ 
+\epsilon_{FSM,t} 
+\end{array}\right]
+=Bv_t$}
+\end{equation}
+
+Additionally, we follow in the footsteps of Chen et al.~(2016) in estimating the SVAR model using the method formulated by Toda and Yamamoto (1995). Amiri and Ventelou (2012) favour this approach because it reduces the risks of a possible misspecification of the models in the presence of non-stationary variables. More importantly, by using this approach, we can capture long-term information with level variables.
+
+The application of this technique is straightforward. First, we apply unit roots tests developed by Clemente et al.~(1998). These tests consider one structural break with unknown breakpoints. We choose the innovational outlier (IO) model, which is more relevant to our data (the mean of series shifts gradually). The results are presented in Table 2.
+
+\begin{table}[!ht]
+
+\caption{\label{tab:Table2}Clemente-Montañés-Reyes unit-root tests, Innovational Outlier Model}
+\centering
+\begin{tabular}[t]{l>{\centering\arraybackslash}p{2cm}>{\centering\arraybackslash}p{2cm}>{\centering\arraybackslash}p{2cm}>{\centering\arraybackslash}p{2cm}c}
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{2}{c}{Levels} & \multicolumn{2}{c}{First-differences} & \multicolumn{1}{c}{ } \\
+\cmidrule(l{3pt}r{3pt}){2-3} \cmidrule(l{3pt}r{3pt}){4-5}
+  & $(\rho - 1)$ & t-stat & $(\rho - 1)$ & t-stat & I($d$)\\
+\midrule
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{All models}}\\
+\hspace{1em}$CT$ & -0.0947 & -3.2999 & -1.3639 & -5.3965 & I(1)\\
+\hspace{1em}$VIX$ & -0.2047 & -6.1239 & -1.414 & -9.0607 & I(0)\\
+\hspace{1em}$SM$ & -0.0084 & -3.6672 & -1.1721 & -16.0158 & I(1)\\
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{USD model}}\\
+\hspace{1em}$USDCHF$ & -0.1625 & -5.0048 & -1.664 & -9.4393 & I(0)\\
+\hspace{1em}$IRDUSDSPOT$ & -0.0172 & -2.9166 & -0.886 & -17.0188 & I(1)\\
+\hspace{1em}$SMUSD$ & -0.0286 & -2.1007 & -1.1118 & -7.7101 & I(1)\\
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{EUR model}}\\
+\hspace{1em}$EURCHF$ & -0.0275 & -2.4613 & -0.9755 & -5.7627 & I(1)\\
+\hspace{1em}$IRDEURSPOT$ & -0.0315 & -2.978 & -1.2941 & -5.3512 & I(1)\\
+\hspace{1em}$SMEUR$ & -0.0927 & -4.1412 & -1.0172 & -17.4796 & I(1)\\
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{JPY model}}\\
+\hspace{1em}$JPYCHF$ & -0.0649 & -3.7975 & -1.3008 & -15.5558 & I(1)\\
+\hspace{1em}$IRDJPYSPOT$ & -0.6779 & -23.477 & -0.8557 & -9.8054 & I(0)\\
+\hspace{1em}$SMJPY$ & -0.0817 & -3.7495 & -1.4393 & -6.8584 & I(1)\\
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{GBP model}}\\
+\hspace{1em}$GBPCHF$ & -0.1103 & -4.4843 & -1.0254 & -18.2913 & I(0)\\
+\hspace{1em}$IRDGBPSPOT$ & -0.0888 & -5.5611 & -0.7637 & -15.143 & I(0)\\
+\hspace{1em}$SMGBP$ & -0.0476 & -2.781 & -1.0269 & -17.5209 & I(1)\\
+\bottomrule
+\multicolumn{6}{l}{\rule{0pt}{1em}\textit{Note: } Critical value (T $= \infty$, 5\% sig.) = -4.19 (Perron and Vogelsang 1992, Table 4).}\\
+\end{tabular}
+\end{table}
+
+Moreover, variables that are not stationary in levels must be added as lagged exogenous variables in the SVAR model. The number of lags of these variables is specified by \(d\) plus \(p\). In doing so, we are proceeding with a modified Wald test (MWald test). Therefore, as asserted by Toda and Yamamoto (1995, p.~226), ``it is clearly desirable to have a testing procedure which is robust to the integration and cointegration properties of the process so as to avoid the possible pretest biases.''
+
+Second, we require the maximum lag length \(p\) of the SVAR model. In order to attain the value of \(p\), we first generate tests for the optimal lag length. To that end, we use a combination of one test statistic (likelihood-ratio - LR) with three information criteria (Akaike - AIC, Hannan and Quinn - HQIC, and Schwarz's Bayesian -- SBIC). Following these results, we proceeded with the Lagrange-multiplier (LM) test for residual autocorrelation (see Table A3 and Table A4 in Appendix). Whenever the optimal lag length order does not raise autocorrelation problems, we use the stability test (eigenvalue stability condition). Whenever the optimal lag length order fails the autocorrelation test, we choose the lag order with the highest p-value (lowest probability of autocorrelation). Thus, the procedure continues with the stability test at the end. Still, the correct lag order cannot be achieved by merely verifying the optimal lag length. The lag order \(p\) may not have autocorrelated residuals. Additionally, the estimated model with the chosen lag must pass in the stability test (i.e.~no eigenvalue larger than one).
+
+The structure of the exogenous variables of the final estimated models is provided in Table A5 (Appendix). We explore the results of these models in the next section.
+
+\hypertarget{empirical-results-and-discussion}{%
+\section{Empirical results and discussion}\label{empirical-results-and-discussion}}
+
+By analysing the impulse response functions of the estimated SVAR model, we can assess the relationship between carry trade and financial variables during the periods of positive interest rates (PI) and negative interest rates (NI).
+
+Initially, we seek to determine the extent to which financial variables may account for carry trade fluctuations. By breaking the carry trade variances down into six components, we may isolate the weight of each financial variable. Table 3 shows the results of the variance decomposition for each period.
+
+In the short-term -- within four weeks after the initial shock -- the forecast-error variance in carry trade is almost exclusively due to uncertainty in the carry trade equation (90.54\% in the PI period; 87.44\% in the NI period). Differences are very subtle; results do not differ much from one period to the other. Notably, there are changes in the variables \(IRD\), \(VIX\), and \(ER\) between the two periods. As opposed to the PI period, the examination of the NI period reveals that the error in the \(IRD\) and \(ER\) equations amplify their impact on the variance of \(CT\). Also, \(VIX\) appears as a less significant factor.
+
+However, after four weeks, the results of the variance decomposition of the carry trade equation begin to differ sharply. Beyond twenty weeks, in the PI period, 36.25\% of the variance is attributed to the error in the \(VIX\), \(ER\), and \(SMUS\) equations (14.30\%, 13.13\%, and 8.82\%, respectively). As for the NI period, \(SMUS\), \(ER\), \(IRD\), and \(SM\) contribute approximately to half (49.91\%) of carry trade fluctuations (19.71\%, 11.79\%, 9.70\%, and 8.71\%, respectively).
+
+By switching from positive policy rates to negative ones, the SNB played a decisive part in effecting change with regard to the relationship between carry trade and financial factors. Notably, during the NI period, the impact of \(VIX\) on \(CT\) is negligible. Another difference is the substantial impact of Swiss stock prices. Similar to the NI period, factors such as US stock prices and the exchange rate still maintain a meaningful influence on carry trade meaningfully in the PI period.
+
+We follow with the results for the impact of carry trade on the fluctuations in the financial variables. As displayed in Table 3, the error on the carry trade equation bears no significant impact on the forecast-error variance of the financial variables. Interestingly, in the short-term (4 weeks), \(CT\) accounts for 6.58\% of the \(ER\) fluctuations for the PI period. Also, after four weeks ahead, 3.10\% of the Swiss stock prices fluctuations are directly tied to carry trade activity during the NI period. Twenty weeks onwards after the initial shock, there is no consistent \(CT\) impact on \(IRD\) for both periods (2.54\% in the PI period; 5.13\% in the NI period). Besides, \(CT\) effect on \(ER\) (7.39\%) has been established in the long-term in the PI period, while on the NI period \(CT\) has an established effect on \(SM\) (4.66\%) and \(SMUS\) (4.51\%).
+
+With Fig. 2 and 3, we assess the impulses response functions graphically. These figures show the impacts of financial variables impulses on carry trade during both PI and NI, respectively.
+
+Significantly, during the PI period, the Swiss policy rate exceeds the policy rate in the US only for sixteen continuous weeks (over a total of 377 weeks). Moreover, for several weeks, both rates are identical (179 weeks), resulting in an \(IRD\) equal to zero. Unsurprisingly, we only find a statistically significant result in the very short-term. Furthermore, the target currency classification is also supported by the number of weeks in which short positions were smaller than in long positions (the green area in Fig. 1). During the PI period, the carry trade ratio presents a value between 0 and 1 for 179 weeks, as opposed to 56 weeks for NI.
+
+We find robust evidence for the effects of \(SMUS\) on \(CT\) is found. By revealing an inverse relationship, the results show that carry trade activity would increase in a bearish US stock market. However, this substitution effect needs to be interpreted with caution since the presence of diversified portfolios to diminish risk is common practice in the financial market. Results of the \(VIX\) shocks on \(CT\) are illustrative of this trend. A boost in the market sentiment would energize carry trade activity. As for Switzerland's stock market prices shocks, the results highlight a positive relationship with \(CT\) within 8 to 16 weeks ahead of the initial shock. This further buttresses our hypothesis of the Swiss franc's role as a target currency in the PI period.
+
+As we learn from Fig. 3, results change drastically in the NI period. Nonetheless, there are some similarities. First of all, concerning the exchange rate shock, results remain the same. A stronger/weaker exchange rate (USDCHF) could increase/decrease Swiss franc carry trade activity. As the Swiss franc depreciates, carry traders intensify their activity, which is what we would expect. Moreover, the SNB explicitly pushes for devaluations of the Swiss franc. Setting negative interest rates increase the likelihood of profits in carry trade operations.
+
+\(IRD\) shocks provide significant results in the first two-weeks following the initial shock, as well as past a six week-period. Initially, the increasing interest rate differential has a positive impact on carry trade activity. After two weeks, the trend reversed itself. During NI, Swiss policy rate stays stable at -0.75\%.
+
+Consequently, movements in the \(IRD\) are due to the Federal Reserve's monetary policy. In the US, the policy rate remained at 0.125 per cent for 366 weeks. The first hike after this long period occurred on December 14, 2016, when Janet Yellen, Chair of the Federal Reserve, announced a 0.25 percentage point increase. The peak of carry trade ratio in our data is reached after several other hikes (10.61 on July 24, 2018). On July 31, 2019, Yellen's successor Jerome Powell implemented the first cut in the US policy rate since the 2008 crisis with a 25 basis points decrease. This cut precipitated a new monetary easing trend in the US.
+
+The most striking results emerge from the stock markets shocks, both \(SM\) and \(SMUS\). In the short-term, up to 6-7 weeks ahead of the initial shock, results are not significant in either case. At some later stage, the \(SM\) shock begins effecting carry trade negatively, whereas the impact remains positive on \(SMUS\) shock.
+
+Hence, bullish markets in Switzerland and the US may have varying impacts on carry trade activity. Nevertheless, data show that both markets are experiencing a long-term upward trend during NI. We might think this result accounts for the rechanneling of financial investments into foreign markets away from domestic stock markets. In that sense, unconventional SNB policy may do more to incentivize speculative financial operations than it does to stimulate productive investments in the Swiss economy. This is consistent with the adverse side effects of NI policy which have been highlighted by a number of authors (see Rossi 2019).
+
+As for the results of the \(VIX\) shock on carry trade during NI, they are enclosed by zero (statistically insignificant).
+
+We now turn to the impacts of the franc-denominated carry trade activity on the financial variables (see Fig. 4 and 5). Given the low contributions found in the forecast-error variance analysis, our results need to be interpreted with caution.
+
+During PI, Fig. 4 shows three significant impacts of the carry trade. Firstly, an initial \(CT\) shock increases the \(ER\) up to five weeks ahead. A similar result is found in Nishigaki (2007). Secondly, from two weeks up to 16 and from four weeks onwards respectively after the initial shock, \(SMUS\) and \(SM\) increase following a positive shock in \(CT\). The dynamic interaction of \(ER\), \(SM\), and \(SMUS\) with carry trade is further proof of the Swiss franc's role as a target currency during PI.
+
+Fig. 5 displays the results pertaining to NI. In the case of \(ER\), the lack of statistical evidence makes the results hard to decipher. Contrary to PI, carry trade and interest rate differentials are inversely related. After ten weeks, the negative impact of \(CT\) on \(IRD\) becomes statistically significant. What is even more striking is the positive impact of carry trade shocks on \(SM\), \(SMUS\), and \(VIX\). Nevertheless, there are only significant results for a short period ahead of the initial shock: 3 to 8 weeks for \(SM\), 5 to 12 for \(SMUS\), and 13 to 20 for \(VIX\). Crucially, the unwinding of the Swiss franc carry trade activity would have negative impacts not only on the domestic market but also on foreign markets.
+
+With regard to the robustness of the results, Fig. A1 (Appendix) shows that both estimated models respect the stability condition (all eigenvalues lie inside the unit circle).
+
+\hypertarget{main-conclusions-and-policy-implications}{%
+\section{Main conclusions and policy implications}\label{main-conclusions-and-policy-implications}}
+
+The present paper takes a novel approach to the study of the Swiss carry trade using data from real positions by speculators in the US futures market. In a complementary way, we explore two different periods of policy interest rates in Switzerland. Notably, we clarify NI with new empirical results.
+
+We initially formulated two key research questions: (1) what are the impacts of the financial variables on the carry trade?; (2) what is the impact of the carry trade on the financial variables? With regard to question (1), we find unprecedented results in the effects of the \(IRD\) on the carry trade. First of all, the contribution of \(IRD\) is more substantial in both short and long-term in the NI period than in the PI period. Additionally, an initial positive shock on \(IRD\) has a positive impact on the short-run and a negative in the long-run. Therefore, the role of a safe haven currency may be reinforced in the near future on the basis of the current downward movement in the US policy rate. Yet, the Swiss franc may still hold its funding currency characteristic with respect to other currencies with positive policy interest rates.
+
+About question (2), evidence of carry trade impact on the financial variables is lacking and inconclusive. More importantly, according to the variance decomposition for NI, the unwinding of the carry trade would impact the market sentiment and both Swiss and US stock markets negatively in the long-run. Moreover, there is evidence of systemic risk in the NI period. Nonetheless, our results need to be interpreted with caution because of the given weight of the forecast in the variance decomposition.
+
+Our findings are consistent with the existing literature stressing the negative impact of carry trade activities on global financial and monetary risk. Specifically, carry trade activities contribute to a negative impact on monetary policies in the sense that they increase exchange rate volatility but reduce the predictability of exchange rate movements. As far as the SNB is concerned, we might suppose that carry trade activities may have played a role in the recent reappreciation of the Swiss franc (Gubler 2014).
+
+Although such an appreciation is not harmful to Switzerland in the long run, it could nevertheless cause disturbances in the short term when some thresholds are crossed, as demonstrated by the 2008 crisis. Presumably, it would be complicated for the SNB to fix the exchange rate floor against the euro a second time. Therefore, the SNB could benefit from announcing exchange rate targets against the USD and the EUR (through crawling pegs), as the Fed would design these targets in conjunction with the ECB. Likewise, this could be very useful to manage carry trade activities, since exchange rate changes seem to predict carry trade activities (Gubler 2014).
+
+Conversely, we should remember that central banks' monetary policies are also more likely to influence carry trade activities when these monetary policies are not coordinated. The SNB's actual negative interest rates policy may have created perverse incentives for more speculation on the Swiss financial market (Rossi, 2019). This finding vindicates the view that the SNB should strengthen its remit over asset price regulation in Switzerland. This entails that the SNB would benefit from consolidating its macro-prudential supervision, by setting up new instruments to respond to changing financial variables, through new types of monetary and financial condition indices for instance (Guillaumin and Vallet 2017).
+
+\newpage
+
+\hypertarget{references}{%
+\section*{References}\label{references}}
+\addcontentsline{toc}{section}{References}
+
+\hypertarget{refs}{}
+\leavevmode\hypertarget{ref-adrangi_futures_1998}{}%
+Adrangi, Bahram, and Arjun Chatruth. 1998. ``Futures Commitments and Exchange Rate Volatility.'' \emph{Journal of Business Finance \& Accounting} 25 (3-4): 501--20.
+
+\leavevmode\hypertarget{ref-agrippino_funding_2013}{}%
+Agrippino, Silvia Miranda, and Helene Rey. 2013. ``Funding Flows and Credit in Carry Trade Economies.'' In \emph{Liquidity and Funding Markets}, edited by Alexandra Heath, Matthew Lilley, and Mark Manning. Reserve Bank of Australia. \url{https://ho.website.rba.gov.au/publications/confs/2013/pdf/mirandaagrippino-rey.pdf}.
+
+\leavevmode\hypertarget{ref-amiri_granger_2012}{}%
+Amiri, Arshia, and Bruno Ventelou. 2012. ``Granger Causality Between Total Expenditure on Health and GDP in OECD: Evidence from the Toda--Yamamoto Approach.'' \emph{Economics Letters} 116 (3): 541--44.
+
+\leavevmode\hypertarget{ref-bank_for_international_settlements_currency_2015}{}%
+Bank for International Settlements. 2015. \emph{Currency Carry Trades in Latin America}. BIS Papers 81. Bank for International Settlements.
+
+\leavevmode\hypertarget{ref-becketti_introduction_2013}{}%
+Becketti, Sean. 2013. \emph{Introduction to Time Series Using Stata}. StataCorp LP.
+
+\leavevmode\hypertarget{ref-brunnermeier_carry_2008}{}%
+Brunnermeier, Markus K., Stefan Nagel, and Lasse H. Pedersen. 2008. ``Carry Trades and Currency Crashes.'' \emph{NBER Macroeconomics Annual} 23 (January): 313--48.
+
+\leavevmode\hypertarget{ref-burnside_returns_2007}{}%
+Burnside, Craig, Martin Eichenbaum, and Sergio Rebelo. 2007. ``The Returns to Currency Speculation in Emerging Markets.'' \emph{American Economic Review} 97 (2): 333--38.
+
+\leavevmode\hypertarget{ref-cenedese_foreign_2014}{}%
+Cenedese, Gino, Lucio Sarno, and Ilias Tsiakas. 2014. ``Foreign Exchange Risk and the Predictability of Carry Trade Returns.'' \emph{Journal of Banking \& Finance} 42 (May): 302--13.
+
+\leavevmode\hypertarget{ref-chalupa_foreign_1982}{}%
+Chalupa, Karel V. 1982. ``Foreign Currency Futures: Reducing Foreign Exchange Risk.'' \emph{Economic Perspectives}, 3--11.
+
+\leavevmode\hypertarget{ref-chang_interday_1997}{}%
+Chang, Eric C., J. Michael Pinegar, and Barry Schachter. 1997. ``Interday Variations in Volume, Variance and Participation of Large Speculators.'' \emph{Journal of Banking \& Finance} 21 (6): 797--810.
+
+\leavevmode\hypertarget{ref-chen_impacts_2016}{}%
+Chen, Hao, Hua Liao, Bao-Jun Tang, and Yi-Ming Wei. 2016. ``Impacts of OPEC's Political Risk on the International Crude Oil Prices: An Empirical Analysis Based on the SVAR Models.'' \emph{Energy Economics} 57 (June): 42--49.
+
+\leavevmode\hypertarget{ref-clarida_currency_2009}{}%
+Clarida, Richard, Josh Davis, and Niels Pedersen. 2009. ``Currency Carry Trade Regimes: Beyond the Fama Regression.'' \emph{Journal of International Money and Finance}, The Global Financial Crisis: Causes, Threats and Opportunities, 28 (8): 1375--89.
+
+\leavevmode\hypertarget{ref-clemente_testing_1998}{}%
+Clemente, Jesús, Antonio Montañés, and Marcelo Reyes. 1998. ``Testing for a Unit Root in Variables with a Double Change in the Mean.'' \emph{Economics Letters} 59 (2): 175--82.
+
+\leavevmode\hypertarget{ref-commodity_futures_trading_commission_explanatory_2020}{}%
+Commission, Commodity Futures Trading. 2020. ``Explanatory Notes.'' \url{https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm}.
+
+\leavevmode\hypertarget{ref-curcuru_measuring_2011}{}%
+Curcuru, Stephanie, Clara Vega, and Jasper Hoek. 2011. ``Measuring Carry Trade Activity.'' In \emph{IFC Bulletins Chapters}, 34:436--53. Bank for International Settlements.
+
+\leavevmode\hypertarget{ref-darvas_leveraged_2009}{}%
+Darvas, Zsolt. 2009. ``Leveraged Carry Trade Portfolios.'' \emph{Journal of Banking \& Finance} 33 (5): 944--57.
+
+\leavevmode\hypertarget{ref-dodd_brazils_2007}{}%
+Dodd, Randall, and Stephany Griffith-Jones. 2007. ``Brazil's Derivatives Markets: Hedging, Central Bank Intervention and Regulation.'' Series Históricas 20. Naciones Unidas Comisión Económica para América Latina y el Caribe (CEPAL).
+
+\leavevmode\hypertarget{ref-donnelly_art_2019}{}%
+Donnelly, Brent. 2019. \emph{The Art of Currency Trading: A Professional's Guide to the Foreign Exchange Market}. Wiley Trading. Hoboken: Wiley.
+
+\leavevmode\hypertarget{ref-doskov_empirical_2015}{}%
+Doskov, Nikolay, and Laurens Swinkels. 2015. ``Empirical Evidence on the Currency Carry Trade, 1900--2012.'' \emph{Journal of International Money and Finance} 51 (March): 370--89.
+
+\leavevmode\hypertarget{ref-farhi_rare_2016}{}%
+Farhi, Emmanuel, and Xavier Gabaix. 2016. ``Rare Disasters and Exchange Rates.'' \emph{The Quarterly Journal of Economics} 131 (1): 1--52.
+
+\leavevmode\hypertarget{ref-fritz_new_2014}{}%
+Fritz, Barbara, and Daniela Prates. 2014. ``The New IMF Approach to Capital Account Management and Its Blind Spots: Lessons from Brazil and South Korea.'' \emph{International Review of Applied Economics} 28 (2): 210--39.
+
+\leavevmode\hypertarget{ref-galati_evidence_2007}{}%
+Galati, Gabriele, Alexandra Heath, and Patrick McGuire. 2007. ``Evidence of Carry Trade Activity.'' \emph{BIS Quarterly Review}.
+
+\leavevmode\hypertarget{ref-goda_determinants_2019}{}%
+Goda, Thomas, and Jan Priewe. 2019. ``Determinants of Real Exchange Rate Movements in 15 Emerging Market Economies.'' IPE Working Papers 128/2019. Berlin School of Economics; Law, Institute for International Political Economy (IPE).
+
+\leavevmode\hypertarget{ref-goldstein_foreign_1983}{}%
+Goldstein, Henry N. 1983. ``Foreign Currency Futures: Some Further Aspects.'' \emph{Economic Perspectives}, no. nov: 3--13.
+
+\leavevmode\hypertarget{ref-gubler_carry_2014}{}%
+Gubler, Matthias. 2014. ``Carry Trade Activities: A Multivariate Threshold Model Analysis.'' Working Paper 2014-06. Swiss National Bank.
+
+\leavevmode\hypertarget{ref-guillaumin_forecasting_2017}{}%
+Guillaumin, Cyriac, and Guillaume Vallet. 2017. ``Forecasting Inflation in Switzerland After the Crisis: The Usefulness of a Monetary and Financial Condition Index.'' \emph{Cahier de Recherche Du Creg} 2017.
+
+\leavevmode\hypertarget{ref-hameed_exchange_2018}{}%
+Hameed, Allaudeen, and Andrew K. Rose. 2018. ``Exchange Rate Behaviour with Negative Interest Rates: Some Early Negative Observations.'' \emph{Pacific Economic Review} 23 (1): 27--42.
+
+\leavevmode\hypertarget{ref-hartzmark_returns_1987}{}%
+Hartzmark, Michael L. 1987. ``Returns to Individual Traders of Futures: Aggregate Results.'' \emph{Journal of Political Economy} 95 (6): 1292--1306.
+
+\leavevmode\hypertarget{ref-houthakker_can_1957}{}%
+Houthakker, H. S. 1957. ``Can Speculators Forecast Prices?'' \emph{The Review of Economics and Statistics} 39 (2): 143--51.
+
+\leavevmode\hypertarget{ref-jochum_strange_2005}{}%
+Jochum, Christian, and Marcel R. Savioz. 2005. ``A Strange Animal? The Swiss Franc Exchange Rate as a \&Quot;Captured\&quot; Random Walk.'' \emph{Swiss Journal of Economics and Statistics (SJES)} 141 (IV): 527--53.
+
+\leavevmode\hypertarget{ref-jordan_monetary_2016}{}%
+Jordan, Thomas. 2016. ``Monetary Policy Using Negative Interest Rates: A Status Report.'' Speech. \url{https://www.snb.ch/en/mmr/speeches/id/ref_20161024_tjn/source/ref_20161024_tjn.en.pdf}.
+
+\leavevmode\hypertarget{ref-kang_tale_2020}{}%
+Kang, Wenjin, K. Geert Rouwenhorst, and Ke Tang. 2020. ``A Tale of Two Premiums: The Role of Hedgers and Speculators in Commodity Futures Markets.'' \emph{The Journal of Finance} 75 (1): 377--417.
+
+\leavevmode\hypertarget{ref-kay_implications_2018}{}%
+Kay, Benjamin S. 2018. ``Implications of Central Banks' Negative Policy Rates on Financial Stability.'' \emph{Journal of Financial Economic Policy} 10 (2): 310--20.
+
+\leavevmode\hypertarget{ref-klitgaard_exchange_2004}{}%
+Klitgaard, Thomas, and Laura Weir. 2004. ``Exchange Rate Changes and Net Positions of Speculators in the Futures Market.'' \emph{Economic Policy Review}, 17--28.
+
+\leavevmode\hypertarget{ref-kugler_puzzle_2002}{}%
+Kugler, Peter, and Beatrice Weder. 2002. ``The Puzzle of the Swiss Interest Rate Island: Stylized Facts and a New Interpretation.'' \emph{Aussenwirtschaft} 57 (01): 49--64.
+
+\leavevmode\hypertarget{ref-menkhoff_carry_2012}{}%
+Menkhoff, Lukas, Lucio Sarno, Maik Schmeling, and Andreas Schrimpf. 2012. ``Carry Trades and Global Foreign Exchange Volatility.'' \emph{The Journal of Finance} 67 (2): 681--718.
+
+\leavevmode\hypertarget{ref-mogford_information_2006}{}%
+Mogford, Caroline, and Darren Pain. 2006. ``The Information Content of Aggregate Data on Financial Futures Positions.'' \emph{Bank of England Quarterly Bulletin}, 9.
+
+\leavevmode\hypertarget{ref-mulligan_reassessing_2018}{}%
+Mulligan, Nicholas, and Daan Steenkamp. 2018. ``Reassessing the Information Content of the Commitments of Traders Positioning Data for Exchange Rate Changes.'' AN2018/03. Reserve Bank of New Zealand.
+
+\leavevmode\hypertarget{ref-nishigaki_relationship_2007}{}%
+Nishigaki, Hideki. 2007. ``Relationship Between the Yen Carry Trade and the Related Financial Variables.'' \emph{Economics Bulletin} 13 (2): 1--7.
+
+\leavevmode\hypertarget{ref-perron_nonstationarity_1992}{}%
+Perron, Pierre, and Timothy J. Vogelsang. 1992. ``Nonstationarity and Level Shifts with an Application to Purchasing Power Parity.'' \emph{Journal of Business \& Economic Statistics} 10 (3): 301--20.
+
+\leavevmode\hypertarget{ref-prates_capital_2017}{}%
+Prates, Daniela Magalhães, and Luiz Fernando De Paula. 2017. ``Capital Account Regulation in Brazil: An Assessment of the 2009-2013 Period.'' \emph{Brazilian Journal of Political Economy} 37 (1): 108--29.
+
+\leavevmode\hypertarget{ref-ranaldo_safe_2010}{}%
+Ranaldo, Angelo, and Paul Söderlind. 2010. ``Safe Haven Currencies.'' \emph{Review of Finance} 14 (3): 385--407.
+
+\leavevmode\hypertarget{ref-rossi_dangerous_2019}{}%
+Rossi, Sergio. 2019. ``The Dangerous Ineffectiveness of Negative Interest Rates: The Case of Switzerland.'' \emph{Review of Keynesian Economics} 7 (2): 220--32.
+
+\leavevmode\hypertarget{ref-spronk_carry_2013}{}%
+Spronk, Richard, Willem F. C. Verschoor, and Remco C. J. Zwinkels. 2013. ``Carry Trade and Foreign Exchange Rate Puzzles.'' \emph{European Economic Review} 60 (May): 17--31.
+
+\leavevmode\hypertarget{ref-toda_statistical_1995}{}%
+Toda, Hiro Y., and Taku Yamamoto. 1995. ``Statistical Inference in Vector Autoregressions with Possibly Integrated Processes.'' \emph{Journal of Econometrics} 66 (1): 225--50.
+
+\newpage
+
+\hypertarget{appendix}{%
+\section*{Appendix}\label{appendix}}
+\addcontentsline{toc}{section}{Appendix}
+
+\captionsetup[table]{labelformat=empty}
+
+\begin{table}[!ht]
+
+\caption{\label{tab:TableA1}Table A1: Descriptive statistics}
+\centering
+\begin{tabular}[t]{lccccccc}
+\toprule
+  & Obs. & Mean & Std. Dev. & Variance & Skewness & Min. & Max.\\
+\midrule
+\addlinespace[0.3em]
+\multicolumn{8}{l}{\textbf{All models}}\\
+\hspace{1em}LCTR & 300 & 0.47 & 0.64 & 0.80 & -0.09 & -1.50 & 2.36\\
+\hspace{1em}LSM & 300 & 9.11 & 0.01 & 0.08 & 0.19 & 8.93 & 9.32\\
+\hspace{1em}LVIX & 300 & 2.77 & 0.12 & 0.35 & 1.26 & 2.24 & 4.33\\
+\addlinespace[0.3em]
+\multicolumn{8}{l}{\textbf{USD model}}\\
+\hspace{1em}LUSDCHF & 300 & -0.02 & 0.00 & 0.03 & -0.92 & -0.13 & 0.03\\
+\hspace{1em}IRDUSDSPOT & 300 & -1.80 & 0.70 & 0.83 & -0.26 & -3.21 & -0.13\\
+\hspace{1em}LSMUSD & 300 & 7.82 & 0.03 & 0.16 & 0.04 & 7.52 & 8.17\\
+\addlinespace[0.3em]
+\multicolumn{8}{l}{\textbf{EUR model}}\\
+\hspace{1em}LEURCHF & 300 & 0.10 & 0.00 & 0.04 & 0.41 & 0.01 & 0.18\\
+\hspace{1em}IRDEURSPOT & 300 & -0.37 & 0.02 & 0.14 & -0.45 & -0.85 & 0.14\\
+\hspace{1em}LSMEUR & 300 & 6.88 & 0.01 & 0.09 & -0.24 & 6.65 & 7.07\\
+\addlinespace[0.3em]
+\multicolumn{8}{l}{\textbf{JPY model}}\\
+\hspace{1em}LGBPCHF & 300 & 0.27 & 0.01 & 0.07 & 0.62 & 0.13 & 0.44\\
+\hspace{1em}IRDGBPSPOT & 300 & -1.22 & 0.05 & 0.22 & 0.70 & -1.51 & -0.48\\
+\hspace{1em}LSMGBP & 300 & 8.84 & 0.01 & 0.08 & -0.72 & 8.57 & 8.97\\
+\addlinespace[0.3em]
+\multicolumn{8}{l}{\textbf{GBP model}}\\
+\hspace{1em}LCHFJPY & 300 & 4.74 & 0.00 & 0.05 & 1.00 & 4.64 & 4.90\\
+\hspace{1em}IRDJPYSPOT & 300 & -0.73 & 0.01 & 0.09 & 4.79 & -0.96 & -0.06\\
+\hspace{1em}LSMJPY & 300 & 9.91 & 0.01 & 0.11 & -0.46 & 9.64 & 10.10\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\captionsetup[figure]{labelformat=empty}
+
+\end{document}

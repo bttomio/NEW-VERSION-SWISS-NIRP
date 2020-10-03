@@ -1,0 +1,1538 @@
+------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA
+> \resultats_15 Sep 2020.log
+  log type:  text
+ opened on:  15 Sep 2020, 23:32:00
+
+. 
+. capture log
+
+. 
+. set more off
+
+. 
+. global data "C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STA
+> TA\"
+
+. 
+. cd "$data\"
+C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA
+
+. 
+. import excel "C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\ST
+> ATA\CHF.xlsx", firstrow
+
+. 
+. format Obs %tw
+
+. 
+. tsset Obs
+        time variable:  Obs, 1960w2 to 1991w8
+                delta:  1 week
+
+. 
+. set matsize 11000
+
+. 
+. *Group of variables
+. 
+. global levelvar ER LCTR IRDUSDSPOT VIX SM SMUSD EER IRDEURSPOT SMEUR EURVIX IRDJPYSPOT SMJPY I
+> RDGBPSPOT SMGBP
+
+. 
+. *Generate time dummy, following changes in IR (Switzerland, SNB)
+. 
+. *NI dummy is equal to one in the period of negative interest rates (23 December 
+. *> 2014, onwards). There is also a restriction in the data due to the Covid-19 crisis
+. 
+. gen NI=(Obs>=1321)
+
+. 
+. * COVID crisis
+. 
+. gen CC=(Obs>=1594)
+
+. 
+. *USME dummy is equal to one to the recent ME in the U.S.
+. 
+. gen USME=(Obs>=1562)
+
+. 
+. * ZLBEUR is equal to one when IR reaches 0 (ECB)
+. 
+. gen ZLBEUR=(Obs>=1386)
+
+. 
+. * NIJPY is equal to one when the BOJ placed a NIRP
+. 
+. gen NIJPY=(Obs>=1413)
+
+. 
+. * ZLBGBP
+. 
+. gen ZLBGBP=(Obs>=1406 & Obs<=1470)
+
+. 
+. ***Unit root tests
+. 
+. ** CLEMIO*****
+. 
+. * USD
+. 
+. clemio1 ER if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+ER    T =  269           optimal breakpoint : 1985w48
+
+AR( 9)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00319       -0.11295       0.10752
+t-statistic:           1.113         -3.059    
+P-value:               0.267         -4.270  (5% crit. value)
+
+. putexcel B2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LCTR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LCTR    T =  269         optimal breakpoint : 1985w48
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.21146       -0.07405      -0.17157
+t-statistic:           2.609         -2.785    
+P-value:               0.010         -4.270  (5% crit. value)
+
+. putexcel C2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 IRDUSDSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+IRDUSDSPOT    T =  269   optimal breakpoint : 1990w32
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.06481       -0.01717      -0.03875
+t-statistic:           3.705         -2.911    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel D2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 VIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+VIX    T =  269          optimal breakpoint : 1990w30
+
+AR( 8)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         6.95344       -0.35839       5.44850
+t-statistic:           6.255         -7.074    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel E2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SM    T = 1353           optimal breakpoint : 1982w44
+
+AR( 7)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        26.72099       -0.00637      40.60431
+t-statistic:           2.289         -2.694    
+P-value:               0.022         -4.270  (5% crit. value)
+
+. putexcel F2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SMUSD if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SMUSD    T =  269        optimal breakpoint :  1988w5
+
+AR( 8)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        33.37293       -0.04481      98.41826
+t-statistic:           2.365         -2.457    
+P-value:               0.019         -4.270  (5% crit. value)
+
+. putexcel G2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. * EUR
+. 
+. clemio1 EER if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+EER    T =  269          optimal breakpoint : 1989w41
+
+AR( 9)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.48061       -0.05041       6.17288
+t-statistic:           3.313         -2.583    
+P-value:               0.001         -4.270  (5% crit. value)
+
+. putexcel B11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LCTR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LCTR    T =  269         optimal breakpoint : 1985w48
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.21146       -0.07405      -0.17157
+t-statistic:           2.609         -2.785    
+P-value:               0.010         -4.270  (5% crit. value)
+
+. putexcel C11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 IRDEURSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+IRDEURSPOT    T =  269   optimal breakpoint :  1990w8
+
+AR(12)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00752       -0.03157      -0.01065
+t-statistic:           2.457         -2.974    
+P-value:               0.015         -4.270  (5% crit. value)
+
+. putexcel D11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 EURVIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+EURVIX    T =  269       optimal breakpoint : 1987w38
+
+AR( 9)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.59472       -0.16293       1.75246
+t-statistic:          -3.241         -3.914    
+P-value:               0.001         -4.270  (5% crit. value)
+
+. putexcel E11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SM    T = 1353           optimal breakpoint : 1982w44
+
+AR( 7)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        26.72099       -0.00637      40.60431
+t-statistic:           2.289         -2.694    
+P-value:               0.022         -4.270  (5% crit. value)
+
+. putexcel F11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SMEUR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SMEUR    T =  269        optimal breakpoint : 1987w28
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        10.66531       -0.09044      82.25111
+t-statistic:           2.712         -4.032    
+P-value:               0.007         -4.270  (5% crit. value)
+
+. putexcel G11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. * JPY
+. 
+. clemio1 EER if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+EER    T =  269          optimal breakpoint : 1989w41
+
+AR( 9)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.48061       -0.05041       6.17288
+t-statistic:           3.313         -2.583    
+P-value:               0.001         -4.270  (5% crit. value)
+
+. putexcel B20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LCTR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LCTR    T =  269         optimal breakpoint : 1985w48
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.21146       -0.07405      -0.17157
+t-statistic:           2.609         -2.785    
+P-value:               0.010         -4.270  (5% crit. value)
+
+. putexcel C20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 IRDJPYSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+IRDJPYSPOT    T =  269   optimal breakpoint : 1988w35
+
+AR( 4)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.04666       -0.67790      -0.52405
+t-statistic:          13.131        -23.437    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel D20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 VIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+VIX    T =  269          optimal breakpoint : 1990w30
+
+AR( 8)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         6.95344       -0.35839       5.44850
+t-statistic:           6.255         -7.074    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel E20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SM    T = 1353           optimal breakpoint : 1982w44
+
+AR( 7)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        26.72099       -0.00637      40.60431
+t-statistic:           2.289         -2.694    
+P-value:               0.022         -4.270  (5% crit. value)
+
+. putexcel F20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SMJPY if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SMJPY    T =  269        optimal breakpoint : 1987w38
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:       291.25382       -0.07944    1458.01785
+t-statistic:           2.988         -3.701    
+P-value:               0.003         -4.270  (5% crit. value)
+
+. putexcel G20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. * JPY
+. 
+. clemio1 EER if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+EER    T =  269          optimal breakpoint : 1989w41
+
+AR( 9)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.48061       -0.05041       6.17288
+t-statistic:           3.313         -2.583    
+P-value:               0.001         -4.270  (5% crit. value)
+
+. putexcel B29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LCTR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LCTR    T =  269         optimal breakpoint : 1985w48
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.21146       -0.07405      -0.17157
+t-statistic:           2.609         -2.785    
+P-value:               0.010         -4.270  (5% crit. value)
+
+. putexcel C29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 IRDGBPSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+IRDGBPSPOT    T =  269   optimal breakpoint : 1990w33
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.05676       -0.08871      -0.11407
+t-statistic:           4.604         -5.548    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel D29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 VIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+VIX    T =  269          optimal breakpoint : 1990w30
+
+AR( 8)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         6.95344       -0.35839       5.44850
+t-statistic:           6.255         -7.074    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel E29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SM    T = 1353           optimal breakpoint : 1982w44
+
+AR( 7)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        26.72099       -0.00637      40.60431
+t-statistic:           2.289         -2.694    
+P-value:               0.022         -4.270  (5% crit. value)
+
+. putexcel F29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SMGBP if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SMGBP    T =  269        optimal breakpoint : 1986w46
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        30.23617       -0.04388     281.67771
+t-statistic:           1.381         -2.573    
+P-value:               0.168         -4.270  (5% crit. value)
+
+. putexcel G29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD00000000.tmp"
+
+. 
+. set more off
+
+. 
+. matrix A1 = (1, 0, 0, 0, 0, 0 \ ., 1, 0, 0, 0, 0 \ ., ., 1, 0, 0, 0 \ ., ., ., 1, 0, 0 \ ., .,
+>  ., ., 1, 0 \ ., ., ., ., ., 1)
+
+. 
+. matrix B1 = (., 0, 0, 0, 0, 0 \ 0, ., 0, 0, 0, 0 \ 0, 0, ., 0, 0, 0 \ 0, 0, 0, ., 0, 0 \ 0, 0,
+>  0, 0, ., 0 \ 0, 0, 0, 0, 0, .)
+
+. 
+. * GENERATE LAGS
+. 
+. foreach i of varlist $levelvar {
+  2.    forvalues j=1/13 {
+  3.     gen `i'_`j'NI=l`j'.`i' if NI==1
+  4.   }
+  5. }
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+
+. *FIRST STEP(L12, LR; L2, FPE, AIC, HQIC; L1, SBIC)
+. 
+. quietly: svar IRDGBPSPOT VIX LCTR ER SMGBP SM if NI==1, exog(NIGBP) lags(1/12) small aeq(A1) b
+> eq(B1) lutstats
+variable NIGBP not found
+(error in option exog())
+r(111);
+
+end of do-file
+
+r(111);
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD00000000.tmp"
+
+. 
+. quietly: svar IRDGBPSPOT VIX LCTR ER SMGBP SM if NI==1, exog(ZLBGBP) lags(1/12) small aeq(A1) 
+> beq(B1) lutstats
+
+. 
+. varsoc
+
+   Selection-order criteria (lutstats)
+   Sample:  1985w22 - 1991w8                    Number of obs      =       299
+  +---------------------------------------------------------------------------+
+  |lag |    LL      LR      df    p      FPE       AIC      HQIC      SBIC    |
+  |----+----------------------------------------------------------------------|
+  |  0 | -4993.58                      1.4e+07   16.3746   16.3746   16.3746  |
+  |  1 | -3068.86  3849.4   36  0.000  45.6684   3.74106   3.91939*   4.1866* |
+  |  2 | -3023.63  90.469   36  0.000  42.9472*  3.67929*  4.03594   4.57037  |
+  |  3 | -3005.42  36.419   36  0.449  48.4126   3.79829   4.33327   5.13491  |
+  |  4 | -2987.73  35.387   36  0.498  54.7981   3.92075   4.63405    5.7029  |
+  |  5 | -2966.38  42.696   36  0.205  60.5795   4.01875   4.91038   6.24644  |
+  |  6 | -2936.83  59.105*  36  0.009  63.4618   4.06188   5.13183   6.73511  |
+  |  7 | -2916.68  40.297   36  0.286  70.8873   4.16791   5.41618   7.28668  |
+  |  8 | -2894.22  44.907   36  0.147  78.0862   4.25852   5.68512   7.82283  |
+  |  9 | -2874.08  40.294   36  0.286  87.5031   4.36456   5.96948    8.3744  |
+  | 10 | -2851.04  46.065   36  0.121  96.3685    4.4513   6.23455   8.90668  |
+  | 11 | -2836.59  28.905   36  0.793  112.648   4.59543   6.55701   9.49635  |
+  | 12 | -2811.33  50.524   36  0.055  122.792   4.66726   6.80716   10.0137  |
+  +---------------------------------------------------------------------------+
+   Endogenous:  IRDGBPSPOT VIX LCTR ER SMGBP SM
+    Exogenous:  ZLBGBP  _cons
+
+. 
+. varlmar, mlag(12)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   87.2678    36     0.00000   |
+  |   2  |   67.7701    36     0.00106   |
+  |   3  |   78.8849    36     0.00005   |
+  |   4  |   96.2937    36     0.00000   |
+  |   5  |   91.0584    36     0.00000   |
+  |   6  |   47.5857    36     0.09372   |
+  |   7  |   33.5031    36     0.58793   |
+  |   8  |   37.9455    36     0.38072   |
+  |   9  |   30.4222    36     0.73073   |
+  |  10  |   35.8375    36     0.47627   |
+  |  11  |   50.7313    36     0.05264   |
+  |  12  |   21.4093    36     0.97427   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDGBPSPOT VIX LCTR ER SMGBP SM if NI==1, exog(ZLBGBP LCTR_2NI ER_2NI SM_2NI SMG
+> BP_2NI) lags(1) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   .9651919 + .06800142i  |   .967584   |
+  |   .9651919 - .06800142i  |   .967584   |
+  |   .8852369 + .08058002i  |   .888897   |
+  |   .8852369 - .08058002i  |   .888897   |
+  |   .6888688 + .03531856i  |   .689774   |
+  |   .6888688 - .03531856i  |   .689774   |
+  +----------------------------------------+
+   All the eigenvalues lie inside the unit circle.
+   VAR satisfies stability condition.
+
+. 
+. *********************************** STABLE (BEST)
+. 
+. quietly: svar IRDGBPSPOT VIX LCTR ER SMGBP SM if NI==1, exog(ZLBGBP LCTR_3NI ER_3NI SM_3NI SMG
+> BP_3NI) lags(1/2) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   .9983966               |   .998397   |
+  |   .9175476               |   .917548   |
+  |   .9158035 +  .0413935i  |   .916739   |
+  |   .9158035 -  .0413935i  |   .916739   |
+  |   .7526918 +  .1012408i  |    .75947   |
+  |   .7526918 -  .1012408i  |    .75947   |
+  |  -.2953589               |   .295359   |
+  |    .113234 +  .1857163i  |   .217514   |
+  |    .113234 -  .1857163i  |   .217514   |
+  |   .1663103               |    .16631   |
+  |  -.1551087 + .03854418i  |   .159826   |
+  |  -.1551087 - .03854418i  |   .159826   |
+  +----------------------------------------+
+   All the eigenvalues lie inside the unit circle.
+   VAR satisfies stability condition.
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD00000000.tmp"
+
+. 
+. quietly: svar IRDGBPSPOT VIX LCTR ER SMGBP SM if NI==1, lags(1/12) small aeq(A1) beq(B1) lutst
+> ats
+
+. 
+. varsoc
+
+   Selection-order criteria (lutstats)
+   Sample:  1985w22 - 1991w8                    Number of obs      =       299
+  +---------------------------------------------------------------------------+
+  |lag |    LL      LR      df    p      FPE       AIC      HQIC      SBIC    |
+  |----+----------------------------------------------------------------------|
+  |  0 | -5137.79                      3.5e+07   17.3392   17.3392   17.3392  |
+  |  1 | -3089.93  4095.7   36  0.000  50.5084   3.88195   4.06028*  4.32749* |
+  |  2 | -3043.14  93.576   36  0.000  47.0051*  3.80979*  4.16644   4.70087  |
+  |  3 | -3023.48  39.311   36  0.324  52.4721   3.91912   4.45409   5.25573  |
+  |  4 | -3005.57  35.827   36  0.477  59.2983    4.0401    4.7534   5.82225  |
+  |  5 | -2982.31  46.518   36  0.113  64.7118   4.12532   5.01695   6.35301  |
+  |  6 | -2953.04  58.542   36  0.010  67.9055   4.17033   5.24028   6.84356  |
+  |  7 |  -2933.5  39.088   36  0.333   76.141   4.28041   5.52868   7.39917  |
+  |  8 | -2911.62   43.76   36  0.175  84.1737   4.37485   5.80145   7.93916  |
+  |  9 | -2890.55  42.138   36  0.223  93.7167   4.47473   6.07965   8.48457  |
+  | 10 |  -2868.4  44.288   36  0.162  103.792   4.56741   6.35066    9.0228  |
+  | 11 | -2854.98  26.851   36  0.866  122.114   4.71841   6.67999   9.61933  |
+  | 12 | -2828.39  53.174*  36  0.032  131.881   4.78138   6.92128   10.1278  |
+  +---------------------------------------------------------------------------+
+   Endogenous:  IRDGBPSPOT VIX LCTR ER SMGBP SM
+    Exogenous:  _cons
+
+. 
+. varlmar, mlag(12)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   44.6857    36     0.15187   |
+  |   2  |   45.1959    36     0.14000   |
+  |   3  |   52.8877    36     0.03441   |
+  |   4  |   55.8825    36     0.01837   |
+  |   5  |   96.8104    36     0.00000   |
+  |   6  |   45.6964    36     0.12907   |
+  |   7  |   40.4857    36     0.27892   |
+  |   8  |   37.8968    36     0.38283   |
+  |   9  |   26.3525    36     0.88051   |
+  |  10  |   38.6344    36     0.35145   |
+  |  11  |   52.1889    36     0.03959   |
+  |  12  |   20.1561    36     0.98470   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD00000000.tmp"
+
+. 
+. quietly: svar IRDGBPSPOT VIX LCTR ER SMGBP SM if NI==1, exog(LCTR_2NI ER_2NI SM_2NI SMGBP_2NI)
+>  lags(1) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   .9789115 + .07483041i  |   .981767   |
+  |   .9789115 - .07483041i  |   .981767   |
+  |   .8986656 + .07160631i  |   .901514   |
+  |   .8986656 - .07160631i  |   .901514   |
+  |   .7084347 + .03610496i  |   .709354   |
+  |   .7084347 - .03610496i  |   .709354   |
+  +----------------------------------------+
+   All the eigenvalues lie inside the unit circle.
+   VAR satisfies stability condition.
+
+. 
+. *********************************** STABLE (BEST)
+. 
+. quietly: svar IRDGBPSPOT VIX LCTR ER SMGBP SM if NI==1, exog(LCTR_3NI ER_3NI SM_3NI SMGBP_3NI)
+>  lags(1/2) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.000872               |   1.00087   |
+  |   .9523685 +  .0138519i  |   .952469   |
+  |   .9523685 -  .0138519i  |   .952469   |
+  |   .8711752               |   .871175   |
+  |   .7917807 +  .1137442i  |   .799909   |
+  |   .7917807 -  .1137442i  |   .799909   |
+  |  -.2950083               |   .295008   |
+  |   .1070428 +  .1777022i  |   .207452   |
+  |   .1070428 -  .1777022i  |   .207452   |
+  |   .1781012               |   .178101   |
+  |   -.155365 + .03384482i  |   .159009   |
+  |   -.155365 - .03384482i  |   .159009   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD00000000.tmp"
+
+. set more off
+
+. 
+. matrix A1 = (1, 0, 0, 0, 0, 0 \ ., 1, 0, 0, 0, 0 \ ., ., 1, 0, 0, 0 \ ., ., ., 1, 0, 0 \ ., .,
+>  ., ., 1, 0 \ ., ., ., ., ., 1)
+
+. 
+. matrix B1 = (., 0, 0, 0, 0, 0 \ 0, ., 0, 0, 0, 0 \ 0, 0, ., 0, 0, 0 \ 0, 0, 0, ., 0, 0 \ 0, 0,
+>  0, 0, ., 0 \ 0, 0, 0, 0, 0, .)
+
+. 
+. *FIRST STEP (L2, LR; L1, FPE, AIC, HQIC, SBIC)
+. 
+. quietly: svar IRDGBPSPOT VIX LCTR ER SMGBP SM if NI==1, lags(1/12) small aeq(A1) beq(B1) lutst
+> ats
+
+. 
+. quietly: varlmar, mlag(12)
+
+. putexcel B3=matrix(r(lm)) using resultsNIGBP, sheet("ROBUST") modify
+file resultsNIGBP.xlsx saved
+
+. 
+. *SECOND STEP
+. 
+. quietly: varsoc
+
+. putexcel B3=matrix(r(stats)) using resultsNIGBP, sheet("LAG-LENGTH") modify
+file resultsNIGBP.xlsx saved
+
+. 
+. *********************************** STABLE BEST
+. 
+. quietly: svar IRDGBPSPOT VIX LCTR ER SMGBP SM if NI==1, exog(LCTR_2NI ER_2NI SM_2NI SMGBP_2NI)
+>  lags(1) small aeq(A1) beq(B1) lutstats
+
+. putexcel A1=matrix(e(A), names) using resultsNIGBP, sheet("SVAR-MATRICES") modify
+file resultsNIGBP.xlsx saved
+
+. putexcel A1=matrix(r(table), names) using resultsNIGBP, sheet("SVAR-MATRICES-NIGBP") modify
+file resultsNIGBP.xlsx saved
+
+. 
+. vargranger
+
+   Granger causality Wald tests
+  +------------------------------------------------------------------------+
+  |          Equation           Excluded |     F      df    df_r  Prob > F |
+  |--------------------------------------+---------------------------------|
+  |        IRDGBPSPOT                VIX |  8.8369     1     288   0.0032  |
+  |        IRDGBPSPOT               LCTR |  .66028     1     288   0.4171  |
+  |        IRDGBPSPOT                 ER |  .71474     1     288   0.3986  |
+  |        IRDGBPSPOT              SMGBP |  2.4762     1     288   0.1167  |
+  |        IRDGBPSPOT                 SM |  .14086     1     288   0.7077  |
+  |        IRDGBPSPOT                ALL |  5.9795     5     288   0.0000  |
+  |--------------------------------------+---------------------------------|
+  |               VIX         IRDGBPSPOT |  1.6015     1     288   0.2067  |
+  |               VIX               LCTR |  2.6663     1     288   0.1036  |
+  |               VIX                 ER |  .28776     1     288   0.5921  |
+  |               VIX              SMGBP |  6.4403     1     288   0.0117  |
+  |               VIX                 SM |   .1362     1     288   0.7124  |
+  |               VIX                ALL |  3.3893     5     288   0.0054  |
+  |--------------------------------------+---------------------------------|
+  |              LCTR         IRDGBPSPOT |  1.1526     1     288   0.2839  |
+  |              LCTR                VIX |  .31607     1     288   0.5744  |
+  |              LCTR                 ER |  14.773     1     288   0.0001  |
+  |              LCTR              SMGBP |  1.2425     1     288   0.2659  |
+  |              LCTR                 SM |  2.4525     1     288   0.1184  |
+  |              LCTR                ALL |  3.2776     5     288   0.0068  |
+  |--------------------------------------+---------------------------------|
+  |                ER         IRDGBPSPOT |  7.7142     1     288   0.0058  |
+  |                ER                VIX |  .36213     1     288   0.5478  |
+  |                ER               LCTR |   .4018     1     288   0.5267  |
+  |                ER              SMGBP |  .16174     1     288   0.6879  |
+  |                ER                 SM |  .70586     1     288   0.4015  |
+  |                ER                ALL |  1.9493     5     288   0.0863  |
+  |--------------------------------------+---------------------------------|
+  |             SMGBP         IRDGBPSPOT |  2.2595     1     288   0.1339  |
+  |             SMGBP                VIX |  .07056     1     288   0.7907  |
+  |             SMGBP               LCTR |  .71996     1     288   0.3969  |
+  |             SMGBP                 ER |  1.1023     1     288   0.2946  |
+  |             SMGBP                 SM |  .80747     1     288   0.3696  |
+  |             SMGBP                ALL |  .86968     5     288   0.5018  |
+  |--------------------------------------+---------------------------------|
+  |                SM         IRDGBPSPOT |  .00069     1     288   0.9791  |
+  |                SM                VIX |  1.2408     1     288   0.2662  |
+  |                SM               LCTR |   .1298     1     288   0.7189  |
+  |                SM                 ER |  .19943     1     288   0.6555  |
+  |                SM              SMGBP |  2.5357     1     288   0.1124  |
+  |                SM                ALL |  .67019     5     288   0.6464  |
+  +------------------------------------------------------------------------+
+
+. putexcel C3=matrix(r(gstats)) using resultsNIGBP, sheet("GRANGER_NIGBP") modify
+file resultsNIGBP.xlsx saved
+
+. 
+. varwle
+
+   Equation: IRDGBPSPOT
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  674.039     6    288   0.0000  |
+  +---------------------------------------+
+
+   Equation: VIX
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  103.175     6    288   0.0000  |
+  +---------------------------------------+
+
+   Equation: LCTR
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  30.7202     6    288   0.0000  |
+  +---------------------------------------+
+
+   Equation: ER
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  30.4953     6    288   0.0000  |
+  +---------------------------------------+
+
+   Equation: SMGBP
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  53.2609     6    288   0.0000  |
+  +---------------------------------------+
+
+   Equation: SM
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  47.8592     6    288   0.0000  |
+  +---------------------------------------+
+
+   Equation: All
+  +---------------------------------------+
+  | lag |     F       df   df_r  Prob > F |
+  |-----+---------------------------------|
+  |   1 |  232.698    36    288   0.0000  |
+  +---------------------------------------+
+
+. putexcel C3=matrix(r(p)) using resultsNIGBP, sheet("VARWLE_NIGBP") modify
+file resultsNIGBP.xlsx saved
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   .9789115 + .07483041i  |   .981767   |
+  |   .9789115 - .07483041i  |   .981767   |
+  |   .8986656 + .07160631i  |   .901514   |
+  |   .8986656 - .07160631i  |   .901514   |
+  |   .7084347 + .03610496i  |   .709354   |
+  |   .7084347 - .03610496i  |   .709354   |
+  +----------------------------------------+
+   All the eigenvalues lie inside the unit circle.
+   VAR satisfies stability condition.
+
+. graph save Graph "$data\CHF - NIGBP - Stability.gph", replace
+(note: file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\
+> CHF - NIGBP - Stability.gph not found)
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - 
+> NIGBP - Stability.gph saved)
+
+. graph export "$data\CHF - NIGBP - Stability.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF -
+>  NIGBP - Stability.pdf written in PDF format)
+
+. 
+. *THIRD STEP
+. 
+. irf create NIGBP, set(varNIGBP.irf) replace step(20) bs
+(file varNIGBP.irf created)
+(file varNIGBP.irf now active)
+irfname NIGBP not found in varNIGBP.irf
+................................................................................................
+> ..............................................................................................
+> ..........
+(file varNIGBP.irf updated)
+
+. 
+. irf graph sirf, xlabel(0(4)20) irf(NIGBP) yline(0,lcolor(black)) byopts(yrescale) response(LCT
+> R)
+
+. graph save Graph "$data\CHF - NIGBP - SIRF - Response CT.gph", replace
+(note: file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\
+> CHF - NIGBP - SIRF - Response CT.gph not found)
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - 
+> NIGBP - SIRF - Response CT.gph saved)
+
+. graph export "$data\CHF - NIGBP - SIRF - Response CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF -
+>  NIGBP - SIRF - Response CT.pdf written in PDF format)
+
+. 
+. irf graph sirf, xlabel(0(4)20) irf(NIGBP) yline(0,lcolor(black)) byopts(yrescale) impulse(LCTR
+> )
+
+. graph save Graph "$data\CHF - NIGBP - SIRF - Impulse CT.gph", replace
+(note: file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\
+> CHF - NIGBP - SIRF - Impulse CT.gph not found)
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - 
+> NIGBP - SIRF - Impulse CT.gph saved)
+
+. graph export "$data\CHF - NIGBP - SIRF - Impulse CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF -
+>  NIGBP - SIRF - Impulse CT.pdf written in PDF format)
+
+. 
+. irf graph coirf, xlabel(0(4)20) irf(NIGBP) yline(0,lcolor(black)) byopts(yrescale) response(LC
+> TR)
+
+. graph save Graph "$data\CHF - NIGBP - COIRF - Response CT.gph", replace
+(note: file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\
+> CHF - NIGBP - COIRF - Response CT.gph not found)
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - 
+> NIGBP - COIRF - Response CT.gph saved)
+
+. graph export "$data\CHF - NIGBP - COIRF - Response CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF -
+>  NIGBP - COIRF - Response CT.pdf written in PDF format)
+
+. 
+. irf graph coirf, xlabel(0(4)20) irf(NIGBP) yline(0,lcolor(black)) byopts(yrescale) impulse(LCT
+> R)
+
+. graph save Graph "$data\CHF - NIGBP - COIRF - Impulse CT.gph", replace
+(note: file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\
+> CHF - NIGBP - COIRF - Impulse CT.gph not found)
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF - 
+> NIGBP - COIRF - Impulse CT.gph saved)
+
+. graph export "$data\CHF - NIGBP - COIRF - Impulse CT.pdf", as(pdf) replace
+(file C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\\CHF -
+>  NIGBP - COIRF - Impulse CT.pdf written in PDF format)
+
+. 
+. irf table sfevd, irf(NIGBP) impulse(IRDGBPSPOT VIX LCTR ER SMGBP SM) response(IRDGBPSPOT VIX L
+> CTR ER SMGBP SM) noci std
+
+                                       Results from NIGBP
+
++--------------------------------------------------------------------------------+
+|        |    (1)         (1)    |    (2)         (2)    |    (3)         (3)    |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         |
+|1       | 1           4.5e-17   | .034298     .080814   | .002521     .023247   |
+|2       | .964318     .020551   | .028901     .074021   | .014818     .039711   |
+|3       | .892225     .052968   | .024831     .068053   | .027288     .051691   |
+|4       | .798591     .081709   | .021652     .062904   | .036161     .057429   |
+|5       | .697874     .100565   | .019089     .058467   | .040868     .058899   |
+|6       | .600893     .110044   | .016971     .054624   | .04228      .058057   |
+|7       | .513787     .112901   | .015192     .051274   | .041609     .05623    |
+|8       | .438861     .111782   | .013682     .048338   | .039912     .054194   |
+|9       | .376036     .108562   | .012396     .045754   | .037942     .052347   |
+|10      | .324072     .104392   | .011304     .043475   | .03615      .050853   |
+|11      | .281343     .099922   | .010382     .041467   | .034748     .049737   |
+|12      | .246241     .095495   | .009611     .039705   | .033791     .04895    |
+|13      | .217344     .09128    | .008977     .038167   | .033245     .048418   |
+|14      | .193461     .087352   | .008465     .036839   | .033034     .048065   |
+|15      | .173628     .083737   | .008063     .035706   | .033072     .047827   |
+|16      | .157072     .080435   | .00776      .034756   | .03328      .047655   |
+|17      | .14318      .077434   | .007547     .033978   | .033593     .047516   |
+|18      | .131467     .074715   | .007415     .03336    | .03396      .047389   |
+|19      | .121547     .072261   | .007356     .03289    | .034346     .047264   |
+|20      | .113114     .07005    | .007363     .032556   | .034725     .047134   |
++--------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------+
+|        |    (4)         (4)    |    (5)         (5)    |    (6)         (6)    |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         |
+|1       | .244654     .17499    | .008466     .031367   | .033565     .072302   |
+|2       | .230921     .168899   | .005952     .028227   | .031564     .06783    |
+|3       | .218114     .162682   | .00448      .025905   | .029396     .063425   |
+|4       | .207157     .15701    | .003564     .024123   | .027227     .059274   |
+|5       | .198594     .152266   | .00296      .022704   | .025156     .055483   |
+|6       | .192575     .148554   | .002541     .02154    | .023237     .052095   |
+|7       | .18894      .14579    | .002238     .020565   | .021495     .04911    |
+|8       | .187344     .143801   | .002011     .019739   | .019935     .046505   |
+|9       | .187361     .142395   | .001834     .019038   | .018553     .044246   |
+|10      | .188558     .141397   | .001692     .018444   | .017338     .042297   |
+|11      | .190542     .140664   | .001577     .017947   | .016276     .040622   |
+|12      | .192968     .140086   | .001483     .017536   | .015352     .039189   |
+|13      | .195558     .139581   | .001406     .017203   | .014549     .037968   |
+|14      | .198085     .139089   | .001344     .016943   | .013854     .036931   |
+|15      | .20038      .13857    | .001298     .016751   | .013253     .036053   |
+|16      | .202318     .137998   | .001268     .016622   | .012733     .035312   |
+|17      | .203817     .137356   | .001255     .016554   | .012285     .034689   |
+|18      | .204831     .13664    | .00126      .016546   | .011899     .034165   |
+|19      | .205346     .135849   | .001285     .016596   | .011567     .033724   |
+|20      | .20537      .134992   | .001331     .016703   | .011282     .033354   |
++--------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------+
+|        |    (7)         (7)    |    (8)         (8)    |    (9)         (9)    |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         |
+|1       | 0           5.1e-30   | .965702     .080814   | .000523     .008779   |
+|2       | .025814     .015905   | .951603     .071478   | .000403     .007838   |
+|3       | .076852     .040002   | .921218     .063825   | .000576     .007374   |
+|4       | .140069     .059998   | .883392     .060441   | .002231     .008596   |
+|5       | .203818     .072166   | .843519     .061048   | .006195     .011811   |
+|6       | .260514     .07803    | .804602     .064091   | .012712     .016144   |
+|7       | .306801     .080276   | .768143     .068165   | .021513     .020804   |
+|8       | .342292     .080973   | .734763     .072431   | .032007     .025331   |
+|9       | .368151     .081295   | .704597     .076495   | .043473     .029497   |
+|10      | .386078     .081754   | .677529     .080204   | .05522      .033211   |
+|11      | .397774     .082498   | .653326     .083521   | .066679     .03646    |
+|12      | .404713     .083507   | .63172      .086464   | .077441     .039268   |
+|13      | .408084     .084705   | .612441     .089064   | .087255     .041672   |
+|14      | .40881      .086011   | .595238     .091362   | .095996     .043715   |
+|15      | .407594     .087357   | .57989      .093392   | .103636     .045435   |
+|16      | .404966     .088693   | .566202     .095187   | .110209     .04687    |
+|17      | .401323     .089981   | .554009     .096773   | .115784     .048053   |
+|18      | .396963     .091198   | .54317      .098173   | .120454     .049015   |
+|19      | .39211      .092328   | .533564     .099403   | .124316     .049783   |
+|20      | .386935     .093362   | .525089     .100479   | .127467     .050385   |
++--------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------+
+|        |    (10)        (10)   |    (11)        (11)   |    (12)        (12)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         |
+|1       | .039379     .021906   | .447586     .054958   | .434397     .072057   |
+|2       | .032315     .018385   | .438236     .056182   | .432245     .071119   |
+|3       | .027966     .015756   | .427626     .059667   | .429765     .07183    |
+|4       | .025724     .014509   | .416721     .063849   | .427026     .073504   |
+|5       | .024856     .014746   | .405972     .067926   | .424054     .075574   |
+|6       | .024699     .015767   | .395584     .071569   | .420859     .077673   |
+|7       | .024768     .016854   | .385643     .074679   | .417448     .0796     |
+|8       | .024785     .017661   | .376179     .077263   | .413831     .081272   |
+|9       | .024645     .018111   | .367196     .079369   | .410022     .082669   |
+|10      | .024374     .018245   | .358686     .081054   | .406042     .083807   |
+|11      | .024067     .018148   | .350639     .082376   | .401915     .084716   |
+|12      | .023855     .017921   | .343043     .083387   | .397671     .08543    |
+|13      | .023869     .017672   | .33589      .084133   | .393342     .085983   |
+|14      | .024225     .017505   | .329178     .084655   | .38896      .086403   |
+|15      | .025008     .017514   | .322903     .084989   | .384559     .086716   |
+|16      | .02627      .017768   | .31707      .08517    | .380174     .086943   |
+|17      | .02803      .018296   | .311682     .085227   | .375836     .087101   |
+|18      | .030274     .019092   | .306748     .085191   | .371577     .087206   |
+|19      | .032959     .02012    | .302276     .085087   | .367426     .087271   |
+|20      | .036022     .021327   | .298276     .084939   | .363412     .087306   |
++--------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------+
+|        |    (13)        (13)   |    (14)        (14)   |    (15)        (15)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         |
+|1       | 0           1.3e-31   | 0           2.6e-32   | .996956     .025057   |
+|2       | .001048     .002517   | .004865     .004161   | .958718     .042285   |
+|3       | .001599     .004748   | .012402     .009788   | .90368      .05674    |
+|4       | .001438     .005851   | .020272     .015073   | .84763      .064851   |
+|5       | .001057     .006203   | .027443     .019511   | .796729     .068568   |
+|6       | .000941     .006355   | .03359      .023091   | .751979     .070161   |
+|7       | .001345     .006711   | .038724     .025953   | .712547     .071077   |
+|8       | .002317     .007431   | .042985     .028262   | .677339     .07199    |
+|9       | .003787     .008477   | .046542     .030159   | .645533     .073086   |
+|10      | .005643     .009741   | .049555     .031754   | .616638     .074321   |
+|11      | .007775     .011129   | .052157     .033127   | .590395     .075594   |
+|12      | .010088     .012577   | .05445      .034336   | .566665     .076817   |
+|13      | .012511     .014045   | .056515     .03542    | .545348     .077935   |
+|14      | .014992     .015508   | .058409     .036405   | .526335     .078925   |
+|15      | .017492     .016951   | .060174     .037306   | .509501     .079784   |
+|16      | .019987     .018365   | .061837     .038133   | .494695     .080519   |
+|17      | .022459     .019742   | .063416     .038891   | .481756     .081144   |
+|18      | .024897     .021079   | .064922     .039581   | .470513     .081672   |
+|19      | .027292     .022373   | .066359     .040203   | .460798     .082119   |
+|20      | .029639     .023619   | .067725     .040756   | .452449     .082496   |
++--------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------+
+|        |    (16)        (16)   |    (17)        (17)   |    (18)        (18)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         |
+|1       | .002237     .005768   | .000048     .002081   | .008387     .006712   |
+|2       | .004192     .007763   | .001873     .003636   | .006114     .006397   |
+|3       | .006455     .010812   | .00464      .006432   | .004578     .006813   |
+|4       | .008744     .013786   | .0078       .009326   | .003569     .007487   |
+|5       | .010825     .016225   | .011083     .012068   | .002957     .008221   |
+|6       | .012546     .018044   | .014355     .014593   | .002662     .00894    |
+|7       | .013843     .019316   | .017553     .016894   | .002629     .009627   |
+|8       | .014725     .020152   | .02065      .018987   | .002822     .010287   |
+|9       | .015245     .020661   | .023636     .020893   | .003214     .01093    |
+|10      | .01548      .020929   | .026508     .022636   | .003781     .011569   |
+|11      | .01551      .021025   | .029266     .024231   | .004504     .012212   |
+|12      | .015411     .021      | .031911     .025692   | .005363     .012866   |
+|13      | .015251     .020891   | .034441     .027031   | .006341     .013532   |
+|14      | .015083     .020728   | .036855     .028254   | .007418     .01421    |
+|15      | .014951     .020532   | .039149     .029366   | .008576     .014895   |
+|16      | .014885     .020318   | .04132      .030369   | .0098       .015583   |
+|17      | .014907     .020098   | .043361     .031265   | .011069     .016267   |
+|18      | .015029     .019883   | .045267     .032055   | .01237      .01694    |
+|19      | .015258     .019677   | .04703      .03274    | .013684     .017595   |
+|20      | .015593     .019488   | .048643     .033321   | .014997     .018226   |
++--------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------+
+|        |    (19)        (19)   |    (20)        (20)   |    (21)        (21)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         |
+|1       | 0           7.7e-34   | 0           5.3e-35   | 0           6.9e-36   |
+|2       | .000469     .001127   | .000571     .001822   | .021421     .010519   |
+|3       | .000565     .002344   | .001117     .003874   | .053068     .022946   |
+|4       | .000418     .003655   | .001438     .005513   | .08257      .032661   |
+|5       | .000343     .005145   | .001568     .006736   | .104758     .039301   |
+|6       | .000479     .00673    | .001581     .007677   | .118839     .043573   |
+|7       | .000811     .008306   | .001533     .008455   | .12599      .046154   |
+|8       | .001256     .009804   | .001461     .009148   | .127998     .047517   |
+|9       | .00173      .011194   | .001382     .009794   | .126602     .047998   |
+|10      | .002172     .012463   | .001304     .010407   | .12323      .047859   |
+|11      | .002549     .01361    | .001231     .010988   | .118931     .047315   |
+|12      | .002846     .014639   | .001165     .011529   | .114403     .046534   |
+|13      | .003062     .015553   | .001104     .012023   | .110066     .045646   |
+|14      | .003203     .016357   | .00105      .012464   | .106142     .044739   |
+|15      | .003278     .017055   | .001001     .012849   | .102722     .043873   |
+|16      | .003297     .017653   | .000958     .013179   | .099815     .043084   |
+|17      | .003272     .018157   | .000922     .013456   | .097386     .04239    |
+|18      | .003212     .018572   | .000894     .013685   | .095381     .041796   |
+|19      | .003126     .018907   | .000876     .013871   | .093736     .0413     |
+|20      | .003022     .019167   | .00087      .014022   | .092393     .040893   |
++--------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------+
+|        |    (22)        (22)   |    (23)        (23)   |    (24)        (24)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         |
+|1       | .71373      .175047   | .002446     .005969   | .060818     .019544   |
+|2       | .731132     .169838   | .00521      .008923   | .062578     .021662   |
+|3       | .742634     .16258    | .007436     .012155   | .063346     .024544   |
+|4       | .748349     .15504    | .008965     .015014   | .063386     .027228   |
+|5       | .749092     .148453   | .00988      .017385   | .0629       .02953    |
+|6       | .746041     .143301   | .01032      .019294   | .062036     .031464   |
+|7       | .740413     .13953    | .010422     .020794   | .060905     .033076   |
+|8       | .733256     .136844   | .010296     .021938   | .059591     .034406   |
+|9       | .725351     .1349     | .010027     .022776   | .058155     .035484   |
+|10      | .717213     .133398   | .009675     .023354   | .056647     .036334   |
+|11      | .709129     .132104   | .009286     .023715   | .055107     .03698    |
+|12      | .701222     .130851   | .008891     .023897   | .053565     .037442   |
+|13      | .6935       .129527   | .008513     .023936   | .052046     .03774    |
+|14      | .685906     .128064   | .008167     .023865   | .05057      .037896   |
+|15      | .678354     .126435   | .007863     .023712   | .049154     .037932   |
+|16      | .670752     .124636   | .007608     .023505   | .04781      .037868   |
+|17      | .663023     .122689   | .007408     .023265   | .046549     .037724   |
+|18      | .655113     .120626   | .007263     .023012   | .045379     .037519   |
+|19      | .646996     .118492   | .007176     .022761   | .044303     .037271   |
+|20      | .638675     .116332   | .007145     .022524   | .043325     .036996   |
++--------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------+
+|        |    (25)        (25)   |    (26)        (26)   |    (27)        (27)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         |
+|1       | 0           3.2e-31   | 0           1.5e-32   | 0           9.6e-33   |
+|2       | .008146     .006348   | .013851     .006064   | .000034     .000938   |
+|3       | .028428     .018944   | .039742     .016253   | .000029     .002121   |
+|4       | .059188     .033332   | .071818     .02756    | .000232     .003316   |
+|5       | .096692     .046268   | .105967     .038411   | .001099     .004899   |
+|6       | .136887     .056646   | .139613     .048159   | .003105     .007259   |
+|7       | .17659      .064628   | .171296     .056643   | .006607     .010467   |
+|8       | .213819     .070774   | .200289     .063926   | .011775     .014369   |
+|9       | .247605     .07563    | .226313     .070151   | .018578     .018743   |
+|10      | .277657     .079603   | .249353     .075483   | .026826     .023366   |
+|11      | .304067     .082969   | .269533     .080069   | .036223     .028046   |
+|12      | .327113     .085905   | .287047     .084038   | .046432     .032634   |
+|13      | .347139     .088528   | .302114     .087492   | .057114     .037019   |
+|14      | .364493     .090912   | .314959     .090514   | .067963     .041132   |
+|15      | .379501     .093109   | .325799     .093163   | .07872      .044932   |
+|16      | .392454     .095155   | .334835     .095486   | .089175     .0484     |
+|17      | .403605     .097074   | .342254     .097514   | .099167     .051535   |
+|18      | .413172     .098885   | .348229     .099271   | .108576     .054346   |
+|19      | .421343     .1006     | .352918     .100771   | .117322     .05685    |
+|20      | .428278     .102227   | .356469     .102024   | .125352     .059065   |
++--------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------+
+|        |    (28)        (28)   |    (29)        (29)   |    (30)        (30)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         |
+|1       | 0           8.3e-31   | .541455     .058891   | .192255     .037075   |
+|2       | .000066     .000772   | .547547     .058787   | .223896     .041287   |
+|3       | .000271     .00219    | .552137     .061233   | .254221     .047945   |
+|4       | .000642     .003958   | .555703     .06477    | .28277      .055267   |
+|5       | .001152     .005844   | .558433     .068578   | .30925      .062241   |
+|6       | .001731     .007682   | .560413     .07228    | .333502     .068439   |
+|7       | .002294     .009361   | .561695     .075734   | .355465     .073741   |
+|8       | .002762     .01081    | .562331     .078906   | .375153     .07818    |
+|9       | .003085     .011982   | .562373     .081804   | .392633     .081849   |
+|10      | .00325      .012852   | .561877     .084448   | .408011     .084866   |
+|11      | .003286     .013416   | .5609       .086861   | .421413     .08735    |
+|12      | .003252     .013695   | .559497     .089061   | .432985     .089405   |
+|13      | .003237     .013735   | .557724     .091058   | .442875     .091124   |
+|14      | .003341     .013611   | .555631     .092862   | .451236     .092579   |
+|15      | .003672     .013422   | .553269     .094474   | .458215     .093827   |
+|16      | .004329     .013286   | .550682     .095897   | .463954     .094913   |
+|17      | .005396     .01333    | .547916     .097132   | .46859      .095865   |
+|18      | .006937     .013662   | .54501      .09818    | .472246     .096707   |
+|19      | .008989     .014352   | .542006     .099044   | .475041     .097451   |
+|20      | .011563     .015416   | .538941     .09973    | .477082     .098106   |
++--------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------+
+|        |    (31)        (31)   |    (32)        (32)   |    (33)        (33)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         |
+|1       | 0           0         | 0           0         | 0           0         |
+|2       | .000204     .000736   | .00021      .000741   | .004606     .002716   |
+|3       | .000332     .001673   | .00069      .002211   | .015359     .008293   |
+|4       | .000295     .002316   | .001429     .0042     | .031175     .015534   |
+|5       | .000216     .002588   | .002415     .006574   | .05035      .023304   |
+|6       | .000286     .002786   | .003643     .009255   | .071084     .030736   |
+|7       | .000666     .003437   | .005112     .012193   | .091733     .037273   |
+|8       | .001455     .00482    | .006821     .01535    | .11097      .042665   |
+|9       | .002692     .006836   | .00877      .018689   | .127872     .046905   |
+|10      | .004378     .009327   | .010955     .022173   | .141936     .050126   |
+|11      | .006491     .01218    | .01337      .025763   | .153024     .052517   |
+|12      | .008998     .015319   | .016006     .029417   | .161268     .054258   |
+|13      | .01186      .018684   | .018849     .033097   | .166973     .055501   |
+|14      | .015042     .022226   | .021879     .03676    | .170529     .056358   |
+|15      | .018508     .025901   | .025074     .040368   | .172348     .056912   |
+|16      | .022224     .029669   | .028409     .043884   | .172825     .057222   |
+|17      | .02616      .033495   | .031851     .047273   | .172314     .057334   |
+|18      | .030288     .037346   | .035369     .050501   | .171116     .057284   |
+|19      | .034581     .041192   | .038926     .053542   | .169482     .057105   |
+|20      | .039012     .045004   | .042483     .056368   | .167614     .056824   |
++--------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------+
+|        |    (34)        (34)   |    (35)        (35)   |    (36)        (36)   |
+|  step  |  sfevd        S.E.    |  sfevd        S.E.    |  sfevd        S.E.    |
+|--------+-----------------------+-----------------------+-----------------------|
+|0       | 0           0         | 0           0         | 0           0         |
+|1       | 0           0         | 0           0         | .270578     .036705   |
+|2       | .001374     .002185   | .001182     .001205   | .243603     .03402    |
+|3       | .00456      .006514   | .003681     .003675   | .218694     .032645   |
+|4       | .009384     .011966   | .007246     .007109   | .196022     .031746   |
+|5       | .015481     .017631   | .011672     .011266   | .175682     .030847   |
+|6       | .022409     .02294    | .016787     .015951   | .157704     .02972    |
+|7       | .029741     .027644   | .022448     .020992   | .142058     .028317   |
+|8       | .037128     .031689   | .028533     .026245   | .128668     .026715   |
+|9       | .044313     .035117   | .034934     .031581   | .117422     .025085   |
+|10      | .051125     .038002   | .041561     .036889   | .10818      .023657   |
+|11      | .057467     .040416   | .048332     .042078   | .100784     .022682   |
+|12      | .063291     .042425   | .055175     .04707    | .095064     .022369   |
+|13      | .068585     .044083   | .062026     .051804   | .090848     .022824   |
+|14      | .073359     .045433   | .068825     .056235   | .087963     .024014   |
+|15      | .077636     .046514   | .075518     .060326   | .086243     .0258     |
+|16      | .081446     .047356   | .082052     .064055   | .085529     .027998   |
+|17      | .084827     .047989   | .088379     .06741    | .085671     .030437   |
+|18      | .087816     .048442   | .094452     .070386   | .08653      .032977   |
+|19      | .090453     .048739   | .100228     .072984   | .087979     .035516   |
+|20      | .092777     .048909   | .105664     .075216   | .089902     .037981   |
++--------------------------------------------------------------------------------+
+(1) irfname = NIGBP, impulse = IRDGBPSPOT, and response = IRDGBPSPOT
+(2) irfname = NIGBP, impulse = IRDGBPSPOT, and response = VIX
+(3) irfname = NIGBP, impulse = IRDGBPSPOT, and response = LCTR
+(4) irfname = NIGBP, impulse = IRDGBPSPOT, and response = ER
+(5) irfname = NIGBP, impulse = IRDGBPSPOT, and response = SMGBP
+(6) irfname = NIGBP, impulse = IRDGBPSPOT, and response = SM
+(7) irfname = NIGBP, impulse = VIX, and response = IRDGBPSPOT
+(8) irfname = NIGBP, impulse = VIX, and response = VIX
+(9) irfname = NIGBP, impulse = VIX, and response = LCTR
+(10) irfname = NIGBP, impulse = VIX, and response = ER
+(11) irfname = NIGBP, impulse = VIX, and response = SMGBP
+(12) irfname = NIGBP, impulse = VIX, and response = SM
+(13) irfname = NIGBP, impulse = LCTR, and response = IRDGBPSPOT
+(14) irfname = NIGBP, impulse = LCTR, and response = VIX
+(15) irfname = NIGBP, impulse = LCTR, and response = LCTR
+(16) irfname = NIGBP, impulse = LCTR, and response = ER
+(17) irfname = NIGBP, impulse = LCTR, and response = SMGBP
+(18) irfname = NIGBP, impulse = LCTR, and response = SM
+(19) irfname = NIGBP, impulse = ER, and response = IRDGBPSPOT
+(20) irfname = NIGBP, impulse = ER, and response = VIX
+(21) irfname = NIGBP, impulse = ER, and response = LCTR
+(22) irfname = NIGBP, impulse = ER, and response = ER
+(23) irfname = NIGBP, impulse = ER, and response = SMGBP
+(24) irfname = NIGBP, impulse = ER, and response = SM
+(25) irfname = NIGBP, impulse = SMGBP, and response = IRDGBPSPOT
+(26) irfname = NIGBP, impulse = SMGBP, and response = VIX
+(27) irfname = NIGBP, impulse = SMGBP, and response = LCTR
+(28) irfname = NIGBP, impulse = SMGBP, and response = ER
+(29) irfname = NIGBP, impulse = SMGBP, and response = SMGBP
+(30) irfname = NIGBP, impulse = SMGBP, and response = SM
+(31) irfname = NIGBP, impulse = SM, and response = IRDGBPSPOT
+(32) irfname = NIGBP, impulse = SM, and response = VIX
+(33) irfname = NIGBP, impulse = SM, and response = LCTR
+(34) irfname = NIGBP, impulse = SM, and response = ER
+(35) irfname = NIGBP, impulse = SM, and response = SMGBP
+(36) irfname = NIGBP, impulse = SM, and response = SM
+
+. 
+end of do-file
+
+. exit, clear

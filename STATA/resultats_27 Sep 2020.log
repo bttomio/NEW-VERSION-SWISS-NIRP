@@ -1,0 +1,875 @@
+---------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\re
+> sultats_27 Sep 2020.log
+  log type:  text
+ opened on:  27 Sep 2020, 21:30:32
+
+. 
+. capture log
+
+. 
+. set more off
+
+. 
+. global data "C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\
+> NEW ER (LOG)\"
+
+. 
+. cd "$data\"
+C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\NEW ER (LOG)
+
+. 
+. import excel "C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA
+> \CHF.xlsx", firstrow
+
+. 
+. format Obs %tw
+
+. 
+. tsset Obs
+        time variable:  Obs, 1960w2 to 1991w9
+                delta:  1 week
+
+. 
+. set matsize 11000
+
+. 
+. * LOG VARIABLES
+. 
+. gen LVIX = ln(VIX) 
+(96 missing values generated)
+
+. gen LSM = ln(SM) 
+(116 missing values generated)
+
+. gen LSMUSD = ln(SMUSD) 
+
+. gen LSMEUR = ln(SMEUR) 
+(541 missing values generated)
+
+. gen LSMJPY = ln(SMJPY)
+
+. gen LSMGBP = ln(SMGBP) 
+
+. gen LUSDCHF = ln(USDCHF) 
+(735 missing values generated)
+
+. gen LCHFJPY = ln(CHFJPY) 
+(745 missing values generated)
+
+. gen LEURCHF = ln(EURCHF) 
+(701 missing values generated)
+
+. gen LGBPCHF = ln(GBPCHF)
+(737 missing values generated)
+
+. 
+. *Group of variables
+. 
+. global levelvar LCTR IRDUSDSPOT LVIX LSM LSMUSD LEER IRDEURSPOT LSMEUR IRDJPYSPOT LSMJPY IRDGBPSP
+> OT LSMGBP LUSDCHF LCHFJPY LEURCHF LGBPCHF
+
+. 
+. *Generate time dummy, following changes in IR (Switzerland, SNB)
+. 
+. *NI dummy is equal to one in the period of negative interest rates (23 December 
+. *> 2014, onwards). There is also a restriction in the data due to the Covid-19 crisis
+. 
+. gen NI=(Obs>=1321)
+
+. 
+. * COVID crisis
+. 
+. gen CC=(Obs>=1594)
+
+. 
+. *USME dummy is equal to one to the recent ME in the U.S.
+. 
+. gen USME=(Obs>=1562)
+
+. 
+. * ZLBEUR is equal to one when IR reaches 0 (ECB)
+. 
+. gen ZLBEUR=(Obs>=1386)
+
+. 
+. * EURPEG is equal to one when the Swiss franc was pegged to the euro (6 September 2011 to 15 Janu
+> ary 2015)
+. 
+. gen EURPEG=(Obs>=1149 & Obs<=1324)
+
+. 
+. gen NOEURPEG=(Obs>=1325)
+
+. 
+. * NIJPY is equal to one when the BOJ placed a NIRP
+. 
+. gen NIJPY=(Obs>=1413)
+
+. 
+. * ZLBGBP
+. 
+. gen ZLBGBP=(Obs>=1406 & Obs<=1470)
+
+. 
+. * BREXIT (effective date)
+. 
+. gen BREXIT=(Obs>=1588)
+
+. 
+. ***Unit root tests
+. 
+. ** CLEMIO*****
+. 
+. * USD
+. 
+. clemio1 LUSDCHF if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LUSDCHF    T =  270      optimal breakpoint : 1985w47
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00566       -0.16246      -0.00906
+t-statistic:           1.916         -5.005    
+P-value:               0.056         -4.270  (5% crit. value)
+
+. putexcel B2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LCTR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LCTR    T =  270         optimal breakpoint : 1990w20
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.14730       -0.09469       0.05731
+t-statistic:          -2.635         -3.300    
+P-value:               0.009         -4.270  (5% crit. value)
+
+. putexcel C2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 IRDUSDSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+IRDUSDSPOT    T =  270   optimal breakpoint : 1990w32
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.06329       -0.01718      -0.03877
+t-statistic:           3.679         -2.917    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel D2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LVIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LVIX    T =  270         optimal breakpoint : 1990w30
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.17777       -0.20465       0.54924
+t-statistic:           4.548         -6.124    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel E2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LSM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LSM    T = 1354          optimal breakpoint : 1965w30
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00667       -0.00842       0.06880
+t-statistic:           2.049         -3.667    
+P-value:               0.041         -4.270  (5% crit. value)
+
+. putexcel F2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LSMUSD if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LSMUSD    T =  270       optimal breakpoint : 1987w14
+
+AR( 6)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00976       -0.02859       0.21880
+t-statistic:           2.124         -2.101    
+P-value:               0.035         -4.270  (5% crit. value)
+
+. putexcel G2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. * EUR
+. 
+. clemio1 LEURCHF if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LEURCHF    T =  270      optimal breakpoint : 1989w39
+
+AR(12)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.00152       -0.02747       0.00314
+t-statistic:          -1.791         -2.461    
+P-value:               0.074         -4.270  (5% crit. value)
+
+. putexcel B11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LCTR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LCTR    T =  270         optimal breakpoint : 1990w20
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.14730       -0.09469       0.05731
+t-statistic:          -2.635         -3.300    
+P-value:               0.009         -4.270  (5% crit. value)
+
+. putexcel C11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 IRDEURSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+IRDEURSPOT    T =  270   optimal breakpoint :  1990w8
+
+AR(12)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00754       -0.03155      -0.01065
+t-statistic:           2.479         -2.978    
+P-value:               0.014         -4.270  (5% crit. value)
+
+. putexcel D11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LVIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LVIX    T =  270         optimal breakpoint : 1990w30
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.17777       -0.20465       0.54924
+t-statistic:           4.548         -6.124    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel E11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LSM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LSM    T = 1354          optimal breakpoint : 1965w30
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00667       -0.00842       0.06880
+t-statistic:           2.049         -3.667    
+P-value:               0.041         -4.270  (5% crit. value)
+
+. putexcel F11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LSMEUR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LSMEUR    T =  270       optimal breakpoint : 1987w18
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.01150       -0.09271       0.63106
+t-statistic:           2.789         -4.141    
+P-value:               0.006         -4.270  (5% crit. value)
+
+. putexcel G11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. * JPY
+. 
+. clemio1 LCHFJPY if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LCHFJPY    T =  270      optimal breakpoint : 1985w47
+
+AR( 2)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.01194       -0.06487       0.31804
+t-statistic:          -3.657         -3.798    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel B20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LCTR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LCTR    T =  270         optimal breakpoint : 1990w20
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.14730       -0.09469       0.05731
+t-statistic:          -2.635         -3.300    
+P-value:               0.009         -4.270  (5% crit. value)
+
+. putexcel C20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 IRDJPYSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+IRDJPYSPOT    T =  270   optimal breakpoint : 1988w35
+
+AR( 4)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.04666       -0.67794      -0.52409
+t-statistic:          13.169        -23.477    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel D20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LVIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LVIX    T =  270         optimal breakpoint : 1990w30
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.17777       -0.20465       0.54924
+t-statistic:           4.548         -6.124    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel E20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LSM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LSM    T = 1354          optimal breakpoint : 1965w30
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00667       -0.00842       0.06880
+t-statistic:           2.049         -3.667    
+P-value:               0.041         -4.270  (5% crit. value)
+
+. putexcel F20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LSMJPY if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LSMJPY    T =  270       optimal breakpoint : 1987w38
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.01508       -0.08174       0.80221
+t-statistic:           3.000         -3.750    
+P-value:               0.003         -4.270  (5% crit. value)
+
+. putexcel G20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. * GBP
+. 
+. clemio1 LGBPCHF if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LGBPCHF    T =  270      optimal breakpoint : 1986w44
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.01563       -0.11030       0.04084
+t-statistic:          -3.874         -4.484    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel B29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LCTR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LCTR    T =  270         optimal breakpoint : 1990w20
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.14730       -0.09469       0.05731
+t-statistic:          -2.635         -3.300    
+P-value:               0.009         -4.270  (5% crit. value)
+
+. putexcel C29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 IRDGBPSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+IRDGBPSPOT    T =  270   optimal breakpoint : 1990w33
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.05602       -0.08879      -0.11416
+t-statistic:           4.608         -5.561    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel D29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LVIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LVIX    T =  270         optimal breakpoint : 1990w30
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.17777       -0.20465       0.54924
+t-statistic:           4.548         -6.124    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel E29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LSM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LSM    T = 1354          optimal breakpoint : 1965w30
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00667       -0.00842       0.06880
+t-statistic:           2.049         -3.667    
+P-value:               0.041         -4.270  (5% crit. value)
+
+. putexcel F29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LSMGBP if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LSMGBP    T =  270       optimal breakpoint : 1986w46
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00489       -0.04763       0.41753
+t-statistic:           1.485         -2.781    
+P-value:               0.139         -4.270  (5% crit. value)
+
+. putexcel G29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. *Descriptive statistics
+. 
+. set more off
+
+. 
+. su LCTR if NI==1, detail 
+
+                            LCTR
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%    -1.361028      -1.497782
+ 5%    -.9987598      -1.384151
+10%     -.614908      -1.361084       Obs                 300
+25%    -.0673753      -1.360972       Sum of Wgt.         300
+
+50%     .5134497                      Mean           .4677164
+                        Largest       Std. Dev.      .8016568
+75%      1.01697       2.190769
+90%      1.48589       2.202718       Variance       .6426536
+95%      1.79381       2.246331       Skewness      -.0927299
+99%     2.196744        2.36231       Kurtosis       2.643175
+
+. putexcel B3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su LSM if NI==1, detail 
+
+                             LSM
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     8.949971         8.9337
+ 5%     8.975628       8.940991
+10%     9.004439        8.94555       Obs                 300
+25%     9.058271       8.954392       Sum of Wgt.         300
+
+50%     9.103683                      Mean           9.108023
+                        Largest       Std. Dev.      .0807921
+75%     9.158644        9.28736
+90%     9.225981       9.295096       Variance       .0065274
+95%     9.247469       9.314806       Skewness       .1851708
+99%     9.291228       9.318861       Kurtosis       2.620361
+
+. putexcel C3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su LVIX if NI==1, detail 
+
+                            LVIX
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     2.277265       2.243896
+ 5%     2.320425       2.252344
+10%     2.392882       2.275214       Obs                 300
+25%     2.524527       2.279316       Sum of Wgt.         300
+
+50%      2.69192                      Mean            2.76929
+                        Largest       Std. Dev.      .3517723
+75%     2.940737        3.85651
+90%      3.25111       3.980429       Variance       .1237438
+95%     3.447762       4.121798       Skewness       1.261185
+99%      3.91847       4.329548       Kurtosis       5.007332
+
+. putexcel D3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su LUSDCHF if NI==1, detail 
+
+                           LUSDCHF
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%    -.0997659      -.1282084
+ 5%    -.0755321      -.1039171
+10%     -.059973      -.1010365       Obs                 300
+25%    -.0372866      -.0984952       Sum of Wgt.         300
+
+50%    -.0187904                      Mean          -.0232919
+                        Largest       Std. Dev.      .0261189
+75%    -.0052538       .0239021
+90%     .0047238       .0264764       Variance       .0006822
+95%     .0115232       .0268172       Skewness      -.9170559
+99%     .0251892       .0284903       Kurtosis       3.985782
+
+. putexcel E3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su IRDUSDSPOT if NI==1, detail 
+
+                         IRDUSDSPOT
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     -3.18543       -3.20995
+ 5%    -3.171305        -3.1984
+10%     -3.14763       -3.18588       Obs                 300
+25%     -2.48768       -3.18498       Sum of Wgt.         300
+
+50%     -1.71329                      Mean          -1.802134
+                        Largest       Std. Dev.      .8341002
+75%    -1.018265         -.1367
+90%      -.88975         -.1337       Variance       .6957232
+95%     -.855855         -.1331       Skewness      -.2632424
+99%       -.1352         -.1316       Kurtosis        1.73421
+
+. putexcel F3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su LSMUSD if NI==1, detail 
+
+                           LSMUSD
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     7.540467       7.524135
+ 5%     7.590645       7.532415
+10%     7.624865       7.539734       Obs                 300
+25%     7.654801         7.5412       Sum of Wgt.         300
+
+50%     7.840062                      Mean           7.822864
+                        Largest       Std. Dev.      .1618083
+75%     7.959687        8.12852
+90%     8.036742       8.131884       Variance       .0261819
+95%     8.081468       8.144279       Skewness       .0390407
+99%     8.130202       8.168103       Kurtosis       1.796751
+
+. putexcel G3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su LEURCHF if NI==1, detail 
+
+                           LEURCHF
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     .0294085       .0138043
+ 5%     .0456996       .0198026
+10%     .0559313       .0263498       Obs                 300
+25%     .0728229       .0324672       Sum of Wgt.         300
+
+50%     .0888256                      Mean           .0977016
+                        Largest       Std. Dev.      .0357643
+75%     .1264079        .182988
+90%      .149174       .1834293       Variance       .0012791
+95%     .1604508        .184569       Skewness       .4088423
+99%     .1832086       .1849847       Kurtosis       2.491732
+
+. putexcel H3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su IRDEURSPOT if NI==1, detail 
+
+                         IRDEURSPOT
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     -.799285        -.85243
+ 5%     -.602855        -.85057
+10%        -.596           -.81       Obs                 300
+25%       -.3872        -.78857       Sum of Wgt.         300
+
+50%      -.34731                      Mean          -.3736653
+                        Largest       Std. Dev.       .141614
+75%     -.324945         .10529
+90%      -.21713         .11729       Variance       .0200545
+95%     -.207885         .12929       Skewness      -.4454275
+99%       .11129         .13714       Kurtosis         5.2489
+
+. putexcel I3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su LSMEUR if NI==1, detail 
+
+                           LSMEUR
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     6.696195       6.649425
+ 5%     6.743439       6.672412
+10%     6.760635       6.691426       Obs                 300
+25%     6.803699       6.700965       Sum of Wgt.         300
+
+50%     6.899415                      Mean           6.883818
+                        Largest       Std. Dev.      .0876611
+75%     6.951825        7.05413
+90%     6.985568       7.057321       Variance       .0076845
+95%     7.012189       7.063023       Skewness       -.240905
+99%     7.055726        7.06709       Kurtosis       2.242582
+
+. putexcel J3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su LGBPCHF if NI==1, detail 
+
+                           LGBPCHF
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     .1558054       .1292284
+ 5%     .1733731       .1499275
+10%     .1887384       .1543507       Obs                 300
+25%     .2243029       .1572601       Sum of Wgt.         300
+
+50%     .2561295                      Mean            .271747
+                        Largest       Std. Dev.      .0711328
+75%     .3160098       .4287193
+90%     .3863502       .4315226       Variance       .0050599
+95%     .4072285       .4318149       Skewness       .6230803
+99%      .430121       .4376096       Kurtosis       2.480587
+
+. putexcel K3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su IRDGBPSPOT if NI==1, detail 
+
+                         IRDGBPSPOT
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     -1.49174       -1.50853
+ 5%     -1.48418       -1.50038
+10%    -1.474715       -1.49198       Obs                 300
+25%     -1.45434        -1.4915       Sum of Wgt.         300
+
+50%    -1.256715                      Mean          -1.218923
+                        Largest       Std. Dev.      .2182634
+75%     -1.01674        -.48938
+90%     -.944015        -.48588       Variance       .0476389
+95%     -.839665        -.48388       Skewness       .6979172
+99%      -.48763        -.48188       Kurtosis       3.158989
+
+. putexcel L3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su LSMGBP if NI==1, detail 
+
+                           LSMGBP
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     8.637036       8.574499
+ 5%     8.687164       8.602636
+10%     8.713122       8.636255       Obs                 300
+25%     8.775927       8.637816       Sum of Wgt.         300
+
+50%     8.862498                      Mean           8.839792
+                        Largest       Std. Dev.      .0843156
+75%     8.907341       8.953097
+90%     8.929369       8.955294       Variance       .0071091
+95%     8.939744       8.956209       Skewness      -.7237894
+99%     8.954195       8.971766       Kurtosis       2.514601
+
+. putexcel M3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su LJPYCHF if NI==1, detail 
+variable LJPYCHF not found
+r(111);
+
+end of do-file
+
+r(111);
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD02000000.tmp"
+
+. 
+. su LCHFJPY if NI==1, detail 
+
+                           LCHFJPY
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     4.644727       4.640055
+ 5%     4.660165       4.643621
+10%     4.687367        4.64468       Obs                 300
+25%     4.704545       4.644775       Sum of Wgt.         300
+
+50%     4.727954                      Mean           4.738081
+                        Largest       Std. Dev.      .0530366
+75%     4.753245       4.888091
+90%     4.823863       4.896286       Variance       .0028129
+95%     4.852928       4.897093       Skewness       .9987151
+99%     4.892189       4.899964       Kurtosis       3.800749
+
+. putexcel N3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su IRDJPYSPOT if NI==1, detail 
+
+                         IRDJPYSPOT
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%      -.94007        -.96314
+ 5%      -.83057        -.95057
+10%      -.80757        -.94571       Obs                 300
+25%      -.77344        -.93443       Sum of Wgt.         300
+
+50%      -.73493                      Mean          -.7347338
+                        Largest       Std. Dev.      .0933673
+75%     -.704715          -.064
+90%       -.6871        -.06129       Variance       .0087175
+95%      -.67915        -.05929       Skewness       4.794108
+99%     -.062645        -.05643       Kurtosis       37.09226
+
+. putexcel N3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su LSMJPY if NI==1, detail 
+
+                           LSMJPY
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     9.667499       9.637119
+ 5%     9.710798       9.659461
+10%     9.733814       9.663505       Obs                 300
+25%     9.839613       9.671493       Sum of Wgt.         300
+
+50%     9.922357                      Mean           9.910569
+                        Largest       Std. Dev.      .1131034
+75%     10.00878       10.08686
+90%      10.0438       10.08856       Variance       .0127924
+95%      10.0621       10.09097       Skewness      -.4559215
+99%     10.08771       10.09702       Kurtosis       2.197982
+
+. putexcel N3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. sum $levelvar
+variable LEER not found
+r(111);
+
+end of do-file
+
+r(111);
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD02000000.tmp"
+
+. clear all
+
+. 
+. log using "resultats_`c(current_date)'.log", replace
+log file already open
+r(604);
+
+end of do-file
+
+r(604);
+
+. log close
+      name:  <unnamed>
+       log:  C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\re
+> sultats_27 Sep 2020.log
+  log type:  text
+ closed on:  27 Sep 2020, 21:40:06
+---------------------------------------------------------------------------------------------------

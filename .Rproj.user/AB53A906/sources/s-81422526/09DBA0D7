@@ -1,0 +1,25 @@
+{
+    "id": "09DBA0D7",
+    "path": "C:/Papier-Guillaume/LATEST DATA AND ESTIMATIONS/CTF/Final version/NEW VERSION/Data.R",
+    "project_path": "Data.R",
+    "type": "r_source",
+    "hash": "0",
+    "contents": "",
+    "dirty": false,
+    "created": 1599727433470.0,
+    "source_on_save": false,
+    "relative_order": 3,
+    "properties": {
+        "tempName": "Untitled1",
+        "cursorPosition": "867,4",
+        "scrollLine": "0"
+    },
+    "folds": "11|21|98|0|\n23|3|30|2|\n45|3|52|4|\n67|3|72|2|\n87|3|92|2|\n99|33|116|0|\n117|34|233|0|\n234|22|251|0|\n252|40|271|0|\n272|32|298|0|\n299|26|310|0|\n311|37|337|0|\n338|36|339|0|\n340|20|382|0|\n383|35|674|0|\n675|22|694|0|\n695|32|731|0|\n732|25|747|0|\n748|23|784|0|\n785|21|786|0|\n872|22|949|0|\n950|24|1027|0|\n1028|36|1104|37|\n",
+    "lastKnownWriteTime": 1601035185,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1601623924690,
+    "read_only": false,
+    "read_only_alternatives": []
+}

@@ -1,0 +1,849 @@
+---
+#title: "Carry trade and negative policy rates in Switzerland"
+output:
+  bookdown::pdf_book:
+    fig_caption: yes
+    keep_tex: yes
+    number_sections: yes
+    toc: no
+header-includes:
+- \usepackage{subfig}
+- \usepackage{booktabs}
+- \usepackage{longtable}
+- \usepackage{array}
+- \usepackage{multirow}
+- \usepackage{wrapfig}
+- \usepackage{float}
+- \usepackage{colortbl}
+- \usepackage{pdflscape}
+- \usepackage{tabu}
+- \usepackage{threeparttable}
+- \usepackage{threeparttablex}
+- \usepackage[normalem]{ulem}
+- \usepackage{makecell}
+- \usepackage{xcolor}
+- \usepackage{caption}
+- \usepackage{soul}
+- \usepackage{multirow}
+link-citations: yes
+fontsize: 12pt
+linestretch: 1.5
+bibliography: Carry trade and negative policy rates in Switzerland.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message=FALSE, warning=FALSE)
+library("xlsx")
+library("kableExtra")
+library("tidyverse")
+library("tibble")
+library("readxl")
+library("openxlsx")
+library("ggplot2")
+library("gghighlight")
+library("dplyr")
+library("extrafont")
+loadfonts()
+```
+
+Introduction
+==========================
+
+This paper aims to investigate the relationships between the Swiss franc (CHF) carry trade and a set of five financial variables, linked to the financial markets of Switzerland and the United States (US). Whereas most of the literature on the currency carry trade focuses on the estimated returns to currency carry portfolios (e.g. Clarida et al. 2009), we opt to analyse the carry trade using weekly data released by the U.S. Commodity Futures Trading Commission (CFTC). As a starting point, it should be pointed out that currency carry trade consists of borrowing money in countries with low interest rates (funding currency) and investing in countries with high interest rates (target or investment currency). Although the uncovered interest rate parity hypothesis rests on the idea that the depreciation of the investment currency should offset the gain in interest rate differential, evidence indicates that it is not always the case (Brunnermeier et al. 2008). However, this has been the case for the Swiss franc whose fluctuations earned it the nickname of “strange animal” (Jochum and Savioz 2005).
+
+The Swiss franc presents us with a twofold interest. First, it is a safe haven currency and a well-known funding currency, depending on the period under consideration. In times of turmoil, the Swiss franc reverts to its core function as a safe haven currency, leading to a rise in the demand in Swiss franc-denominated assets. In this case, the Swiss franc acts as an investment currency (Ranaldo and Söderlind 2010). However, the Swiss franc can also acquire the status of a funding currency by virtue of the long-established Swiss “interest rates bonus” (Kugler and Weder 2002). Historically, such a “bonus” usually kept both short and long real interest rates lower than in other countries. Such a monetary framework incentivizes investors to borrow and to contract debts labelled in Swiss francs. Besides this Swiss bonus, another contributing factor is the Swiss National Bank’s monetary policy of negative interest rates, whose impact resonates far beyond Switzerland.
+
+We examine two aspects related to carry trade behaviour in contexts of positive and negative policy interest rates. Our first task is to identify the key financial factors accounting for the Swiss franc carry trade. Our research scope encompasses the following five financial variables: nominal exchange rate (USDCHF), interest rate differential between Switzerland and the US, US market sentiment, Swiss stock market index, and US stock market index. We explore the extent to which shocks in these financial variables shape trends in carry trade.
+
+Secondly, we do the reverse by examining the impact of changing trends in the Swiss franc carry trade activity on our set of financial variables. Our overarching goal is to determine the relationship between these variables and carry trade shocks.
+
+There are two types of positions in futures contracts: short and long. A short (long) futures position is an obligation to sell (buy) currencies at an agreed rate and at a specified future date. Because it is a funding currency, carry traders tend to take short positions on Swiss francs. Low-yielding currencies, such as the Swiss franc, are used to fund long positions in currencies with a higher yield (i.e. a higher policy interest rate) (Donnelly 2019).
+
+Fig. 1 shows the movements of carry trade, the US policy interest rate, and Switzerland’s policy rate in both periods of positive (PI) and of negative interest rates (NI). We obtain a carry trade ratio by dividing the short positions by long positions in Swiss franc. Ratios between zero and one (green shaded area in Fig. 1) indicate that long positions exceed short positions. In this case, in line with Gubler’s observations (2014), CHF would be acting as a target currency. Conversely, when the carry trade ratio stands above one, CHF becomes the de facto funding currency in the carry trade strategy.
+
+From around the end of 2016, as shown in Fig. 1, the carry trade ratio helps to reveal the Swiss franc’s reinforced role as a funding currency. This behaviour characterizes most of the NI period. By setting negative policy rates in Switzerland, the SNB enhanced Swiss franc carry trade activities. Additionally, such singular monetary policy has resulted in an expansion of the Swiss franc’s historical scope as a safe haven currency.
+
+```{r F1, include=FALSE}
+# GRAPH FOR THE PAPER (FIGURE 1)
+
+# DATA
+
+G1 <- structure(list(Date = structure(c(16427, 16434, 16441, 16448, 
+16455, 16462, 16469, 16476, 16483, 16490, 16497, 16504, 16511, 
+16518, 16525, 16532, 16539, 16546, 16553, 16560, 16567, 16574, 
+16581, 16588, 16595, 16602, 16609, 16616, 16623, 16630, 16637, 
+16644, 16651, 16658, 16665, 16672, 16679, 16686, 16693, 16700, 
+16707, 16714, 16721, 16728, 16735, 16742, 16749, 16756, 16763, 
+16770, 16777, 16784, 16791, 16798, 16805, 16812, 16819, 16826, 
+16833, 16840, 16847, 16854, 16861, 16868, 16875, 16882, 16889, 
+16896, 16903, 16910, 16917, 16924, 16931, 16938, 16945, 16952, 
+16959, 16966, 16973, 16980, 16987, 16994, 17001, 17008, 17015, 
+17022, 17029, 17036, 17043, 17050, 17057, 17064, 17071, 17078, 
+17085, 17092, 17099, 17106, 17113, 17120, 17127, 17134, 17141, 
+17148, 17155, 17162, 17169, 17176, 17183, 17190, 17197, 17204, 
+17211, 17218, 17225, 17232, 17239, 17246, 17253, 17260, 17267, 
+17274, 17281, 17288, 17295, 17302, 17309, 17316, 17323, 17330, 
+17337, 17344, 17350, 17358, 17365, 17372, 17379, 17386, 17393, 
+17400, 17407, 17414, 17421, 17428, 17435, 17442, 17449, 17456, 
+17463, 17470, 17477, 17484, 17491, 17498, 17505, 17512, 17519, 
+17526, 17533, 17540, 17547, 17554, 17561, 17568, 17575, 17582, 
+17589, 17596, 17603, 17610, 17617, 17624, 17631, 17638, 17645, 
+17652, 17659, 17666, 17673, 17680, 17687, 17694, 17701, 17708, 
+17715, 17722, 17729, 17736, 17743, 17750, 17757, 17764, 17771, 
+17778, 17785, 17792, 17799, 17806, 17813, 17820, 17827, 17834, 
+17841, 17848, 17855, 17862, 17869, 17876, 17883, 17889, 17896, 
+17904, 17911, 17918, 17925, 17932, 17939, 17946, 17953, 17960, 
+17967, 17974, 17981, 17988, 17995, 18002, 18009, 18016, 18023, 
+18030, 18037, 18044, 18051, 18058, 18065, 18072, 18079, 18086, 
+18093, 18100, 18107, 18114, 18121, 18128, 18135, 18142, 18149, 
+18156, 18163, 18170, 18177, 18184, 18191, 18198, 18205, 18212, 
+18219, 18226, 18233, 18240, 18247, 18254, 18261, 18268, 18275, 
+18282, 18289, 18296, 18303, 18310, 18317, 18324, 18331, 18338, 
+18345, 18352, 18359, 18366, 18373, 18380, 18387, 18394, 18401, 
+18408, 18415, 18422, 18429, 18436, 18443, 18450, 18457, 18464, 
+18471, 18478, 18485, 18492, 18499, 18506, 18513, 18520), class = "Date"), 
+    CT = c(3.58612219834203, 2.86928030730991, 5.35749053542455, 
+    6.37261275904104, 2.19243860928762, 1.83395543490555, 1.63819634975546, 
+    1.95061514468896, 2.27510548523207, 1.97264728385616, 1.86267254874057, 
+    2.16114729111819, 0.87671686248552, 1.31378927324659, 0.948388040061408, 
+    0.99058528165699, 0.986111111111111, 0.969833408374606, 0.880204594400574, 
+    0.623888810498095, 0.286100960887806, 0.223625557206538, 
+    0.256382788787716, 0.332028128496084, 0.250536440991491, 
+    0.395123052607812, 0.286377396569122, 0.282874777696412, 
+    0.336476964769648, 0.525854108956602, 0.654184799109402, 
+    0.987296383567257, 1.1290038718761, 1.72527927182458, 2.20591470120983, 
+    3.5766005318061, 2.56247703050349, 2.23473589973142, 0.801355113188718, 
+    1.13671476461157, 1.20465852555405, 1.32000644849266, 1.21651477492405, 
+    0.947903642577311, 0.892521689252169, 1.39540242805755, 1.49142253892848, 
+    1.80619543494267, 2.21267882494267, 2.3536285698684, 3.21355520887502, 
+    0.934331874789633, 0.900455762135571, 0.867193322402743, 
+    0.862977402626897, 0.864237869629146, 0.964034774324163, 
+    1.18061126263437, 1.18078552175587, 1.35704460601297, 1.21677175909836, 
+    1.11482709147578, 1.07640825432236, 1.00653661008361, 0.767363720765728, 
+    0.784126656696406, 0.740854338612536, 0.658959188601787, 
+    0.528664606934432, 0.526159423938768, 0.613797415589829, 
+    0.679344508616237, 0.694936932169004, 0.815385300271558, 
+    0.841102716605047, 0.994689391132518, 1.44562003326557, 0.749754317001263, 
+    0.734302131912059, 0.52556210434403, 0.613864910563318, 0.712044577796828, 
+    0.7978957354146, 0.964710709889208, 1.08083521870287, 0.994761578380495, 
+    1.07726545309062, 0.909899144400363, 0.665757217901209, 0.936412638590648, 
+    0.935357022970316, 0.691616876214215, 1.4652034679372, 1.15217954698595, 
+    1.46699096594858, 1.89350210049648, 1.99320161461653, 2.56701192718142, 
+    4.42212753452836, 4.16830835117773, 3.40672622175512, 2.86796653105089, 
+    3.57602190891571, 5.51571428571429, 0.787609033337316, 1.70551632524645, 
+    2.13764496740879, 2.42289252896524, 2.90943343566843, 3.20135527589545, 
+    3.51614797416324, 3.07125655191954, 2.73789346246973, 2.28668106551476, 
+    4.31017091622303, 1.78754521151124, 1.69474903474903, 2.31796677302233, 
+    3.38048213767064, 3.42799438004917, 1.77271686884871, 2.27442289935365, 
+    3.26247713613797, 4.98111510791367, 2.79198113207547, 6.36289913836797, 
+    4.23389996730958, 3.11929021179164, 3.45186611374408, 2.69758159192299, 
+    1.26447893569845, 1.41620609734356, 1.01034040995608, 0.979920841780095, 
+    1.26510989010989, 1.10407574028067, 0.893617021276596, 1.09182604139376, 
+    1.09405861739407, 1.16329717291256, 1.13460519342872, 1.18255970400269, 
+    1.0969312481558, 1.11720325689101, 1.12474876055206, 1.18695355966845, 
+    1.2340343748284, 1.22237755930369, 1.51453036958161, 1.9842864625494, 
+    2.28321749795585, 2.43723677452491, 2.42836559243072, 2.71685342130709, 
+    2.65261863506791, 2.48664013644116, 1.58225941422594, 1.43499483713508, 
+    1.6496958053154, 2.18350159261459, 2.482891871004, 2.55247455247455, 
+    2.21915672044623, 2.19783406320275, 2.12171367449192, 1.9252769149622, 
+    2.00698640483384, 1.47238785176929, 1.38231529959279, 1.47306522861568, 
+    1.59060780390195, 1.5534398034398, 1.58486663037561, 1.42139624304081, 
+    1.34807325708061, 1.67532106907324, 2.26905410665629, 2.41474887264811, 
+    2.46974710470338, 3.19970623987034, 3.39867881827635, 3.86059907834101, 
+    2.69650156606678, 3.87199818758496, 5.21856443379519, 5.82920077034184, 
+    6.75724043715847, 10.615449202351, 8.17641357027464, 9.04958100558659, 
+    9.45298672566372, 8.49254205014281, 8.6043507817811, 6.06634892763075, 
+    5.60526315789474, 2.86713924050633, 2.54733500096209, 2.13116137744767, 
+    1.85410273515677, 2.22354683450574, 2.29455838946492, 1.77035701023818, 
+    2.191138711411, 2.17429455211161, 2.12670800321506, 2.2487700788335, 
+    2.10506336180428, 2.08358049590699, 3.71731658172336, 4.41566617862372, 
+    5.30450177035913, 5.05066387141859, 3.60545144804089, 3.69282548021671, 
+    3.64869616173454, 2.87437913907285, 3.01834862385321, 3.45867115931347, 
+    3.88811666856557, 3.00983907279246, 2.91432561195991, 4.56530291109363, 
+    5.73953811425595, 4.60796703296703, 4.86355525051476, 5.9587581798813, 
+    4.89417989417989, 3.7913477070019, 4.19623677622547, 6.23280146481821, 
+    8.11480075901328, 8.46662360034453, 8.94208324157674, 6.55038065382893, 
+    3.45116352699066, 3.34438122332859, 2.89386459802539, 2.45866554762904, 
+    2.96779604159678, 2.91591635201859, 2.33887810738379, 2.95723645026802, 
+    2.66907216494845, 2.40277602523659, 1.26694766420794, 1.35686346412419, 
+    1.17977248710139, 1.30122314049587, 1.7389873240423, 1.63222800767334, 
+    1.72429845266195, 1.94325402689523, 1.86851582254233, 1.87093623552393, 
+    2.00747437357631, 2.17903930131004, 2.39911863820963, 2.42039683077131, 
+    2.47410543025332, 3.04920447849146, 1.80467955239064, 1.66678148250207, 
+    1.39349783490274, 1.39555673570543, 1.01546267214303, 0.875878787878788, 
+    0.730357005166165, 0.65507327676881, 0.76363180021334, 0.90965585976432, 
+    0.969066988048609, 1.22013987913356, 0.955794947994057, 0.471889994986751, 
+    0.524868855644064, 0.523823274617384, 0.499016627927767, 
+    0.59881116471399, 0.613227554787527, 0.552990219656886, 0.399167116526567, 
+    0.473384030418251, 0.36189501389092, 0.340253661482712, 0.327372044298114, 
+    0.831214756761923, 0.82448087431694, 0.876650481301644, 0.660987808690216, 
+    0.705579800498753, 0.572975916737262, 0.584539158831147, 
+    0.521808088818398, 0.464154411764706, 0.256411367180731, 
+    0.301675170886685, 0.353139991277802, 0.397965010642164, 
+    0.374891540130152, 0.352994798648721), SPOTIRCHF = c(-0.019, 
+    -0.017, -0.015, -0.02, -0.702, -0.912, -0.926, -0.91, -0.893, 
+    -0.838, -0.819, -0.818, -0.799, -0.812, -0.81, -0.804, -0.782, 
+    -0.791, -0.772, -0.765, -0.767, -0.767, -0.773, -0.778, -0.774, 
+    -0.775, -0.777, -0.781, -0.781, -0.777, -0.775, -0.773, -0.781, 
+    -0.772, -0.774, -0.776, -0.776, -0.78, -0.777, -0.777, -0.777, 
+    -0.775, -0.774, -0.774, -0.774, -0.774, -0.776, -0.776, -0.776, 
+    -0.79, -0.791, -0.79, -0.786, -0.804, -0.773, -0.771, -0.771, 
+    -0.7708, -0.7688, -0.7732, -0.7762, -0.7782, -0.7796, -0.7768, 
+    -0.7668, -0.7628, -0.8058, -0.7648, -0.7688, -0.7656, -0.7606, 
+    -0.7688, -0.766, -0.7644, -0.7634, -0.7584, -0.7594, -0.7726, 
+    -0.7766, -0.8188, -0.7968, -0.7924, -0.7948, -0.778, -0.791, 
+    -0.795, -0.795, -0.789, -0.803, -0.783, -0.7848, -0.7906, 
+    -0.7928, -0.8008, -0.7868, -0.7964, -0.7812, -0.79, -0.785, 
+    -0.7778, -0.7828, -0.784, -0.7778, -0.7898, -0.7922, -0.7974, 
+    -0.786, -0.7836, -0.7832, -0.7792, -0.782, -0.8014, -0.794, 
+    -0.7966, -0.7962, -0.7842, -0.7902, -0.782, -0.7872, -0.7812, 
+    -0.7854, -0.798, -0.7958, -0.8104, -0.796, -0.7924, -0.7834, 
+    -0.7844, -0.7744, -0.7764, -0.7734, -0.7714, -0.771, -0.7754, 
+    -0.7824, -0.7816, -0.7794, -0.7748, -0.7784, -0.7814, -0.7914, 
+    -0.7714, -0.7714, -0.7714, -0.7904, -0.7872, -0.7842, -0.78457, 
+    -0.78052, -0.7855, -0.78423, -0.7842, -0.79215, -0.79341, 
+    -0.7868, -0.78, -0.7838, -0.79729, -0.79672, -0.7856, -0.78367, 
+    -0.7871, -0.78855, -0.7844, -0.7902, -0.7838, -0.782, -0.7832, 
+    -0.7816, -0.78163, -0.78844, -0.78376, -0.78467, -0.78195, 
+    -0.78224, -0.77785, -0.77726, -0.77526, -0.78031, -0.78908, 
+    -0.77271, -0.7784, -0.775, -0.7726, -0.776, -0.7826, -0.7832, 
+    -0.7834, -0.7878, -0.7826, -0.7878, -0.7854, -0.7876, -0.7872, 
+    -0.7878, -0.79, -0.7894, -0.7778, -0.8, -0.7944, -0.7878, 
+    -0.7822, -0.7848, -0.7788, -0.7878, -0.7834, -0.7804, -0.78, 
+    -0.7808, -0.796, -0.7982, -0.792, -0.795, -0.7916, -0.8006, 
+    -0.794, -0.7866, -0.7808, -0.7804, -0.781, -0.7824, -0.793, 
+    -0.7858, -0.7906, -0.8054, -0.7934, -0.8072, -0.7948, -0.7912, 
+    -0.7976, -0.7916, -0.8072, -0.8068, -0.7974, -0.8004, -0.8174, 
+    -0.8196, -0.822, -0.8068, -0.8012, -0.8048, -0.81, -0.8066, 
+    -0.8112, -0.81, -0.801, -0.7954, -0.8134, -0.8212, -0.835, 
+    -0.7982, -0.7944, -0.7972, -0.7964, -0.7576, -0.7648, -0.7724, 
+    -0.7902, -0.7778, -0.7708, -0.7748, -0.8108, -0.7918, -0.7828, 
+    -0.7784, -0.7826, -0.7742, -0.777, -0.779, -0.7896, -0.7848, 
+    -0.798, -0.8274, -0.8706, -0.8324, -0.8258, -0.799, -0.7946, 
+    -0.7862, -0.7888, -0.7838, -0.7882, -0.7838, -0.7804, -0.772, 
+    -0.7706, -0.7702, -0.7772, -0.7828, -0.79, -0.812, -0.797, 
+    -0.7976, -0.7976, -0.7942, -0.7894, -0.781, -0.7836, -0.791, 
+    -0.7908), SPOTIRUSD = c(0.1141, 0.1146, 0.1187, 0.1167, 0.1208, 
+    0.1196, 0.1175, 0.116, 0.1175, 0.119, 0.1215, 0.122, 0.1225, 
+    0.122, 0.114, 0.122, 0.122, 0.1225, 0.123, 0.123, 0.123, 
+    0.124, 0.123, 0.1235, 0.123, 0.1235, 0.124, 0.112, 0.126, 
+    0.128, 0.1275, 0.126, 0.1265, 0.1275, 0.1325, 0.1325, 0.132, 
+    0.1355, 0.1365, 0.1355, 0.1335, 0.132, 0.132, 0.132, 0.1315, 
+    0.131, 0.131, 0.131, 0.1305, 0.1305, 0.1295, 0.1355, 0.3674, 
+    0.366, 0.365, 0.3661, 0.366, 0.3657, 0.369, 0.3771, 0.371, 
+    0.371, 0.3679, 0.372, 0.3753, 0.3743, 0.3755, 0.3777, 0.3792, 
+    0.3827, 0.3807, 0.3857, 0.3845, 0.386, 0.385, 0.3865, 0.3865, 
+    0.3855, 0.3901, 0.4016, 0.4096, 0.4122, 0.4159, 0.4179, 0.4179, 
+    0.4188, 0.41778, 0.41778, 0.41944, 0.42044, 0.421, 0.42211, 
+    0.42544, 0.42433, 0.42767, 0.43322, 0.43433, 0.43456, 0.434, 
+    0.43289, 0.43367, 0.43422, 0.43422, 0.437, 0.68378, 0.69378, 
+    0.69544, 0.69333, 0.69, 0.68833, 0.69, 0.68778, 0.68722, 
+    0.68611, 0.68056, 0.68278, 0.68689, 0.92533, 0.925, 0.93, 
+    0.92722, 0.93, 0.92833, 0.92667, 0.92722, 0.92833, 0.93056, 
+    0.93111, 0.93056, 0.93111, 1.17611, 1.17611, 1.17167, 1.17722, 
+    1.17722, 1.18, 1.17556, 1.17778, 1.17778, 1.17778, 1.17833, 
+    1.17778, 1.17778, 1.17889, 1.17833, 1.18056, 1.18167, 1.18444, 
+    1.18444, 1.18222, 1.18389, 1.18278, 1.18278, 1.185, 1.1825, 
+    1.1825, 1.43313, 1.43438, 1.4375, 1.4375, 1.43875, 1.4375, 
+    1.43938, 1.43875, 1.44375, 1.445, 1.4475, 1.44688, 1.445, 
+    1.4475, 1.6975, 1.69938, 1.70188, 1.70375, 1.70313, 1.70438, 
+    1.705, 1.705, 1.7085, 1.7085, 1.712, 1.71325, 1.92888, 1.935, 
+    1.92813, 1.91925, 1.91825, 1.91413, 1.91538, 1.91338, 1.91325, 
+    1.91963, 1.91488, 1.91363, 1.91513, 1.91888, 1.91625, 2.17725, 
+    2.1655, 2.17638, 2.17388, 2.18, 2.17663, 2.17788, 2.17288, 
+    2.1785, 2.17613, 2.18213, 2.18025, 2.38988, 2.37825, 2.39125, 
+    2.38675, 2.37563, 2.38438, 2.38238, 2.3835, 2.378, 2.38863, 
+    2.39063, 2.39038, 2.39013, 2.39388, 2.38025, 2.393, 2.38913, 
+    2.40275, 2.37913, 2.36313, 2.34338, 2.35538, 2.35388, 2.36, 
+    2.35088, 2.3495, 2.34475, 2.35138, 2.35013, 2.35663, 2.35375, 
+    2.347, 2.09713, 2.09825, 2.097, 2.09575, 2.09063, 2.0925, 
+    2.15488, 1.842, 1.82613, 1.8055, 1.79513, 1.81288, 1.801, 
+    1.54713, 1.53925, 1.53688, 1.538, 1.5385, 1.529, 1.53563, 
+    1.53313, 1.54263, 1.52788, 1.53125, 1.53925, 1.533, 1.5655, 
+    1.57125, 1.56338, 1.569, 1.57563, 1.082, 0.25813, 0.17813, 
+    0.119, 0.077, 0.07163, 0.06313, 0.05075, 0.05775, 0.06063, 
+    0.06038, 0.06025, 0.065, 0.063, 0.07163, 0.07113, 0.08088, 
+    0.083, 0.0775, 0.08525, 0.08475, 0.089, 0.08525, 0.08363, 
+    0.08138, 0.08125, 0.07938, 0.08325), SPOTIREUR = c(-0.12429, 
+    -0.13429, -0.14429, -0.15714, -0.15643, -0.06143, -0.07357, 
+    -0.1, -0.10571, -0.11857, -0.12214, -0.12714, -0.12714, -0.13, 
+    -0.02143, -0.15714, -0.16714, -0.16929, -0.16929, -0.17214, 
+    -0.17714, -0.17786, -0.17571, -0.175, -0.17714, -0.17857, 
+    -0.17857, -0.10571, -0.17857, -0.17929, -0.18, -0.18, -0.18, 
+    -0.18, -0.18, -0.18, -0.18, -0.18, -0.18, -0.18, -0.18, -0.18, 
+    -0.18, -0.18071, -0.18, -0.18, -0.18143, -0.18429, -0.18357, 
+    -0.18786, -0.18929, -0.27786, -0.27786, -0.28143, -0.28286, 
+    -0.28429, -0.28357, -0.28286, -0.28429, -0.28357, -0.28286, 
+    -0.28286, -0.28357, -0.28714, -0.29214, -0.38829, -0.39329, 
+    -0.39043, -0.39029, -0.391, -0.39029, -0.39286, -0.39643, 
+    -0.39857, -0.39857, -0.39714, -0.39571, -0.395, -0.39429, 
+    -0.39714, -0.39857, -0.39857, -0.4, -0.39857, -0.4, -0.4, 
+    -0.4, -0.40129, -0.40071, -0.40229, -0.40157, -0.40157, -0.40186, 
+    -0.40471, -0.40686, -0.40686, -0.40614, -0.40714, -0.40714, 
+    -0.41, -0.41, -0.41, -0.41, -0.41, -0.41, -0.41071, -0.41071, 
+    -0.41071, -0.41, -0.41071, -0.41071, -0.415, -0.42071, -0.41571, 
+    -0.41571, -0.42071, -0.42214, -0.42471, -0.42543, -0.42543, 
+    -0.424, -0.42357, -0.42143, -0.42429, -0.42357, -0.42714, 
+    -0.42571, -0.43, -0.43043, -0.42614, -0.42471, -0.43043, 
+    -0.429, -0.429, -0.429, -0.429, -0.429, -0.42829, -0.42471, 
+    -0.429, -0.429, -0.42471, -0.42757, -0.42757, -0.43329, -0.43086, 
+    -0.43657, -0.43729, -0.43914, -0.43329, -0.43829, -0.43871, 
+    -0.43886, -0.43714, -0.43571, -0.43786, -0.43357, -0.43429, 
+    -0.43929, -0.435, -0.44157, -0.44143, -0.44, -0.43857, -0.44286, 
+    -0.44143, -0.44143, -0.43757, -0.44114, -0.44043, -0.43757, 
+    -0.43829, -0.439, -0.44186, -0.44114, -0.44057, -0.43771, 
+    -0.43771, -0.43771, -0.43771, -0.43986, -0.44014, -0.44014, 
+    -0.43657, -0.43757, -0.44114, -0.44814, -0.44414, -0.448, 
+    -0.44414, -0.44071, -0.44129, -0.44229, -0.447, -0.44657, 
+    -0.44771, -0.44829, -0.44786, -0.45443, -0.45586, -0.455, 
+    -0.45514, -0.45957, -0.45929, -0.46743, -0.46571, -0.46314, 
+    -0.45757, -0.45714, -0.46586, -0.46771, -0.465, -0.466, -0.46657, 
+    -0.46729, -0.46743, -0.46743, -0.46814, -0.46829, -0.46629, 
+    -0.46786, -0.46814, -0.46571, -0.469, -0.471, -0.47829, -0.47814, 
+    -0.47629, -0.47443, -0.478, -0.47814, -0.47414, -0.47014, 
+    -0.47143, -0.47071, -0.47171, -0.46829, -0.46529, -0.46771, 
+    -0.46914, -0.47143, -0.462, -0.46686, -0.46429, -0.46414, 
+    -0.46686, -0.46143, -0.47229, -0.57043, -0.57357, -0.57414, 
+    -0.575, -0.57257, -0.569, -0.56457, -0.56657, -0.56857, -0.55929, 
+    -0.56857, -0.56957, -0.56543, -0.57443, -0.572, -0.56086, 
+    -0.56614, -0.56886, -0.56614, -0.56757, -0.568, -0.568, -0.56714, 
+    -0.56771, -0.57386, -0.56429, -0.56286, -0.56614, -0.56586, 
+    -0.56729, -0.569, -0.56543, -0.56929, -0.57114, -0.568, -0.56443, 
+    -0.56429, -0.56686, -0.565, -0.56843, -0.57243, -0.56814, 
+    -0.57171, -0.57629, -0.57943, -0.58257, -0.577, -0.58114, 
+    -0.58057, -0.58114, -0.58443, -0.588), SPOTIRGBP = c(0.46688, 
+    0.46688, 0.46688, 0.46938, 0.46938, 0.46938, 0.47, 0.47188, 
+    0.47688, 0.48188, 0.47813, 0.47813, 0.47813, 0.4775, 0.475, 
+    0.48063, 0.48063, 0.48063, 0.48063, 0.48125, 0.48125, 0.48125, 
+    0.48063, 0.48063, 0.48063, 0.48063, 0.48188, 0.48125, 0.4825, 
+    0.4825, 0.4825, 0.4825, 0.48125, 0.48125, 0.4825, 0.48125, 
+    0.48125, 0.48125, 0.48063, 0.48125, 0.48125, 0.48125, 0.48375, 
+    0.4825, 0.4825, 0.4825, 0.4825, 0.48188, 0.48188, 0.48063, 
+    0.48063, 0.48063, 0.48063, 0.48188, 0.4775, 0.4775, 0.48125, 
+    0.48063, 0.48125, 0.48125, 0.48125, 0.48125, 0.48125, 0.48125, 
+    0.48, 0.48, 0.4825, 0.4825, 0.48313, 0.48313, 0.48313, 0.48313, 
+    0.48375, 0.48375, 0.48375, 0.47875, 0.48188, 0.48125, 0.4825, 
+    0.47875, 0.47875, 0.47875, 0.48, 0.47875, 0.47563, 0.22938, 
+    0.22938, 0.22938, 0.22938, 0.22813, 0.22813, 0.22875, 0.2275, 
+    0.2275, 0.22938, 0.22938, 0.23063, 0.2275, 0.22875, 0.22875, 
+    0.2275, 0.2275, 0.22625, 0.2275, 0.22625, 0.225, 0.225, 0.22625, 
+    0.22625, 0.22625, 0.22625, 0.22375, 0.22375, 0.22375, 0.22375, 
+    0.22375, 0.225, 0.225, 0.22375, 0.22438, 0.22438, 0.225, 
+    0.22375, 0.22375, 0.22375, 0.22375, 0.22375, 0.22375, 0.22375, 
+    0.22, 0.22375, 0.22375, 0.21875, 0.22, 0.22, 0.22125, 0.22188, 
+    0.22375, 0.22375, 0.2225, 0.2225, 0.2225, 0.2225, 0.22625, 
+    0.22125, 0.2225, 0.2225, 0.22276, 0.22699, 0.22485, 0.47346, 
+    0.47238, 0.47189, 0.47183, 0.47369, 0.47314, 0.47359, 0.47214, 
+    0.47241, 0.47379, 0.47511, 0.47376, 0.4723, 0.47238, 0.47251, 
+    0.47239, 0.47388, 0.47393, 0.47526, 0.47505, 0.47671, 0.47133, 
+    0.47403, 0.47538, 0.47381, 0.47354, 0.47379, 0.47486, 0.47379, 
+    0.47636, 0.47248, 0.47238, 0.47238, 0.46863, 0.46288, 0.46575, 
+    0.4565, 0.45475, 0.45813, 0.69275, 0.69888, 0.69888, 0.69788, 
+    0.69863, 0.69925, 0.6975, 0.69788, 0.699, 0.6915, 0.68363, 
+    0.68363, 0.68438, 0.68213, 0.683, 0.67875, 0.68125, 0.67438, 
+    0.67825, 0.67525, 0.67688, 0.67025, 0.678, 0.68463, 0.67763, 
+    0.67975, 0.67663, 0.67375, 0.68138, 0.6745, 0.67363, 0.67363, 
+    0.67063, 0.67763, 0.67075, 0.66863, 0.67175, 0.66988, 0.68, 
+    0.67063, 0.67213, 0.67113, 0.67688, 0.6715, 0.66975, 0.67438, 
+    0.67063, 0.67238, 0.66825, 0.66663, 0.66863, 0.67463, 0.67, 
+    0.6665, 0.66963, 0.67775, 0.66988, 0.67725, 0.66125, 0.66938, 
+    0.66538, 0.66763, 0.66938, 0.66913, 0.681, 0.68163, 0.66663, 
+    0.67875, 0.67775, 0.6715, 0.67313, 0.67125, 0.66788, 0.67625, 
+    0.67125, 0.679, 0.67938, 0.66788, 0.68363, 0.67275, 0.67163, 
+    0.671, 0.671, 0.68113, 0.20013, 0.06588, 0.05588, 0.05988, 
+    0.06263, 0.06275, 0.0565, 0.0545, 0.05963, 0.05663, 0.0585, 
+    0.05625, 0.05425, 0.05175, 0.05425, 0.05338, 0.05375, 0.053, 
+    0.0515, 0.05113, 0.05088, 0.052, 0.04838, 0.05075, 0.04988, 
+    0.0475, 0.05088), SPOTIRJPY = c(0.045, 0.04429, 0.04143, 
+    0.03929, 0.03643, 0.03857, 0.03714, 0.03571, 0.04143, 0.03143, 
+    0.035, 0.03857, 0.03357, 0.03643, 0.03286, 0.03429, 0.045, 
+    0.04643, 0.05357, 0.04643, 0.03357, 0.03286, 0.035, 0.03643, 
+    0.045, 0.03571, 0.03071, 0.03, 0.02286, 0.01929, 0.02643, 
+    0.02643, 0.02714, 0.02286, 0.03286, 0.03143, 0.03714, 0.02571, 
+    0.02071, 0.015, 0.01786, 0.01429, 0.03, 0.03214, 0.02643, 
+    0.03, 0.03357, 0.03571, 0.03, 0.03714, 0.04214, 0.03857, 
+    0.04714, 0.04286, 0.03357, 0.02786, 0.03643, 0.033, 0.018, 
+    -0.01557, -0.02986, -0.06129, -0.02914, -0.03986, -0.02771, 
+    -0.05886, -0.123, -0.079, -0.07671, -0.02529, -0.022, -0.02157, 
+    -0.02857, -0.05186, -0.01814, -0.01743, -0.02057, -0.04029, 
+    -0.03957, -0.08171, -0.05386, -0.08029, -0.08171, -0.07457, 
+    -0.05386, -0.03786, -0.03829, -0.04529, -0.04986, -0.02557, 
+    -0.038, -0.05857, -0.07486, -0.03357, -0.03086, -0.01357, 
+    -0.01486, -0.03157, -0.05557, -0.05657, -0.07157, -0.10029, 
+    -0.06243, -0.04743, -0.02543, -0.05329, -0.05157, -0.04443, 
+    -0.00714, -0.00657, -0.00914, -0.01271, -0.01471, -0.015, 
+    -0.01114, -0.009, -0.01729, -0.00714, -0.00829, -0.005, -0.01443, 
+    -0.01729, -0.01671, -0.02986, -0.00443, -0.00957, -0.007, 
+    -0.01129, -0.00657, -0.00971, -0.00929, -0.02186, -0.03171, 
+    -0.04229, -0.04514, -0.01371, -0.01614, -0.02014, -0.02786, 
+    -0.01857, -0.03029, -0.01757, -0.02114, -0.04257, -0.03829, 
+    -0.02357, -0.02471, -0.00614, -0.02886, -0.01886, -0.012, 
+    -0.01643, -0.01857, -0.01417, -0.0095, -0.01817, -0.0105, 
+    -0.03967, -0.0215, -0.03217, -0.0625, -0.0515, -0.05017, 
+    -0.052, -0.05867, -0.01917, -0.04717, -0.0225, -0.02633, 
+    -0.02667, -0.03383, -0.03667, -0.04633, -0.032, -0.05167, 
+    -0.06533, -0.05817, -0.04117, -0.05883, -0.04267, -0.03417, 
+    -0.07433, -0.07467, -0.07317, -0.06617, -0.06217, -0.06067, 
+    -0.068, -0.06367, -0.07117, -0.0675, -0.07517, -0.06167, 
+    -0.07317, -0.07517, -0.08467, -0.0925, -0.068, -0.09683, 
+    -0.09017, -0.0955, -0.09067, -0.06867, -0.08183, -0.09567, 
+    -0.08683, -0.07367, -0.07117, -0.0675, -0.109, -0.09767, 
+    -0.07967, -0.11433, -0.087, -0.096, -0.065, -0.07417, -0.0795, 
+    -0.07833, -0.07783, -0.07133, -0.09, -0.102, -0.08867, -0.09267, 
+    -0.0615, -0.08933, -0.11217, -0.0925, -0.08217, -0.08133, 
+    -0.08283, -0.09383, -0.08517, -0.09383, -0.086, -0.09883, 
+    -0.10767, -0.097, -0.07233, -0.101, -0.08, -0.12017, -0.07617, 
+    -0.06833, -0.07583, -0.0805, -0.10883, -0.14183, -0.12117, 
+    -0.07467, -0.084, -0.10933, -0.12983, -0.11183, -0.08883, 
+    -0.09133, -0.07583, -0.0695, -0.06467, -0.0785, -0.10233, 
+    -0.08733, -0.10767, -0.12567, -0.09, -0.09983, -0.0835, -0.096, 
+    -0.1075, -0.107, -0.09317, -0.12467, -0.14283, -0.17583, 
+    -0.21, -0.1185, -0.11567, -0.10533, -0.088, -0.08783, -0.09567, 
+    -0.09283, -0.08517, -0.0835, -0.086, -0.083, -0.084, -0.10567, 
+    -0.08217, -0.112, -0.094, -0.09117, -0.0885, -0.08317, -0.08833, 
+    -0.0765, -0.07383, -0.09667, -0.09133)), row.names = 1321:1620, class = "data.frame")
+
+gct <- ggplot(data=G1, aes(x=Date)) +
+  geom_line(aes(y = CT, color = "black"), size = 1) +
+  scale_x_date(date_labels = "%b-%y", date_breaks = "9 months", expand = c(0, 0)) + 
+  geom_line(aes(y=SPOTIRCHF*4, color="green")) + 
+  geom_line(aes(y=SPOTIRUSD*4, color="blue")) +
+  geom_line(aes(y=SPOTIRGBP*4, color="red")) +
+  geom_line(aes(y=SPOTIREUR*4, color="yellow2")) +
+  geom_line(aes(y=SPOTIRJPY*4, color="orange")) +
+  scale_y_continuous(labels = scales::number_format(accuracy = 0.01), 
+                     breaks=c(-3.00, 0, 1, 3, 6, 9), "Carry trade ratio (Short/Long)",
+                     sec.axis = sec_axis(~./4, name = "Spot Next London Interbank Offered Rate (LIBOR)", breaks = seq(-0.75, 2.75, 0.75),
+                                         labels = scales::number_format(accuracy = 0.01))) +
+  scale_colour_manual("", values = c("black", "green", "blue", "red", "yellow2", "orange"),
+                      breaks = c("black", "green", "blue", "red", "yellow2", "orange"),
+                      labels = c((expression(paste(italic("CT "), "(LHS)"))),"CHF (RHS)","USD (RHS)","GBP (RHS)","EUR (RHS)","JPY (RHS)")) + 
+  theme_light() + 
+  guides(col = guide_legend(ncol = 6)) +
+  theme(text = element_text(family = "CM Roman"),
+        legend.position = "bottom", legend.direction = "horizontal",
+        legend.background = element_blank(),
+        panel.grid.major = element_blank(),
+        axis.line.y.left = element_line(size = 1),
+        axis.title.x = element_blank(),
+        legend.text = element_text(size = 7))
+rect <- data.frame(xmin=as.Date(c("2014-12-23")), xmax=as.Date(c("2020-09-15")), ymin=0, ymax=1)
+
+library(lubridate)   
+ex <- interval(ymd("2014-12-23"), ymd("2020-09-15"))
+mid_ex <- ex@start + as.duration(ex)/2 # FIND MEAN OF DATE INTERVAL
+
+gct <- gct + geom_rect(data=rect, aes(xmin=xmin, xmax=xmax, ymin=ymin, ymax=ymax),
+                       color="black",
+                       fill="black",
+                       alpha=0.1,
+                       inherit.aes = FALSE) + 
+  annotate(geom="text", x=as.Date("2017-11-03"), y=0.5, 
+           label="Short < Long", color = "black", size = 3, family = "CM Roman") +
+  annotate(geom="text", x=as.Date("2017-11-03"), y=11, 
+           label="Short > Long", color = "black", size = 3, family = "CM Roman")
+```
+
+```{r gct, out.width='0.99\\columnwidth', fig.cap="Carry trade and LIBOR spot interest based on Swiss franc (CHF), US dollar (USD), British pound (GBP), euro (EUR), and Japanese yen (JPY), 2014-12-23 to 2020-09-15. \\newline{} Sources: U.S. Commodity Futures Trading Commission; FRED Economic Data.", fig.pos="!ht", fig.align="center"}
+print(gct)
+```
+
+By using a structural vector autoregressive model (SVAR), we address two key research questions in this paper: (1) what are the impacts of the financial variables on the carry trade?; (2) what is the impact of the carry trade on the financial variables? 
+
+With regard to question (1), we find unprecedented results in the effects of the interest rate differentials on the carry trade. First of all, the contribution of interest rate differentials is more substantial in both short and long-term in the NI (negative interest rate policy) period than in the PI (positive interest rate policy) period. Additionally, an initial positive shock on interest rate differentials has a positive impact on the short-run and a negative in the long-run. 
+
+About question (2), evidence of carry trade impact on the financial variables is lacking and inconclusive. More importantly, according to the variance decomposition for NI, the unwinding of the carry trade would impact the market sentiment and both Swiss and US stock markets negatively in the long-run. Moreover, there is evidence of systemic risk in the NI period.
+
+This paper contains four sections. Section 2 provides a review of the literature on our topic of interest. Section 3 contains a description of the data and the estimation methodology of structural vector-autoregressive models (SVAR). Section 4 unveils our empirical results and discusses them. In the final section, we summarize our key findings and suggest some policy implications.
+
+Literature review
+==========================
+
+From the investors’ perspective, the usual carry trade strategy is to derive profit from country-to-country interest rate differentials. This is only achievable in situations when the hypothesis of uncovered interest rate parity (UIP) does not apply. The UIP holds that the interest rate differential between one specific country and another country invariably matches the currency depreciation forecast for that particular country. Furthermore, as widely documented by the literature, the UIP has repeatedly been proven invalid (see Farhi and Gabaix 2016). The invalidity of the UIP, on which all carry trade-derived profit relies, is referred to as the “forward premium puzzle” (Brunnermeier et al. 2008). In other words, the gaps in the current understanding of international finance theory are what ensures the sustainability of the carry trade.
+
+The literature on carry trade is extensive. A large body of empirical studies of hypothetical portfolios shows evidence of carry trade strategies. Overall, the data used to investigate these portfolios relates to the estimated profitability of carry trade (e.g. Burnside et al. 2007; Clarida et al. 2009; Darvas 2009; Menkhoff et al. 2012; Cenedese et al. 2014; Doskov and Swinkels 2015). However, excessive attention has been paid to carry trade-generated profits, which has hindered research from exploring other aspects of carry trade such as its impact on domestic economies and on the stability of the international financial system. Of particular interest is the side effect of the above-mentioned “forward premium puzzle”, which is characterized by dramatic exchange rate fluctuations which disrupt the exchange rate equilibrium. Carry trade  no doubt accounts to a large extent for foreign exchange rate puzzles (Spronk et al. 2013). As carry traders constantly seek to evade state regulations affecting their speculative investments, they are incentivized to make their capital as mobile as possible. The likelihood of a crash due to losses in carry trade positions is high, both for investment currencies and for speculators. To that extent, carry trade also increases the global risk (Brunnermeier et al. 2008). 
+
+Another strand of research has collected data on broader capital flows to explore the negative impact of carry trade activity (e.g. Dodd and Griffith-Jones 2007; Spronk et al. 2013; Fritz and Prates 2014; Prates and Paula 2017; Goda and Priewe 2019). This is an arduous undertaking, as the balance of payments makes it impossible to distinguish carry trade from other types of flows. Agrippino and Rey (2013) went down a similar path but relied on the Bank of International Settlements for international banking statistics.
+
+In dealing with the data on speculative positions in the US futures market, our approach is indebted to Nishigaki (2007). Our paper explores the impacts of the carry trade using CFTC data, not estimated carry trade returns. There lies the distinctiveness of our undertaking with regard to previous approaches.
+
+To our knowledge, no research has to this day investigated the Swiss franc carry trade in periods of negative policy interest rates using CFTC data. Hameed and Rose (2018) assert that negative interest rates in Switzerland bear no effect on carry trade returns. They find no sufficient evidence that negative interest rates on exchange rate behaviour. This contradicts the view held by the SNB that the effects of a negative interest rate policy would become apparent in the exchange rate channel (Jordan 2016). More in line with our results, Kay (2018) points out that negative policy interest rates encourage carry trade, which may also increase risks with their unpredictable unwind.
+
+Data and SVAR Methodology
+==========================
+
+## Data specification^[Data and command (Stata Do-file) are available at https://bttomio.github.io.]
+
+We collected two samples consisting of data which illustrate SNB monetary policy. We cross-analyzed them against the backdrop of the structural vector autoregressive (SVAR) framework model devised by Nishigaki (2007). It is a five-variable model, as indicated in Table 1. The PI period goes from October 2, 2007, to December 16, 2014. Our starting date coincides the beginning of monetary loosening in the US. Meanwhile, on December 18, 2014, the SNB dropped below the symbolical zero lower bound by setting the policy rate at -0.25% per year. Our NI period ranges from December 23, 2014, to November 12, 2019. In an effort to factor in the recent change in monetary policy in the US, a dummy variable (ME2) is created (equal to one from August 6, 2019, through November 12, 2019).
+
+```{r Table1}
+df <- data.frame(Variables = c("\\multirow{2}{*}[0pt]{$CT$}", "$VIX$", "$SM$", "\\multirow{2}{*}[0pt]{$ER$}", "\\multirow{3}{*}[0pt]{$IRD$}", "\\multirow{3}{*}[0pt]{$FSM$}"),
+                 Text_1 = c("Ratio of short positions over long positions (Short/Long) of \nnon-commercial traders",
+                            "Market sentiment (CBOE DJIA Volatility Index)",
+                            "Domestic stock market: Swiss Market Index ($\\textasciicircum$SSMI)",
+                            "Nominal exchange rates: USDCHF, EURCHF, JPYCHF, \nGBPCHF",
+                            "Interest rate differential using the spot Next London interbank\n offered rate (LIBOR) based on CHF, USD, EUR, JPY, and GBP",
+                            "Foreign stock markets: S$\\&$P 500 ($\\textasciicircum$GSPC) - USD,\n EURONEXT 100 ($\\textasciicircum$N100) - EUR, Nikkei 225 ($\\textasciicircum$N225) - JPY,\n FTSE 100 ($\\textasciicircum$FTSE)"),
+                 Text_2 = c("\\multirow{2}{*}[0pt]{CFTC}", "FRED", "Yahoo Finance", "\\multirow{2}{*}[0pt]{BIS}", "\\multirow{3}{*}[0pt]{FRED}", "\\multirow{3}{*}[0pt]{Yahoo Finance}"), stringsAsFactors = F)
+colnames(df) <- c("Variable", "Definition", "Source")
+df %>%
+mutate_all(linebreak) %>%
+kable("latex", caption = "Description of variables", booktabs = T, linesep = "", position = "!ht", align = "clc", escape = F) %>%
+  footnote(general = "All variables are in logarithms.", footnote_as_chunk = T) %>%
+  column_spec(2, width = "11,5cm")
+```
+
+As a proxy of the carry trade, we use weekly data of Swiss franc futures contracts in the US financial market in which non-commercial traders engage in. According to the  Commodity Futures Trading Commission (2020), traders are classified either as commercial or non-commercial. After filling a statement and being verified, a trading entity is classified as commercial if it uses futures contracts for hedging, as defined in the  CFTC Regulation 1.3, 17 CFR 1.3(z).  This categorization drew criticism on alleged grounds of naivete (Hartzmark 1987, p. 1296), as all other traders that do not qualify as hedgers are classified as non-commercial or speculators. Our study benefits from abundant past literature on the behaviour of speculators, prime among which is the CFTC data (e.g. Houthakker 1957; Chalupa 1982; Goldsteing 1983; Chang et al. 1997; Adrangi and Chatruth 1998; Klitgaard and Weir 2004; Mogford and Pain 2006; Galati et al. 2007; Nishigaki 2007; Brunnermeier et al. 2008; Gubler 2014; Mulligan and Steenkamp 2018; Kang et al. 2020).
+
+In the present study, we use a ratio of short to long positions ($CT$). On day $t$ of a specific week, we divide the given number of contracts for each type of position. This ratio facilitates comparative analysis between countries. In this framework, a higher (lower) $CT$ would indicate an increase (decrease) in Swiss franc carry trade activity. Additionally, the reporting day $t$ of the CFTC data is used as the reference for the other variables.
+
+Nevertheless, any results derived from the use of our proxy of carry trade should be weighed against its own shortcomings, as previously highlighted by Galati et al. (2007), Curcuru et al. (2011), and Bank for International Settlements (2015). The first caveat relates to the restrictiveness of the official definition of trading activity, as contracts classified as a speculator (non-commercial) may not be used in carry trade strategy. Second, over-the-counter contracts, which are not subject to CFTC reporting requirements, are largely used in carry trade activities. Third, only a small fraction of the overall foreign exchange market activity is executed through exchanges, as pointed out by the BIS Triennial Bank Survey of Foreign Exchange and Derivative Market Activity (Galati et al. 2007).
+
+As acknowledged by market participants, CFTC data is a reliable indicator of carry trade trends (Bank for International Settlements 2015). This is, in large part, because it features robust, extensive publicly accessible data on speculative traders.
+
+## The SVAR model
+
+In response to Becketti’s call for “stronger statements about causation and timing” (2013, p. 372), we design a SVAR model with a view to investigating the impacts of carry trade in Switzerland. Our model follows the equation:
+\begin{equation}
+y_t = \phi_1y_{t-1} + \cdots + \phi_py_{t-p} + A^{-1}Bv_t
+\end{equation}
+
+The first element, $y_t$, represents a vector of the endogenous variables in our system of equations. With regard to constants, we exclude its vector for simplicity’s sake. The matrices of coefficients are given by $\phi_i$. Matrices $A$ and $B$ are introduced to add structural parameters. In matrix $A$, we introduce additional contemporaneous endogenous variables to each equation. Matrix $B$ simplifies the error structure. In this sense, the matrix of random disturbances is transformed into $v_t$, with uncorrelated elements.
+The SVAR model follows this specification:
+\begin{equation}
+A\epsilon_t = Bv_t
+\end{equation}
+
+Alternatively, in line with Nishigaki (2007), we have:
+\begin{equation}
+\resizebox{.92\hsize}{!}
+{$\left[\begin{array}{cccccc} 
+1 & 0 & 0 & 0 & 0 & 0\\
+g(VIX,IRD) & 1 & 0 & 0 & 0 & 0\\
+g(CT,IRD) & g(CT,VIX) & 1 & 0 & 0 & 0\\
+g(ER,IRD) & g(ER,VIX) & g(ER,CT) & 1 & 0 & 0\\
+g(FSM,IRD) & g(FSM,VIX) & g(FSM,CT) & g(FSM,ER) & 1 & 0\\
+g(SM,IRD) & g(SM,VIX) & g(SM,CT) & g(SM,ER) & g(SM,FSM) & 1
+\end{array}\right]
+\left[\begin{array}{c} 
+\epsilon_{IRD,t}\\ 
+\epsilon_{VIX,t}\\ 
+\epsilon_{CT,t}\\ 
+\epsilon_{ER,t}\\ 
+\epsilon_{SM,t}\\ 
+\epsilon_{FSM,t} 
+\end{array}\right]
+=Bv_t$}
+\end{equation}
+
+Additionally, we follow in the footsteps of Chen et al. (2016) in estimating the SVAR model using the method formulated by Toda and Yamamoto (1995). Amiri and Ventelou (2012) favour this approach because it reduces the risks of a possible misspecification of the models in the presence of non-stationary variables. More importantly, by using this approach, we can capture long-term information with level variables.
+
+The application of this technique is straightforward. First, we apply unit roots tests developed by Clemente et al. (1998). These tests consider one structural break with unknown breakpoints. We choose the innovational outlier (IO) model, which is more relevant to our data (the mean of series shifts gradually). The results are presented in Table 2.
+
+```{r Table2}
+tab2 <- structure(list(` ` = c("$CT$", "$VIX$", "$SM$", "$USDCHF$", "$IRDUSDSPOT$", 
+"$SMUSD$", "$EURCHF$", "$IRDEURSPOT$", "$SMEUR$", "$JPYCHF$", 
+"$IRDJPYSPOT$", "$SMJPY$", "$GBPCHF$", "$IRDGBPSPOT$", "$SMGBP$"
+), `$(\\rho - 1)$` = c("-0.0947", "-0.2047", "-0.0084", "-0.1625", 
+"-0.0172", "-0.0286", "-0.0275", "-0.0315", "-0.0927", "-0.0649", 
+"-0.6779", "-0.0817", "-0.1103", "-0.0888", "-0.0476"), `t-stat` = c("-3.2999", 
+"-6.1239", "-3.6672", "-5.0048", "-2.9166", "-2.1007", "-2.4613", 
+"-2.978", "-4.1412", "-3.7975", "-23.477", "-3.7495", "-4.4843", 
+"-5.5611", "-2.781"), `$(\\rho - 1)$` = c("-1.3639", "-1.414", 
+"-1.1721", "-1.664", "-0.886", "-1.1118", "-0.9755", "-1.2941", 
+"-1.0172", "-1.3008", "-0.8557", "-1.4393", "-1.0254", "-0.7637", 
+"-1.0269"), `t-stat` = c("-5.3965", "-9.0607", "-16.0158", "-9.4393", 
+"-17.0188", "-7.7101", "-5.7627", "-5.3512", "-17.4796", "-15.5558", 
+"-9.8054", "-6.8584", "-18.2913", "-15.143", "-17.5209"), `I($d$)` = c("I(1)", 
+"I(0)", "I(1)", "I(0)", "I(1)", "I(1)", "I(1)", "I(1)", "I(1)", 
+"I(1)", "I(0)", "I(1)", "I(0)", "I(0)", "I(1)")), class = "data.frame", row.names = c(NA, 
+-15L))
+
+options(knitr.kable.NA = '')
+
+kable(tab2, "latex", caption = "Clemente-Montañés-Reyes unit-root tests, Innovational Outlier Model", linesep = "", booktabs = T, align = "lccccc", escape = F, position = "!ht") %>%
+  footnote(general = "Critical value (T $= \\\\infty$, 5\\\\% sig.) = -4.19 (Perron and Vogelsang 1992, Table 4).", footnote_as_chunk = T, escape = F) %>%
+  #kable_styling(full_width = T) %>%
+  pack_rows("All models", 1, 3) %>%
+  pack_rows("USD model", 4, 6) %>%
+  pack_rows("EUR model", 7, 9) %>%
+  pack_rows("JPY model", 10, 12) %>%
+  pack_rows("GBP model", 13, 15) %>%
+  add_header_above(c(" " = 1, "Levels" = 2, "First-differences" = 2, " " = 1)) %>%
+  column_spec(2, width = "2cm") %>%
+  column_spec(3, width = "2cm") %>%
+  column_spec(4, width = "2cm") %>%
+  column_spec(5, width = "2cm")
+```
+
+Moreover, variables that are not stationary in levels must be added as lagged exogenous variables in the SVAR model. The number of lags of these variables is specified by $d$ plus $p$. In doing so, we are proceeding with a modified Wald test (MWald test). Therefore, as asserted by Toda and Yamamoto (1995, p. 226), “it is clearly desirable to have a testing procedure which is robust to the integration and cointegration properties of the process so as to avoid the possible pretest biases.”
+
+Second, we require the maximum lag length $p$ of the SVAR model. In order to attain the value of $p$, we first generate tests for the optimal lag length. To that end, we use a combination of one test statistic (likelihood-ratio - LR) with three information criteria (Akaike - AIC, Hannan and Quinn - HQIC, and Schwarz’s Bayesian – SBIC). Following these results, we proceeded with the Lagrange-multiplier (LM) test for residual autocorrelation (see Table A3 and Table A4 in Appendix). Whenever the optimal lag length order does not raise autocorrelation problems, we use the stability test (eigenvalue stability condition). Whenever the optimal lag length order fails the autocorrelation test, we choose the lag order with the highest p-value (lowest probability of autocorrelation). Thus, the procedure continues with the stability test at the end. Still, the correct lag order cannot be achieved by merely verifying the optimal lag length. The lag order $p$ may not have autocorrelated residuals. Additionally, the estimated model with the chosen lag must pass in the stability test (i.e. no eigenvalue larger than one).
+
+The structure of the exogenous variables of the final estimated models is provided in Table A5 (Appendix). We explore the results of these models in the next section.
+
+Empirical results and discussion
+==========================
+
+By analysing the impulse response functions of the estimated SVAR model, we can assess the relationship between carry trade and financial variables during the periods of positive interest rates (PI) and negative interest rates (NI).
+
+Initially, we seek to determine the extent to which financial variables may account for carry trade fluctuations. By breaking the carry trade variances down into six components, we may isolate the weight of each financial variable. Table 3 shows the results of the variance decomposition for each period.
+
+```{r tab3, eval = FALSE}
+tab3 <- read.table("C:/Papier-Guillaume/Article in R/Article in R/Table3.csv", header = TRUE, sep = ";")
+names(tab3)[names(tab3) == "CT.1"] <- "CT"
+names(tab3)[names(tab3) == "ER.1"] <- "ER"
+names(tab3)[names(tab3) == "IRD.1"] <- "IRD"
+names(tab3)[names(tab3) == "VIX.1"] <- "VIX"
+names(tab3)[names(tab3) == "SM.1"] <- "SM"
+names(tab3)[names(tab3) == "SMUS.1"] <- "SMUS"
+
+kable(tab3, "latex", caption = "Variance decompositions in PI and NI", booktabs = T, align = "c", linesep = "\\addlinespace", 
+      position = "!h") %>%
+  row_spec(0, italic = T) %>%
+  column_spec(1, italic = T) %>%
+  add_header_above(c(" ", " ", "Response" = 12))%>%
+  add_header_above(c(" " = 1, " ", "PI" = 6, "NI" = 6)) %>%
+  kable_styling(latex_options =c("repeat_header"), font_size = 10, "scale_down") %>%
+  collapse_rows(1, latex_hline = "major", valign = "middle") %>%
+  landscape()
+```
+
+In the short-term – within four weeks after the initial shock – the forecast-error variance in carry trade is almost exclusively due to uncertainty in the carry trade equation (90.54% in the PI period; 87.44% in the NI period). Differences are very subtle; results do not differ much from one period to the other. Notably, there are changes in the variables $IRD$, $VIX$, and $ER$ between the two periods. As opposed to the PI period, the examination of the NI period reveals that the error in the $IRD$ and $ER$ equations amplify their impact on the variance of $CT$. Also, $VIX$ appears as a less significant factor.
+
+However, after four weeks, the results of the variance decomposition of the carry trade equation begin to differ sharply. Beyond twenty weeks,  in the PI period, 36.25% of the variance is attributed to the error in the $VIX$, $ER$, and $SMUS$ equations (14.30%, 13.13%, and 8.82%, respectively). As for the NI period, $SMUS$, $ER$, $IRD$, and $SM$ contribute approximately to half (49.91%) of carry trade fluctuations (19.71%, 11.79%, 9.70%, and 8.71%, respectively).
+
+By switching from positive policy rates to negative ones, the SNB played a decisive part in effecting change with regard to the relationship between carry trade and financial factors. Notably, during the NI period, the impact of $VIX$ on $CT$ is negligible. Another difference is the substantial impact of Swiss stock prices. Similar to the NI period, factors such as US stock prices and the exchange rate still maintain a meaningful influence on carry trade meaningfully in the PI period.
+
+We follow with the results for the impact of carry trade on the fluctuations in the financial variables. As displayed in Table 3, the error on the carry trade equation bears no significant impact on the forecast-error variance of the financial variables. Interestingly, in the short-term (4 weeks), $CT$ accounts for 6.58% of the $ER$ fluctuations for the PI period. Also, after four weeks ahead, 3.10% of the Swiss stock prices fluctuations are directly tied to carry trade activity during the NI period. Twenty weeks onwards after the initial shock, there is no consistent $CT$ impact on $IRD$ for both periods (2.54% in the PI period; 5.13% in the NI period). Besides, $CT$ effect on $ER$ (7.39%) has been established in the long-term in the PI period, while on the NI period $CT$ has an established effect on $SM$ (4.66%) and $SMUS$ (4.51%).
+
+With Fig. 2 and 3, we assess the impulses response functions graphically. These figures show the impacts of financial variables impulses on carry trade during both PI and NI, respectively.
+
+````{r fig2, eval = FALSE, out.width='0.75\\columnwidth', fig.align = "center", fig.cap = "Structural Impulse Responses of \\textit{CT} during PI", fig.pos="h"}
+knitr::include_graphics("images/CHF - PI - SIRF - Response CT.pdf")
+```
+
+````{r fig3, eval = FALSE, out.width='0.75\\columnwidth', fig.align = "center", fig.cap = "Structural Impulse Responses of \\textit{CT} during NI", fig.pos="h"}
+knitr::include_graphics("images/CHF - NI - SIRF - Response CT.pdf")
+```
+
+Significantly, during the PI period, the Swiss policy rate exceeds the policy rate in the US only for sixteen continuous weeks (over a total of  377 weeks). Moreover, for several weeks, both rates are identical (179 weeks), resulting in an $IRD$ equal to zero. Unsurprisingly, we only find a statistically significant result in the very short-term. Furthermore, the target currency classification is also supported by the number of weeks in which short positions were smaller than in long positions (the green area in Fig. 1). During the PI period, the carry trade ratio presents a value between 0 and 1 for 179 weeks, as opposed to 56 weeks for NI.
+
+We find robust evidence for the effects of $SMUS$ on $CT$ is found. By revealing an inverse relationship, the results show that carry trade activity would increase in a bearish US stock market. However, this substitution effect needs to be interpreted with caution since the presence of diversified portfolios to diminish risk is common practice in the financial market. Results of the $VIX$ shocks on $CT$ are illustrative of this trend. A boost in the market sentiment would energize carry trade activity. As for Switzerland’s stock market prices shocks, the results highlight a positive relationship with $CT$ within 8 to 16 weeks ahead of the initial shock. This further buttresses our hypothesis of the Swiss franc’s role as a target currency in the PI period.
+
+As we learn from Fig. 3, results change drastically in the NI period. Nonetheless, there are some similarities. First of all, concerning the exchange rate shock, results remain the same. A stronger/weaker exchange rate (USDCHF) could increase/decrease Swiss franc carry trade activity. As the Swiss franc depreciates, carry traders intensify their activity, which is what we would expect. Moreover, the SNB explicitly pushes for devaluations of the Swiss franc. Setting negative interest rates increase the likelihood of profits in carry trade operations.
+
+$IRD$ shocks provide significant results in the first two-weeks following the initial shock, as well as past a six week-period. Initially, the increasing interest rate differential has a positive impact on carry trade activity. After two weeks, the trend reversed itself. During NI, Swiss policy rate stays stable at -0.75%.
+
+Consequently, movements in the $IRD$ are due to the Federal Reserve’s monetary policy. In the US, the policy rate remained at 0.125 per cent for 366 weeks. The first hike after this long period occurred on December 14, 2016, when Janet Yellen, Chair of the Federal Reserve, announced a 0.25 percentage point increase. The peak of carry trade ratio in our data is reached after several other hikes (10.61 on July 24, 2018). On July 31, 2019, Yellen’s successor Jerome Powell implemented the first cut in the US policy rate since the 2008 crisis with a 25 basis points decrease. This cut precipitated a new monetary easing trend in the US.
+
+The most striking results emerge from the stock markets shocks, both $SM$ and $SMUS$. In the short-term, up to 6-7 weeks ahead of the initial shock, results are not significant in either case. At some later stage, the $SM$ shock begins effecting carry trade negatively, whereas the impact remains positive on $SMUS$ shock.
+
+Hence, bullish markets in Switzerland and the US may have varying impacts on carry trade activity. Nevertheless, data show that both markets are experiencing a long-term upward trend during NI. We might think this result accounts for the rechanneling of financial investments into foreign markets away from domestic stock markets. In that sense, unconventional SNB policy may do more to incentivize speculative financial operations than it does to stimulate productive investments in the Swiss economy. This is consistent with the adverse side effects of NI policy which have been highlighted by a number of authors (see Rossi 2019).
+
+As for the results of the $VIX$ shock on carry trade during NI, they are enclosed by zero (statistically insignificant).
+
+We now turn to the impacts of the franc-denominated carry trade activity on the financial variables (see Fig. 4 and 5). Given the low contributions found in the forecast-error variance analysis, our results need to be interpreted with caution.
+
+````{r fig4, eval = FALSE, out.width='0.75\\columnwidth', fig.align = "center", fig.cap = "Structural Impulse Responses to the \\textit{CT} shock during PI", fig.pos="!ht"}
+knitr::include_graphics("images/CHF - PI - SIRF - Impulse CT.pdf")
+```
+
+````{r fig5, eval = FALSE, out.width='0.75\\columnwidth', fig.align = "center", fig.cap = "Structural Impulse Responses to the \\textit{CT} shock during NI", fig.pos="!ht"}
+knitr::include_graphics("images/CHF - NI - SIRF - Impulse CT.pdf")
+```
+
+During PI, Fig. 4 shows three significant impacts of the carry trade. Firstly, an initial $CT$ shock increases the $ER$ up to five weeks ahead. A similar result is found in Nishigaki (2007). Secondly, from two weeks up to 16 and from four weeks onwards respectively after the initial shock, $SMUS$ and $SM$ increase following a positive shock in $CT$. The dynamic interaction of $ER$, $SM$, and $SMUS$ with carry trade is further proof of the Swiss franc’s role as a target currency during PI.
+
+Fig. 5 displays the results pertaining to NI. In the case of $ER$, the lack of statistical evidence makes the results hard to decipher. Contrary to PI, carry trade and interest rate differentials are inversely related. After ten weeks, the negative impact of $CT$ on $IRD$ becomes statistically significant. What is even more striking is the positive impact of carry trade shocks on $SM$, $SMUS$, and $VIX$. Nevertheless, there are only significant results for a short period ahead of the initial shock: 3 to 8 weeks for $SM$, 5 to 12 for $SMUS$, and 13 to 20 for $VIX$. Crucially, the unwinding of the Swiss franc carry trade activity would have negative impacts not only on the domestic market but also on foreign markets.
+
+With regard to the robustness of the results, Fig. A1 (Appendix) shows that both estimated models respect the stability condition (all eigenvalues lie inside the unit circle).
+
+Main conclusions and policy implications
+==========================
+
+The present paper takes a novel approach to the study of the Swiss carry trade using data from real positions by speculators in the US futures market. In a complementary way, we explore two different periods of policy interest rates in Switzerland. Notably, we clarify NI with new empirical results.
+
+We initially formulated two key research questions: (1) what are the impacts of the financial variables on the carry trade?; (2) what is the impact of the carry trade on the financial variables? With regard to question (1), we find unprecedented results in the effects of the $IRD$ on the carry trade. First of all, the contribution of $IRD$ is more substantial in both short and long-term in the NI period than in the PI period. Additionally, an initial positive shock on $IRD$ has a positive impact on the short-run and a negative in the long-run. Therefore, the role of a safe haven currency may be reinforced in the near future on the basis of the current downward movement in the US policy rate. Yet, the Swiss franc may still hold its funding currency characteristic with respect to other currencies with positive policy interest rates.
+
+About question (2), evidence of carry trade impact on the financial variables is lacking and inconclusive. More importantly, according to the variance decomposition for NI, the unwinding of the carry trade would impact the market sentiment and both Swiss and US stock markets negatively in the long-run. Moreover, there is evidence of systemic risk in the NI period. Nonetheless, our results need to be interpreted with caution because of the given weight of the forecast in the variance decomposition.
+
+Our findings are consistent with the existing literature stressing the negative impact of carry trade activities on global financial and monetary risk. Specifically, carry trade activities contribute to a negative impact on monetary policies in the sense that they increase exchange rate volatility but reduce the predictability of exchange rate movements. As far as the SNB is concerned, we might suppose that carry trade activities may have played a role in the recent reappreciation of the Swiss franc (Gubler 2014).
+
+Although such an appreciation is not harmful to Switzerland in the long run, it could nevertheless cause disturbances in the short term when some thresholds are crossed, as demonstrated by the 2008 crisis. Presumably, it would be complicated for the SNB to fix the exchange rate floor against the euro a second time. Therefore, the SNB could benefit from announcing exchange rate targets against the USD and the EUR (through crawling pegs), as the Fed would design these targets in conjunction with the ECB. Likewise, this could be very useful to manage carry trade activities, since exchange rate changes seem to predict carry trade activities (Gubler 2014).
+
+Conversely, we should remember that central banks’ monetary policies are also more likely to influence carry trade activities when these monetary policies are not coordinated. The SNB’s actual negative interest rates policy may have created perverse incentives for more speculation on the Swiss financial market (Rossi, 2019). This finding vindicates the view that the SNB should strengthen its remit over asset price regulation in Switzerland. This entails that the SNB would benefit from consolidating its macro-prudential supervision, by setting up new instruments to respond to changing financial variables, through new types of monetary and financial condition indices for instance (Guillaumin and Vallet 2017).
+
+\newpage
+References {#references .unnumbered}
+==========
+
+---
+nocite: '@*'
+---
+<div id="refs"></div>
+
+\newpage
+# Appendix {.unnumbered}
+
+\captionsetup[table]{labelformat=empty}
+
+```{r TableA1, tab.cap = NULL}
+taba1 <- structure(list(` ` = c("LCTR", "LSM", "LVIX", "LUSDCHF", "IRDUSDSPOT", 
+"LSMUSD", "LEURCHF", "IRDEURSPOT", "LSMEUR", "LGBPCHF", "IRDGBPSPOT", 
+"LSMGBP", "LCHFJPY", "IRDJPYSPOT", "LSMJPY"), Obs. = c(300, 
+300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 
+300), Mean = c(0.47, 9.11, 2.77, -0.02, -1.8, 7.82, 0.1, -0.37, 
+6.88, 0.27, -1.22, 8.84, 4.74, -0.73, 9.91), `Std. Dev.` = c(0.64, 
+0.01, 0.12, 0, 0.7, 0.03, 0, 0.02, 0.01, 0.01, 0.05, 0.01, 0, 
+0.01, 0.01), Variance = c(0.8, 0.08, 0.35, 0.03, 0.83, 0.16, 
+0.04, 0.14, 0.09, 0.07, 0.22, 0.08, 0.05, 0.09, 0.11), Skewness = c(-0.09, 
+0.19, 1.26, -0.92, -0.26, 0.04, 0.41, -0.45, -0.24, 0.62, 0.7, 
+-0.72, 1, 4.79, -0.46), Min. = c(-1.5, 8.93, 2.24, -0.13, 
+-3.21, 7.52, 0.01, -0.85, 6.65, 0.13, -1.51, 8.57, 4.64, -0.96, 
+9.64), Max. = c(2.36, 9.32, 4.33, 0.03, -0.13, 8.17, 0.18, 
+0.14, 7.07, 0.44, -0.48, 8.97, 4.90, -0.06, 10.1)), class = "data.frame", row.names = c(NA, 
+-15L))
+
+kable(taba1, "latex", caption = "Table A1: Descriptive statistics", booktabs = T, align = "lccccccc", position = "!ht") %>%
+  pack_rows("All models", 1, 3) %>%
+  pack_rows("USD model", 4, 6) %>%
+  pack_rows("EUR model", 7, 9) %>%
+  pack_rows("JPY model", 10, 12) %>%
+  pack_rows("GBP model", 13, 15) #%>%
+  #add_header_above(c(" " = 1, "Levels" = 2, "First-differences" = 2, " " = 1)) %>%
+  #column_spec(2, width = "2cm") %>%
+  #column_spec(3, width = "2cm") %>%
+  #column_spec(4, width = "2cm") %>%
+  #column_spec(5, width = "2cm")
+```
+
+```{r TableA2, eval = FALSE, tab.cap = NULL}
+taba2 <- read.table("C:/Papier-Guillaume/Article in R/Article in R/Table A2.csv", header = TRUE, sep = ";")
+
+taba2 <- taba2[1:5, 2:13]
+
+taba2 <- data.frame(a = c("$(\\rho - 1)$", "t-stat", "Critical value", "I($d$)", "T"), taba2)
+
+names(taba2)[names(taba2) == "a"] <- ""
+
+names(taba2)[names(taba2) == "CT.1"] <- "CT"
+names(taba2)[names(taba2) == "ER.1"] <- "ER"
+names(taba2)[names(taba2) == "IRD.1"] <- "IRD"
+names(taba2)[names(taba2) == "VIX.1"] <- "VIX"
+names(taba2)[names(taba2) == "SM.1"] <- "SM"
+names(taba2)[names(taba2) == "SMUS.1"] <- "SMUS"
+
+kable(taba2, "latex", caption = "Table A2: Clemente-Montañés-Reyes unit-root tests, Innovational Outlier Model", booktabs = T, align = "c", escape = F, position = "!h") %>%
+  kable_styling(latex_options =c("scale_down")) %>%
+  row_spec(0, italic = T) %>%
+  footnote(general = "Critical values are taken from Table 4 (T $= \\\\infty$, 5\\\\% sig. level) in Perron and Vogelsang (1992).", footnote_as_chunk = T, escape = F, notation="none") %>%
+  add_header_above(c(" " = 1, "PI" = 6, "NI" = 6))
+```
+
+```{r TableA3, eval = FALSE, tab.cap = NULL}
+taba3 <- read.table("C:/Papier-Guillaume/Article in R/Article in R/Table A3.csv", header = FALSE, sep = ",", stringsAsFactors = F)
+
+taba3 <- taba3[3:15,1:19]
+
+taba3 <- as.data.frame(cbind(formatC(as.numeric(taba3[,1]),format="f",digits=0,big.mark=","),
+               formatC(as.numeric(taba3[,3]),format="f",digits=2,big.mark=","),
+               formatC(as.numeric(taba3[,7]),format="f",digits=2,big.mark=","),
+               formatC(as.numeric(taba3[,8]),format="f",digits=2,big.mark=","),
+               formatC(as.numeric(taba3[,9]),format="f",digits=2,big.mark=","),
+               formatC(as.numeric(taba3[,13]),format="f",digits=2,big.mark=","),
+               formatC(as.numeric(taba3[,17]),format="f",digits=2,big.mark=","),
+               formatC(as.numeric(taba3[,18]),format="f",digits=2,big.mark=","),
+               formatC(as.numeric(taba3[,19]),format="f",digits=2,big.mark=",")), stringAsFactors = F)
+
+V22 <- c("", "", "", "", "", "", "", "", "", "", "", "", "*")
+taba3 <- add_column(taba3, V22, .after = 2)
+taba3$V22 <- with(taba3, paste0(V2, V22))
+taba3 <- select(taba3, -"V2")
+
+V33 <- c("", "", "", "", "", "", "*", "", "", "", "", "", "")
+taba3 <- add_column(taba3, V33, .after = 3)
+taba3$V33 <- with(taba3, paste0(V3, V33))
+taba3 <- select(taba3, -"V3")
+
+V44 <- c("", "*", "", "", "", "", "", "", "", "", "", "", "")
+taba3 <- add_column(taba3, V44, .after = 4)
+taba3$V44 <- with(taba3, paste0(V4, V44))
+taba3 <- select(taba3, -"V4")
+
+V55 <- c("", "*", "", "", "", "", "", "", "", "", "", "", "")
+taba3 <- add_column(taba3, V55, .after = 5)
+taba3$V55 <- with(taba3, paste0(V5, V55))
+taba3 <- select(taba3, -"V5")
+
+V66 <- c("", "", "*", "", "", "", "", "", "", "", "", "", "")
+taba3 <- add_column(taba3, V66, .after = 6)
+taba3$V66 <- with(taba3, paste0(V6, V66))
+taba3 <- select(taba3, -"V6")
+
+V77 <- c("", "*", "", "", "", "", "", "", "", "", "", "", "")
+taba3 <- add_column(taba3, V77, .after = 7)
+taba3$V77 <- with(taba3, paste0(V7, V77))
+taba3 <- select(taba3, -"V7")
+
+V88 <- c("", "*", "", "", "", "", "", "", "", "", "", "", "")
+taba3 <- add_column(taba3, V88, .after = 8)
+taba3$V88 <- with(taba3, paste0(V8, V88))
+taba3 <- select(taba3, -"V8")
+
+V99 <- c("", "*", "", "", "", "", "", "", "", "", "", "", "")
+taba3 <- add_column(taba3, V99, .after = 9)
+taba3$V99 <- with(taba3, paste0(V9, V99))
+taba3 <- select(taba3, -"V9")
+
+colnames(taba3) <- c("Lags", "LR", "AIC", "HQIC", "SBIC", "LR", "AIC", "HQIC", "SBIC")
+
+taba3[taba3 == " NA"] <- NA
+
+options(knitr.kable.NA = '')
+
+kable(taba3, "latex", caption = "Table A3: Optimal lag-order", booktabs = T, align = "c", linesep = "", position = "!h") %>%
+  footnote(general = "The optimal lag-order is marked with an asterisk(*).", footnote_as_chunk = T) %>%
+  add_header_above(c(" " = 1, "PI" = 4, "NI" = 4))
+```
+
+```{r TableA4, eval = FALSE, tab.cap = NULL}
+taba4 <- read.table("C:/Papier-Guillaume/Article in R/Article in R/Table A4.csv", header = F, sep = ",", stringsAsFactors = F)
+
+taba4 <- taba4[3:14,1:9]
+
+taba4 <- as.data.frame(cbind(formatC(as.numeric(taba4[,1]),format="f",digits=0,big.mark=","),
+               formatC(as.numeric(taba4[,4]),format="f",digits=4,big.mark=","),
+               formatC(as.numeric(taba4[,9]),format="f",digits=4,big.mark=",")), stringAsFactors = F)
+
+V22 <- c("*", "", "", "", "", "", "", "", "", "", "", "")
+taba4 <- add_column(taba4, V22, .after = 2)
+taba4$V22 <- with(taba4, paste0(V2, V22))
+taba4 <- select(taba4, -"V2")
+
+V33 <- c("", "*", "", "", "", "", "", "", "", "", "", "")
+taba4 <- add_column(taba4, V33, .after = 3)
+taba4$V33 <- with(taba4, paste0(V3, V33))
+taba4 <- select(taba4, -"V3")
+
+colnames(taba4) <- c("Lags", "PI", "NI")
+
+kable(taba4, "latex", caption = "Table A4: Lagrange-multiplier (LM) test for residual autocorrelation (p-values)", booktabs = T, align = "c", linesep = "", position = "!h") %>%
+  footnote(general = "The number of lags used in the estimated models is marked with an asterisk(*).", footnote_as_chunk = T, threeparttable = T) %>%
+  column_spec(1:3, width = "3cm")
+```
+
+\captionsetup[figure]{labelformat=empty}
+
+```{r FigureA1, eval = FALSE, out.width='50%', fig.cap = "Figure A1: Eigenvalue stability condition", fig.subcap = c("PI", "NI"), fig.pos="!h"}
+knitr::include_graphics(c("images/CHF - PI - Stability.pdf", "images/CHF - NI - Stability.pdf"))
+```
+
+```{r TableA5, eval = FALSE, message=FALSE, warning=FALSE}
+taba5 <- data.frame(Text_0 = c("PI", "NI"),
+                 Text_1 = c("1", "2"),
+                 Text_2 = c("\\(CT_{t-2}\\), \\(VIX_{t-2}\\), \\(SM_{t-2}\\), \\(SMUS_{t-2}\\)", "\\(ME2\\), \\(ER_{t-3}\\), \\(IRD_{t-3}\\), \\(SM_{t-3}\\), \\(SMUS_{t-3}\\)"))
+kable(taba5, "latex", caption = "Table A5: Exogenous variables for each model", booktabs = T, escape = F, align = "c",
+  col.names = c("Sample", "VAR lag length (\\(p)\\)", "Exogenous variables"), position = "!h")
+```
+

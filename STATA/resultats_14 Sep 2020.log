@@ -1,0 +1,2192 @@
+------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\resul
+> tats_14 Sep 2020.log
+  log type:  text
+ opened on:  14 Sep 2020, 16:38:53
+
+. 
+. capture log
+
+. 
+. set more off
+
+. 
+. global data "C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\"
+
+. 
+. cd "$data\"
+C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA
+
+. 
+. import excel "C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CH
+> F.xlsx", firstrow
+
+. 
+. format Obs %tw
+
+. 
+. tsset Obs
+        time variable:  Obs, 1960w2 to 1991w8
+                delta:  1 week
+
+. 
+. set matsize 11000
+
+. 
+. *Group of variables
+. 
+. global levelvar ER LCTR IRDUSDSPOT VIX SM SMUSD
+
+. 
+. *Generate time dummy, following changes in IR (Switzerland, SNB)
+. 
+. *NI dummy is equal to one in the period of negative interest rates (23 December 
+. *> 2014, onwards). There is also a restriction in the data due to the Covid-19 crisis
+. 
+. gen NI=(Obs>=1321 & Obs<=1593)
+
+. 
+. *ME2 dummy is equal to one to the recent ME in the U.S.
+. 
+. gen ME2=(Obs>=1562)
+
+. 
+. ***Unit root tests
+. 
+. ** CLEMIO*****
+. 
+. clemio1 ER if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+ER    T =  245           optimal breakpoint : 1985w48
+
+AR( 9)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00551       -0.17197       0.16371
+t-statistic:           1.856         -4.033    
+P-value:               0.065         -4.270  (5% crit. value)
+
+. putexcel B2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LCTR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LCTR    T =  245         optimal breakpoint :  1987w8
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.19053       -0.19231      -0.02107
+t-statistic:           3.503         -4.638    
+P-value:               0.001         -4.270  (5% crit. value)
+
+. putexcel C2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 IRDUSDSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+IRDUSDSPOT    T =  245   optimal breakpoint : 1987w20
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.03702       -0.03065      -0.04143
+t-statistic:          -2.213         -3.118    
+P-value:               0.028         -4.270  (5% crit. value)
+
+. putexcel D2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 VIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+VIX    T =  245          optimal breakpoint : 1989w22
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.40728       -0.17869       2.69999
+t-statistic:           0.940         -4.445    
+P-value:               0.348         -4.270  (5% crit. value)
+
+. putexcel E2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SM    T = 1353           optimal breakpoint : 1982w44
+
+AR( 7)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        26.72099       -0.00637      40.60431
+t-statistic:           2.289         -2.694    
+P-value:               0.022         -4.270  (5% crit. value)
+
+. putexcel F2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SMUSD if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SMUSD    T =  245        optimal breakpoint : 1987w14
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        23.24759       -0.03207      67.89369
+t-statistic:           2.399         -2.639    
+P-value:               0.017         -4.270  (5% crit. value)
+
+. putexcel G2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. *B10 / B18 (OTHER MODELS)
+. 
+. ** CLEMAO*****
+. 
+. clemao1 ER if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, AO model
+
+ER    T =  245           optimal breakpoint :  1986w3
+
+AR(10)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.03067       -0.17311       0.95392
+t-statistic:           7.900         -3.523    
+P-value:               0.000         -3.560  (5% crit. value)
+
+. putexcel B2=rscalars using results, sheet("CLEMAO") modify
+file results.xlsx saved
+
+. 
+. clemao1 LCTR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, AO model
+
+LCTR    T =  245         optimal breakpoint :  1987w7
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.84989       -0.17346       0.01583
+t-statistic:          10.668         -3.913    
+P-value:               0.000         -3.560  (5% crit. value)
+
+. putexcel C2=rscalars using results, sheet("CLEMAO") modify
+file results.xlsx saved
+
+. 
+. clemao1 IRDUSDSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, AO model
+
+IRDUSDSPOT    T =  245   optimal breakpoint : 1987w49
+
+AR( 2)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -1.44530       -0.05451      -1.14689
+t-statistic:         -30.960         -2.915    
+P-value:               0.000         -3.560  (5% crit. value)
+
+. putexcel D2=rscalars using results, sheet("CLEMAO") modify
+file results.xlsx saved
+
+. 
+. clemao1 VIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, AO model
+
+VIX    T =  245          optimal breakpoint : 1989w21
+
+AR( 2)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         1.99330       -0.14802      15.01486
+t-statistic:           2.870         -3.207    
+P-value:               0.004         -3.560  (5% crit. value)
+
+. putexcel E2=rscalars using results, sheet("CLEMAO") modify
+file results.xlsx saved
+
+. 
+. clemao1 SM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, AO model
+
+SM    T = 1353           optimal breakpoint : 1983w44
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:      3239.73517       -0.00730    5661.11332
+t-statistic:          30.843         -2.698    
+P-value:               0.000         -3.560  (5% crit. value)
+
+. putexcel F2=rscalars using results, sheet("CLEMAO") modify
+file results.xlsx saved
+
+. 
+. clemao1 SMUSD if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, AO model
+
+SMUSD    T =  245        optimal breakpoint :  1988w4
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:       671.30662       -0.05856    2148.26352
+t-statistic:          30.513         -2.861    
+P-value:               0.000         -3.560  (5% crit. value)
+
+. putexcel G2=rscalars using results, sheet("CLEMAO") modify
+file results.xlsx saved
+
+. 
+. *B10 / B18 (OTHER MODELS)
+. 
+. *Descriptive statistics
+. 
+. set more off
+
+. 
+. su ER if NI==1, detail 
+
+                             ER
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%      .924993        .871146
+ 5%      .933345        .899522
+10%      .949417        .924993       Obs                 273
+25%      .967118        .925281       Sum of Wgt.         273
+
+50%       .98518                      Mean           .9807725
+                        Largest       Std. Dev.      .0234513
+75%      .995279       1.029057
+90%     1.007215       1.029584       Variance         .00055
+95%     1.014561       1.030525       Skewness      -.8345174
+99%     1.029584       1.031166       Kurtosis       4.543351
+
+. putexcel B3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su LCTR if NI==1, detail 
+
+                            LCTR
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%    -1.361084      -1.497782
+ 5%    -.4880903      -1.384151
+10%    -.2880097      -1.361084       Obs                 273
+25%     .0777341      -1.262751       Sum of Wgt.         273
+
+50%     .6220123                      Mean           .5855386
+                        Largest       Std. Dev.       .736003
+75%     1.067958       2.190769
+90%     1.527787       2.202718       Variance       .5417005
+95%     1.829826       2.246331       Skewness      -.1064304
+99%     2.202718        2.36231       Kurtosis       3.025558
+
+. putexcel C3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su IRDUSDSPOT if NI==1, detail 
+
+                         IRDUSDSPOT
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     -3.18588       -3.20995
+ 5%     -3.17213        -3.1984
+10%      -3.1518       -3.18588       Obs                 273
+25%     -2.61008       -3.18498       Sum of Wgt.         273
+
+50%     -1.95029                      Mean          -1.893361
+                        Largest       Std. Dev.      .8195182
+75%      -1.1488         -.1367
+90%        -.907         -.1337       Variance         .67161
+95%        -.899         -.1331       Skewness      -.1127084
+99%       -.1337         -.1316       Kurtosis        1.75779
+
+. putexcel D3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su VIX if NI==1, detail 
+
+                             VIX
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%         9.73           9.43
+ 5%        10.17           9.51
+10%        10.86           9.73       Obs                 273
+25%        12.39           9.77       Sum of Wgt.         273
+
+50%        14.24                      Mean           15.48945
+                        Largest       Std. Dev.      4.952192
+75%         17.5          36.02
+90%        20.95          36.07       Variance       24.52421
+95%         24.9          36.82       Skewness       2.286341
+99%        36.07           47.3       Kurtosis       11.50414
+
+. putexcel E3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su SM if NI==1, detail 
+
+                             SM
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%      7673.67        7583.27
+ 5%      7853.07        7638.77
+10%      8111.48        7673.67       Obs                 273
+25%      8528.27        7741.82       Sum of Wgt.         273
+
+50%      8951.89                      Mean            8973.99
+                        Largest       Std. Dev.      706.5473
+75%      9320.44       10800.64
+90%      9961.34       10884.51       Variance       499209.1
+95%     10366.02       11101.17       Skewness       .5426279
+99%     10884.51       11146.28       Kurtosis       3.305593
+
+. putexcel F3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. su SMUSD if NI==1, detail 
+
+                            SMUSD
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%      1881.33        1852.21
+ 5%      1978.35        1867.61
+10%      2044.16        1881.33       Obs                 273
+25%       2100.8        1884.09       Sum of Wgt.         273
+
+50%      2452.51                      Mean           2477.769
+                        Largest       Std. Dev.      382.0239
+75%       2793.9        3297.59
+90%      2973.01        3320.79       Variance       145942.2
+95%      3120.18        3357.75       Skewness       .2628197
+99%      3320.79        3370.29       Kurtosis       1.908353
+
+. putexcel G3=rscalars using results, sheet("DESC STATS") modify
+file results.xlsx saved
+
+. 
+. sum $levelvar
+
+    Variable |       Obs        Mean    Std. Dev.       Min        Max
+-------------+--------------------------------------------------------
+          ER |      1619    1.236803    .2565379    .742553   2.087003
+        LCTR |      1610     .450198    1.568687  -3.908051    8.96252
+  IRDUSDSPOT |      1026   -1.234611    1.174831   -3.97417    1.76042
+         VIX |      1523    19.44295    8.049046       9.43      75.91
+          SM |      1503    6480.208     2261.54     1296.7   11146.28
+-------------+--------------------------------------------------------
+       SMUSD |      1619     1292.99    729.1026     208.26    3526.65
+
+. 
+. *Correlation matrix
+. 
+. pwcorr $levelvar, sig
+
+             |       ER     LCTR IRDUS~OT      VIX       SM    SMUSD
+-------------+------------------------------------------------------
+          ER |   1.0000 
+             |
+             |
+        LCTR |   0.1200   1.0000 
+             |   0.0000
+             |
+  IRDUSDSPOT |  -0.1513  -0.3479   1.0000 
+             |   0.0000   0.0000
+             |
+         VIX |   0.1666  -0.1097   0.3507   1.0000 
+             |   0.0000   0.0000   0.0000
+             |
+          SM |  -0.4011   0.0281  -0.4698  -0.0047   1.0000 
+             |   0.0000   0.2784   0.0000   0.8560
+             |
+       SMUSD |  -0.6019   0.0640  -0.3499  -0.1077   0.8782   1.0000 
+             |   0.0000   0.0102   0.0000   0.0000   0.0000
+             |
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD00000000.tmp"
+
+. ****************************************************
+. *NI
+. ****************************************************
+. 
+. *LEVELS*
+. *TODA-YAMAMOTO APPROACH*
+. ***************
+. *************NI
+. ***************
+. *ER, IRDUSDSPOT, SM, SMUSD: I(1)*****
+. *5% CLEMIO*
+. *12 LAGS MAX*
+. 
+. set more off
+
+. 
+. matrix A1 = (1, 0, 0, 0, 0, 0 \ ., 1, 0, 0, 0, 0 \ ., ., 1, 0, 0, 0 \ ., ., ., 1, 0, 0 \ ., ., ., .,
+>  1, 0 \ ., ., ., ., ., 1)
+
+. 
+. matrix B1 = (., 0, 0, 0, 0, 0 \ 0, ., 0, 0, 0, 0 \ 0, 0, ., 0, 0, 0 \ 0, 0, 0, ., 0, 0 \ 0, 0, 0, 0,
+>  ., 0 \ 0, 0, 0, 0, 0, .)
+
+. 
+. * GENERATE LAGS
+. 
+. foreach i of varlist $levelvar {
+  2.    forvalues j=1/13 {
+  3.     gen `i'_`j'NI=l`j'.`i' if NI==1
+  4.   }
+  5. }
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+(1346 missing values generated)
+
+. *FIRST STEP(L12, LR; L1, FPE, AIC, HQIC, SBIC)
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(ME2) lags(1/12) small aeq(A1) beq(B1) l
+> utstats
+
+. 
+. varsoc
+
+   Selection-order criteria (lutstats)
+   Sample:  1985w22 - 1990w34                   Number of obs      =       273
+  +---------------------------------------------------------------------------+
+  |lag |    LL      LR      df    p      FPE       AIC      HQIC      SBIC    |
+  |----+----------------------------------------------------------------------|
+  |  0 | -4408.65                      4.7e+06   15.2705   15.2705   15.2705  |
+  |  1 | -2506.24  3804.8   36  0.000  5.39347*  1.59718*  1.78824*  2.07315* |
+  |  2 | -2476.54  59.382*  36  0.008  5.65109    1.6434   2.02553   2.59534  |
+  |  3 | -2457.04  39.017   36  0.336  6.38342   1.76421   2.33741   3.19214  |
+  |  4 | -2443.34  27.393   36  0.848  7.53076   1.92761   2.69187   3.83151  |
+  |  5 | -2423.68  39.315   36  0.324  8.51425   2.04733   3.00266   4.42721  |
+  |  6 | -2404.51  38.336   36  0.364  9.67429   2.17064   3.31704   5.02649  |
+  |  7 | -2380.51  48.003   36  0.087  10.6278   2.25855     3.596   5.59037  |
+  |  8 |  -2359.1  42.832   36  0.201   11.922   2.36539   3.89391   6.17318  |
+  |  9 | -2336.45  45.301   36  0.138  13.2835   2.46319   4.18278   6.74696  |
+  | 10 | -2316.41  40.079   36  0.294  15.1255   2.58011   4.49077   7.33986  |
+  | 11 | -2298.89  35.031   36  0.515  17.5959   2.71553   4.81725   7.95125  |
+  | 12 | -2274.46  48.867   36  0.075  19.5222   2.80027   5.09305   8.51196  |
+  +---------------------------------------------------------------------------+
+   Endogenous:  IRDUSDSPOT VIX LCTR ER SMUSD SM
+    Exogenous:  ME2  _cons
+
+. 
+. varlmar, mlag(12)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   59.1670    36     0.00882   |
+  |   2  |   30.2340    36     0.73887   |
+  |   3  |   50.0335    36     0.06010   |
+  |   4  |   46.0347    36     0.12207   |
+  |   5  |   57.4448    36     0.01303   |
+  |   6  |   37.2058    36     0.41332   |
+  |   7  |   31.5045    36     0.68228   |
+  |   8  |   41.8820    36     0.23076   |
+  |   9  |   32.6441    36     0.62900   |
+  |  10  |   28.7416    36     0.79974   |
+  |  11  |   50.4365    36     0.05568   |
+  |  12  |   27.7537    36     0.83586   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(ME2 ER_2NI IRDUSDSPOT_2NI SM_2NI SMUSD_
+> 2NI) lags(1) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.078594               |   1.07859   |
+  |     .96192               |    .96192   |
+  |   .8633008 + .02928001i  |   .863797   |
+  |   .8633008 - .02928001i  |   .863797   |
+  |   .7094243 + .07891937i  |     .7138   |
+  |   .7094243 - .07891937i  |     .7138   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(ME2 ER_3NI IRDUSDSPOT_3NI SM_3NI SMUSD_
+> 3NI) lags(1/2) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.008286               |   1.00829   |
+  |   .8938484               |   .893848   |
+  |   .8200138 + .05397149i  |   .821788   |
+  |   .8200138 - .05397149i  |   .821788   |
+  |   .7410717 +  .1957857i  |   .766498   |
+  |   .7410717 -  .1957857i  |   .766498   |
+  |   .2443824               |   .244382   |
+  |   -.176615 + .08954863i  |    .19802   |
+  |   -.176615 - .08954863i  |    .19802   |
+  |  -.1822984               |   .182298   |
+  |   .1517922               |   .151792   |
+  |  .01223915               |   .012239   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD00000000.tmp"
+
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(ME2) lags(1/12) small aeq(A1) beq(B1) l
+> utstats
+
+. 
+. varsoc
+
+   Selection-order criteria (lutstats)
+   Sample:  1985w22 - 1990w34                   Number of obs      =       273
+  +---------------------------------------------------------------------------+
+  |lag |    LL      LR      df    p      FPE       AIC      HQIC      SBIC    |
+  |----+----------------------------------------------------------------------|
+  |  0 | -4408.65                      4.7e+06   15.2705   15.2705   15.2705  |
+  |  1 | -2506.24  3804.8   36  0.000  5.39347*  1.59718*  1.78824*  2.07315* |
+  |  2 | -2476.54  59.382*  36  0.008  5.65109    1.6434   2.02553   2.59534  |
+  |  3 | -2457.04  39.017   36  0.336  6.38342   1.76421   2.33741   3.19214  |
+  |  4 | -2443.34  27.393   36  0.848  7.53076   1.92761   2.69187   3.83151  |
+  |  5 | -2423.68  39.315   36  0.324  8.51425   2.04733   3.00266   4.42721  |
+  |  6 | -2404.51  38.336   36  0.364  9.67429   2.17064   3.31704   5.02649  |
+  |  7 | -2380.51  48.003   36  0.087  10.6278   2.25855     3.596   5.59037  |
+  |  8 |  -2359.1  42.832   36  0.201   11.922   2.36539   3.89391   6.17318  |
+  |  9 | -2336.45  45.301   36  0.138  13.2835   2.46319   4.18278   6.74696  |
+  | 10 | -2316.41  40.079   36  0.294  15.1255   2.58011   4.49077   7.33986  |
+  | 11 | -2298.89  35.031   36  0.515  17.5959   2.71553   4.81725   7.95125  |
+  | 12 | -2274.46  48.867   36  0.075  19.5222   2.80027   5.09305   8.51196  |
+  +---------------------------------------------------------------------------+
+   Endogenous:  IRDUSDSPOT VIX LCTR ER SMUSD SM
+    Exogenous:  ME2  _cons
+
+. 
+. varlmar, mlag(12)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   59.1670    36     0.00882   |
+  |   2  |   30.2340    36     0.73887   |
+  |   3  |   50.0335    36     0.06010   |
+  |   4  |   46.0347    36     0.12207   |
+  |   5  |   57.4448    36     0.01303   |
+  |   6  |   37.2058    36     0.41332   |
+  |   7  |   31.5045    36     0.68228   |
+  |   8  |   41.8820    36     0.23076   |
+  |   9  |   32.6441    36     0.62900   |
+  |  10  |   28.7416    36     0.79974   |
+  |  11  |   50.4365    36     0.05568   |
+  |  12  |   27.7537    36     0.83586   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(ME2 VIX_2NI ER_2NI IRDUSDSPOT_2NI SM_2N
+> I SMUSD_2NI) lags(1) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.071541               |   1.07154   |
+  |    1.01257               |   1.01257   |
+  |   .8341137               |   .834114   |
+  |   .7319704               |    .73197   |
+  |   .7148048 + .08046786i  |    .71932   |
+  |   .7148048 - .08046786i  |    .71932   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(ME2 VIX_3NI ER_3NI IRDUSDSPOT_3NI SM_3N
+> I SMUSD_3NI) lags(1/2) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.053799               |    1.0538   |
+  |   .8945796               |    .89458   |
+  |   .7816569 + .04001022i  |    .78268   |
+  |   .7816569 - .04001022i  |    .78268   |
+  |     .68734 +  .1496084i  |   .703434   |
+  |     .68734 -  .1496084i  |   .703434   |
+  |   .2654133               |   .265413   |
+  |  -.1843579               |   .184358   |
+  |   .1586399               |    .15864   |
+  |  -.1522893 + .03988637i  |   .157426   |
+  |  -.1522893 - .03988637i  |   .157426   |
+  |  .05171662               |   .051717   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD00000000.tmp"
+
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(ME2 VIX_4NI ER_4NI IRDUSDSPOT_4NI SM_4N
+> I SMUSD_4NI) lags(1/3) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.000352               |   1.00035   |
+  |   .9735074               |   .973507   |
+  |   .9504772 +  .1692942i  |   .965436   |
+  |   .9504772 -  .1692942i  |   .965436   |
+  |   .7321783 + .05460683i  |   .734212   |
+  |   .7321783 - .05460683i  |   .734212   |
+  |  -.2303076 +  .4205488i  |   .479482   |
+  |  -.2303076 -  .4205488i  |   .479482   |
+  |  .00695815 +  .4310822i  |   .431138   |
+  |  .00695815 -  .4310822i  |   .431138   |
+  |   .2409294 +  .2947667i  |   .380703   |
+  |   .2409294 -  .2947667i  |   .380703   |
+  |  -.3520217               |   .352022   |
+  |   .3042166               |   .304217   |
+  |  -.2311829               |   .231183   |
+  | -.07247547 +   .212806i  |   .224809   |
+  | -.07247547 -   .212806i  |   .224809   |
+  |  -.1028975               |   .102897   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(ME2 VIX_5NI ER_5NI IRDUSDSPOT_5NI SM_5N
+> I SMUSD_5NI) lags(1/4) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.008634 + .09152906i  |   1.01278   |
+  |   1.008634 - .09152906i  |   1.01278   |
+  |   .9774191               |   .977419   |
+  |   .9037358 + .04535162i  |   .904873   |
+  |   .9037358 - .04535162i  |   .904873   |
+  |   .6060208 +  .1897716i  |   .635039   |
+  |   .6060208 -  .1897716i  |   .635039   |
+  |   .3427612 +  .4493529i  |   .565158   |
+  |   .3427612 -  .4493529i  |   .565158   |
+  |  .09127203 +  .5555751i  |   .563022   |
+  |  .09127203 -  .5555751i  |   .563022   |
+  |  -.2297435 +  .4537524i  |   .508599   |
+  |  -.2297435 -  .4537524i  |   .508599   |
+  |  -.3877555 +  .3255234i  |    .50628   |
+  |  -.3877555 -  .3255234i  |    .50628   |
+  |  -.0688704 +  .4899611i  |   .494778   |
+  |  -.0688704 -  .4899611i  |   .494778   |
+  |   .3344115 +  .3081867i  |   .454764   |
+  |   .3344115 -  .3081867i  |   .454764   |
+  |  -.4184453 + .07855741i  |   .425756   |
+  |  -.4184453 - .07855741i  |   .425756   |
+  |  -.3112563 +  .1744702i  |    .35682   |
+  |  -.3112563 -  .1744702i  |    .35682   |
+  |   .1106114               |   .110611   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(ME2 VIX_6NI ER_6NI IRDUSDSPOT_6NI SM_6N
+> I SMUSD_6NI) lags(1/5) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.104096               |    1.1041   |
+  |   .9787161               |   .978716   |
+  |   .8959012 +  .1730872i  |   .912468   |
+  |   .8959012 -  .1730872i  |   .912468   |
+  |   .8727414               |   .872741   |
+  |    .772703 +   .302364i  |   .829755   |
+  |    .772703 -   .302364i  |   .829755   |
+  |   .5903175 +  .4640728i  |   .750892   |
+  |   .5903175 -  .4640728i  |   .750892   |
+  |   .0977496 +   .716327i  |   .722966   |
+  |   .0977496 -   .716327i  |   .722966   |
+  |  -.2549742 +  .6299252i  |   .679572   |
+  |  -.2549742 -  .6299252i  |   .679572   |
+  |   .3296243 +   .541644i  |   .634059   |
+  |   .3296243 -   .541644i  |   .634059   |
+  |   -.322082 +  .5311404i  |   .621166   |
+  |   -.322082 -  .5311404i  |   .621166   |
+  |   .6182442               |   .618244   |
+  | -.03125802 +  .6071054i  |    .60791   |
+  | -.03125802 -  .6071054i  |    .60791   |
+  |  -.5882546 + .04640738i  |   .590082   |
+  |  -.5882546 - .04640738i  |   .590082   |
+  |  -.5121318 +  .2865962i  |    .58687   |
+  |  -.5121318 -  .2865962i  |    .58687   |
+  |  -.5601376 +  .1701296i  |   .585404   |
+  |  -.5601376 -  .1701296i  |   .585404   |
+  |  -.1216006 +  .5265881i  |   .540446   |
+  |  -.1216006 -  .5265881i  |   .540446   |
+  |   .3306884 +  .1986623i  |   .385774   |
+  |   .3306884 -  .1986623i  |   .385774   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(ME2 VIX_7NI ER_7NI IRDUSDSPOT_7NI SM_7N
+> I SMUSD_7NI) lags(1/6) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.030287               |   1.03029   |
+  |   1.018187 +  .1051576i  |    1.0236   |
+  |   1.018187 -  .1051576i  |    1.0236   |
+  |   .8922613               |   .892261   |
+  |    .819048 +  .3246743i  |   .881052   |
+  |    .819048 -  .3246743i  |   .881052   |
+  |  -.3338502 +  .7282127i  |   .801093   |
+  |  -.3338502 -  .7282127i  |   .801093   |
+  |    .113305 +  .7776607i  |   .785872   |
+  |    .113305 -  .7776607i  |   .785872   |
+  |   .7677016 +  .0446625i  |      .769   |
+  |   .7677016 -  .0446625i  |      .769   |
+  |   .5246837 +  .5547091i  |   .763541   |
+  |   .5246837 -  .5547091i  |   .763541   |
+  |  -.6402392 +  .3648742i  |   .736912   |
+  |  -.6402392 -  .3648742i  |   .736912   |
+  |   .5270741 +  .5095552i  |   .733112   |
+  |   .5270741 -  .5095552i  |   .733112   |
+  |  -.7147916 +  .1061327i  |   .722628   |
+  |  -.7147916 -  .1061327i  |   .722628   |
+  |    .153284 +  .6965771i  |   .713243   |
+  |    .153284 -  .6965771i  |   .713243   |
+  |  -.3925807 +  .5789671i  |   .699516   |
+  |  -.3925807 -  .5789671i  |   .699516   |
+  |  -.6682484 +  .1961957i  |   .696454   |
+  |  -.6682484 -  .1961957i  |   .696454   |
+  |   -.197247 +  .6429891i  |   .672563   |
+  |   -.197247 -  .6429891i  |   .672563   |
+  |  .01163273 +  .6520357i  |   .652139   |
+  |  .01163273 -  .6520357i  |   .652139   |
+  |   .6103752 +  .1302479i  |   .624117   |
+  |   .6103752 -  .1302479i  |   .624117   |
+  |   .3270982 +  .5163453i  |   .611233   |
+  |   .3270982 -  .5163453i  |   .611233   |
+  |  -.4562903 +  .3851219i  |   .597093   |
+  |  -.4562903 -  .3851219i  |   .597093   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(ME2 VIX_8NI ER_8NI IRDUSDSPOT_8NI SM_8N
+> I SMUSD_8NI) lags(1/7) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.036574 +  .1496459i  |   1.04732   |
+  |   1.036574 -  .1496459i  |   1.04732   |
+  |    .930854 +  .1604645i  |   .944584   |
+  |    .930854 -  .1604645i  |   .944584   |
+  |    .905232 +  .2301129i  |   .934022   |
+  |    .905232 -  .2301129i  |   .934022   |
+  |   .8658832               |   .865883   |
+  |   .6038755 +  .5894305i  |   .843857   |
+  |   .6038755 -  .5894305i  |   .843857   |
+  |   .7767075 +  .3191795i  |   .839732   |
+  |   .7767075 -  .3191795i  |   .839732   |
+  |  -.4104742 +  .7023139i  |    .81347   |
+  |  -.4104742 -  .7023139i  |    .81347   |
+  |  -.7978724 +   .124368i  |   .807507   |
+  |  -.7978724 -   .124368i  |   .807507   |
+  |  .08595872 +  .7967564i  |    .80138   |
+  |  .08595872 -  .7967564i  |    .80138   |
+  |   .2640145 +  .7500849i  |   .795192   |
+  |   .2640145 -  .7500849i  |   .795192   |
+  |  -.4248945 +  .6570606i  |   .782473   |
+  |  -.4248945 -  .6570606i  |   .782473   |
+  |   .3651514 +  .6896136i  |   .780322   |
+  |   .3651514 -  .6896136i  |   .780322   |
+  |  -.1397242 +   .757104i  |   .769889   |
+  |  -.1397242 -   .757104i  |   .769889   |
+  |   .7542537               |   .754254   |
+  |  -.6439207 +  .3684229i  |   .741869   |
+  |  -.6439207 -  .3684229i  |   .741869   |
+  |   .1492533 +  .7142494i  |   .729677   |
+  |   .1492533 -  .7142494i  |   .729677   |
+  |  -.5243555 +  .5040795i  |   .727355   |
+  |  -.5243555 -  .5040795i  |   .727355   |
+  |  -.2741786 +  .6713622i  |    .72519   |
+  |  -.2741786 -  .6713622i  |    .72519   |
+  |   -.680911 +  .2397501i  |   .721886   |
+  |   -.680911 -  .2397501i  |   .721886   |
+  |   -.705406               |   .705406   |
+  |   .4581074 +  .5339352i  |   .703526   |
+  |   .4581074 -  .5339352i  |   .703526   |
+  |   .4448718 +  .2028379i  |   .488932   |
+  |   .4448718 -  .2028379i  |   .488932   |
+  |  -.3247795               |   .324779   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(ME2 VIX_9NI ER_9NI IRDUSDSPOT_9NI SM_9N
+> I SMUSD_9NI) lags(1/8) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.025131 + .03738949i  |   1.02581   |
+  |   1.025131 - .03738949i  |   1.02581   |
+  |   .9419261 + .07424601i  |   .944848   |
+  |   .9419261 - .07424601i  |   .944848   |
+  |   .8736682 +  .2347259i  |    .90465   |
+  |   .8736682 -  .2347259i  |    .90465   |
+  |   .7597594 +  .4614809i  |   .888931   |
+  |   .7597594 -  .4614809i  |   .888931   |
+  |   .8501903 +  .1278067i  |   .859743   |
+  |   .8501903 -  .1278067i  |   .859743   |
+  |   .2072691 +  .8091708i  |   .835295   |
+  |   .2072691 -  .8091708i  |   .835295   |
+  |  -.8275415 +   .106182i  |   .834326   |
+  |  -.8275415 -   .106182i  |   .834326   |
+  |   .1225362 +  .8214243i  |   .830514   |
+  |   .1225362 -  .8214243i  |   .830514   |
+  |   .5655904 +  .6031574i  |   .826856   |
+  |   .5655904 -  .6031574i  |   .826856   |
+  |  -.4857821 +  .6634126i  |   .822253   |
+  |  -.4857821 -  .6634126i  |   .822253   |
+  |  .03320051 +  .8180721i  |   .818746   |
+  |  .03320051 -  .8180721i  |   .818746   |
+  |  -.5459678 +  .5951111i  |   .807613   |
+  |  -.5459678 -  .5951111i  |   .807613   |
+  |  -.4172409 +  .6780995i  |   .796184   |
+  |  -.4172409 -  .6780995i  |   .796184   |
+  |   .7496546 +  .2642962i  |    .79488   |
+  |   .7496546 -  .2642962i  |    .79488   |
+  |   -.704882 +  .3655076i  |   .794012   |
+  |   -.704882 -  .3655076i  |   .794012   |
+  |  -.2695918 +  .7321323i  |   .780191   |
+  |  -.2695918 -  .7321323i  |   .780191   |
+  |  -.7468176 +  .1429302i  |   .760372   |
+  |  -.7468176 -  .1429302i  |   .760372   |
+  |   .4402549 +  .6028515i  |   .746495   |
+  |   .4402549 -  .6028515i  |   .746495   |
+  |   .5980436 +  .4425842i  |   .744001   |
+  |   .5980436 -  .4425842i  |   .744001   |
+  |  -.2160077 +  .6804187i  |   .713883   |
+  |  -.2160077 -  .6804187i  |   .713883   |
+  |   .2556867 +  .6607949i  |   .708538   |
+  |   .2556867 -  .6607949i  |   .708538   |
+  |  -.6133948 +  .2317591i  |   .655717   |
+  |  -.6133948 -  .2317591i  |   .655717   |
+  |   .2071141 +  .5344272i  |   .573157   |
+  |   .2071141 -  .5344272i  |   .573157   |
+  |  -.3674334 +  .3552005i  |   .511053   |
+  |  -.3674334 -  .3552005i  |   .511053   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(ME2 VIX_10NI ER_10NI IRDUSDSPOT_10NI SM
+> _10NI SMUSD_10NI) lags(1/9) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.070656               |   1.07066   |
+  |   .9957222               |   .995722   |
+  |   .9789083 +  .1178178i  |   .985973   |
+  |   .9789083 -  .1178178i  |   .985973   |
+  |   .9495532               |   .949553   |
+  |   .8171354 +  .4402586i  |   .928191   |
+  |   .8171354 -  .4402586i  |   .928191   |
+  |  .09705893 +  .8865501i  |   .891847   |
+  |  .09705893 -  .8865501i  |   .891847   |
+  |   .7360187 +  .4927598i  |    .88574   |
+  |   .7360187 -  .4927598i  |    .88574   |
+  |  -.3737209 +  .7930707i  |   .876715   |
+  |  -.3737209 -  .7930707i  |   .876715   |
+  |   .8309142 +  .2318908i  |   .862665   |
+  |   .8309142 -  .2318908i  |   .862665   |
+  |   .3199907 +   .786761i  |   .849345   |
+  |   .3199907 -   .786761i  |   .849345   |
+  |  -.8372703 + .08863624i  |   .841949   |
+  |  -.8372703 - .08863624i  |   .841949   |
+  |   .5092722 +  .6675708i  |   .839648   |
+  |   .5092722 -  .6675708i  |   .839648   |
+  |   .1793134 +  .8152594i  |   .834746   |
+  |   .1793134 -  .8152594i  |   .834746   |
+  |  -.7694261 +  .3202146i  |   .833399   |
+  |  -.7694261 -  .3202146i  |   .833399   |
+  |  -.5500915 +  .6246879i  |   .832368   |
+  |  -.5500915 -  .6246879i  |   .832368   |
+  | -.04732575 +  .8295951i  |   .830944   |
+  | -.04732575 -  .8295951i  |   .830944   |
+  |  -.5909944 +  .5840338i  |   .830885   |
+  |  -.5909944 -  .5840338i  |   .830885   |
+  |  -.8094003 +  .1563321i  |    .82436   |
+  |  -.8094003 -  .1563321i  |    .82436   |
+  |  -.4367226 +   .665676i  |   .796148   |
+  |  -.4367226 -   .665676i  |   .796148   |
+  |   .7867882 + .08710182i  |   .791595   |
+  |   .7867882 - .08710182i  |   .791595   |
+  |   .4786484 +  .6221161i  |   .784941   |
+  |   .4786484 -  .6221161i  |   .784941   |
+  |   .5875714 +  .4808677i  |   .759259   |
+  |   .5875714 -  .4808677i  |   .759259   |
+  |  -.3185692 +  .6877025i  |   .757906   |
+  |  -.3185692 -  .6877025i  |   .757906   |
+  |   .1599954 +  .7393786i  |   .756491   |
+  |   .1599954 -  .7393786i  |   .756491   |
+  |  -.6227192 +  .3959231i  |   .737926   |
+  |  -.6227192 -  .3959231i  |   .737926   |
+  |  -.1553142 +  .7043944i  |   .721314   |
+  |  -.1553142 -  .7043944i  |   .721314   |
+  |   .6247672 +  .3454447i  |   .713909   |
+  |   .6247672 -  .3454447i  |   .713909   |
+  |  -.5348866 +  .1783976i  |   .563852   |
+  |  -.5348866 -  .1783976i  |   .563852   |
+  |   -.272131               |   .272131   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(ME2 VIX_11NI ER_11NI IRDUSDSPOT_11NI SM
+> _11NI SMUSD_11NI) lags(1/10) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.031554 +   .167194i  |   1.04502   |
+  |   1.031554 -   .167194i  |   1.04502   |
+  |   .9848306 + .01915671i  |   .985017   |
+  |   .9848306 - .01915671i  |   .985017   |
+  |   .8698129 +  .3075108i  |   .922571   |
+  |   .8698129 -  .3075108i  |   .922571   |
+  |   .8857432 +   .148881i  |   .898169   |
+  |   .8857432 -   .148881i  |   .898169   |
+  |   .7240793 +  .5272957i  |    .89573   |
+  |   .7240793 -  .5272957i  |    .89573   |
+  |    .891737 + .07600152i  |    .89497   |
+  |    .891737 - .07600152i  |    .89497   |
+  |  .05847389 +  .8873823i  |   .889307   |
+  |  .05847389 -  .8873823i  |   .889307   |
+  |   -.401168 +  .7913368i  |   .887215   |
+  |   -.401168 -  .7913368i  |   .887215   |
+  |   .6919581 +  .5528431i  |   .885687   |
+  |   .6919581 -  .5528431i  |   .885687   |
+  |   .5762594 +  .6677541i  |   .882026   |
+  |   .5762594 -  .6677541i  |   .882026   |
+  |    .149251 +  .8603745i  |   .873224   |
+  |    .149251 -  .8603745i  |   .873224   |
+  |  -.4806641 +  .7258846i  |   .870601   |
+  |  -.4806641 -  .7258846i  |   .870601   |
+  |   .2491246 +  .8280745i  |   .864737   |
+  |   .2491246 -  .8280745i  |   .864737   |
+  |   -.845883 +  .1384543i  |   .857139   |
+  |   -.845883 -  .1384543i  |   .857139   |
+  |    .489856 +  .6872165i  |   .843934   |
+  |    .489856 -  .6872165i  |   .843934   |
+  |  -.5609621 +  .6284358i  |   .842383   |
+  |  -.5609621 -  .6284358i  |   .842383   |
+  |  -.7738337 +  .3273825i  |   .840237   |
+  |  -.7738337 -  .3273825i  |   .840237   |
+  |  -.8060263 +  .2023032i  |   .831026   |
+  |  -.8060263 -  .2023032i  |   .831026   |
+  |  -.8247826               |   .824783   |
+  |  -.3477495 +  .7440435i  |   .821298   |
+  |  -.3477495 -  .7440435i  |   .821298   |
+  |  -.5530223 +  .5991293i  |   .815346   |
+  |  -.5530223 -  .5991293i  |   .815346   |
+  |   .0725064 +  .7972124i  |   .800503   |
+  |   .0725064 -  .7972124i  |   .800503   |
+  |  -.1534132 +  .7700409i  |   .785174   |
+  |  -.1534132 -  .7700409i  |   .785174   |
+  |  -.0377512 +  .7839073i  |   .784816   |
+  |  -.0377512 -  .7839073i  |   .784816   |
+  |    .348429 +  .6952217i  |   .777648   |
+  |    .348429 -  .6952217i  |   .777648   |
+  |  -.6230531 +  .4652483i  |   .777593   |
+  |  -.6230531 -  .4652483i  |   .777593   |
+  |  -.6988834 +  .3384719i  |   .776532   |
+  |  -.6988834 -  .3384719i  |   .776532   |
+  |   .6735263 +  .3433675i  |   .756002   |
+  |   .6735263 -  .3433675i  |   .756002   |
+  |   .4745019 +  .3591251i  |   .595082   |
+  |   .4745019 -  .3591251i  |   .595082   |
+  |  -.5878363               |   .587836   |
+  |   .4659442               |   .465944   |
+  |  .03131611               |   .031316   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(ME2 VIX_12NI ER_12NI IRDUSDSPOT_12NI SM
+> _12NI SMUSD_12NI) lags(1/11) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |     1.0582 +  .1430802i  |   1.06783   |
+  |     1.0582 -  .1430802i  |   1.06783   |
+  |   .9467744 + .06625856i  |    .94909   |
+  |   .9467744 - .06625856i  |    .94909   |
+  |   .9347527 + .08937725i  |   .939016   |
+  |   .9347527 - .08937725i  |   .939016   |
+  |   .8866135 +  .2351079i  |   .917256   |
+  |   .8866135 -  .2351079i  |   .917256   |
+  |   .7063107 +  .5640398i  |   .903889   |
+  |   .7063107 -  .5640398i  |   .903889   |
+  | -.02110363 +  .8940558i  |   .894305   |
+  | -.02110363 -  .8940558i  |   .894305   |
+  |   .5355123 +  .7096924i  |   .889065   |
+  |   .5355123 -  .7096924i  |   .889065   |
+  |   .1129244 +   .878803i  |   .886029   |
+  |   .1129244 -   .878803i  |   .886029   |
+  |  -.6031555 +  .6489982i  |      .886   |
+  |  -.6031555 -  .6489982i  |      .886   |
+  |   .2890166 +  .8370366i  |   .885529   |
+  |   .2890166 -  .8370366i  |   .885529   |
+  |   .8379339 +  .2776522i  |   .882737   |
+  |   .8379339 -  .2776522i  |   .882737   |
+  |  -.8546505 +   .219435i  |   .882371   |
+  |  -.8546505 -   .219435i  |   .882371   |
+  |  -.3865067 +  .7923322i  |   .881577   |
+  |  -.3865067 -  .7923322i  |   .881577   |
+  |   .1447826 +  .8609322i  |   .873021   |
+  |   .1447826 -  .8609322i  |   .873021   |
+  |  -.4841785 +  .7227138i  |    .86991   |
+  |  -.4841785 -  .7227138i  |    .86991   |
+  |  -.8527065 +   .149492i  |   .865711   |
+  |  -.8527065 -   .149492i  |   .865711   |
+  |  -.7654454 +  .3704057i  |   .850357   |
+  |  -.7654454 -  .3704057i  |   .850357   |
+  |   .7066171 +  .4718785i  |   .849692   |
+  |   .7066171 -  .4718785i  |   .849692   |
+  |  -.5217794 +  .6665672i  |   .846502   |
+  |  -.5217794 -  .6665672i  |   .846502   |
+  |   .4479225 +  .7076975i  |   .837538   |
+  |   .4479225 -  .7076975i  |   .837538   |
+  |  -.8363209               |   .836321   |
+  |  -.7719846 +  .3135407i  |   .833227   |
+  |  -.7719846 -  .3135407i  |   .833227   |
+  |  -.1401925 +  .8080046i  |   .820076   |
+  |  -.1401925 -  .8080046i  |   .820076   |
+  |   .6519488 +  .4966599i  |   .819578   |
+  |   .6519488 -  .4966599i  |   .819578   |
+  |    .525903 +   .605817i  |   .802239   |
+  |    .525903 -   .605817i  |   .802239   |
+  |   .7664332 +  .2344709i  |   .801496   |
+  |   .7664332 -  .2344709i  |   .801496   |
+  |  -.3948515 +  .6883509i  |   .793558   |
+  |  -.3948515 -  .6883509i  |   .793558   |
+  |  -.6292369 +  .4498573i  |   .773505   |
+  |  -.6292369 -  .4498573i  |   .773505   |
+  |   .1338421 +     .7576i  |   .769332   |
+  |   .1338421 -     .7576i  |   .769332   |
+  |  -.1905749 +  .6588735i  |   .685881   |
+  |  -.1905749 -  .6588735i  |   .685881   |
+  |  -.6478844               |   .647884   |
+  |   .4885166 +  .3527012i  |   .602534   |
+  |   .4885166 -  .3527012i  |   .602534   |
+  |  -.2337964 +  .4649953i  |   .520463   |
+  |  -.2337964 -  .4649953i  |   .520463   |
+  |  -.3003633               |   .300363   |
+  | -.03984833               |   .039848   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(ME2 VIX_13NI ER_13NI IRDUSDSPOT_13NI SM
+> _13NI SMUSD_13NI) lags(1/12) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |     1.0349 +  .0011937i  |    1.0349   |
+  |     1.0349 -  .0011937i  |    1.0349   |
+  |   .9918274               |   .991827   |
+  |   .9531509 +  .1182378i  |   .960457   |
+  |   .9531509 -  .1182378i  |   .960457   |
+  |   .9097207 +  .2852444i  |   .953392   |
+  |   .9097207 -  .2852444i  |   .953392   |
+  |   .8693019 +  .3597044i  |   .940783   |
+  |   .8693019 -  .3597044i  |   .940783   |
+  |  -.0139266 +  .9237531i  |   .923858   |
+  |  -.0139266 -  .9237531i  |   .923858   |
+  |   .9235329               |   .923533   |
+  |   .8961624 +  .2129568i  |   .921118   |
+  |   .8961624 -  .2129568i  |   .921118   |
+  |   .5141338 +  .7579012i  |   .915832   |
+  |   .5141338 -  .7579012i  |   .915832   |
+  |   .1168966 +  .9040138i  |    .91154   |
+  |   .1168966 -  .9040138i  |    .91154   |
+  |   .6763086 +  .6073176i  |   .908971   |
+  |   .6763086 -  .6073176i  |   .908971   |
+  |   .5901886 +  .6861097i  |   .905024   |
+  |   .5901886 -  .6861097i  |   .905024   |
+  |  -.4161232 +  .7996247i  |    .90142   |
+  |  -.4161232 -  .7996247i  |    .90142   |
+  |   .2433249 +  .8679254i  |   .901389   |
+  |   .2433249 -  .8679254i  |   .901389   |
+  |  -.8721745 +  .2262496i  |   .901042   |
+  |  -.8721745 -  .2262496i  |   .901042   |
+  |  -.7991085 +  .3933223i  |   .890661   |
+  |  -.7991085 -  .3933223i  |   .890661   |
+  |   -.565755 +  .6876187i  |   .890448   |
+  |   -.565755 -  .6876187i  |   .890448   |
+  |   -.370816 +  .8055971i  |   .886843   |
+  |   -.370816 -  .8055971i  |   .886843   |
+  |  -.8844972               |   .884497   |
+  |  -.6183436 +  .6228072i  |   .877632   |
+  |  -.6183436 -  .6228072i  |   .877632   |
+  |  -.8511982 +  .2053761i  |   .875624   |
+  |  -.8511982 -  .2053761i  |   .875624   |
+  |   .7513574 +  .4460535i  |   .873786   |
+  |   .7513574 -  .4460535i  |   .873786   |
+  |  -.1178597 +  .8656996i  |   .873686   |
+  |  -.1178597 -  .8656996i  |   .873686   |
+  |  -.7000238 +  .5066636i  |   .864142   |
+  |  -.7000238 -  .5066636i  |   .864142   |
+  |   .1643732 +  .8476738i  |   .863464   |
+  |   .1643732 -  .8476738i  |   .863464   |
+  |    .492849 +  .6934899i  |   .850781   |
+  |    .492849 -  .6934899i  |   .850781   |
+  |   .7708751 +  .3495311i  |   .846416   |
+  |   .7708751 -  .3495311i  |   .846416   |
+  |  -.4834039 +   .688883i  |   .841569   |
+  |  -.4834039 -   .688883i  |   .841569   |
+  |   .3608263 +   .750682i  |   .832898   |
+  |   .3608263 -   .750682i  |   .832898   |
+  |  -.4365718 +  .7089358i  |   .832577   |
+  |  -.4365718 -  .7089358i  |   .832577   |
+  |   .6777581 +  .4706526i  |   .825148   |
+  |   .6777581 -  .4706526i  |   .825148   |
+  |  -.7289535 +  .3572284i  |   .811779   |
+  |  -.7289535 -  .3572284i  |   .811779   |
+  |  .07112259 +  .7912838i  |   .794474   |
+  |  .07112259 -  .7912838i  |   .794474   |
+  |  -.1888323 +  .7481945i  |   .771656   |
+  |  -.1888323 -  .7481945i  |   .771656   |
+  |  -.7544334 + .08021294i  |   .758686   |
+  |  -.7544334 - .08021294i  |   .758686   |
+  |  -.7088401               |    .70884   |
+  |   .3390247 +  .4324026i  |   .549463   |
+  |   .3390247 -  .4324026i  |   .549463   |
+  |  -.2342131 +  .3163719i  |   .393633   |
+  |  -.2342131 -  .3163719i  |   .393633   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD00000000.tmp"
+
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, lags(1/12) small aeq(A1) beq(B1) lutstats
+
+. 
+. varsoc
+
+   Selection-order criteria (lutstats)
+   Sample:  1985w22 - 1990w34                   Number of obs      =       273
+  +---------------------------------------------------------------------------+
+  |lag |    LL      LR      df    p      FPE       AIC      HQIC      SBIC    |
+  |----+----------------------------------------------------------------------|
+  |  0 | -4572.82                      1.5e+07   16.4733   16.4733   16.4733  |
+  |  1 | -2521.11  4103.4   36  0.000  5.75567*  1.70616*  1.89723*  2.18214* |
+  |  2 | -2490.82  60.579   36  0.006  6.00375     1.748   2.13013   2.69994  |
+  |  3 | -2471.34  38.956   36  0.338   6.7825   1.86904   2.44223   3.29696  |
+  |  4 |  -2456.3  30.094   36  0.745  7.92151   2.02254    2.7868   3.92644  |
+  |  5 | -2437.64  37.313   36  0.409   9.0201    2.1496   3.10492   4.52947  |
+  |  6 | -2417.34  40.609   36  0.274  10.1615   2.26458   3.41098   5.12043  |
+  |  7 | -2394.23  46.206   36  0.119  11.2334   2.35907   3.69653   5.69089  |
+  |  8 | -2372.24  43.978   36  0.170  12.5442   2.46171   3.99024   6.26951  |
+  |  9 | -2348.36  47.774   36  0.091  13.8451   2.55045   4.27004   6.83422  |
+  | 10 |  -2329.3  38.108   36  0.374  15.8721    2.6746   4.58525   7.43434  |
+  | 11 | -2313.19   32.23   36  0.649  18.6453   2.82027   4.92199   8.05599  |
+  | 12 | -2287.62  51.139*  36  0.049  20.5032   2.89669   5.18947   8.60838  |
+  +---------------------------------------------------------------------------+
+   Endogenous:  IRDUSDSPOT VIX LCTR ER SMUSD SM
+    Exogenous:  _cons
+
+. 
+. varlmar, mlag(12)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   42.0145    36     0.22650   |
+  |   2  |   27.2210    36     0.85378   |
+  |   3  |   42.7271    36     0.20449   |
+  |   4  |   36.7707    36     0.43301   |
+  |   5  |   58.5637    36     0.01013   |
+  |   6  |   30.0513    36     0.74668   |
+  |   7  |   37.3261    36     0.40794   |
+  |   8  |   43.8144    36     0.17387   |
+  |   9  |   32.7147    36     0.62565   |
+  |  10  |   31.0175    36     0.70440   |
+  |  11  |   51.1907    36     0.04817   |
+  |  12  |   30.3048    36     0.73582   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(VIX_2NI ER_2NI IRDUSDSPOT_2NI SM_2NI SM
+> USD_2NI) lags(1) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.086729 + .01154395i  |   1.08679   |
+  |   1.086729 - .01154395i  |   1.08679   |
+  |   .8516718               |   .851672   |
+  |   .7244823 + .09862988i  |   .731165   |
+  |   .7244823 - .09862988i  |   .731165   |
+  |   .7175067               |   .717507   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(VIX_3NI ER_3NI IRDUSDSPOT_3NI SM_3NI SM
+> USD_3NI) lags(1/2) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.065263               |   1.06526   |
+  |   .8925766 + .01564721i  |   .892714   |
+  |   .8925766 - .01564721i  |   .892714   |
+  |    .748252               |   .748252   |
+  |   .6886698 +  .1227592i  |   .699525   |
+  |   .6886698 -  .1227592i  |   .699525   |
+  |    .299348               |   .299348   |
+  |  -.1846826               |   .184683   |
+  |  -.1555673 + .04557741i  |   .162106   |
+  |  -.1555673 - .04557741i  |   .162106   |
+  |   .1571128               |   .157113   |
+  |  .04441694               |   .044417   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(VIX_4NI ER_4NI IRDUSDSPOT_4NI SM_4NI SM
+> USD_4NI) lags(1/3) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.007979 + .01936777i  |   1.00817   |
+  |   1.007979 - .01936777i  |   1.00817   |
+  |      .9566 +  .1643121i  |   .970609   |
+  |      .9566 -  .1643121i  |   .970609   |
+  |   .8129169               |   .812917   |
+  |   .6865905               |   .686591   |
+  |  -.2293713 +  .4202968i  |   .478812   |
+  |  -.2293713 -  .4202968i  |   .478812   |
+  |  .00771297 +  .4239575i  |   .424028   |
+  |  .00771297 -  .4239575i  |   .424028   |
+  |   .2450647 +  .2939011i  |   .382668   |
+  |   .2450647 -  .2939011i  |   .382668   |
+  |  -.3546326               |   .354633   |
+  |    .303625               |   .303625   |
+  |  -.2332613               |   .233261   |
+  | -.07006014 +  .2144134i  |   .225569   |
+  | -.07006014 -  .2144134i  |   .225569   |
+  |  -.1021817               |   .102182   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(VIX_5NI ER_5NI IRDUSDSPOT_5NI SM_5NI SM
+> USD_5NI) lags(1/4) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.030431 + .07264912i  |   1.03299   |
+  |   1.030431 - .07264912i  |   1.03299   |
+  |   .9739441               |   .973944   |
+  |   .9061748 + .04842688i  |   .907468   |
+  |   .9061748 - .04842688i  |   .907468   |
+  |   .6383404 +  .1498909i  |   .655702   |
+  |   .6383404 -  .1498909i  |   .655702   |
+  |   .3396565 +  .4611539i  |   .572739   |
+  |   .3396565 -  .4611539i  |   .572739   |
+  |  .08621474 +  .5492047i  |   .555931   |
+  |  .08621474 -  .5492047i  |   .555931   |
+  |  -.2264436 +  .4585926i  |   .511453   |
+  |  -.2264436 -  .4585926i  |   .511453   |
+  |  -.3883573 +  .3254806i  |   .506714   |
+  |  -.3883573 -  .3254806i  |   .506714   |
+  | -.04764955 +  .4742206i  |   .476609   |
+  | -.04764955 -  .4742206i  |   .476609   |
+  |   .3367877 +  .2939576i  |   .447031   |
+  |   .3367877 -  .2939576i  |   .447031   |
+  |  -.4080157 + .07874859i  |   .415546   |
+  |  -.4080157 - .07874859i  |   .415546   |
+  |  -.2936953 +  .1469838i  |   .328422   |
+  |  -.2936953 -  .1469838i  |   .328422   |
+  |  .00804287               |   .008043   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(VIX_6NI ER_6NI IRDUSDSPOT_6NI SM_6NI SM
+> USD_6NI) lags(1/5) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.101881               |   1.10188   |
+  |   1.004469               |   1.00447   |
+  |   .9254703 +  .1488494i  |   .937364   |
+  |   .9254703 -  .1488494i  |   .937364   |
+  |   .8664765               |   .866477   |
+  |   .7763699 +  .3093549i  |   .835734   |
+  |   .7763699 -  .3093549i  |   .835734   |
+  |   .5842332 +  .4633313i  |   .745657   |
+  |   .5842332 -  .4633313i  |   .745657   |
+  |   .0997934 +  .7176904i  |   .724595   |
+  |   .0997934 -  .7176904i  |   .724595   |
+  |  -.2546013 +  .6282315i  |   .677862   |
+  |  -.2546013 -  .6282315i  |   .677862   |
+  |    .643691               |   .643691   |
+  |   .3359227 +  .5471475i  |   .642039   |
+  |   .3359227 -  .5471475i  |   .642039   |
+  |  -.3228504 +  .5285402i  |   .619344   |
+  |  -.3228504 -  .5285402i  |   .619344   |
+  | -.03223546 +  .5937803i  |   .594655   |
+  | -.03223546 -  .5937803i  |   .594655   |
+  |  -.5873306 + .04552468i  |   .589092   |
+  |  -.5873306 - .04552468i  |   .589092   |
+  |  -.5115931 +  .2870373i  |   .586616   |
+  |  -.5115931 -  .2870373i  |   .586616   |
+  |  -.5568543 +  .1731084i  |   .583141   |
+  |  -.5568543 -  .1731084i  |   .583141   |
+  |  -.1127348 +  .5344519i  |   .546212   |
+  |  -.1127348 -  .5344519i  |   .546212   |
+  |   .3121554 +  .1678645i  |   .354428   |
+  |   .3121554 -  .1678645i  |   .354428   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(VIX_7NI ER_7NI IRDUSDSPOT_7NI SM_7NI SM
+> USD_7NI) lags(1/6) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.081245               |   1.08124   |
+  |   1.010909 +   .104614i  |   1.01631   |
+  |   1.010909 -   .104614i  |   1.01631   |
+  |   .8985315               |   .898531   |
+  |   .8190054 +  .3221442i  |   .880083   |
+  |   .8190054 -  .3221442i  |   .880083   |
+  |   .8269271 + .09611161i  |   .832494   |
+  |   .8269271 - .09611161i  |   .832494   |
+  |  -.3344798 +   .726981i  |   .800236   |
+  |  -.3344798 -   .726981i  |   .800236   |
+  |   .1130555 +  .7777769i  |   .785951   |
+  |   .1130555 -  .7777769i  |   .785951   |
+  |   .5431242 +  .5570137i  |   .777977   |
+  |   .5431242 -  .5570137i  |   .777977   |
+  |  -.6396417 +  .3648322i  |   .736372   |
+  |  -.6396417 -  .3648322i  |   .736372   |
+  |   .5189676 +  .5060309i  |   .724841   |
+  |   .5189676 -  .5060309i  |   .724841   |
+  |  -.7158533 +  .1064052i  |   .723718   |
+  |  -.7158533 -  .1064052i  |   .723718   |
+  |   .1558842 +  .6972021i  |   .714416   |
+  |   .1558842 -  .6972021i  |   .714416   |
+  |  -.3960675 +  .5767197i  |   .699625   |
+  |  -.3960675 -  .5767197i  |   .699625   |
+  |  -.6686415 +  .1969129i  |   .697034   |
+  |  -.6686415 -  .1969129i  |   .697034   |
+  |  -.1970731 +  .6484933i  |   .677777   |
+  |  -.1970731 -  .6484933i  |   .677777   |
+  |  .01567076 +  .6471261i  |   .647316   |
+  |  .01567076 -  .6471261i  |   .647316   |
+  |   .3183975 +  .5227423i  |   .612076   |
+  |   .3183975 -  .5227423i  |   .612076   |
+  |   -.455613 +  .3850409i  |   .596523   |
+  |   -.455613 -  .3850409i  |   .596523   |
+  |   .5773462 +  .1498643i  |    .59648   |
+  |   .5773462 -  .1498643i  |    .59648   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(VIX_8NI ER_8NI IRDUSDSPOT_8NI SM_8NI SM
+> USD_8NI) lags(1/7) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.033674 +  .1478566i  |    1.0442   |
+  |   1.033674 -  .1478566i  |    1.0442   |
+  |   .9092422 +  .2362928i  |   .939444   |
+  |   .9092422 -  .2362928i  |   .939444   |
+  |   .9276403 + .07852877i  |   .930958   |
+  |   .9276403 - .07852877i  |   .930958   |
+  |   .8609351 + .09943618i  |   .866658   |
+  |   .8609351 - .09943618i  |   .866658   |
+  |   .5982956 +  .5808034i  |   .833841   |
+  |   .5982956 -  .5808034i  |   .833841   |
+  |   .7688274 +  .3119648i  |   .829709   |
+  |   .7688274 -  .3119648i  |   .829709   |
+  |  -.4110405 +  .7016682i  |   .813199   |
+  |  -.4110405 -  .7016682i  |   .813199   |
+  |  -.7981604 +  .1243428i  |   .807788   |
+  |  -.7981604 -  .1243428i  |   .807788   |
+  |  .08477169 +  .7970378i  |   .801533   |
+  |  .08477169 -  .7970378i  |   .801533   |
+  |   .2656052 +   .750633i  |   .796239   |
+  |   .2656052 -   .750633i  |   .796239   |
+  |  -.4236251 +  .6559056i  |   .780814   |
+  |  -.4236251 -  .6559056i  |   .780814   |
+  |   .3623459 +  .6902579i  |   .779584   |
+  |   .3623459 -  .6902579i  |   .779584   |
+  |  -.1339737 +  .7516452i  |   .763492   |
+  |  -.1339737 -  .7516452i  |   .763492   |
+  |  -.6442002 +  .3696457i  |   .742719   |
+  |  -.6442002 -  .3696457i  |   .742719   |
+  |  -.2751576 +  .6767947i  |   .730591   |
+  |  -.2751576 -  .6767947i  |   .730591   |
+  |   .4923032 +  .5395602i  |   .730402   |
+  |   .4923032 -  .5395602i  |   .730402   |
+  |   .1473254 +  .7115213i  |   .726614   |
+  |   .1473254 -  .7115213i  |   .726614   |
+  |  -.5227139 +  .5029504i  |   .725389   |
+  |  -.5227139 -  .5029504i  |   .725389   |
+  |  -.6802744 +  .2388968i  |   .721003   |
+  |  -.6802744 -  .2388968i  |   .721003   |
+  |  -.7008225               |   .700822   |
+  |   .4184543 +   .163402i  |   .449226   |
+  |   .4184543 -   .163402i  |   .449226   |
+  |  -.3178508               |   .317851   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(VIX_9NI ER_9NI IRDUSDSPOT_9NI SM_9NI SM
+> USD_9NI) lags(1/8) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.032004 + .04143402i  |   1.03284   |
+  |   1.032004 - .04143402i  |   1.03284   |
+  |   .9658616 + .07175851i  |   .968524   |
+  |   .9658616 - .07175851i  |   .968524   |
+  |   .8825199 +  .2384291i  |   .914161   |
+  |   .8825199 -  .2384291i  |   .914161   |
+  |   .7610312 +   .461064i  |   .889802   |
+  |   .7610312 -   .461064i  |   .889802   |
+  |   .8485862 + .09978115i  |   .854432   |
+  |   .8485862 - .09978115i  |   .854432   |
+  |   .5749576 +   .606382i  |   .835629   |
+  |   .5749576 -   .606382i  |   .835629   |
+  |  -.8274202 +  .1059895i  |   .834181   |
+  |  -.8274202 -  .1059895i  |   .834181   |
+  |   .1226323 +  .8215909i  |   .830693   |
+  |   .1226323 -  .8215909i  |   .830693   |
+  |   .2060522 +  .8028108i  |   .828832   |
+  |   .2060522 -  .8028108i  |   .828832   |
+  |  .03482742 +  .8226965i  |   .823433   |
+  |  .03482742 -  .8226965i  |   .823433   |
+  |  -.4833614 +  .6638291i  |   .821162   |
+  |  -.4833614 -  .6638291i  |   .821162   |
+  |  -.5447131 +  .5951164i  |   .806769   |
+  |  -.5447131 -  .5951164i  |   .806769   |
+  |  -.7055419 +  .3639195i  |   .793868   |
+  |  -.7055419 -  .3639195i  |   .793868   |
+  |  -.4197346 +  .6720594i  |   .792364   |
+  |  -.4197346 -  .6720594i  |   .792364   |
+  |  -.2686748 +  .7412657i  |   .788455   |
+  |  -.2686748 -  .7412657i  |   .788455   |
+  |   .7406718 +   .259865i  |   .784936   |
+  |   .7406718 -   .259865i  |   .784936   |
+  |   -.742457 +   .142248i  |   .755961   |
+  |   -.742457 -   .142248i  |   .755961   |
+  |   .6057245 +  .4362439i  |   .746466   |
+  |   .6057245 -  .4362439i  |   .746466   |
+  |   .4370128 +   .596843i  |   .739731   |
+  |   .4370128 -   .596843i  |   .739731   |
+  |  -.2251747 +  .6707384i  |   .707526   |
+  |  -.2251747 -  .6707384i  |   .707526   |
+  |   .2628224 +  .6492089i  |   .700391   |
+  |   .2628224 -  .6492089i  |   .700391   |
+  |  -.6141856 +  .2314171i  |   .656337   |
+  |  -.6141856 -  .2314171i  |   .656337   |
+  |   .2089186 +  .5707953i  |   .607827   |
+  |   .2089186 -  .5707953i  |   .607827   |
+  |   -.369853 +  .3519556i  |   .510553   |
+  |   -.369853 -  .3519556i  |   .510553   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(VIX_10NI ER_10NI IRDUSDSPOT_10NI SM_10N
+> I SMUSD_10NI) lags(1/9) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |    1.07335               |   1.07335   |
+  |   1.000623 + .03186226i  |   1.00113   |
+  |   1.000623 - .03186226i  |   1.00113   |
+  |   .9899639 +  .1143669i  |   .996548   |
+  |   .9899639 -  .1143669i  |   .996548   |
+  |   .8193324 +  .4350849i  |   .927688   |
+  |   .8193324 -  .4350849i  |   .927688   |
+  |   .7435128 +  .4968881i  |   .894265   |
+  |   .7435128 -  .4968881i  |   .894265   |
+  |  .09875325 +  .8871472i  |   .892627   |
+  |  .09875325 -  .8871472i  |   .892627   |
+  |  -.3709303 +  .7934133i  |   .875839   |
+  |  -.3709303 -  .7934133i  |   .875839   |
+  |   .8190728 +  .2308701i  |   .850988   |
+  |   .8190728 -  .2308701i  |   .850988   |
+  |   .3205703 +  .7873204i  |   .850082   |
+  |   .3205703 -  .7873204i  |   .850082   |
+  |  -.8380708 + .08733776i  |   .842609   |
+  |  -.8380708 - .08733776i  |   .842609   |
+  |   .5104814 +  .6594391i  |   .833937   |
+  |   .5104814 -  .6594391i  |   .833937   |
+  | -.04600635 +  .8318593i  |   .833131   |
+  | -.04600635 -  .8318593i  |   .833131   |
+  |   .1760189 +  .8141502i  |    .83296   |
+  |   .1760189 -  .8141502i  |    .83296   |
+  |  -.7683465 +  .3197325i  |   .832217   |
+  |  -.7683465 -  .3197325i  |   .832217   |
+  |  -.5916391 +   .584271i  |    .83151   |
+  |  -.5916391 -   .584271i  |    .83151   |
+  |  -.5487032 +  .6239173i  |   .830872   |
+  |  -.5487032 -  .6239173i  |   .830872   |
+  |  -.8108498 +  .1556174i  |   .825648   |
+  |  -.8108498 -  .1556174i  |   .825648   |
+  |  -.4373299 +  .6675529i  |    .79805   |
+  |  -.4373299 -  .6675529i  |    .79805   |
+  |   .4886634 +  .6228485i  |   .791664   |
+  |   .4886634 -  .6228485i  |   .791664   |
+  |   .7769855 + .08768755i  |   .781918   |
+  |   .7769855 - .08768755i  |   .781918   |
+  |   .5665837 +  .4954667i  |   .752665   |
+  |   .5665837 -  .4954667i  |   .752665   |
+  |    .154859 +  .7341882i  |   .750342   |
+  |    .154859 -  .7341882i  |   .750342   |
+  |  -.3231972 +  .6702424i  |   .744098   |
+  |  -.3231972 -  .6702424i  |   .744098   |
+  |  -.6310101 +  .3919529i  |   .742833   |
+  |  -.6310101 -  .3919529i  |   .742833   |
+  |  -.1672692 +  .7080315i  |   .727522   |
+  |  -.1672692 -  .7080315i  |   .727522   |
+  |   .6366641 +  .3226127i  |   .713737   |
+  |   .6366641 -  .3226127i  |   .713737   |
+  |  -.5322299 +  .1837548i  |   .563058   |
+  |  -.5322299 -  .1837548i  |   .563058   |
+  |   -.188109               |   .188109   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(VIX_11NI ER_11NI IRDUSDSPOT_11NI SM_11N
+> I SMUSD_11NI) lags(1/10) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.033257 +  .1671546i  |   1.04669   |
+  |   1.033257 -  .1671546i  |   1.04669   |
+  |   1.018455               |   1.01845   |
+  |    .972278               |   .972278   |
+  |   .9310991 + .07290451i  |   .933949   |
+  |   .9310991 - .07290451i  |   .933949   |
+  |   .8602845 +  .3053757i  |   .912877   |
+  |   .8602845 -  .3053757i  |   .912877   |
+  |   .7284697 +  .5288417i  |    .90019   |
+  |   .7284697 -  .5288417i  |    .90019   |
+  |    .883957 +  .1621414i  |   .898705   |
+  |    .883957 -  .1621414i  |   .898705   |
+  |  -.4002257 +  .7913555i  |   .886806   |
+  |  -.4002257 -  .7913555i  |   .886806   |
+  |  .05586444 +  .8849634i  |   .886725   |
+  |  .05586444 -  .8849634i  |   .886725   |
+  |   .6963687 +  .5484749i  |   .886428   |
+  |   .6963687 -  .5484749i  |   .886428   |
+  |     .57644 +  .6707153i  |   .884388   |
+  |     .57644 -  .6707153i  |   .884388   |
+  |   .1470861 +  .8621033i  |   .874561   |
+  |   .1470861 -  .8621033i  |   .874561   |
+  |  -.4806359 +   .725258i  |   .870063   |
+  |  -.4806359 -   .725258i  |   .870063   |
+  |   .2506463 +  .8263816i  |   .863557   |
+  |   .2506463 -  .8263816i  |   .863557   |
+  |  -.8438878 +  .1375166i  |   .855019   |
+  |  -.8438878 -  .1375166i  |   .855019   |
+  |   .4982204 +  .6858424i  |   .847705   |
+  |   .4982204 -  .6858424i  |   .847705   |
+  |  -.5637991 +  .6266355i  |   .842936   |
+  |  -.5637991 -  .6266355i  |   .842936   |
+  |  -.7764764 +   .327027i  |   .842533   |
+  |  -.7764764 -   .327027i  |   .842533   |
+  |  -.8061486 +  .2008883i  |   .830802   |
+  |  -.8061486 -  .2008883i  |   .830802   |
+  |  -.8239365               |   .823937   |
+  |   -.351127 +  .7413841i  |    .82033   |
+  |   -.351127 -  .7413841i  |    .82033   |
+  |  -.5456482 +  .5978186i  |   .809394   |
+  |  -.5456482 -  .5978186i  |   .809394   |
+  |  .08247486 +  .8004175i  |   .804655   |
+  |  .08247486 -  .8004175i  |   .804655   |
+  |  -.1547434 +   .777227i  |   .792482   |
+  |  -.1547434 -   .777227i  |   .792482   |
+  | -.02465653 +  .7834563i  |   .783844   |
+  | -.02465653 -  .7834563i  |   .783844   |
+  |  -.6205027 +  .4657389i  |   .775846   |
+  |  -.6205027 -  .4657389i  |   .775846   |
+  |  -.6952019 +  .3396464i  |   .773735   |
+  |  -.6952019 -  .3396464i  |   .773735   |
+  |   .3529055 +  .6835037i  |   .769233   |
+  |   .3529055 -  .6835037i  |   .769233   |
+  |    .654462 +  .3374458i  |   .736336   |
+  |    .654462 -  .3374458i  |   .736336   |
+  |    .489857 +  .3139121i  |   .581808   |
+  |    .489857 -  .3139121i  |   .581808   |
+  |  -.5795075               |   .579507   |
+  |   .3961934               |   .396193   |
+  |  .02485349               |   .024853   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(VIX_12NI ER_12NI IRDUSDSPOT_12NI SM_12N
+> I SMUSD_12NI) lags(1/11) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.058631 +  .1430026i  |   1.06825   |
+  |   1.058631 -  .1430026i  |   1.06825   |
+  |   1.012502               |    1.0125   |
+  |   .9371293 + .08517871i  |   .940992   |
+  |   .9371293 - .08517871i  |   .940992   |
+  |   .8904277 +  .2262178i  |   .918714   |
+  |   .8904277 -  .2262178i  |   .918714   |
+  |   .7039329 +   .563435i  |   .901654   |
+  |   .7039329 -   .563435i  |   .901654   |
+  | -.02232313 +  .8943157i  |   .894594   |
+  | -.02232313 -  .8943157i  |   .894594   |
+  |   .5339336 +  .7147953i  |   .892198   |
+  |   .5339336 -  .7147953i  |   .892198   |
+  |  -.6044779 +  .6491857i  |   .887038   |
+  |  -.6044779 -  .6491857i  |   .887038   |
+  |   .1157782 +   .878123i  |   .885723   |
+  |   .1157782 -   .878123i  |   .885723   |
+  |   .2872624 +  .8367539i  |    .88469   |
+  |   .2872624 -  .8367539i  |    .88469   |
+  |  -.3839984 +  .7936783i  |   .881692   |
+  |  -.3839984 -  .7936783i  |   .881692   |
+  |  -.8531758 +  .2204798i  |   .881204   |
+  |  -.8531758 -  .2204798i  |   .881204   |
+  |   .8347628 +  .2812233i  |   .880861   |
+  |   .8347628 -  .2812233i  |   .880861   |
+  |   .8776458               |   .877646   |
+  |  -.4859581 +  .7237059i  |   .871726   |
+  |  -.4859581 -  .7237059i  |   .871726   |
+  |   .1444837 +  .8595235i  |   .871583   |
+  |   .1444837 -  .8595235i  |   .871583   |
+  |  -.8513403 +  .1458743i  |   .863747   |
+  |  -.8513403 -  .1458743i  |   .863747   |
+  |   .7072674 +  .4731111i  |   .850918   |
+  |   .7072674 -  .4731111i  |   .850918   |
+  |  -.7661038 +  .3702951i  |   .850902   |
+  |  -.7661038 -  .3702951i  |   .850902   |
+  |  -.5145265 +   .665242i  |   .841002   |
+  |  -.5145265 -   .665242i  |   .841002   |
+  |  -.8402459               |   .840246   |
+  |  -.7681167 +  .3145061i  |    .83001   |
+  |  -.7681167 -  .3145061i  |    .83001   |
+  |   .4630867 +  .6836407i  |    .82572   |
+  |   .4630867 -  .6836407i  |    .82572   |
+  |   .6706586 +  .4790531i  |   .824181   |
+  |   .6706586 -  .4790531i  |   .824181   |
+  |  -.1387004 +  .8051253i  |   .816985   |
+  |  -.1387004 -  .8051253i  |   .816985   |
+  |    .779403 +  .1956582i  |   .803586   |
+  |    .779403 -  .1956582i  |   .803586   |
+  |   .5228599 +  .5994912i  |    .79547   |
+  |   .5228599 -  .5994912i  |    .79547   |
+  |  -.3840527 +  .6920197i  |   .791447   |
+  |  -.3840527 -  .6920197i  |   .791447   |
+  |  -.6294469 +  .4516596i  |   .774726   |
+  |  -.6294469 -  .4516596i  |   .774726   |
+  |   .1292633 +  .7621138i  |   .772998   |
+  |   .1292633 -  .7621138i  |   .772998   |
+  |  -.2051776 +  .6354037i  |   .667709   |
+  |  -.2051776 -  .6354037i  |   .667709   |
+  |   -.608672               |   .608672   |
+  |   .4423018 +  .3914244i  |    .59063   |
+  |   .4423018 -  .3914244i  |    .59063   |
+  |   -.225478 +  .4397999i  |   .494231   |
+  |   -.225478 -  .4397999i  |   .494231   |
+  |  -.3818012               |   .381801   |
+  |  .09910986               |    .09911   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT VIX LCTR ER SMUSD SM if NI==1, exog(VIX_13NI ER_13NI IRDUSDSPOT_13NI SM_13N
+> I SMUSD_13NI) lags(1/12) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.037791 + .00193616i  |   1.03779   |
+  |   1.037791 - .00193616i  |   1.03779   |
+  |   1.029422               |   1.02942   |
+  |   .9511671 +  .1155631i  |   .958162   |
+  |   .9511671 -  .1155631i  |   .958162   |
+  |    .908254 +  .2861351i  |    .95226   |
+  |    .908254 -  .2861351i  |    .95226   |
+  |    .944964               |   .944964   |
+  |   .8647158 +  .3578954i  |   .935854   |
+  |   .8647158 -  .3578954i  |   .935854   |
+  |   .8981407 +  .2173453i  |   .924065   |
+  |   .8981407 -  .2173453i  |   .924065   |
+  | -.01427793 +  .9227272i  |   .922838   |
+  | -.01427793 -  .9227272i  |   .922838   |
+  |   .5148632 +  .7574972i  |   .915907   |
+  |   .5148632 -  .7574972i  |   .915907   |
+  |   .1169282 +  .9050867i  |   .912608   |
+  |   .1169282 -  .9050867i  |   .912608   |
+  |   .6762543 +  .6059607i  |   .908024   |
+  |   .6762543 -  .6059607i  |   .908024   |
+  |   .5913225 +  .6875987i  |   .906893   |
+  |   .5913225 -  .6875987i  |   .906893   |
+  |   .2431804 +  .8678023i  |   .901231   |
+  |   .2431804 -  .8678023i  |   .901231   |
+  |  -.8724674 +  .2244124i  |   .900866   |
+  |  -.8724674 -  .2244124i  |   .900866   |
+  |  -.4123375 +  .7946499i  |    .89526   |
+  |  -.4123375 -  .7946499i  |    .89526   |
+  |  -.3780638 +  .8100447i  |   .893927   |
+  |  -.3780638 -  .8100447i  |   .893927   |
+  |  -.7997115 +   .391488i  |   .890394   |
+  |  -.7997115 -   .391488i  |   .890394   |
+  |  -.5669641 +  .6853449i  |   .889464   |
+  |  -.5669641 -  .6853449i  |   .889464   |
+  |  -.8837102               |    .88371   |
+  |   .7578844 +  .4486265i  |   .880712   |
+  |   .7578844 -  .4486265i  |   .880712   |
+  |  -.8527757 +  .2072297i  |   .877594   |
+  |  -.8527757 -  .2072297i  |   .877594   |
+  |   -.616682 +  .6223635i  |   .876147   |
+  |   -.616682 -  .6223635i  |   .876147   |
+  |  -.1194661 +  .8620078i  |   .870247   |
+  |  -.1194661 -  .8620078i  |   .870247   |
+  |  -.7000541 +  .5073821i  |   .864588   |
+  |  -.7000541 -  .5073821i  |   .864588   |
+  |   .1649104 +  .8461473i  |   .862068   |
+  |   .1649104 -  .8461473i  |   .862068   |
+  |   .4956097 +  .6933514i  |   .852271   |
+  |   .4956097 -  .6933514i  |   .852271   |
+  |  -.4666871 +  .6988185i  |   .840324   |
+  |  -.4666871 -  .6988185i  |   .840324   |
+  |   .7655825 +  .3390213i  |   .837288   |
+  |   .7655825 -  .3390213i  |   .837288   |
+  |   .3460059 +  .7510014i  |   .826876   |
+  |   .3460059 -  .7510014i  |   .826876   |
+  |  -.4600472 +  .6822007i  |   .822825   |
+  |  -.4600472 -  .6822007i  |   .822825   |
+  |   .6764928 +   .466102i  |   .821519   |
+  |   .6764928 -   .466102i  |   .821519   |
+  |  -.7309092 +  .3575179i  |   .813663   |
+  |  -.7309092 -  .3575179i  |   .813663   |
+  |  .06357675 +  .7805827i  |   .783168   |
+  |  .06357675 -  .7805827i  |   .783168   |
+  |  -.1926881 +  .7531227i  |   .777382   |
+  |  -.1926881 -  .7531227i  |   .777382   |
+  |    -.75326 + .07251897i  |   .756743   |
+  |    -.75326 - .07251897i  |   .756743   |
+  |  -.7092655               |   .709266   |
+  |   .3432413 +  .4141393i  |    .53789   |
+  |   .3432413 -  .4141393i  |    .53789   |
+  |  -.1742268 +  .3287871i  |   .372097   |
+  |  -.1742268 -  .3287871i  |   .372097   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+end of do-file
+
+. log close
+      name:  <unnamed>
+       log:  C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\resul
+> tats_14 Sep 2020.log
+  log type:  text
+ closed on:  15 Sep 2020, 10:17:11
+------------------------------------------------------------------------------------------------------

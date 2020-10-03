@@ -1,0 +1,106 @@
+---
+#title: "Carry trade and negative policy rates in Switzerland"
+output:
+  bookdown::pdf_book:
+    fig_caption: yes
+    keep_tex: yes
+    number_sections: yes
+    toc: no
+header-includes:
+- \usepackage{subfig}
+- \usepackage{booktabs}
+- \usepackage{longtable}
+- \usepackage{array}
+- \usepackage{multirow}
+- \usepackage{wrapfig}
+- \usepackage{float}
+- \usepackage{colortbl}
+- \usepackage{pdflscape}
+- \usepackage{tabu}
+- \usepackage{threeparttable}
+- \usepackage{threeparttablex}
+- \usepackage[normalem]{ulem}
+- \usepackage{makecell}
+- \usepackage{xcolor}
+- \usepackage{caption}
+- \usepackage{soul}
+link-citations: yes
+fontsize: 12pt
+linestretch: 1.5
+bibliography: Carry trade and negative policy rates in Switzerland.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message=FALSE, warning=FALSE)
+library("xlsx")
+library("kableExtra")
+library("tidyverse")
+library("tibble")
+library("readxl")
+library("openxlsx")
+library("ggplot2")
+library("gghighlight")
+library("dplyr")
+```
+
+**New Figure 1**
+
+```{r g1, out.width='0.99\\columnwidth', fig.cap="Carry trade and LIBOR spot interest based on Swiss franc (CHF), US dollar (USD), British pound (GBP), euro (EUR), and Japanese yen (JPY), 2014-12-23 to 2020-09-15. \\newline{} Source: U.S. Commodity Futures Trading Commission; FRED Economic Data.", fig.pos="!ht", fig.align="center"}
+knitr::include_graphics("Figure 1.png")
+```
+
+```{r g2, out.width='0.99\\columnwidth', fig.cap="Carry trade and LIBOR spot interest based on Swiss franc (CHF), US dollar (USD), British pound (GBP), euro (EUR), and Japanese yen (JPY), 2014-12-23 to 2020-09-15. \\newline{} Source: U.S. Commodity Futures Trading Commission; FRED Economic Data.", fig.pos="!ht", fig.align="center"}
+knitr::include_graphics("Figure 1 - Blue.png")
+```
+
+\newpage
+
+**Variables**
+
+```{r Table1}
+df <- data.frame(Variables = c("CT", "ER", "IRD", "VIX", "SM", "FSM"),
+                 Text_1 = c("Ratio of short positions over long positions (Short/Long) of non-commercial traders",
+                            "Nominal exchange rates: USDCHF, EURCHF, JPYCHF, GBPCHF", 
+                            "Interest rate differential using the spot Next London interbank offered rate (LIBOR) based on CHF, USD, EUR, JPY, and GBP", 
+                            "Market sentiment (CBOE DJIA Volatility Index)", 
+                            "Domestic stock market: Swiss Market Index (^SSMI)", 
+                            "Foreign stock markets: S&P 500 (^GSPC) - USD, EURONEXT 100 (^N100) - EUR, Nikkei 225 (^N225) - JPY, FTSE 100 (^FTSE)"),
+                 Text_2 = c("CFTC", "BIS", "FRED", "FRED", "Yahoo Finance", "Yahoo Finance"), stringsAsFactors = F)
+colnames(df) <- c("Variable", "Definition", "Source")
+kable(df, "latex", caption = "Description of variables", booktabs = T, linesep = "", position = "!ht", align = "clc") %>%
+  column_spec(1, italic = T) %>%
+  column_spec(2, width = "9cm") %>%
+  footnote(general = "All variables are in logarithm.", footnote_as_chunk = T)
+```
+
+\newpage
+
+**Plot of all variables**
+
+````{r gALL, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Actual evolution of the variables", fig.pos="!ht"}
+knitr::include_graphics("PLOTALL.png")
+```
+
+\newpage
+
+**Structural Impulse Response Function**
+
+````{r g3, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Impulse of carry trade and the responses of the financial variables", fig.pos="!ht"}
+knitr::include_graphics("gSIRF40.png")
+```
+
+````{r g4, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Impulses of the financial variables and the response of carry trade", fig.pos="!ht"}
+knitr::include_graphics("gSIRF40_RESP40.png")
+```
+
+\newpage
+
+**Structural Impulse Response Function (Cumulative)**
+
+````{r g5, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Cumulative impulse of carry trade and the responses of the financial variables", fig.pos="!ht"}
+knitr::include_graphics("gCOIRF40.png")
+```
+
+````{r g6, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Cumulative impulses of the financial variables and the response of carry trade", fig.pos="!ht"}
+knitr::include_graphics("gCOIRF40_RESP40.png")
+```

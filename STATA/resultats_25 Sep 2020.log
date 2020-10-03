@@ -1,0 +1,307 @@
+--------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\resulta
+> ts_25 Sep 2020.log
+  log type:  text
+ opened on:  25 Sep 2020, 14:02:08
+
+. 
+. capture log
+
+. 
+. set more off
+
+. 
+. global data "C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\NEW E
+> R\"
+
+. 
+. cd "$data\"
+C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\NEW ER
+
+. 
+. import excel "C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF.
+> xlsx", firstrow
+
+. 
+. format Obs %tw
+
+. 
+. tsset Obs
+        time variable:  Obs, 1960w2 to 1991w9
+                delta:  1 week
+
+. 
+. set matsize 11000
+
+. 
+. *Group of variables
+. 
+. global levelvar CTD ER LCTR IRDUSDSPOT VIX SM SMUSD EER IRDEURSPOT SMEUR EURVIX IRDJPYSPOT SMJPY IRDGB
+> PSPOT SMGBP USDCHF JPYCHF EURCHF GBPCHF
+
+. 
+. *Generate time dummy, following changes in IR (Switzerland, SNB)
+. 
+. *NI dummy is equal to one in the period of negative interest rates (23 December 
+. *> 2014, onwards). There is also a restriction in the data due to the Covid-19 crisis
+. 
+. gen NI=(Obs>=1321)
+
+. 
+. * COVID crisis
+. 
+. gen CC=(Obs>=1594)
+
+. 
+. *USME dummy is equal to one to the recent ME in the U.S.
+. 
+. gen USME=(Obs>=1562)
+
+. 
+. * ZLBEUR is equal to one when IR reaches 0 (ECB)
+. 
+. gen ZLBEUR=(Obs>=1386)
+
+. 
+. * EURPEG is equal to one when the Swiss franc was pegged to the euro (6 September 2011 to 15 January 2
+> 015)
+. 
+. gen EURPEG=(Obs>=1149 & Obs<=1324)
+
+. 
+. gen NOEURPEG=(Obs>=1325)
+
+. 
+. * NIJPY is equal to one when the BOJ placed a NIRP
+. 
+. gen NIJPY=(Obs>=1413)
+
+. 
+. * ZLBGBP
+. 
+. gen ZLBGBP=(Obs>=1406 & Obs<=1470)
+
+. 
+. * BREXIT (effective date)
+. 
+. gen BREXIT=(Obs>=1588)
+
+. 
+. ***Unit root tests
+. 
+. ** CLEMIO*****
+. 
+. * USD
+. 
+. clemio1 USDCHF if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+USDCHF    T =  270       optimal breakpoint : 1985w47
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00536       -0.16100       0.15235
+t-statistic:           1.889         -4.985    
+P-value:               0.060         -4.270  (5% crit. value)
+
+. putexcel B2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LCTR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LCTR    T =  270         optimal breakpoint : 1990w20
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.14730       -0.09469       0.05731
+t-statistic:          -2.635         -3.300    
+P-value:               0.009         -4.270  (5% crit. value)
+
+. putexcel C2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 IRDUSDSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+IRDUSDSPOT    T =  270   optimal breakpoint : 1990w32
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.06329       -0.01718      -0.03877
+t-statistic:           3.679         -2.917    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel D2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 VIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+VIX    T =  270          optimal breakpoint : 1990w30
+
+AR( 8)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         6.56649       -0.35156       5.34506
+t-statistic:           5.931         -6.899    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel E2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SM    T = 1354           optimal breakpoint : 1982w44
+
+AR( 7)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        27.05633       -0.00628      40.10357
+t-statistic:           2.317         -2.655    
+P-value:               0.021         -4.270  (5% crit. value)
+
+. putexcel F2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SMUSD if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SMUSD    T =  270        optimal breakpoint :  1988w5
+
+AR( 8)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        30.62836       -0.03988      87.84659
+t-statistic:           2.171         -2.197    
+P-value:               0.031         -4.270  (5% crit. value)
+
+. putexcel G2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. * EUR
+. 
+. clemio1 EURCHF if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+EURCHF    T =  270       optimal breakpoint : 1989w39
+
+AR(12)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.00170       -0.02712       0.03043
+t-statistic:          -1.807         -2.430    
+P-value:               0.072         -4.270  (5% crit. value)
+
+. putexcel B11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LCTR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LCTR    T =  270         optimal breakpoint : 1990w20
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.14730       -0.09469       0.05731
+t-statistic:          -2.635         -3.300    
+P-value:               0.009         -4.270  (5% crit. value)
+
+. putexcel C11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 IRDEURSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+IRDEURSPOT    T =  270   optimal breakpoint :  1990w8
+
+AR(12)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00754       -0.03155      -0.01065
+t-statistic:           2.479         -2.978    
+P-value:               0.014         -4.270  (5% crit. value)
+
+. putexcel D11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 VIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+VIX    T =  270          optimal breakpoint : 1990w30
+
+AR( 8)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         6.56649       -0.35156       5.34506
+t-statistic:           5.931         -6.899    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel E11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SM    T = 1354           optimal breakpoint : 1982w44
+
+AR( 7)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        27.05633       -0.00628      40.10357
+t-statistic:           2.317         -2.655    
+P-value:               0.021         -4.270  (5% crit. value)
+
+. putexcel F11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 SMEUR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+SMEUR    T =  270        optimal breakpoint : 1987w28
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        10.86043       -0.09124      82.97303
+t-statistic:           2.769         -4.074    
+P-value:               0.006         -4.270  (5% crit. value)
+
+. putexcel G11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. * JPY
+. 
+. clemio1 JPYCHF if NI==1
+variable JPYCHF not found
+r(111);
+
+end of do-file
+
+r(111);
+
+. log close
+      name:  <unnamed>
+       log:  C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\resulta
+> ts_25 Sep 2020.log
+  log type:  text
+ closed on:  25 Sep 2020, 14:03:25
+--------------------------------------------------------------------------------------------------------
