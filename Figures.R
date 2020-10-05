@@ -43,7 +43,7 @@ gct <- ggplot(data=G1, aes(x=Date)) +
   guides(col = guide_legend(ncol = 6)) +
   theme(legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
-        panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank(),
         axis.line.y.left = element_line(size = 1),
         axis.title.x = element_blank(),
         legend.text = element_text(size = 7))
