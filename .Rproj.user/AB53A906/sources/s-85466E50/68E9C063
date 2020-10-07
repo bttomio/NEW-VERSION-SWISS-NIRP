@@ -1,0 +1,25 @@
+{
+    "id": "68E9C063",
+    "path": "C:/Papier-Guillaume/LATEST DATA AND ESTIMATIONS/CTF/Final version/NEW VERSION/IRF - DIFF ORDER.R",
+    "project_path": "IRF - DIFF ORDER.R",
+    "type": "r_source",
+    "hash": "1835198699",
+    "contents": "",
+    "dirty": false,
+    "created": 1601754170941.0,
+    "source_on_save": false,
+    "relative_order": 9,
+    "properties": {
+        "tempName": "Untitled1",
+        "cursorPosition": "509,38",
+        "scrollLine": "0"
+    },
+    "folds": "9|20|61|0|\n62|20|114|0|\n115|20|167|0|\n168|20|220|0|\n221|19|273|0|\n274|19|326|0|\n327|19|379|0|\n380|19|432|0|\n433|10|433|14|\n434|13|434|17|\n435|16|435|20|\n517|16|597|0|\n598|15|678|0|\n679|16|759|0|\n760|15|840|0|\n841|17|863|0|\n864|14|873|0|\n874|17|874|21|\n875|37|955|0|\n956|15|1036|0|\n1037|14|1117|0|\n1118|15|1198|0|\n1199|14|1279|0|\n1280|14|1289|0|\n1290|12|1290|16|\n1291|16|1291|20|\n1292|38|1372|0|\n1373|16|1453|0|\n1454|15|1534|0|\n1535|16|1615|0|\n1616|15|1696|0|\n1697|17|1719|0|\n1720|14|1729|0|\n1730|17|1730|21|\n1731|37|1811|0|\n1812|15|1892|0|\n1893|14|1973|0|\n1974|15|2054|0|\n2055|14|2135|0|\n2136|14|2146|0|\n",
+    "lastKnownWriteTime": 1602024403,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1602060883327,
+    "read_only": false,
+    "read_only_alternatives": []
+}

@@ -1,0 +1,1059 @@
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\resultats_ 6 Oct 2020.log
+  log type:  text
+ opened on:   6 Oct 2020, 15:39:33
+
+. 
+. capture log
+
+. 
+. set more off
+
+. 
+. global data "C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\NEW ER (LOG)\"
+
+. 
+. cd "$data\"
+C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\NEW ER (LOG)
+
+. 
+. import excel "C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF.xlsx", firstrow
+
+. 
+. format Obs %tw
+
+. 
+. tsset Obs
+        time variable:  Obs, 1960w2 to 1991w9
+                delta:  1 week
+
+. 
+. set matsize 11000
+
+. 
+. * LOG VARIABLES
+. 
+. gen LVIX = ln(VIX) 
+(96 missing values generated)
+
+. gen LSM = ln(SM) 
+(116 missing values generated)
+
+. gen LSMUSD = ln(SMUSD) 
+
+. gen LSMEUR = ln(SMEUR) 
+(541 missing values generated)
+
+. gen LSMJPY = ln(SMJPY)
+
+. gen LSMGBP = ln(SMGBP) 
+
+. gen LUSDCHF = ln(USDCHF) 
+(735 missing values generated)
+
+. gen LCHFJPY = ln(CHFJPY)
+(745 missing values generated)
+
+. gen LJPYCHF = ln(JPYCHF)  
+(745 missing values generated)
+
+. gen LEURCHF = ln(EURCHF) 
+(701 missing values generated)
+
+. gen LGBPCHF = ln(GBPCHF)
+(737 missing values generated)
+
+. 
+. * FIRST DIFFERENCES
+. 
+. gen DLCTR = d.LCTR
+(16 missing values generated)
+
+. gen DIRDUSDSPOT = d.IRDUSDSPOT
+(594 missing values generated)
+
+. gen DIRDEURSPOT = d.IRDEURSPOT
+(594 missing values generated)
+
+. gen DIRDJPYSPOT = d.IRDJPYSPOT
+(594 missing values generated)
+
+. gen DIRDGBPSPOT = d.IRDGBPSPOT
+(594 missing values generated)
+
+. gen DLVIX = d.LVIX
+(97 missing values generated)
+
+. gen DLSM = d.SM 
+(117 missing values generated)
+
+. gen DLSMUSD = d.SMUSD 
+(1 missing value generated)
+
+. gen DLSMEUR = d.SMEUR 
+(542 missing values generated)
+
+. gen DLSMJPY = d.SMJPY
+(1 missing value generated)
+
+. gen DLSMGBP = d.SMGBP 
+(1 missing value generated)
+
+. gen DLUSDCHF = d.USDCHF 
+(736 missing values generated)
+
+. gen DLCHFJPY = d.CHFJPY 
+(746 missing values generated)
+
+. gen DLEURCHF = d.EURCHF 
+(702 missing values generated)
+
+. gen DLGBPCHF = d.GBPCHF
+(738 missing values generated)
+
+. 
+. *Group of variables
+. 
+. global levelvar LCTR IRDUSDSPOT LVIX LSM LSMUSD IRDEURSPOT LSMEUR IRDJPYSPOT LSMJPY IRDGBPSPOT LSMGBP LUSDCHF LCHFJPY LEURCHF LGBPCHF
+
+. 
+. *Generate time dummy, following changes in IR (Switzerland, SNB)
+. 
+. *NI dummy is equal to one in the period of negative interest rates (23 December 
+. *> 2014, onwards). There is also a restriction in the data due to the Covid-19 crisis
+. 
+. gen NI=(Obs>=1321)
+
+. 
+. * COVID crisis
+. 
+. gen CC=(Obs>=1594)
+
+. 
+. *USME dummy is equal to one to the recent ME in the U.S.
+. 
+. gen USME=(Obs>=1562)
+
+. 
+. * ZLBEUR is equal to one when IR reaches 0 (ECB)
+. 
+. gen ZLBEUR=(Obs>=1386)
+
+. 
+. * EURPEG is equal to one when the Swiss franc was pegged to the euro (6 September 2011 to 15 January 2015)
+. 
+. gen EURPEG=(Obs>=1149 & Obs<=1324)
+
+. 
+. gen NOEURPEG=(Obs>=1325)
+
+. 
+. * NIJPY is equal to one when the BOJ placed a NIRP
+. 
+. gen NIJPY=(Obs>=1413)
+
+. 
+. * ZLBGBP
+. 
+. gen ZLBGBP=(Obs>=1406 & Obs<=1470)
+
+. 
+. * BREXIT (effective date)
+. 
+. gen BREXIT=(Obs>=1588)
+
+. 
+. ***Unit root tests
+. 
+end of do-file
+
+. quietly: svar IRDJPYSPOT LVIX LCTR LJPYCHF LSMJPY LSM if NI==1, exog(NIJPY) lags(1/12) small aeq(A1) beq(B1) lutstats
+a(A1) does not define a matrix
+r(198);
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD03000000.tmp"
+
+. set more off
+
+. 
+. matrix A1 = (1, 0, 0, 0, 0, 0 \ ., 1, 0, 0, 0, 0 \ ., ., 1, 0, 0, 0 \ ., ., ., 1, 0, 0 \ ., ., ., ., 1, 0 \ ., ., ., ., ., 1)
+
+. 
+. matrix B1 = (., 0, 0, 0, 0, 0 \ 0, ., 0, 0, 0, 0 \ 0, 0, ., 0, 0, 0 \ 0, 0, 0, ., 0, 0 \ 0, 0, 0, 0, ., 0 \ 0, 0, 0, 0, 0, .)
+
+. 
+end of do-file
+
+. quietly: svar IRDJPYSPOT LVIX LCTR LJPYCHF LSMJPY LSM if NI==1, exog(NIJPY) lags(1/12) small aeq(A1) beq(B1) lutstats
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD03000000.tmp"
+
+. quietly: varlmar, mlag(12)
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD03000000.tmp"
+
+. quietly: varlmar, mlag(12)
+
+. 
+end of do-file
+
+. varlmar, mlag(12)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   57.8608    36     0.01187   |
+  |   2  |   66.5644    36     0.00145   |
+  |   3  |   78.1396    36     0.00006   |
+  |   4  |   99.7390    36     0.00000   |
+  |   5  |  120.5672    36     0.00000   |
+  |   6  |   44.1235    36     0.16581   |
+  |   7  |   12.5217    36     0.99990   |
+  |   8  |   25.5089    36     0.90345   |
+  |   9  |   34.9673    36     0.51756   |
+  |  10  |   42.0581    36     0.22511   |
+  |  11  |   55.5369    36     0.01979   |
+  |  12  |   21.5936    36     0.97237   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. quietly: svar IRDJPYSPOT LVIX LCTR LCHFJPY LSMJPY LSM if NI==1, exog(CC NIJPY) lags(1/12) small aeq(A1) beq(B1) lutstats
+
+. varlmar, mlag(12)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   91.0277    36     0.00000   |
+  |   2  |   45.1844    36     0.14027   |
+  |   3  |   57.2052    36     0.01375   |
+  |   4  |   59.4289    36     0.00830   |
+  |   5  |   97.8663    36     0.00000   |
+  |   6  |   41.3236    36     0.24932   |
+  |   7  |   22.2281    36     0.96502   |
+  |   8  |   37.4538    36     0.40227   |
+  |   9  |   45.4980    36     0.13332   |
+  |  10  |   40.2495    36     0.28764   |
+  |  11  |   59.2805    36     0.00859   |
+  |  12  |   30.6570    36     0.72044   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD03000000.tmp"
+
+. quietly: svar IRDEURSPOT LVIX LCTR LEURCHF LSMEUR LSM if NI==1, lags(1/12) small aeq(A1) beq(B1) lutstats
+
+. 
+end of do-file
+
+. quietly: svar IRDEURSPOT LVIX LCTR LEURCHF LSMEUR LSM if NI==1, exog(CC) lags(1/12) small aeq(A1) beq(B1) lutstats
+
+. varlmar, mlag(12)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   77.8737    36     0.00006   |
+  |   2  |   48.3466    36     0.08191   |
+  |   3  |   51.1044    36     0.04899   |
+  |   4  |   48.9359    36     0.07364   |
+  |   5  |  110.5244    36     0.00000   |
+  |   6  |   47.3622    36     0.09744   |
+  |   7  |   33.5527    36     0.58555   |
+  |   8  |   39.9137    36     0.30032   |
+  |   9  |   43.0659    36     0.19456   |
+  |  10  |   26.4800    36     0.87679   |
+  |  11  |   58.5024    36     0.01027   |
+  |  12  |   49.1413    36     0.07093   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. quietly: svar IRDUSDSPOT LVIX LCTR LUSDCHF LSMUSD LSM if NI==1, exog(CC USME) lags(1/12) small aeq(A1) beq(B1) lutstats
+
+. varlmar, mlag(12)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |  102.9754    36     0.00000   |
+  |   2  |   57.9239    36     0.01171   |
+  |   3  |   47.8820    36     0.08896   |
+  |   4  |   45.2020    36     0.13987   |
+  |   5  |   71.2415    36     0.00042   |
+  |   6  |   49.7074    36     0.06388   |
+  |   7  |   34.2880    36     0.55016   |
+  |   8  |   32.1088    36     0.65426   |
+  |   9  |   28.5736    36     0.80614   |
+  |  10  |   23.0778    36     0.95305   |
+  |  11  |   34.9096    36     0.52032   |
+  |  12  |   33.5163    36     0.58730   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. quietly: svar IRDJPYSPOT LVIX LCTR LCHFJPY LSMJPY LSM if NI==1, lags(1/12) small aeq(A1) beq(B1) lutstats
+
+. varlmar, mlag(12)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   67.7269    36     0.00107   |
+  |   2  |   55.7161    36     0.01905   |
+  |   3  |   58.6469    36     0.00994   |
+  |   4  |   68.8513    36     0.00080   |
+  |   5  |  124.6424    36     0.00000   |
+  |   6  |   44.4137    36     0.15850   |
+  |   7  |   17.3031    36     0.99641   |
+  |   8  |   37.7318    36     0.39002   |
+  |   9  |   56.4325    36     0.01630   |
+  |  10  |   39.0529    36     0.33424   |
+  |  11  |   61.9852    36     0.00454   |
+  |  12  |   32.5413    36     0.63388   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. quietly: svar IRDJPYSPOT LVIX LCTR LCHFJPY LSMJPY LSM if NI==1, lags(1/10) small aeq(A1) beq(B1) lutstats
+
+. varlmar, mlag(10)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   54.8165    36     0.02308   |
+  |   2  |   68.7224    36     0.00082   |
+  |   3  |   90.3561    36     0.00000   |
+  |   4  |  120.8252    36     0.00000   |
+  |   5  |  155.3131    36     0.00000   |
+  |   6  |   44.2796    36     0.16185   |
+  |   7  |   35.9964    36     0.46882   |
+  |   8  |   25.2334    36     0.91029   |
+  |   9  |   45.5376    36     0.13247   |
+  |  10  |   26.0326    36     0.88957   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD03000000.tmp"
+
+. gen PIJPY=(Obs<=1412)
+
+. 
+end of do-file
+
+. quietly: svar IRDJPYSPOT LVIX LCTR LCHFJPY LSMJPY LSM if NI==1, exog(PIJPY) lags(1/12) small aeq(A1) beq(B1) lutstats
+
+. varlmar, mlag(12)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   66.2512    36     0.00157   |
+  |   2  |   52.1561    36     0.03985   |
+  |   3  |   58.5621    36     0.01013   |
+  |   4  |   70.1487    36     0.00056   |
+  |   5  |  108.1528    36     0.00000   |
+  |   6  |   45.6299    36     0.13048   |
+  |   7  |   16.6998    36     0.99750   |
+  |   8  |   36.5766    36     0.44190   |
+  |   9  |   45.4391    36     0.13461   |
+  |  10  |   42.4673    36     0.21233   |
+  |  11  |   61.6744    36     0.00489   |
+  |  12  |   32.2208    36     0.64900   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. quietly: svar IRDJPYSPOT LVIX LCTR LCHFJPY LSMJPY LSM if NI==1, exog(NIJPY) lags(1/14) small aeq(A1) beq(B1) lutstats
+
+. varlmar, mlag(14)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   55.7897    36     0.01875   |
+  |   2  |   71.4165    36     0.00040   |
+  |   3  |   64.6778    36     0.00234   |
+  |   4  |   61.9594    36     0.00457   |
+  |   5  |  123.6936    36     0.00000   |
+  |   6  |   50.3804    36     0.05628   |
+  |   7  |   32.1246    36     0.65352   |
+  |   8  |   44.2551    36     0.16246   |
+  |   9  |   48.3159    36     0.08236   |
+  |  10  |   57.3100    36     0.01343   |
+  |  11  |   90.6968    36     0.00000   |
+  |  12  |   34.2881    36     0.55016   |
+  |  13  |   51.1577    36     0.04848   |
+  |  14  |   37.5117    36     0.39970   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. quietly: svar IRDJPYSPOT LVIX LCTR LCHFJPY LSMJPY LSM if NI==1, exog(NIJPY) lags(1/18) small aeq(A1) beq(B1) lutstats
+
+. varlmar, mlag(18)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   41.5695    36     0.24103   |
+  |   2  |   58.2928    36     0.01077   |
+  |   3  |   86.7883    36     0.00000   |
+  |   4  |   88.6716    36     0.00000   |
+  |   5  |  102.0368    36     0.00000   |
+  |   6  |   50.1430    36     0.05887   |
+  |   7  |   56.3984    36     0.01642   |
+  |   8  |   41.4235    36     0.24593   |
+  |   9  |   39.5345    36     0.31501   |
+  |  10  |   40.4342    36     0.28081   |
+  |  11  |   86.9608    36     0.00000   |
+  |  12  |   29.6203    36     0.76474   |
+  |  13  |   66.9897    36     0.00130   |
+  |  14  |   47.3910    36     0.09695   |
+  |  15  |   36.5214    36     0.44444   |
+  |  16  |   36.7928    36     0.43200   |
+  |  17  |   37.2622    36     0.41080   |
+  |  18  |   26.6159    36     0.87274   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. quietly: svar IRDJPYSPOT LVIX LCTR LCHFJPY LSMJPY LSM if NI==1, exog(NIJPY) lags(1/16) small aeq(A1) beq(B1) lutstats
+
+. varlmar, mlag(16)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   45.7370    36     0.12821   |
+  |   2  |   45.6236    36     0.13062   |
+  |   3  |   82.6238    36     0.00002   |
+  |   4  |   83.6288    36     0.00001   |
+  |   5  |   91.8108    36     0.00000   |
+  |   6  |   50.9526    36     0.05044   |
+  |   7  |   50.4569    36     0.05547   |
+  |   8  |   48.6823    36     0.07711   |
+  |   9  |   45.1457    36     0.14114   |
+  |  10  |   41.1265    36     0.25609   |
+  |  11  |   83.3755    36     0.00001   |
+  |  12  |   32.8439    36     0.61950   |
+  |  13  |   63.4943    36     0.00314   |
+  |  14  |   48.2948    36     0.08267   |
+  |  15  |   34.4191    36     0.54386   |
+  |  16  |   33.6751    36     0.57966   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. quietly: svar IRDJPYSPOT LVIX LCTR LCHFJPY LSMJPY LSM if NI==1, exog(NIJPY) lags(1/8) small aeq(A1) beq(B1) lutstats
+
+. varlmar, mlag(8)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   59.4083    36     0.00834   |
+  |   2  |   73.3722    36     0.00023   |
+  |   3  |   94.9048    36     0.00000   |
+  |   4  |   92.4024    36     0.00000   |
+  |   5  |  119.0383    36     0.00000   |
+  |   6  |   61.5757    36     0.00501   |
+  |   7  |   33.6761    36     0.57961   |
+  |   8  |   30.9510    36     0.70738   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. quietly: svar IRDJPYSPOT LVIX LCTR LCHFJPY LSMJPY LSM if NI==1, exog(NIJPY) lags(1/6) small aeq(A1) beq(B1) lutstats
+
+. varlmar, mlag(6)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   49.6280    36     0.06483   |
+  |   2  |   66.2044    36     0.00159   |
+  |   3  |   68.0911    36     0.00097   |
+  |   4  |   85.2621    36     0.00001   |
+  |   5  |  106.7774    36     0.00000   |
+  |   6  |   25.9538    36     0.89173   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. quietly: svar IRDJPYSPOT LVIX LCTR LCHFJPY LSMJPY LSM if NI==1, exog(NIJPY) lags(1/4) small aeq(A1) beq(B1) lutstats
+
+. varlmar, mlag(4)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   75.9169    36     0.00011   |
+  |   2  |   54.2091    36     0.02622   |
+  |   3  |   95.6429    36     0.00000   |
+  |   4  |   50.1848    36     0.05841   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. quietly: svar IRDJPYSPOT LVIX LCTR LCHFJPY LSMJPY LSM if NI==1, exog(NIJPY) lags(1/5) small aeq(A1) beq(B1) lutstats
+
+. varlmar, mlag(5)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   61.3089    36     0.00534   |
+  |   2  |   64.9106    36     0.00220   |
+  |   3  |   68.2902    36     0.00092   |
+  |   4  |   80.7128    36     0.00003   |
+  |   5  |   36.9062    36     0.42684   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. quietly: svar IRDJPYSPOT LVIX LCTR LCHFJPY LSMJPY LSM if NI==1, exog(NIJPY) lags(1/9) small aeq(A1) beq(B1) lutstats
+
+. varlmar, mlag(9)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   53.9661    36     0.02758   |
+  |   2  |   57.9015    36     0.01177   |
+  |   3  |   87.7754    36     0.00000   |
+  |   4  |  121.4312    36     0.00000   |
+  |   5  |  122.2724    36     0.00000   |
+  |   6  |   40.9256    36     0.26312   |
+  |   7  |   44.9427    36     0.14580   |
+  |   8  |   20.6193    36     0.98132   |
+  |   9  |   31.4137    36     0.68644   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. quietly: svar IRDUSDSPOT LVIX LCTR LUSDCHF LSMUSD LSM if NI==1, exog(USME) lags(1/16) small aeq(A1) beq(B1) lutstats
+
+. varlmar, mlag(16)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   40.4555    36     0.28003   |
+  |   2  |   39.2583    36     0.32597   |
+  |   3  |   45.8644    36     0.12555   |
+  |   4  |   37.4109    36     0.40417   |
+  |   5  |   70.3701    36     0.00053   |
+  |   6  |   44.2562    36     0.16244   |
+  |   7  |   37.6465    36     0.39376   |
+  |   8  |   24.9819    36     0.91626   |
+  |   9  |   42.0745    36     0.22459   |
+  |  10  |   41.2485    36     0.25189   |
+  |  11  |   25.4441    36     0.90509   |
+  |  12  |   33.8231    36     0.57254   |
+  |  13  |   45.5710    36     0.13175   |
+  |  14  |   35.6605    36     0.48461   |
+  |  15  |   28.9675    36     0.79099   |
+  |  16  |   22.0389    36     0.96735   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. quietly: svar IRDEURSPOT LVIX LCTR LEURCHF LSMEUR LSM if NI==1, lags(1/16) small aeq(A1) beq(B1) lutstats
+
+. varlmar, mlag(16)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   64.7154    36     0.00232   |
+  |   2  |   54.0638    36     0.02703   |
+  |   3  |   51.0074    36     0.04991   |
+  |   4  |   48.7873    36     0.07566   |
+  |   5  |   87.0805    36     0.00000   |
+  |   6  |   37.9203    36     0.38181   |
+  |   7  |   26.6004    36     0.87320   |
+  |   8  |   31.3594    36     0.68892   |
+  |   9  |   25.6077    36     0.90092   |
+  |  10  |   31.2629    36     0.69332   |
+  |  11  |   57.7144    36     0.01227   |
+  |  12  |   39.1068    36     0.33206   |
+  |  13  |   63.8531    36     0.00287   |
+  |  14  |   27.5321    36     0.84345   |
+  |  15  |   46.5801    36     0.11141   |
+  |  16  |   42.1277    36     0.22290   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD03000000.tmp"
+
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   .9963778 + .01225306i  |   .996453   |
+  |   .9963778 - .01225306i  |   .996453   |
+  |   .9581163 + .04068368i  |    .95898   |
+  |   .9581163 - .04068368i  |    .95898   |
+  |   .8513332 +    .42645i  |    .95217   |
+  |   .8513332 -    .42645i  |    .95217   |
+  |  -.9514089               |   .951409   |
+  |    .800176 +  .5125193i  |   .950241   |
+  |    .800176 -  .5125193i  |   .950241   |
+  |   .1301601 +  .9356357i  |   .944646   |
+  |   .1301601 -  .9356357i  |   .944646   |
+  |   .9293563 +  .1620577i  |    .94338   |
+  |   .9293563 -  .1620577i  |    .94338   |
+  |  -.9259313 +  .1804714i  |   .943355   |
+  |  -.9259313 -  .1804714i  |   .943355   |
+  |   .3187944 +   .886043i  |   .941649   |
+  |   .3187944 -   .886043i  |   .941649   |
+  |   .6983945 +   .631249i  |   .941398   |
+  |   .6983945 -   .631249i  |   .941398   |
+  |   .5351783 +   .771977i  |   .939343   |
+  |   .5351783 -   .771977i  |   .939343   |
+  |   .8945809 +  .2789052i  |    .93705   |
+  |   .8945809 -  .2789052i  |    .93705   |
+  |   -.881491 +    .30922i  |   .934154   |
+  |   -.881491 -    .30922i  |   .934154   |
+  |   .7234777 +  .5851005i  |   .930464   |
+  |   .7234777 -  .5851005i  |   .930464   |
+  |  -.7064175 +  .6033616i  |   .929016   |
+  |  -.7064175 -  .6033616i  |   .929016   |
+  | -.00836826 +  .9267824i  |    .92682   |
+  | -.00836826 -  .9267824i  |    .92682   |
+  |  -.3955354 +  .8352528i  |   .924173   |
+  |  -.3955354 -  .8352528i  |   .924173   |
+  |  -.3184283 +  .8661899i  |   .922866   |
+  |  -.3184283 -  .8661899i  |   .922866   |
+  |  -.5153068 +  .7640227i  |   .921559   |
+  |  -.5153068 -  .7640227i  |   .921559   |
+  |  -.9214879               |   .921488   |
+  |  -.1177847 +   .910001i  |   .917592   |
+  |  -.1177847 -   .910001i  |   .917592   |
+  |   .3990922 +   .824049i  |   .915604   |
+  |   .3990922 -   .824049i  |   .915604   |
+  |  -.4461322 +  .7993267i  |     .9154   |
+  |  -.4461322 -  .7993267i  |     .9154   |
+  |   .4960219 +   .763842i  |   .910765   |
+  |   .4960219 -   .763842i  |   .910765   |
+  |  -.8258559 +  .3826596i  |   .910201   |
+  |  -.8258559 -  .3826596i  |   .910201   |
+  |   .3528272 +   .838967i  |   .910139   |
+  |   .3528272 -   .838967i  |   .910139   |
+  |   .9079836 + .00864006i  |   .908025   |
+  |   .9079836 - .00864006i  |   .908025   |
+  |   .8906727 +  .1685138i  |   .906474   |
+  |   .8906727 -  .1685138i  |   .906474   |
+  |  -.8792453 +  .2018372i  |   .902115   |
+  |  -.8792453 -  .2018372i  |   .902115   |
+  |  -.7131569 +  .5474539i  |   .899054   |
+  |  -.7131569 -  .5474539i  |   .899054   |
+  |   -.558433 +  .7022944i  |   .897254   |
+  |   -.558433 -  .7022944i  |   .897254   |
+  | -.06294517 +  .8938705i  |   .896084   |
+  | -.06294517 -  .8938705i  |   .896084   |
+  |  -.6231738 +  .6427971i  |   .895284   |
+  |  -.6231738 -  .6427971i  |   .895284   |
+  |  -.7415028 +  .5009445i  |   .894859   |
+  |  -.7415028 -  .5009445i  |   .894859   |
+  |   .8672996 +  .2032518i  |   .890797   |
+  |   .8672996 -  .2032518i  |   .890797   |
+  |   .8149596 +  .3503363i  |   .887071   |
+  |   .8149596 -  .3503363i  |   .887071   |
+  |  -.7864966 +  .3832014i  |   .874883   |
+  |  -.7864966 -  .3832014i  |   .874883   |
+  |  -.2616022 +  .8347033i  |   .874737   |
+  |  -.2616022 -  .8347033i  |   .874737   |
+  |  .06779554 +  .8661816i  |   .868831   |
+  |  .06779554 -  .8661816i  |   .868831   |
+  |  -.1184269 +  .8606106i  |   .868721   |
+  |  -.1184269 -  .8606106i  |   .868721   |
+  |  -.8455865 +  .1377381i  |   .856731   |
+  |  -.8455865 -  .1377381i  |   .856731   |
+  |    .581962 +  .6010202i  |   .836603   |
+  |    .581962 -  .6010202i  |   .836603   |
+  |   .5414437 +  .6353038i  |   .834729   |
+  |   .5414437 -  .6353038i  |   .834729   |
+  |  -.3284926 +    .71271i  |   .784769   |
+  |  -.3284926 -    .71271i  |   .784769   |
+  |   .2161938 +   .736453i  |    .76753   |
+  |   .2161938 -   .736453i  |    .76753   |
+  |   .7055637               |   .705564   |
+  |   .5066366 +  .2830596i  |   .580348   |
+  |   .5066366 -  .2830596i  |   .580348   |
+  |  -.3503371 +  .4280719i  |   .553156   |
+  |  -.3503371 -  .4280719i  |   .553156   |
+  |  .09839517 +  .3667331i  |   .379704   |
+  |  .09839517 -  .3667331i  |   .379704   |
+  |   .2033487               |   .203349   |
+  +----------------------------------------+
+   All the eigenvalues lie inside the unit circle.
+   VAR satisfies stability condition.
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD03000000.tmp"
+
+. quietly: svar IRDUSDSPOT LVIX LCTR LUSDCHF LSMUSD LSM if NI==1, exog(USME LCTR_3NI IRDUSDSPOT_3NI LSM_3NI LSMUSD_3NI) lags(1/2) small aeq(A1) beq(B1) lutstats
+variable LCTR_3NI not found
+(error in option exog())
+r(111);
+
+end of do-file
+
+r(111);
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD03000000.tmp"
+
+. foreach i of varlist $levelvar {
+  2.    forvalues j=1/13 {
+  3.     gen `i'_`j'NI=l`j'.`i' if NI==1
+  4.   }
+  5. }
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+
+. *FIRST STEP (L2, LR; L1, FPE, AIC, HQIC, SBIC)
+. 
+end of do-file
+
+. set more off
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD03000000.tmp"
+
+. quietly: svar IRDUSDSPOT LVIX LCTR LUSDCHF LSMUSD LSM if NI==1, exog(USME LCTR_3NI IRDUSDSPOT_3NI LSM_3NI LSMUSD_3NI) lags(1/2) small aeq(A1) beq(B1) lutstats
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD03000000.tmp"
+
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   .9733503 + .06058402i  |   .975234   |
+  |   .9733503 - .06058402i  |   .975234   |
+  |   .8521695 +  .1222351i  |   .860892   |
+  |   .8521695 -  .1222351i  |   .860892   |
+  |   .8341513               |   .834151   |
+  |   .7026303               |    .70263   |
+  |    .398267               |   .398267   |
+  |  -.2248898 + .06837591i  |   .235055   |
+  |  -.2248898 - .06837591i  |   .235055   |
+  |  .08137926 +  .1081052i  |   .135312   |
+  |  .08137926 -  .1081052i  |   .135312   |
+  |  -.1122388               |   .112239   |
+  +----------------------------------------+
+   All the eigenvalues lie inside the unit circle.
+   VAR satisfies stability condition.
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD03000000.tmp"
+
+. quietly: svar IRDEURSPOT LVIX LCTR LEURCHF LSMEUR LSM if NI==1, exog(LCTR_3NI LEURCHF_3NI IRDEURSPOT_3NI LSM_3NI LSMEUR_3NI) lags(1/2) small aeq(A1) beq(B1) lutsta
+> ts
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD03000000.tmp"
+
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   .9924448               |   .992445   |
+  |   .9232488 + .07662078i  |   .926423   |
+  |   .9232488 - .07662078i  |   .926423   |
+  |   .8349131 +  .1519058i  |    .84862   |
+  |   .8349131 -  .1519058i  |    .84862   |
+  |   .8144535               |   .814454   |
+  |    .195684 + .08391758i  |   .212919   |
+  |    .195684 - .08391758i  |   .212919   |
+  |  -.1902626 + .01062901i  |   .190559   |
+  |  -.1902626 - .01062901i  |   .190559   |
+  |  .07623766               |   .076238   |
+  | -.01685902               |   .016859   |
+  +----------------------------------------+
+   All the eigenvalues lie inside the unit circle.
+   VAR satisfies stability condition.
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD03000000.tmp"
+
+. quietly: svar IRDJPYSPOT LVIX LCTR LCHFJPY LSMJPY LSM if NI==1, exog(NIJPY LCTR_3NI LCHFJPY_3NI LSM_3NI LSMJPY_3NI) lags(1/2) small aeq(A1) beq(B1) lutstats
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD03000000.tmp"
+
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   .9657547 + .04353524i  |   .966736   |
+  |   .9657547 - .04353524i  |   .966736   |
+  |   .8921588               |   .892159   |
+  |   .8695575               |   .869558   |
+  |   .8033248 + .07091247i  |   .806449   |
+  |   .8033248 - .07091247i  |   .806449   |
+  |    .414255               |   .414255   |
+  |  -.3152514               |   .315251   |
+  |  -.2304207               |   .230421   |
+  |   .0388961 +  .1221067i  |   .128152   |
+  |   .0388961 -  .1221067i  |   .128152   |
+  | -.09313104               |   .093131   |
+  +----------------------------------------+
+   All the eigenvalues lie inside the unit circle.
+   VAR satisfies stability condition.
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD03000000.tmp"
+
+. quietly: svar IRDGBPSPOT LVIX LCTR LGBPCHF LSMGBP LSM if NI==1, exog(BREXIT LCTR_2NI LSM_2NI LSMGBP_2NI) lags(1) small aeq(A1) beq(B1) lutstats
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD03000000.tmp"
+
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   .9621591 + .07480862i  |   .965063   |
+  |   .9621591 - .07480862i  |   .965063   |
+  |   .8847674               |   .884767   |
+  |    .859629 +  .0512902i  |   .861158   |
+  |    .859629 -  .0512902i  |   .861158   |
+  |   .7239968               |   .723997   |
+  +----------------------------------------+
+   All the eigenvalues lie inside the unit circle.
+   VAR satisfies stability condition.
+
+. 
+end of do-file
+
+. exit, clear

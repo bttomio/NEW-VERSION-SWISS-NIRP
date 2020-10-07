@@ -442,7 +442,7 @@ g1_COIRF_ROB1_IMP_IRD_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -515,7 +515,7 @@ g1_COIRF_ROB1_IMP_IRD_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -588,7 +588,7 @@ g1_COIRF_ROB1_IMP_IRD_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -669,7 +669,7 @@ g1_COIRF_ROB1_IMP_IRD_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -688,7 +688,7 @@ gCOIRF_ROB1_IRD_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
@@ -706,7 +706,7 @@ gCOIRF_ROB1_IRD_temp1 <- plot_grid(g1_COIRF_ROB1_IMP_IRD_RESP_LVIX, g1_COIRF_ROB
 gCOIRF_ROB1_IRD_temp2 <- plot_grid(g1_COIRF_ROB1_IMP_IRD_RESP_LFSM, g1_COIRF_ROB1_IMP_IRD_RESP_LSM, ncol = 2, align = "hv")
 gCOIRF_ROB1_IRD_NL <- plot_grid(gCOIRF_ROB1_IRD_temp1, gCOIRF_ROB1_IRD_temp2, ncol = 1)
 gCOIRF_ROB1_IRD <- plot_grid(gCOIRF_ROB1_IRD_NL, gCOIRF_ROB1_IRD_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("IRD", fontface='italic', size = 9, fontfamily = "CM Roman")
+title <- ggdraw() + draw_label("IRD", fontface='italic', size = 9, fontfamily = "LM Roman 10")
 gCOIRF_ROB1_IRD <- plot_grid(title, gCOIRF_ROB1_IRD, ncol = 1, rel_heights = c(0.05, 1))
 gCOIRF_ROB1_IRD_NL <- plot_grid(title, gCOIRF_ROB1_IRD_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gCOIRF_ROB1_IRD)
@@ -788,7 +788,7 @@ g1_COIRF_ROB1_IMP_LVIX_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -861,7 +861,7 @@ g1_COIRF_ROB1_IMP_LVIX_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -934,7 +934,7 @@ g1_COIRF_ROB1_IMP_LVIX_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1015,7 +1015,7 @@ g1_COIRF_ROB1_IMP_LVIX_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1034,7 +1034,7 @@ gCOIRF_ROB1_LVIX_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
@@ -1052,7 +1052,7 @@ gCOIRF_ROB1_LVIX_temp1 <- plot_grid(g1_COIRF_ROB1_IMP_LVIX_RESP_IRD, g1_COIRF_RO
 gCOIRF_ROB1_LVIX_temp2 <- plot_grid(g1_COIRF_ROB1_IMP_LVIX_RESP_LFSM, g1_COIRF_ROB1_IMP_LVIX_RESP_LSM, ncol = 2, align = "hv")
 gCOIRF_ROB1_LVIX_NL <- plot_grid(gCOIRF_ROB1_LVIX_temp1, gCOIRF_ROB1_LVIX_temp2, ncol = 1)
 gCOIRF_ROB1_LVIX <- plot_grid(gCOIRF_ROB1_LVIX_NL, gCOIRF_ROB1_LVIX_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("LVIX", fontface='italic', size = 9, fontfamily = "CM Roman")
+title <- ggdraw() + draw_label("LVIX", fontface='italic', size = 9, fontfamily = "LM Roman 10")
 gCOIRF_ROB1_LVIX <- plot_grid(title, gCOIRF_ROB1_LVIX, ncol = 1, rel_heights = c(0.05, 1))
 gCOIRF_ROB1_LVIX_NL <- plot_grid(title, gCOIRF_ROB1_LVIX_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gCOIRF_ROB1_LVIX)
@@ -1134,7 +1134,7 @@ g1_COIRF_ROB1_IMP_LER_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1215,7 +1215,7 @@ g1_COIRF_ROB1_IMP_LER_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1288,7 +1288,7 @@ g1_COIRF_ROB1_IMP_LER_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1369,7 +1369,7 @@ g1_COIRF_ROB1_IMP_LER_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1388,7 +1388,7 @@ gCOIRF_ROB1_LER_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
@@ -1406,7 +1406,7 @@ gCOIRF_ROB1_LER_temp1 <- plot_grid(g1_COIRF_ROB1_IMP_LER_RESP_IRD, g1_COIRF_ROB1
 gCOIRF_ROB1_LER_temp2 <- plot_grid(g1_COIRF_ROB1_IMP_LER_RESP_LFSM, g1_COIRF_ROB1_IMP_LER_RESP_LSM, ncol = 2, align = "hv")
 gCOIRF_ROB1_LER_NL <- plot_grid(gCOIRF_ROB1_LER_temp1, gCOIRF_ROB1_LER_temp2, ncol = 1)
 gCOIRF_ROB1_LER <- plot_grid(gCOIRF_ROB1_LER_NL, gCOIRF_ROB1_LER_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("LER", fontface='italic', size = 9, fontfamily = "CM Roman")
+title <- ggdraw() + draw_label("LER", fontface='italic', size = 9, fontfamily = "LM Roman 10")
 gCOIRF_ROB1_LER <- plot_grid(title, gCOIRF_ROB1_LER, ncol = 1, rel_heights = c(0.05, 1))
 gCOIRF_ROB1_LER_NL <- plot_grid(title, gCOIRF_ROB1_LER_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gCOIRF_ROB1_LER)
@@ -1488,7 +1488,7 @@ g1_COIRF_ROB1_IMP_LFSM_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1569,7 +1569,7 @@ g1_COIRF_ROB1_IMP_LFSM_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1642,7 +1642,7 @@ g1_COIRF_ROB1_IMP_LFSM_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1723,7 +1723,7 @@ g1_COIRF_ROB1_IMP_LFSM_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1742,7 +1742,7 @@ gCOIRF_ROB1_LFSM_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
@@ -1760,7 +1760,7 @@ gCOIRF_ROB1_LFSM_temp1 <- plot_grid(g1_COIRF_ROB1_IMP_LFSM_RESP_IRD, g1_COIRF_RO
 gCOIRF_ROB1_LFSM_temp2 <- plot_grid(g1_COIRF_ROB1_IMP_LFSM_RESP_LER, g1_COIRF_ROB1_IMP_LFSM_RESP_LSM, ncol = 2, align = "hv")
 gCOIRF_ROB1_LFSM_NL <- plot_grid(gCOIRF_ROB1_LFSM_temp1, gCOIRF_ROB1_LFSM_temp2, ncol = 1)
 gCOIRF_ROB1_LFSM <- plot_grid(gCOIRF_ROB1_LFSM_NL, gCOIRF_ROB1_LFSM_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("LFSM", fontface='italic', size = 9, fontfamily = "CM Roman")
+title <- ggdraw() + draw_label("LFSM", fontface='italic', size = 9, fontfamily = "LM Roman 10")
 gCOIRF_ROB1_LFSM <- plot_grid(title, gCOIRF_ROB1_LFSM, ncol = 1, rel_heights = c(0.05, 1))
 gCOIRF_ROB1_LFSM_NL <- plot_grid(title, gCOIRF_ROB1_LFSM_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gCOIRF_ROB1_LFSM)
@@ -1842,7 +1842,7 @@ g1_COIRF_ROB1_IMP_LSM_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1923,7 +1923,7 @@ g1_COIRF_ROB1_IMP_LSM_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1996,7 +1996,7 @@ g1_COIRF_ROB1_IMP_LSM_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -2069,7 +2069,7 @@ g1_COIRF_ROB1_IMP_LSM_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -2088,7 +2088,7 @@ gCOIRF_ROB1_LSM_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
@@ -2106,7 +2106,7 @@ gCOIRF_ROB1_LSM_temp1 <- plot_grid(g1_COIRF_ROB1_IMP_LSM_RESP_IRD, g1_COIRF_ROB1
 gCOIRF_ROB1_LSM_temp2 <- plot_grid(g1_COIRF_ROB1_IMP_LSM_RESP_LER, g1_COIRF_ROB1_IMP_LSM_RESP_LFSM, ncol = 2, align = "hv")
 gCOIRF_ROB1_LSM_NL <- plot_grid(gCOIRF_ROB1_LSM_temp1, gCOIRF_ROB1_LSM_temp2, ncol = 1)
 gCOIRF_ROB1_LSM <- plot_grid(gCOIRF_ROB1_LSM_NL, gCOIRF_ROB1_LSM_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("LSM", fontface='italic', size = 9, fontfamily = "CM Roman")
+title <- ggdraw() + draw_label("LSM", fontface='italic', size = 9, fontfamily = "LM Roman 10")
 gCOIRF_ROB1_LSM <- plot_grid(title, gCOIRF_ROB1_LSM, ncol = 1, rel_heights = c(0.05, 1))
 gCOIRF_ROB1_LSM_NL <- plot_grid(title, gCOIRF_ROB1_LSM_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gCOIRF_ROB1_LSM)
@@ -2206,7 +2206,7 @@ g1_SIRF_ROB1_IMP_IRD_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -2279,7 +2279,7 @@ g1_SIRF_ROB1_IMP_IRD_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -2352,7 +2352,7 @@ g1_SIRF_ROB1_IMP_IRD_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -2433,7 +2433,7 @@ g1_SIRF_ROB1_IMP_IRD_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -2452,7 +2452,7 @@ gSIRF_ROB1_IRD_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
@@ -2470,7 +2470,7 @@ gSIRF_ROB1_IRD_temp1 <- plot_grid(g1_SIRF_ROB1_IMP_IRD_RESP_LVIX, g1_SIRF_ROB1_I
 gSIRF_ROB1_IRD_temp2 <- plot_grid(g1_SIRF_ROB1_IMP_IRD_RESP_LFSM, g1_SIRF_ROB1_IMP_IRD_RESP_LSM, ncol = 2, align = "hv")
 gSIRF_ROB1_IRD_NL <- plot_grid(gSIRF_ROB1_IRD_temp1, gSIRF_ROB1_IRD_temp2, ncol = 1)
 gSIRF_ROB1_IRD <- plot_grid(gSIRF_ROB1_IRD_NL, gSIRF_ROB1_IRD_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("IRD", fontface='italic', size = 9, fontfamily = "CM Roman")
+title <- ggdraw() + draw_label("IRD", fontface='italic', size = 9, fontfamily = "LM Roman 10")
 gSIRF_ROB1_IRD <- plot_grid(title, gSIRF_ROB1_IRD, ncol = 1, rel_heights = c(0.05, 1))
 gSIRF_ROB1_IRD_NL <- plot_grid(title, gSIRF_ROB1_IRD_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gSIRF_ROB1_IRD)
@@ -2552,7 +2552,7 @@ g1_SIRF_ROB1_IMP_LVIX_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -2625,7 +2625,7 @@ g1_SIRF_ROB1_IMP_LVIX_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -2698,7 +2698,7 @@ g1_SIRF_ROB1_IMP_LVIX_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -2779,7 +2779,7 @@ g1_SIRF_ROB1_IMP_LVIX_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -2798,7 +2798,7 @@ gSIRF_ROB1_LVIX_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
@@ -2816,7 +2816,7 @@ gSIRF_ROB1_LVIX_temp1 <- plot_grid(g1_SIRF_ROB1_IMP_LVIX_RESP_IRD, g1_SIRF_ROB1_
 gSIRF_ROB1_LVIX_temp2 <- plot_grid(g1_SIRF_ROB1_IMP_LVIX_RESP_LFSM, g1_SIRF_ROB1_IMP_LVIX_RESP_LSM, ncol = 2, align = "hv")
 gSIRF_ROB1_LVIX_NL <- plot_grid(gSIRF_ROB1_LVIX_temp1, gSIRF_ROB1_LVIX_temp2, ncol = 1)
 gSIRF_ROB1_LVIX <- plot_grid(gSIRF_ROB1_LVIX_NL, gSIRF_ROB1_LVIX_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("LVIX", fontface='italic', size = 9, fontfamily = "CM Roman")
+title <- ggdraw() + draw_label("LVIX", fontface='italic', size = 9, fontfamily = "LM Roman 10")
 gSIRF_ROB1_LVIX <- plot_grid(title, gSIRF_ROB1_LVIX, ncol = 1, rel_heights = c(0.05, 1))
 gSIRF_ROB1_LVIX_NL <- plot_grid(title, gSIRF_ROB1_LVIX_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gSIRF_ROB1_LVIX)
@@ -2898,7 +2898,7 @@ g1_SIRF_ROB1_IMP_LER_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -2979,7 +2979,7 @@ g1_SIRF_ROB1_IMP_LER_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -3052,7 +3052,7 @@ g1_SIRF_ROB1_IMP_LER_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -3133,7 +3133,7 @@ g1_SIRF_ROB1_IMP_LER_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -3152,7 +3152,7 @@ gSIRF_ROB1_LER_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
@@ -3170,7 +3170,7 @@ gSIRF_ROB1_LER_temp1 <- plot_grid(g1_SIRF_ROB1_IMP_LER_RESP_IRD, g1_SIRF_ROB1_IM
 gSIRF_ROB1_LER_temp2 <- plot_grid(g1_SIRF_ROB1_IMP_LER_RESP_LFSM, g1_SIRF_ROB1_IMP_LER_RESP_LSM, ncol = 2, align = "hv")
 gSIRF_ROB1_LER_NL <- plot_grid(gSIRF_ROB1_LER_temp1, gSIRF_ROB1_LER_temp2, ncol = 1)
 gSIRF_ROB1_LER <- plot_grid(gSIRF_ROB1_LER_NL, gSIRF_ROB1_LER_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("LER", fontface='italic', size = 9, fontfamily = "CM Roman")
+title <- ggdraw() + draw_label("LER", fontface='italic', size = 9, fontfamily = "LM Roman 10")
 gSIRF_ROB1_LER <- plot_grid(title, gSIRF_ROB1_LER, ncol = 1, rel_heights = c(0.05, 1))
 gSIRF_ROB1_LER_NL <- plot_grid(title, gSIRF_ROB1_LER_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gSIRF_ROB1_LER)
@@ -3252,7 +3252,7 @@ g1_SIRF_ROB1_IMP_LFSM_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -3333,7 +3333,7 @@ g1_SIRF_ROB1_IMP_LFSM_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -3406,7 +3406,7 @@ g1_SIRF_ROB1_IMP_LFSM_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -3487,7 +3487,7 @@ g1_SIRF_ROB1_IMP_LFSM_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -3506,7 +3506,7 @@ gSIRF_ROB1_LFSM_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
@@ -3524,7 +3524,7 @@ gSIRF_ROB1_LFSM_temp1 <- plot_grid(g1_SIRF_ROB1_IMP_LFSM_RESP_IRD, g1_SIRF_ROB1_
 gSIRF_ROB1_LFSM_temp2 <- plot_grid(g1_SIRF_ROB1_IMP_LFSM_RESP_LER, g1_SIRF_ROB1_IMP_LFSM_RESP_LSM, ncol = 2, align = "hv")
 gSIRF_ROB1_LFSM_NL <- plot_grid(gSIRF_ROB1_LFSM_temp1, gSIRF_ROB1_LFSM_temp2, ncol = 1)
 gSIRF_ROB1_LFSM <- plot_grid(gSIRF_ROB1_LFSM_NL, gSIRF_ROB1_LFSM_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("LFSM", fontface='italic', size = 9, fontfamily = "CM Roman")
+title <- ggdraw() + draw_label("LFSM", fontface='italic', size = 9, fontfamily = "LM Roman 10")
 gSIRF_ROB1_LFSM <- plot_grid(title, gSIRF_ROB1_LFSM, ncol = 1, rel_heights = c(0.05, 1))
 gSIRF_ROB1_LFSM_NL <- plot_grid(title, gSIRF_ROB1_LFSM_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gSIRF_ROB1_LFSM)
@@ -3606,7 +3606,7 @@ g1_SIRF_ROB1_IMP_LSM_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -3687,7 +3687,7 @@ g1_SIRF_ROB1_IMP_LSM_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -3760,7 +3760,7 @@ g1_SIRF_ROB1_IMP_LSM_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -3833,7 +3833,7 @@ g1_SIRF_ROB1_IMP_LSM_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -3852,7 +3852,7 @@ gSIRF_ROB1_LSM_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
@@ -3870,7 +3870,7 @@ gSIRF_ROB1_LSM_temp1 <- plot_grid(g1_SIRF_ROB1_IMP_LSM_RESP_IRD, g1_SIRF_ROB1_IM
 gSIRF_ROB1_LSM_temp2 <- plot_grid(g1_SIRF_ROB1_IMP_LSM_RESP_LER, g1_SIRF_ROB1_IMP_LSM_RESP_LFSM, ncol = 2, align = "hv")
 gSIRF_ROB1_LSM_NL <- plot_grid(gSIRF_ROB1_LSM_temp1, gSIRF_ROB1_LSM_temp2, ncol = 1)
 gSIRF_ROB1_LSM <- plot_grid(gSIRF_ROB1_LSM_NL, gSIRF_ROB1_LSM_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("LSM", fontface='italic', size = 9, fontfamily = "CM Roman")
+title <- ggdraw() + draw_label("LSM", fontface='italic', size = 9, fontfamily = "LM Roman 10")
 gSIRF_ROB1_LSM <- plot_grid(title, gSIRF_ROB1_LSM, ncol = 1, rel_heights = c(0.05, 1))
 gSIRF_ROB1_LSM_NL <- plot_grid(title, gSIRF_ROB1_LSM_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gSIRF_ROB1_LSM)

@@ -507,7 +507,7 @@ g1_COIRF_NO_IMP_LCTR_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -588,7 +588,7 @@ g1_COIRF_NO_IMP_LCTR_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -669,7 +669,7 @@ g1_COIRF_NO_IMP_LCTR_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -750,7 +750,7 @@ g1_COIRF_NO_IMP_LCTR_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -831,7 +831,7 @@ g1_COIRF_NO_IMP_LCTR_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -850,7 +850,7 @@ gCOIRF_NO40_legend <-
                       labels = c("First ordering", "New ordering")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
@@ -946,7 +946,7 @@ g1_COIRF_NO_RESP_LCTR_IMP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1027,7 +1027,7 @@ g1_COIRF_NO_RESP_LCTR_IMP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1108,7 +1108,7 @@ g1_COIRF_NO_RESP_LCTR_IMP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1189,7 +1189,7 @@ g1_COIRF_NO_RESP_LCTR_IMP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1270,7 +1270,7 @@ g1_COIRF_NO_RESP_LCTR_IMP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1363,7 +1363,7 @@ g1_SIRF_NO_IMP_LCTR_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1444,7 +1444,7 @@ g1_SIRF_NO_IMP_LCTR_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1525,7 +1525,7 @@ g1_SIRF_NO_IMP_LCTR_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1606,7 +1606,7 @@ g1_SIRF_NO_IMP_LCTR_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1687,7 +1687,7 @@ g1_SIRF_NO_IMP_LCTR_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1706,7 +1706,7 @@ gSIRF_NO40_legend <-
                       labels = c("First ordering", "New ordering")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
@@ -1802,7 +1802,7 @@ g1_SIRF_NO_RESP_LCTR_IMP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1883,7 +1883,7 @@ g1_SIRF_NO_RESP_LCTR_IMP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -1964,7 +1964,7 @@ g1_SIRF_NO_RESP_LCTR_IMP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -2045,7 +2045,7 @@ g1_SIRF_NO_RESP_LCTR_IMP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
@@ -2126,7 +2126,7 @@ g1_SIRF_NO_RESP_LCTR_IMP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),

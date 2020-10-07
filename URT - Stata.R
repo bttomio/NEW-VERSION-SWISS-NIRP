@@ -23,7 +23,7 @@ URT_1 <- URT_1[c(2,1), c(2, 4, 7)]
 URT_1 <- URT_1 %>% 
   mutate_if(is.character, as.numeric) %>%
   mutate_if(is.numeric, ~round(., 4))
-var_URT_1 <- c("$USDCHF$", "$IRDUSDSPOT$", "$SMUSD$")
+var_URT_1 <- c("$ER\\textsubscript{USD}$", "$IRD\\textsubscript{USD}$", "$FSM\\textsubscript{USD}$")
 URT_1 <- rbind(var_URT_1, URT_1)
 colnames(URT_1) <- NULL
 URT_1 <- t(URT_1) %>%
@@ -34,7 +34,7 @@ URT_2 <- URT_2[c(2,1), c(2, 4, 7)]
 URT_2 <- URT_2 %>% 
   mutate_if(is.character, as.numeric) %>%
   mutate_if(is.numeric, ~round(., 4))
-var_URT_2 <- c("$EURCHF$", "$IRDEURSPOT$", "$SMEUR$")
+var_URT_2 <- c("$ER\\textsubscript{EUR}$", "$IRD\\textsubscript{EUR}$", "$FSM\\textsubscript{EUR}$")
 URT_2 <- rbind(var_URT_2, URT_2)
 colnames(URT_2) <- NULL
 URT_2 <- t(URT_2) %>%
@@ -45,7 +45,7 @@ URT_3 <- URT_3[c(2,1), c(2, 4, 7)]
 URT_3 <- URT_3 %>% 
   mutate_if(is.character, as.numeric) %>%
   mutate_if(is.numeric, ~round(., 4))
-var_URT_3 <- c("$JPYCHF$", "$IRDJPYSPOT$", "$SMJPY$")
+var_URT_3 <- c("$ER\\textsubscript{JPY}$", "$IRD\\textsubscript{JPY}$", "$FSM\\textsubscript{JPY}$")
 URT_3 <- rbind(var_URT_3, URT_3)
 colnames(URT_3) <- NULL
 URT_3 <- t(URT_3) %>%
@@ -56,7 +56,7 @@ URT_4 <- URT_4[c(2,1), c(2, 4, 7)]
 URT_4 <- URT_4 %>% 
   mutate_if(is.character, as.numeric) %>%
   mutate_if(is.numeric, ~round(., 4))
-var_URT_4 <- c("$GBPCHF$", "$IRDGBPSPOT$", "$SMGBP$")
+var_URT_4 <- c("$ER\\textsubscript{GBP}$", "$IRD\\textsubscript{GBP}$", "$FSM\\textsubscript{GBP}$")
 URT_4 <- rbind(var_URT_4, URT_4)
 colnames(URT_4) <- NULL
 URT_4 <- t(URT_4) %>%
@@ -86,7 +86,7 @@ URT_FD_1 <- URT_FD_1[c(2,1), c(2, 4, 7)]
 URT_FD_1 <- URT_FD_1 %>% 
   mutate_if(is.character, as.numeric) %>%
   mutate_if(is.numeric, ~round(., 4))
-var_URT_FD_1 <- c("$USDCHF$", "$IRDUSDSPOT$", "$SMUSD$")
+var_URT_FD_1 <- c("$ER\\textsubscript{USD}$", "$IRD\\textsubscript{USD}$", "$FSM\\textsubscript{USD}$")
 URT_FD_1 <- rbind(var_URT_FD_1, URT_FD_1)
 colnames(URT_FD_1) <- NULL
 URT_FD_1 <- t(URT_FD_1) %>%
@@ -97,7 +97,7 @@ URT_FD_2 <- URT_FD_2[c(2,1), c(2, 4, 7)]
 URT_FD_2 <- URT_FD_2 %>% 
   mutate_if(is.character, as.numeric) %>%
   mutate_if(is.numeric, ~round(., 4))
-var_URT_FD_2 <- c("$EURCHF$", "$IRDEURSPOT$", "$SMEUR$")
+var_URT_FD_2 <- c("$ER\\textsubscript{EUR}$", "$IRD\\textsubscript{EUR}$", "$FSM\\textsubscript{EUR}$")
 URT_FD_2 <- rbind(var_URT_FD_2, URT_FD_2)
 colnames(URT_FD_2) <- NULL
 URT_FD_2 <- t(URT_FD_2) %>%
@@ -108,7 +108,7 @@ URT_FD_3 <- URT_FD_3[c(2,1), c(2, 4, 7)]
 URT_FD_3 <- URT_FD_3 %>% 
   mutate_if(is.character, as.numeric) %>%
   mutate_if(is.numeric, ~round(., 4))
-var_URT_FD_3 <- c("$JPYCHF$", "$IRDJPYSPOT$", "$SMJPY$")
+var_URT_FD_3 <- c("$ER\\textsubscript{JPY}$", "$IRD\\textsubscript{JPY}$", "$FSM\\textsubscript{JPY}$")
 URT_FD_3 <- rbind(var_URT_FD_3, URT_FD_3)
 colnames(URT_FD_3) <- NULL
 URT_FD_3 <- t(URT_FD_3) %>%
@@ -119,7 +119,7 @@ URT_FD_4 <- URT_FD_4[c(2,1), c(2, 4, 7)]
 URT_FD_4 <- URT_FD_4 %>% 
   mutate_if(is.character, as.numeric) %>%
   mutate_if(is.numeric, ~round(., 4))
-var_URT_FD_4 <- c("$GBPCHF$", "$IRDGBPSPOT$", "$SMGBP$")
+var_URT_FD_4 <- c("$ER\\textsubscript{GBP}$", "$IRD\\textsubscript{GBP}$", "$FSM\\textsubscript{GBP}$")
 URT_FD_4 <- rbind(var_URT_FD_4, URT_FD_4)
 colnames(URT_FD_4) <- NULL
 URT_FD_4 <- t(URT_FD_4) %>%
@@ -140,5 +140,4 @@ URT_FD_tab <- cbind(URT_final_tab, URT_id)
 
 colnames(URT_FD_tab) <- c(" ", "$(\\rho - 1)$", "t-stat", "$(\\rho - 1)$", "t-stat", "I($d$)")
 
-dput(URT_FD_tab)
-
+dput(URT_FD_tab, control = c("keepNA", "keepInteger", "showAttributes"))

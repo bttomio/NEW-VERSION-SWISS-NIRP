@@ -2,6 +2,8 @@ library(dplyr)
 library(readxl)
 library(ggplot2)
 library(cowplot)
+library("extrafont")
+loadfonts()
 
 #### COIRF - USD ####
 
@@ -442,9 +444,9 @@ g1_COIRF_IMP_LCTR_RESP_IRD <-
   geom_line(aes(y = Upper_1_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = IRDUSDSPOT, color = "red"), size = 1) +
   geom_line(aes(y = Lower_1_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_1_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = IRDEURSPOT, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_1_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_1_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = IRDEURSPOT, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_1_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_1_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = IRDJPYSPOT, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_1_JPY, color = "green3"), linetype = "dashed") +
@@ -452,23 +454,24 @@ g1_COIRF_IMP_LCTR_RESP_IRD <-
   geom_line(aes(y = IRDGBPSPOT, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_1_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_1_USD, ymax = Upper_1_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_1_EUR, ymax = Upper_1_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_1_EUR, ymax = Upper_1_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_1_JPY, ymax = Upper_1_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_1_GBP, ymax = Upper_1_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Interest rate differential") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LVIX ####
@@ -483,9 +486,9 @@ g1_COIRF_IMP_LCTR_RESP_LVIX <-
   geom_line(aes(y = Upper_2_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LVIX_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_2_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_2_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LVIX_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_2_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_2_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LVIX_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_2_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_2_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LVIX_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_2_JPY, color = "green3"), linetype = "dashed") +
@@ -493,23 +496,24 @@ g1_COIRF_IMP_LCTR_RESP_LVIX <-
   geom_line(aes(y = LVIX_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_2_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_2_USD, ymax = Upper_2_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_2_EUR, ymax = Upper_2_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_2_EUR, ymax = Upper_2_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_2_JPY, ymax = Upper_2_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_2_GBP, ymax = Upper_2_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Market sentiment") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Market sentiment (", italic("VIX"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LER ####
@@ -524,9 +528,9 @@ g1_COIRF_IMP_LCTR_RESP_LER <-
   geom_line(aes(y = Upper_4_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LUSDCHF, color = "red"), size = 1) +
   geom_line(aes(y = Lower_4_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_4_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LEURCHF, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_4_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_4_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LEURCHF, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_4_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_4_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LJPYCHF, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_4_JPY, color = "green3"), linetype = "dashed") +
@@ -534,23 +538,24 @@ g1_COIRF_IMP_LCTR_RESP_LER <-
   geom_line(aes(y = LGBPCHF, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_4_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_4_USD, ymax = Upper_4_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_4_EUR, ymax = Upper_4_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_4_EUR, ymax = Upper_4_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_4_JPY, ymax = Upper_4_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_4_GBP, ymax = Upper_4_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Exchange rate") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
@@ -565,9 +570,9 @@ g1_COIRF_IMP_LCTR_RESP_LFSM <-
   geom_line(aes(y = Upper_5_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LSMUSD_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_5_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_5_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LSMEUR_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_5_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_5_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LSMEUR_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_5_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_5_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LSMJPY_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_5_JPY, color = "green3"), linetype = "dashed") +
@@ -575,23 +580,24 @@ g1_COIRF_IMP_LCTR_RESP_LFSM <-
   geom_line(aes(y = LSMGBP_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_5_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_5_USD, ymax = Upper_5_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_5_EUR, ymax = Upper_5_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_5_EUR, ymax = Upper_5_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_5_JPY, ymax = Upper_5_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_5_GBP, ymax = Upper_5_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Foreign stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Foreign stock market index (", italic("FSM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -606,9 +612,9 @@ g1_COIRF_IMP_LCTR_RESP_LSM <-
   geom_line(aes(y = Upper_6_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LSM_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_6_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_6_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LSM_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_6_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_6_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LSM_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_6_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_6_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LSM_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_6_JPY, color = "green3"), linetype = "dashed") +
@@ -616,23 +622,24 @@ g1_COIRF_IMP_LCTR_RESP_LSM <-
   geom_line(aes(y = LSM_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_6_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_6_USD, ymax = Upper_6_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_6_EUR, ymax = Upper_6_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_6_EUR, ymax = Upper_6_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_6_JPY, ymax = Upper_6_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_6_GBP, ymax = Upper_6_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Swiss stock market index (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -642,9 +649,9 @@ gCOIRF40_legend <-
   geom_line(aes(y = Upper_6_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LSM_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_6_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_6_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LSM_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_6_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_6_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LSM_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_6_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_6_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LSM_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_6_JPY, color = "green3"), linetype = "dashed") +
@@ -652,25 +659,26 @@ gCOIRF40_legend <-
   geom_line(aes(y = LSM_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_6_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_6_USD, ymax = Upper_6_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_6_EUR, ymax = Upper_6_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_6_EUR, ymax = Upper_6_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_6_JPY, ymax = Upper_6_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_6_GBP, ymax = Upper_6_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(legend.position = "bottom", legend.direction = "horizontal",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
         panel.grid.minor = element_blank(),
         axis.title = element_blank(),
-        legend.text = element_text(size = 10),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index")
+        legend.text = element_text(size = 11),
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Swiss stock market index (", italic("SM"), ")")))
 
 gCOIRF40_legend <- get_legend(gCOIRF40_legend)
 
@@ -698,9 +706,9 @@ g1_COIRF_RESP_LCTR_IMP_IRD <-
   geom_line(aes(y = Upper_3_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LCTR_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_3_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_3_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LCTR_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_3_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_3_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LCTR_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_3_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_3_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LCTR_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_3_JPY, color = "green3"), linetype = "dashed") +
@@ -708,23 +716,24 @@ g1_COIRF_RESP_LCTR_IMP_IRD <-
   geom_line(aes(y = LCTR_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_3_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_3_USD, ymax = Upper_3_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_JPY, ymax = Upper_3_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_GBP, ymax = Upper_3_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Interest rate differential") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LVIX ####
@@ -739,9 +748,9 @@ g1_COIRF_RESP_LCTR_IMP_LVIX <-
   geom_line(aes(y = Upper_3_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LCTR_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_3_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_3_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LCTR_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_3_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_3_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LCTR_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_3_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_3_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LCTR_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_3_JPY, color = "green3"), linetype = "dashed") +
@@ -749,23 +758,24 @@ g1_COIRF_RESP_LCTR_IMP_LVIX <-
   geom_line(aes(y = LCTR_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_3_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_3_USD, ymax = Upper_3_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_JPY, ymax = Upper_3_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_GBP, ymax = Upper_3_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Market sentiment") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Market sentiment (", italic("VIX"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LER ####
@@ -780,9 +790,9 @@ g1_COIRF_RESP_LCTR_IMP_LER <-
   geom_line(aes(y = Upper_3_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LCTR_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_3_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_3_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LCTR_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_3_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_3_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LCTR_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_3_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_3_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LCTR_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_3_JPY, color = "green3"), linetype = "dashed") +
@@ -790,23 +800,24 @@ g1_COIRF_RESP_LCTR_IMP_LER <-
   geom_line(aes(y = LCTR_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_3_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_3_USD, ymax = Upper_3_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_JPY, ymax = Upper_3_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_GBP, ymax = Upper_3_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Exchange rate") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LFSM ####
@@ -821,9 +832,9 @@ g1_COIRF_RESP_LCTR_IMP_LFSM <-
   geom_line(aes(y = Upper_3_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LCTR_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_3_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_3_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LCTR_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_3_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_3_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LCTR_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_3_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_3_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LCTR_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_3_JPY, color = "green3"), linetype = "dashed") +
@@ -831,23 +842,24 @@ g1_COIRF_RESP_LCTR_IMP_LFSM <-
   geom_line(aes(y = LCTR_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_3_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_3_USD, ymax = Upper_3_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_JPY, ymax = Upper_3_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_GBP, ymax = Upper_3_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Foreign stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Foreign stock market index (", italic("FSM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LSM ####
@@ -862,9 +874,9 @@ g1_COIRF_RESP_LCTR_IMP_LSM <-
   geom_line(aes(y = Upper_3_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LCTR_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_3_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_3_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LCTR_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_3_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_3_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LCTR_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_3_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_3_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LCTR_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_3_JPY, color = "green3"), linetype = "dashed") +
@@ -872,23 +884,24 @@ g1_COIRF_RESP_LCTR_IMP_LSM <-
   geom_line(aes(y = LCTR_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_3_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_3_USD, ymax = Upper_3_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_JPY, ymax = Upper_3_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_GBP, ymax = Upper_3_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Swiss stock market index (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -898,9 +911,9 @@ gCOIRF40_RESP40_legend <-
   geom_line(aes(y = Upper_6_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LSM_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_6_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_6_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LSM_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_6_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_6_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LSM_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_6_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_6_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LSM_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_6_JPY, color = "green3"), linetype = "dashed") +
@@ -908,25 +921,26 @@ gCOIRF40_RESP40_legend <-
   geom_line(aes(y = LSM_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_6_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_6_USD, ymax = Upper_6_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_6_EUR, ymax = Upper_6_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_6_EUR, ymax = Upper_6_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_6_JPY, ymax = Upper_6_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_6_GBP, ymax = Upper_6_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(legend.position = "bottom", legend.direction = "horizontal",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
         panel.grid.minor = element_blank(),
         axis.title = element_blank(),
-        legend.text = element_text(size = 10),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index")
+        legend.text = element_text(size = 11),
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Swiss stock market index (", italic("SM"), ")")))
 
 gCOIRF40_RESP40_legend <- get_legend(gCOIRF40_RESP40_legend)
 
@@ -955,9 +969,9 @@ g1_SIRF_IMP_LCTR_RESP_IRD <-
   geom_line(aes(y = Upper_1_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = IRDUSDSPOT, color = "red"), size = 1) +
   geom_line(aes(y = Lower_1_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_1_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = IRDEURSPOT, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_1_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_1_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = IRDEURSPOT, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_1_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_1_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = IRDJPYSPOT, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_1_JPY, color = "green3"), linetype = "dashed") +
@@ -965,23 +979,24 @@ g1_SIRF_IMP_LCTR_RESP_IRD <-
   geom_line(aes(y = IRDGBPSPOT, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_1_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_1_USD, ymax = Upper_1_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_1_EUR, ymax = Upper_1_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_1_EUR, ymax = Upper_1_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_1_JPY, ymax = Upper_1_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_1_GBP, ymax = Upper_1_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Interest rate differential") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LVIX ####
@@ -996,9 +1011,9 @@ g1_SIRF_IMP_LCTR_RESP_LVIX <-
   geom_line(aes(y = Upper_2_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LVIX_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_2_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_2_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LVIX_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_2_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_2_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LVIX_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_2_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_2_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LVIX_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_2_JPY, color = "green3"), linetype = "dashed") +
@@ -1006,23 +1021,24 @@ g1_SIRF_IMP_LCTR_RESP_LVIX <-
   geom_line(aes(y = LVIX_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_2_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_2_USD, ymax = Upper_2_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_2_EUR, ymax = Upper_2_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_2_EUR, ymax = Upper_2_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_2_JPY, ymax = Upper_2_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_2_GBP, ymax = Upper_2_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Market sentiment") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Market sentiment (", italic("VIX"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LER ####
@@ -1037,9 +1053,9 @@ g1_SIRF_IMP_LCTR_RESP_LER <-
   geom_line(aes(y = Upper_4_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LUSDCHF, color = "red"), size = 1) +
   geom_line(aes(y = Lower_4_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_4_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LEURCHF, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_4_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_4_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LEURCHF, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_4_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_4_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LJPYCHF, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_4_JPY, color = "green3"), linetype = "dashed") +
@@ -1047,23 +1063,24 @@ g1_SIRF_IMP_LCTR_RESP_LER <-
   geom_line(aes(y = LGBPCHF, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_4_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_4_USD, ymax = Upper_4_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_4_EUR, ymax = Upper_4_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_4_EUR, ymax = Upper_4_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_4_JPY, ymax = Upper_4_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_4_GBP, ymax = Upper_4_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Exchange rate") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
@@ -1078,9 +1095,9 @@ g1_SIRF_IMP_LCTR_RESP_LFSM <-
   geom_line(aes(y = Upper_5_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LSMUSD_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_5_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_5_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LSMEUR_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_5_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_5_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LSMEUR_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_5_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_5_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LSMJPY_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_5_JPY, color = "green3"), linetype = "dashed") +
@@ -1088,23 +1105,24 @@ g1_SIRF_IMP_LCTR_RESP_LFSM <-
   geom_line(aes(y = LSMGBP_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_5_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_5_USD, ymax = Upper_5_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_5_EUR, ymax = Upper_5_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_5_EUR, ymax = Upper_5_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_5_JPY, ymax = Upper_5_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_5_GBP, ymax = Upper_5_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Foreign stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Foreign stock market index (", italic("FSM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -1119,9 +1137,9 @@ g1_SIRF_IMP_LCTR_RESP_LSM <-
   geom_line(aes(y = Upper_6_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LSM_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_6_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_6_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LSM_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_6_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_6_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LSM_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_6_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_6_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LSM_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_6_JPY, color = "green3"), linetype = "dashed") +
@@ -1129,23 +1147,24 @@ g1_SIRF_IMP_LCTR_RESP_LSM <-
   geom_line(aes(y = LSM_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_6_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_6_USD, ymax = Upper_6_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_6_EUR, ymax = Upper_6_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_6_EUR, ymax = Upper_6_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_6_JPY, ymax = Upper_6_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_6_GBP, ymax = Upper_6_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Swiss stock market index (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -1155,9 +1174,9 @@ gSIRF40_legend <-
   geom_line(aes(y = Upper_6_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LSM_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_6_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_6_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LSM_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_6_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_6_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LSM_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_6_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_6_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LSM_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_6_JPY, color = "green3"), linetype = "dashed") +
@@ -1165,25 +1184,26 @@ gSIRF40_legend <-
   geom_line(aes(y = LSM_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_6_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_6_USD, ymax = Upper_6_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_6_EUR, ymax = Upper_6_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_6_EUR, ymax = Upper_6_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_6_JPY, ymax = Upper_6_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_6_GBP, ymax = Upper_6_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(legend.position = "bottom", legend.direction = "horizontal",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
         panel.grid.minor = element_blank(),
         axis.title = element_blank(),
-        legend.text = element_text(size = 10),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index")
+        legend.text = element_text(size = 11),
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Swiss stock market index (", italic("SM"), ")")))
 
 gSIRF40_legend <- get_legend(gSIRF40_legend)
 
@@ -1211,9 +1231,9 @@ g1_SIRF_RESP_LCTR_IMP_IRD <-
   geom_line(aes(y = Upper_3_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LCTR_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_3_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_3_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LCTR_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_3_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_3_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LCTR_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_3_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_3_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LCTR_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_3_JPY, color = "green3"), linetype = "dashed") +
@@ -1221,23 +1241,24 @@ g1_SIRF_RESP_LCTR_IMP_IRD <-
   geom_line(aes(y = LCTR_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_3_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_3_USD, ymax = Upper_3_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_JPY, ymax = Upper_3_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_GBP, ymax = Upper_3_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Interest rate differential") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LVIX ####
@@ -1252,9 +1273,9 @@ g1_SIRF_RESP_LCTR_IMP_LVIX <-
   geom_line(aes(y = Upper_3_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LCTR_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_3_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_3_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LCTR_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_3_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_3_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LCTR_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_3_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_3_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LCTR_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_3_JPY, color = "green3"), linetype = "dashed") +
@@ -1262,23 +1283,24 @@ g1_SIRF_RESP_LCTR_IMP_LVIX <-
   geom_line(aes(y = LCTR_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_3_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_3_USD, ymax = Upper_3_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_JPY, ymax = Upper_3_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_GBP, ymax = Upper_3_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Market sentiment") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Market sentiment (", italic("VIX"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LER ####
@@ -1293,9 +1315,9 @@ g1_SIRF_RESP_LCTR_IMP_LER <-
   geom_line(aes(y = Upper_3_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LCTR_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_3_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_3_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LCTR_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_3_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_3_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LCTR_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_3_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_3_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LCTR_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_3_JPY, color = "green3"), linetype = "dashed") +
@@ -1303,23 +1325,24 @@ g1_SIRF_RESP_LCTR_IMP_LER <-
   geom_line(aes(y = LCTR_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_3_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_3_USD, ymax = Upper_3_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_JPY, ymax = Upper_3_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_GBP, ymax = Upper_3_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Exchange rate") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LFSM ####
@@ -1334,9 +1357,9 @@ g1_SIRF_RESP_LCTR_IMP_LFSM <-
   geom_line(aes(y = Upper_3_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LCTR_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_3_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_3_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LCTR_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_3_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_3_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LCTR_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_3_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_3_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LCTR_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_3_JPY, color = "green3"), linetype = "dashed") +
@@ -1344,23 +1367,24 @@ g1_SIRF_RESP_LCTR_IMP_LFSM <-
   geom_line(aes(y = LCTR_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_3_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_3_USD, ymax = Upper_3_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_JPY, ymax = Upper_3_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_GBP, ymax = Upper_3_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Foreign stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Foreign stock market index (", italic("FSM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LSM ####
@@ -1375,9 +1399,9 @@ g1_SIRF_RESP_LCTR_IMP_LSM <-
   geom_line(aes(y = Upper_3_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LCTR_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_3_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_3_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LCTR_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_3_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_3_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LCTR_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_3_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_3_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LCTR_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_3_JPY, color = "green3"), linetype = "dashed") +
@@ -1385,23 +1409,24 @@ g1_SIRF_RESP_LCTR_IMP_LSM <-
   geom_line(aes(y = LCTR_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_3_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_3_USD, ymax = Upper_3_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_3_EUR, ymax = Upper_3_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_JPY, ymax = Upper_3_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_3_GBP, ymax = Upper_3_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(legend.position = "none",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Swiss stock market index (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -1411,9 +1436,9 @@ gSIRF40_RESP40_legend <-
   geom_line(aes(y = Upper_6_USD, color = "red"), linetype = "dashed") +
   geom_line(aes(y = LSM_USD, color = "red"), size = 1) +
   geom_line(aes(y = Lower_6_USD, color = "red"), linetype = "dashed") +
-  geom_line(aes(y = Upper_6_EUR, color = "black"), linetype = "dashed") +
-  geom_line(aes(y = LSM_EUR, color = "black"), size = 1) +
-  geom_line(aes(y = Lower_6_EUR, color = "black"), linetype = "dashed") +
+  geom_line(aes(y = Upper_6_EUR, color = "orange"), linetype = "dashed") +
+  geom_line(aes(y = LSM_EUR, color = "orange"), size = 1) +
+  geom_line(aes(y = Lower_6_EUR, color = "orange"), linetype = "dashed") +
   geom_line(aes(y = Upper_6_JPY, color = "green3"), linetype = "dashed") +
   geom_line(aes(y = LSM_JPY, color = "green3"), size = 1) +
   geom_line(aes(y = Lower_6_JPY, color = "green3"), linetype = "dashed") +
@@ -1421,25 +1446,26 @@ gSIRF40_RESP40_legend <-
   geom_line(aes(y = LSM_GBP, color = "blue"), size = 1) +
   geom_line(aes(y = Lower_6_GBP, color = "blue"), linetype = "dashed") +
   geom_ribbon(aes(ymin = Lower_6_USD, ymax = Upper_6_USD), fill = "red", alpha = 1/30) +
-  geom_ribbon(aes(ymin = Lower_6_EUR, ymax = Upper_6_EUR), fill = "black", alpha = 1/30) +
+  geom_ribbon(aes(ymin = Lower_6_EUR, ymax = Upper_6_EUR), fill = "orange", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_6_JPY, ymax = Upper_6_JPY), fill = "green3", alpha = 1/30) +
   geom_ribbon(aes(ymin = Lower_6_GBP, ymax = Upper_6_GBP), fill = "blue", alpha = 1/30) +
-  scale_colour_manual("", values = c("red", "red", "red", "black", "black", "black",
+  scale_colour_manual("", values = c("red", "red", "red", "orange", "orange", "orange",
                                      "green3", "green3", "green3", "blue", "blue", "blue"),
-                      breaks = c("red", "red", "red", "black", "black", "black",
+                      breaks = c("red", "red", "red", "orange", "orange", "orange",
                                  "green3", "green3", "green3", "blue", "blue", "blue"),
                       labels = c("USD", "USD", "USD", "EUR", "EUR", "EUR",
                                  "JPY", "JPY", "JPY", "GBP", "GBP", "GBP")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(legend.position = "bottom", legend.direction = "horizontal",
+  theme(text = element_text(family = "LM Roman 10"),
+        legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
         panel.grid.minor = element_blank(),
         axis.title = element_blank(),
-        legend.text = element_text(size = 10),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index")
+        legend.text = element_text(size = 11),
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Swiss stock market index (", italic("SM"), ")")))
 
 gSIRF40_RESP40_legend <- get_legend(gSIRF40_RESP40_legend)
 

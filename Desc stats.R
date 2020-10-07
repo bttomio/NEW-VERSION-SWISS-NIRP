@@ -10,10 +10,12 @@ DESCSTAT <- DESCSTAT %>%
   t() %>%
   data.frame() %>% 
   mutate_if(is.character, as.numeric) %>%
-  mutate_if(is.numeric, ~round(., 2))
+  mutate_if(is.numeric, ~round(., 4))
 
-Variables <- c("LCTR", "LSM", "LVIX", "LUSDCHF", "IRDUSDSPOT", "LSMUSD", "LEURCHF", "IRDEURSPOT", "LSMEUR", "LGBPCHF",
-               "IRDGBPSPOT", "LSMGBP", "LCHFJPY", "IRDJPYSPOT", "LSMJPY")
+Variables <- c("$CT$", "$SM$", "$VIX$", "$ER\\textsubscript{USD}$", "$IRD\\textsubscript{USD}$", "$FSM\\textsubscript{USD}$", 
+               "$ER\\textsubscript{EUR}$", "$IRD\\textsubscript{EUR}$", "$FSM\\textsubscript{EUR}$", 
+               "$ER\\textsubscript{JPY}$", "$IRD\\textsubscript{JPY}$", "$FSM\\textsubscript{JPY}$", 
+               "$ER\\textsubscript{GBP}$", "$IRD\\textsubscript{GBP}$", "$FSM\\textsubscript{GBP}$")
 
 DESCSTAT <- cbind(Variables, DESCSTAT)
 

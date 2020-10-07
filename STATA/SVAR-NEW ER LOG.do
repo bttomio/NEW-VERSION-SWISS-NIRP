@@ -27,7 +27,8 @@ gen LSMEUR = ln(SMEUR)
 gen LSMJPY = ln(SMJPY)
 gen LSMGBP = ln(SMGBP) 
 gen LUSDCHF = ln(USDCHF) 
-gen LCHFJPY = ln(CHFJPY) 
+gen LCHFJPY = ln(CHFJPY)
+gen LJPYCHF = ln(JPYCHF)  
 gen LEURCHF = ln(EURCHF) 
 gen LGBPCHF = ln(GBPCHF)
 
@@ -81,6 +82,10 @@ gen NOEURPEG=(Obs>=1325)
 * NIJPY is equal to one when the BOJ placed a NIRP
 
 gen NIJPY=(Obs>=1413)
+
+* PIJPY is equal to one when the BOJ had positive rates
+
+gen PIJPY=(Obs<=1412)
 
 * ZLBGBP
 
@@ -287,22 +292,22 @@ putexcel I3=rscalars using results, sheet("DESC STATS") modify
 su LSMEUR if NI==1, detail 
 putexcel J3=rscalars using results, sheet("DESC STATS") modify
 
-su LGBPCHF if NI==1, detail 
+su LCHFJPY if NI==1, detail 
 putexcel K3=rscalars using results, sheet("DESC STATS") modify
 
-su IRDGBPSPOT if NI==1, detail 
+su IRDJPYSPOT if NI==1, detail 
 putexcel L3=rscalars using results, sheet("DESC STATS") modify
 
-su LSMGBP if NI==1, detail 
+su LSMJPY if NI==1, detail 
 putexcel M3=rscalars using results, sheet("DESC STATS") modify
 
-su LCHFJPY if NI==1, detail 
+su LGBPCHF if NI==1, detail 
 putexcel N3=rscalars using results, sheet("DESC STATS") modify
 
-su IRDJPYSPOT if NI==1, detail 
+su IRDGBPSPOT if NI==1, detail 
 putexcel O3=rscalars using results, sheet("DESC STATS") modify
 
-su LSMJPY if NI==1, detail 
+su LSMGBP if NI==1, detail 
 putexcel P3=rscalars using results, sheet("DESC STATS") modify
 
 sum $levelvar

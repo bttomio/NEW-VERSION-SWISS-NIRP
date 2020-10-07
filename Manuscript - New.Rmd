@@ -44,6 +44,7 @@ library("gghighlight")
 library("dplyr")
 library("extrafont")
 loadfonts()
+library(lubridate)
 ```
 
 Introduction
@@ -406,21 +407,21 @@ G1 <- structure(list(Date = structure(c(16427, 16434, 16441, 16448,
 gct <- ggplot(data=G1, aes(x=Date)) +
   geom_line(aes(y = CT, color = "black"), size = 1) +
   scale_x_date(date_labels = "%b-%y", date_breaks = "9 months", expand = c(0, 0)) + 
-  geom_line(aes(y=SPOTIRCHF*4, color="green3")) + 
-  geom_line(aes(y=SPOTIRUSD*4, color="blue")) +
-  geom_line(aes(y=SPOTIRGBP*4, color="red")) +
-  geom_line(aes(y=SPOTIREUR*4, color="yellow2")) +
-  geom_line(aes(y=SPOTIRJPY*4, color="orange")) +
+  geom_line(aes(y=SPOTIRCHF*4, color="yellow2")) + 
+  geom_line(aes(y=SPOTIRUSD*4, color="red")) +
+  geom_line(aes(y=SPOTIREUR*4, color="orange")) +
+  geom_line(aes(y=SPOTIRJPY*4, color="green3")) +
+  geom_line(aes(y=SPOTIRGBP*4, color="blue")) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.01), 
                      breaks=c(-3.00, 0, 1, 3, 6, 9), "Carry trade ratio (Short/Long)",
                      sec.axis = sec_axis(~./4, name = "Spot Next London Interbank Offered Rate (LIBOR)", breaks = seq(-0.75, 2.75, 0.75),
                                          labels = scales::number_format(accuracy = 0.01))) +
-  scale_colour_manual("", values = c("black", "green3", "blue", "red", "yellow2", "orange"),
-                      breaks = c("black", "green3", "blue", "red", "yellow2", "orange"),
-                      labels = c((expression(paste(italic("CT "), "(LHS)"))),"CHF (RHS)","USD (RHS)","GBP (RHS)","EUR (RHS)","JPY (RHS)")) + 
+  scale_colour_manual("", values = c("black", "yellow2", "red", "orange", "green3", "blue"),
+                      breaks = c("black", "yellow2", "red", "orange", "green3", "blue"),
+                      labels = c((expression(paste(italic("CT "), "(LHS)"))),"CHF (RHS)","USD (RHS)","EUR (RHS)","JPY (RHS)","GBP (RHS)")) + 
   theme_light() + 
   guides(col = guide_legend(ncol = 6)) +
-  theme(text = element_text(family = "CM Roman"),
+  theme(text = element_text(family = "LM Roman 10"),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         panel.grid.minor = element_blank(),
@@ -429,7 +430,6 @@ gct <- ggplot(data=G1, aes(x=Date)) +
         legend.text = element_text(size = 7))
 rect <- data.frame(xmin=as.Date(c("2014-12-23")), xmax=as.Date(c("2020-09-15")), ymin=0, ymax=1)
 
-library(lubridate)   
 ex <- interval(ymd("2014-12-23"), ymd("2020-09-15"))
 mid_ex <- ex@start + as.duration(ex)/2 # FIND MEAN OF DATE INTERVAL
 
@@ -439,9 +439,9 @@ gct <- gct + geom_rect(data=rect, aes(xmin=xmin, xmax=xmax, ymin=ymin, ymax=ymax
                        alpha=0.1,
                        inherit.aes = FALSE) + 
   annotate(geom="text", x=as.Date("2017-11-03"), y=0.5, 
-           label="Short < Long", color = "black", size = 3, family = "CM Roman") +
+           label="Short < Long", color = "black", size = 3, family = "LM Roman 10") +
   annotate(geom="text", x=as.Date("2017-11-03"), y=11, 
-           label="Short > Long", color = "black", size = 3, family = "CM Roman")
+           label="Short > Long", color = "black", size = 3, family = "LM Roman 10")
 ```
 
 ```{r gct, out.width='0.99\\columnwidth', fig.cap="Carry trade and LIBOR spot interest based on Swiss franc (CHF), US dollar (USD), British pound (GBP), euro (EUR), and Japanese yen (JPY), 2014-12-23 to 2020-09-15. \\newline{} Sources: U.S. Commodity Futures Trading Commission; FRED Economic Data.", fig.pos="!ht", fig.align="center"}
@@ -481,10 +481,10 @@ df <- data.frame(Variables = c("\\multirow{2}{*}[0pt]{$CT$}", "$VIX$", "$SM$", "
                  Text_1 = c("Ratio of short positions over long positions (Short/Long) of \nnon-commercial traders",
                             "Market sentiment (CBOE DJIA Volatility Index)",
                             "Domestic stock market: Swiss Market Index ($\\textasciicircum$SSMI)",
-                            "Nominal exchange rates: USDCHF, EURCHF, JPYCHF, \nGBPCHF",
+                            "Nominal exchange rates: USDCHF, EURCHF, CHFJPY, \nGBPCHF",
                             "Interest rate differential using the spot Next London interbank\n offered rate (LIBOR) based on CHF, USD, EUR, JPY, and GBP",
                             "Foreign stock markets: S$\\&$P 500 ($\\textasciicircum$GSPC) - USD,\n EURONEXT 100 ($\\textasciicircum$N100) - EUR, Nikkei 225 ($\\textasciicircum$N225) - JPY,\n FTSE 100 ($\\textasciicircum$FTSE)"),
-                 Text_2 = c("\\multirow{2}{*}[0pt]{CFTC}", "FRED", "Yahoo Finance", "\\multirow{2}{*}[0pt]{BIS}", "\\multirow{3}{*}[0pt]{FRED}", "\\multirow{3}{*}[0pt]{Yahoo Finance}"), stringsAsFactors = F)
+                 Text_2 = c("\\multirow{2}{*}[0pt]{CFTC}", "FRED", "Yahoo Finance", "\\multirow{2}{*}[0pt]{Yahoo Finance}", "\\multirow{3}{*}[0pt]{FRED}", "\\multirow{3}{*}[0pt]{Yahoo Finance}"), stringsAsFactors = F)
 colnames(df) <- c("Variable", "Definition", "Source")
 df %>%
 mutate_all(linebreak) %>%
@@ -541,39 +541,38 @@ Additionally, we follow in the footsteps of Chen et al. (2016) in estimating the
 The application of this technique is straightforward. First, we apply unit roots tests developed by Clemente et al. (1998). These tests consider one structural break with unknown breakpoints. We choose the innovational outlier (IO) model, which is more relevant to our data (the mean of series shifts gradually). The results are presented in Table 2.
 
 ```{r Table2}
-tab2 <- structure(list(` ` = c("$CT$", "$VIX$", "$SM$", "$USDCHF$", "$IRDUSDSPOT$", 
-"$SMUSD$", "$EURCHF$", "$IRDEURSPOT$", "$SMEUR$", "$JPYCHF$", 
-"$IRDJPYSPOT$", "$SMJPY$", "$GBPCHF$", "$IRDGBPSPOT$", "$SMGBP$"
-), `$(\\rho - 1)$` = c("-0.0947", "-0.2047", "-0.0084", "-0.1625", 
-"-0.0172", "-0.0286", "-0.0275", "-0.0315", "-0.0927", "-0.0649", 
-"-0.6779", "-0.0817", "-0.1103", "-0.0888", "-0.0476"), `t-stat` = c("-3.2999", 
-"-6.1239", "-3.6672", "-5.0048", "-2.9166", "-2.1007", "-2.4613", 
-"-2.978", "-4.1412", "-3.7975", "-23.477", "-3.7495", "-4.4843", 
-"-5.5611", "-2.781"), `$(\\rho - 1)$` = c("-1.3639", "-1.414", 
-"-1.1721", "-1.664", "-0.886", "-1.1118", "-0.9755", "-1.2941", 
-"-1.0172", "-1.3008", "-0.8557", "-1.4393", "-1.0254", "-0.7637", 
-"-1.0269"), `t-stat` = c("-5.3965", "-9.0607", "-16.0158", "-9.4393", 
-"-17.0188", "-7.7101", "-5.7627", "-5.3512", "-17.4796", "-15.5558", 
-"-9.8054", "-6.8584", "-18.2913", "-15.143", "-17.5209"), `I($d$)` = c("I(1)", 
-"I(0)", "I(1)", "I(0)", "I(1)", "I(1)", "I(1)", "I(1)", "I(1)", 
-"I(1)", "I(0)", "I(1)", "I(0)", "I(0)", "I(1)")), class = "data.frame", row.names = c(NA, 
+tab2 <- structure(list(` ` = c("$CT$", "$VIX$", "$SM$", "$ER\\textsubscript{USD}$", 
+"$IRD\\textsubscript{USD}$", "$FSM\\textsubscript{USD}$", "$ER\\textsubscript{EUR}$", 
+"$IRD\\textsubscript{EUR}$", "$FSM\\textsubscript{EUR}$", "$ER\\textsubscript{JPY}$", 
+"$IRD\\textsubscript{JPY}$", "$FSM\\textsubscript{JPY}$", "$ER\\textsubscript{GBP}$", 
+"$IRD\\textsubscript{GBP}$", "$FSM\\textsubscript{GBP}$"), `$(\\rho - 1)$` = c("-0.0947", 
+"-0.2047", "-0.0084", "-0.1625", "-0.0172", "-0.0286", "-0.0275", 
+"-0.0315", "-0.0927", "-0.0649", "-0.6779", "-0.0817", "-0.1103", 
+"-0.0888", "-0.0476"), `t-stat` = c("-3.2999", "-6.1239", "-3.6672", 
+"-5.0048", "-2.9166", "-2.1007", "-2.4613", "-2.978", "-4.1412", 
+"-3.7975", "-23.477", "-3.7495", "-4.4843", "-5.5611", "-2.781"
+), `$(\\rho - 1)$` = c("-1.3639", "-1.414", "-1.1721", "-1.664", 
+"-0.886", "-1.1118", "-0.9755", "-1.2941", "-1.0172", "-1.3008", 
+"-0.8557", "-1.4393", "-1.0254", "-0.7637", "-1.0269"), `t-stat` = c("-5.3965", 
+"-9.0607", "-16.0158", "-9.4393", "-17.0188", "-7.7101", "-5.7627", 
+"-5.3512", "-17.4796", "-15.5558", "-9.8054", "-6.8584", "-18.2913", 
+"-15.143", "-17.5209"), `I($d$)` = c("I(1)", "I(0)", "I(1)", 
+"I(0)", "I(1)", "I(1)", "I(1)", "I(1)", "I(1)", "I(1)", "I(0)", 
+"I(1)", "I(0)", "I(0)", "I(1)")), class = "data.frame", row.names = c(NA, 
 -15L))
 
 options(knitr.kable.NA = '')
 
-kable(tab2, "latex", caption = "Clemente-Montañés-Reyes unit-root tests, Innovational Outlier Model", linesep = "", booktabs = T, align = "lccccc", escape = F, position = "!ht") %>%
-  footnote(general = "Critical value (T $= \\\\infty$, 5\\\\% sig.) = -4.19 (Perron and Vogelsang 1992, Table 4).", footnote_as_chunk = T, escape = F) %>%
-  #kable_styling(full_width = T) %>%
+kable(tab2, "latex", caption = "Clemente-Montañés-Reyes unit-root tests, innovational outlier (IO) model", linesep = "", booktabs = T, align = "lccccc", escape = F, position = "!ht") %>%
+  #kable_styling(full_width = F) %>%
   pack_rows("All models", 1, 3) %>%
   pack_rows("USD model", 4, 6) %>%
   pack_rows("EUR model", 7, 9) %>%
   pack_rows("JPY model", 10, 12) %>%
   pack_rows("GBP model", 13, 15) %>%
   add_header_above(c(" " = 1, "Levels" = 2, "First-differences" = 2, " " = 1)) %>%
-  column_spec(2, width = "2cm") %>%
-  column_spec(3, width = "2cm") %>%
-  column_spec(4, width = "2cm") %>%
-  column_spec(5, width = "2cm")
+  column_spec(2:6, width = "2,3cm") %>%
+  footnote(general = "Critical value (T $= \\\\infty$, 5\\\\% sig.) = -4.19 (Perron and Vogelsang 1992, Table 4).", footnote_as_chunk = T, escape = F)
 ```
 
 Moreover, variables that are not stationary in levels must be added as lagged exogenous variables in the SVAR model. The number of lags of these variables is specified by $d$ plus $p$. In doing so, we are proceeding with a modified Wald test (MWald test). Therefore, as asserted by Toda and Yamamoto (1995, p. 226), “it is clearly desirable to have a testing procedure which is robust to the integration and cointegration properties of the process so as to avoid the possible pretest biases.”
@@ -589,24 +588,44 @@ By analysing the impulse response functions of the estimated SVAR model, we can 
 
 Initially, we seek to determine the extent to which financial variables may account for carry trade fluctuations. By breaking the carry trade variances down into six components, we may isolate the weight of each financial variable. Table 3 shows the results of the variance decomposition for each period.
 
-```{r tab3, eval = FALSE}
-tab3 <- read.table("C:/Papier-Guillaume/Article in R/Article in R/Table3.csv", header = TRUE, sep = ";")
-names(tab3)[names(tab3) == "CT.1"] <- "CT"
-names(tab3)[names(tab3) == "ER.1"] <- "ER"
-names(tab3)[names(tab3) == "IRD.1"] <- "IRD"
-names(tab3)[names(tab3) == "VIX.1"] <- "VIX"
-names(tab3)[names(tab3) == "SM.1"] <- "SM"
-names(tab3)[names(tab3) == "SMUS.1"] <- "SMUS"
+```{r tab3}
+tab3 <- structure(list(Steps = c(8, 16, 24, 32, 40, 8, 16, 24, 32, 40, 
+8, 16, 24, 32, 40, 8, 16, 24, 32, 40), `$IRD$` = c(2.56, 4.26, 
+4.01, 5.32, 6.75, 4.26, 7.13, 12.37, 14.54, 14.6, 15.55, 14.75, 
+13.72, 13.34, 13.22, 2.02, 2.51, 2.5, 2.5, 2.51), `$VIX$` = c(5.65, 
+18.83, 23.23, 23.16, 22.61, 5.82, 11.14, 9.1, 7.1, 5.65, 2.69, 
+6.41, 8.17, 8.93, 9.25, 1.06, 1.38, 1.39, 1.43, 1.56), `$CT$` = c(73.79, 
+53.65, 46.63, 44.21, 43.18, 82.32, 70.15, 63.28, 59.29, 58.82, 
+68.39, 54.25, 49.94, 48.55, 48.11, 95.61, 93.64, 92.37, 91.65, 
+91.18), `$ER$` = c(17.12, 16.93, 14.77, 14.28, 14.27, 3.73, 6.96, 
+9.13, 9.6, 9.26, 4.84, 7.56, 7.7, 7.56, 7.49, 0.61, 1.51, 2.34, 
+2.97, 3.24), `$FSM$` = c(0.77, 6.23, 11.23, 12.89, 12.95, 3.57, 
+4.04, 5.55, 8.73, 10.53, 4.27, 8.26, 10, 10.73, 11.04, 0.7, 0.9, 
+1.31, 1.35, 1.41), `$SM$` = c(0.11, 0.1, 0.13, 0.14, 0.24, 0.3, 
+0.6, 0.58, 0.75, 1.13, 4.26, 8.77, 10.48, 10.88, 10.89, 0.01, 
+0.06, 0.09, 0.1, 0.1), `$IRD$` = c(0.41, 0.36, 0.45, 0.62, 0.77, 
+12.77, 30.07, 39.79, 45.64, 49.5, 15.14, 21.15, 21.72, 22.13, 
+22.38, 0.22, 0.55, 0.89, 0.84, 0.84), `$VIX$` = c(1.72, 1.78, 
+1.37, 1.76, 2.37, 2.33, 4.57, 11.65, 22.42, 32.21, 1.2, 1.18, 
+2.89, 5.15, 6.37, 5.7, 6.96, 6.21, 5.86, 5.77), `$ER$` = c(0.34, 
+0.64, 0.99, 0.97, 0.93, 9.89, 13.93, 13.31, 14.07, 14.57, 0.18, 
+0.84, 2.85, 4.72, 5.85, 0.71, 1.07, 1.29, 1.53, 1.7), `$FSM$` = c(0.28, 
+1.5, 2.42, 2.77, 2.79, 2.36, 6.93, 8.48, 8.51, 8.55, 4.84, 12.95, 
+16.22, 16.2, 15.37, 1.35, 1.89, 1.66, 1.66, 1.82), `$SM$` = c(2.86, 
+6.62, 6.36, 5.52, 4.97, 6.05, 14.41, 14.85, 14.47, 15.76, 7.34, 
+13.16, 12.2, 10.81, 10.12, 0.5, 0.59, 0.52, 0.49, 0.62)), row.names = c(NA, 
+-20L), class = "data.frame")
 
-kable(tab3, "latex", caption = "Variance decompositions in PI and NI", booktabs = T, align = "c", linesep = "\\addlinespace", 
-      position = "!h") %>%
-  row_spec(0, italic = T) %>%
-  column_spec(1, italic = T) %>%
-  add_header_above(c(" ", " ", "Response" = 12))%>%
-  add_header_above(c(" " = 1, " ", "PI" = 6, "NI" = 6)) %>%
-  kable_styling(latex_options =c("repeat_header"), font_size = 10, "scale_down") %>%
-  collapse_rows(1, latex_hline = "major", valign = "middle") %>%
-  landscape()
+kable(tab3, "latex", caption = "Structural forecast-error variance decomposition (SFEVD) for each model", booktabs = T, align = "c", position = "!ht", escape = F) %>%
+  add_header_above(c(" " = 1, "Impulse - $CT$" = 6, "Response - $CT$" = 5), escape = F) %>%
+  pack_rows("USD model", 1, 5) %>%
+  pack_rows("EUR model", 6, 10) %>%
+  pack_rows("JPY model", 11, 15) %>%
+  pack_rows("GBP model", 16, 20) #%>%
+#  kable_styling(latex_options =c("repeat_header"), font_size = 10, "scale_down") %>%
+#  collapse_rows(1, latex_hline = "major", valign = "middle") %>%
+#  landscape()
+# kable(linesep = "\\addlinespace")
 ```
 
 In the short-term – within four weeks after the initial shock – the forecast-error variance in carry trade is almost exclusively due to uncertainty in the carry trade equation (90.54% in the PI period; 87.44% in the NI period). Differences are very subtle; results do not differ much from one period to the other. Notably, there are changes in the variables $IRD$, $VIX$, and $ER$ between the two periods. As opposed to the PI period, the examination of the NI period reveals that the error in the $IRD$ and $ER$ equations amplify their impact on the variance of $CT$. Also, $VIX$ appears as a less significant factor.
@@ -619,12 +638,12 @@ We follow with the results for the impact of carry trade on the fluctuations in 
 
 With Fig. 2 and 3, we assess the impulses response functions graphically. These figures show the impacts of financial variables impulses on carry trade during both PI and NI, respectively.
 
-````{r fig2, eval = FALSE, out.width='0.75\\columnwidth', fig.align = "center", fig.cap = "Structural Impulse Responses of \\textit{CT} during PI", fig.pos="h"}
-knitr::include_graphics("images/CHF - PI - SIRF - Response CT.pdf")
+````{r fig2, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Structural impulse responses of \\textit{CT} in each model", fig.pos="h"}
+knitr::include_graphics("gSIRF40.png")
 ```
 
-````{r fig3, eval = FALSE, out.width='0.75\\columnwidth', fig.align = "center", fig.cap = "Structural Impulse Responses of \\textit{CT} during NI", fig.pos="h"}
-knitr::include_graphics("images/CHF - NI - SIRF - Response CT.pdf")
+````{r fig3, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Cumulative structural impulse responses of \\textit{CT} in each model", fig.pos="h"}
+knitr::include_graphics("gCOIRF40.png")
 ```
 
 Significantly, during the PI period, the Swiss policy rate exceeds the policy rate in the US only for sixteen continuous weeks (over a total of  377 weeks). Moreover, for several weeks, both rates are identical (179 weeks), resulting in an $IRD$ equal to zero. Unsurprisingly, we only find a statistically significant result in the very short-term. Furthermore, the target currency classification is also supported by the number of weeks in which short positions were smaller than in long positions (the green area in Fig. 1). During the PI period, the carry trade ratio presents a value between 0 and 1 for 179 weeks, as opposed to 56 weeks for NI.
@@ -645,12 +664,12 @@ As for the results of the $VIX$ shock on carry trade during NI, they are enclose
 
 We now turn to the impacts of the franc-denominated carry trade activity on the financial variables (see Fig. 4 and 5). Given the low contributions found in the forecast-error variance analysis, our results need to be interpreted with caution.
 
-````{r fig4, eval = FALSE, out.width='0.75\\columnwidth', fig.align = "center", fig.cap = "Structural Impulse Responses to the \\textit{CT} shock during PI", fig.pos="!ht"}
-knitr::include_graphics("images/CHF - PI - SIRF - Impulse CT.pdf")
+````{r fig4, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Structural impulse responses to the \\textit{CT} in each model", fig.pos="!ht"}
+knitr::include_graphics("gSIRF40_RESP40.png")
 ```
 
-````{r fig5, eval = FALSE, out.width='0.75\\columnwidth', fig.align = "center", fig.cap = "Structural Impulse Responses to the \\textit{CT} shock during NI", fig.pos="!ht"}
-knitr::include_graphics("images/CHF - NI - SIRF - Impulse CT.pdf")
+````{r fig5, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Cumulative structural impulse responses to the \\textit{CT} in each model", fig.pos="!ht"}
+knitr::include_graphics("gCOIRF40_RESP40.png")
 ```
 
 During PI, Fig. 4 shows three significant impacts of the carry trade. Firstly, an initial $CT$ shock increases the $ER$ up to five weeks ahead. A similar result is found in Nishigaki (2007). Secondly, from two weeks up to 16 and from four weeks onwards respectively after the initial shock, $SMUS$ and $SM$ increase following a positive shock in $CT$. The dynamic interaction of $ER$, $SM$, and $SMUS$ with carry trade is further proof of the Swiss franc’s role as a target currency during PI.
@@ -689,23 +708,28 @@ nocite: '@*'
 \captionsetup[table]{labelformat=empty}
 
 ```{r TableA1, tab.cap = NULL}
-taba1 <- structure(list(` ` = c("LCTR", "LSM", "LVIX", "LUSDCHF", "IRDUSDSPOT", 
-"LSMUSD", "LEURCHF", "IRDEURSPOT", "LSMEUR", "LGBPCHF", "IRDGBPSPOT", 
-"LSMGBP", "LCHFJPY", "IRDJPYSPOT", "LSMJPY"), Obs. = c(300, 
+taba1 <- structure(list(` ` = c("$CT$", "$SM$", "$VIX$", "$ER\\textsubscript{USD}$", 
+"$IRD\\textsubscript{USD}$", "$FSM\\textsubscript{USD}$", "$ER\\textsubscript{EUR}$", 
+"$IRD\\textsubscript{EUR}$", "$FSM\\textsubscript{EUR}$", "$ER\\textsubscript{JPY}$", 
+"$IRD\\textsubscript{JPY}$", "$FSM\\textsubscript{JPY}$", "$ER\\textsubscript{GBP}$", 
+"$IRD\\textsubscript{GBP}$", "$FSM\\textsubscript{GBP}$"), Obs. = c(300, 
 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 
-300), Mean = c(0.47, 9.11, 2.77, -0.02, -1.8, 7.82, 0.1, -0.37, 
-6.88, 0.27, -1.22, 8.84, 4.74, -0.73, 9.91), `Std. Dev.` = c(0.64, 
-0.01, 0.12, 0, 0.7, 0.03, 0, 0.02, 0.01, 0.01, 0.05, 0.01, 0, 
-0.01, 0.01), Variance = c(0.8, 0.08, 0.35, 0.03, 0.83, 0.16, 
-0.04, 0.14, 0.09, 0.07, 0.22, 0.08, 0.05, 0.09, 0.11), Skewness = c(-0.09, 
-0.19, 1.26, -0.92, -0.26, 0.04, 0.41, -0.45, -0.24, 0.62, 0.7, 
--0.72, 1, 4.79, -0.46), Min. = c(-1.5, 8.93, 2.24, -0.13, 
--3.21, 7.52, 0.01, -0.85, 6.65, 0.13, -1.51, 8.57, 4.64, -0.96, 
-9.64), Max. = c(2.36, 9.32, 4.33, 0.03, -0.13, 8.17, 0.18, 
-0.14, 7.07, 0.44, -0.48, 8.97, 4.90, -0.06, 10.1)), class = "data.frame", row.names = c(NA, 
+300), Mean = c(0.4677, 9.108, 2.7693, -0.0233, -1.8021, 7.8229, 
+0.0977, -0.3737, 6.8838, 4.7381, -0.7347, 9.9106, 0.2717, -1.2189, 
+8.8398), `Std. Dev.` = c(0.6427, 0.0065, 0.1237, 0.0007, 0.6957, 
+0.0262, 0.0013, 0.0201, 0.0077, 0.0028, 0.0087, 0.0128, 0.0051, 
+0.0476, 0.0071), Variance = c(0.8017, 0.0808, 0.3518, 0.0261, 
+0.8341, 0.1618, 0.0358, 0.1416, 0.0877, 0.053, 0.0934, 0.1131, 
+0.0711, 0.2183, 0.0843), Skewness = c(-0.0927, 0.1852, 1.2612, 
+-0.9171, -0.2632, 0.039, 0.4088, -0.4454, -0.2409, 0.9987, 4.7941, 
+-0.4559, 0.6231, 0.6979, -0.7238), Min. = c(-1.4978, 8.9337, 
+2.2439, -0.1282, -3.21, 7.5241, 0.0138, -0.8524, 6.6494, 4.6401, 
+-0.9631, 9.6371, 0.1292, -1.5085, 8.5745), Max. = c(2.3623, 9.3189, 
+4.3295, 0.0285, -0.1316, 8.1681, 0.185, 0.1371, 7.0671, 4.9, 
+-0.0564, 10.097, 0.4376, -0.4819, 8.9718)), class = "data.frame", row.names = c(NA, 
 -15L))
 
-kable(taba1, "latex", caption = "Table A1: Descriptive statistics", booktabs = T, align = "lccccccc", position = "!ht") %>%
+kable(taba1, "latex", caption = "Table A1: Descriptive statistics", booktabs = T, align = "lccccccc", position = "!ht", escape = F) %>%
   pack_rows("All models", 1, 3) %>%
   pack_rows("USD model", 4, 6) %>%
   pack_rows("EUR model", 7, 9) %>%
@@ -718,132 +742,57 @@ kable(taba1, "latex", caption = "Table A1: Descriptive statistics", booktabs = T
   #column_spec(5, width = "2cm")
 ```
 
-```{r TableA2, eval = FALSE, tab.cap = NULL}
-taba2 <- read.table("C:/Papier-Guillaume/Article in R/Article in R/Table A2.csv", header = TRUE, sep = ";")
+```{r TableA2, tab.cap = NULL}
+taba2 <- structure(list(Lags = c(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 
+12), USD = c("-23.0834", "-36.7096*", "-36.3575", "-35.8499", 
+"-35.2933", "-34.7587", "-34.1949", "-33.5908", "-33.0164", "-32.4984", 
+"-31.9789", "-31.4046", "-30.8693"), EUR = c("-25.6883", "-38.7301*", 
+"-38.4805", "-38.0013", "-37.4466", "-36.9634", "-36.4634", "-35.8782", 
+"-35.3312", "-34.8180", "-34.2236", "-33.6888", "-33.2388"), 
+    JPY = c("-25.4000", "-37.3909*", "-37.1067", "-36.6470", 
+    "-36.0598", "-35.5710", "-35.0682", "-34.4888", "-33.9441", 
+    "-33.4155", "-32.8576", "-32.3173", "-31.9186"), GBP = c("-24.7172", 
+    "-37.3747*", "-36.9528", "-36.3987", "-35.8351", "-35.3062", 
+    "-34.8301", "-34.2487", "-33.6740", "-33.1209", "-32.5282", 
+    "-31.9203", "-31.4202")), class = "data.frame", row.names = c(NA, 
+-13L))
 
-taba2 <- taba2[1:5, 2:13]
-
-taba2 <- data.frame(a = c("$(\\rho - 1)$", "t-stat", "Critical value", "I($d$)", "T"), taba2)
-
-names(taba2)[names(taba2) == "a"] <- ""
-
-names(taba2)[names(taba2) == "CT.1"] <- "CT"
-names(taba2)[names(taba2) == "ER.1"] <- "ER"
-names(taba2)[names(taba2) == "IRD.1"] <- "IRD"
-names(taba2)[names(taba2) == "VIX.1"] <- "VIX"
-names(taba2)[names(taba2) == "SM.1"] <- "SM"
-names(taba2)[names(taba2) == "SMUS.1"] <- "SMUS"
-
-kable(taba2, "latex", caption = "Table A2: Clemente-Montañés-Reyes unit-root tests, Innovational Outlier Model", booktabs = T, align = "c", escape = F, position = "!h") %>%
-  kable_styling(latex_options =c("scale_down")) %>%
-  row_spec(0, italic = T) %>%
-  footnote(general = "Critical values are taken from Table 4 (T $= \\\\infty$, 5\\\\% sig. level) in Perron and Vogelsang (1992).", footnote_as_chunk = T, escape = F, notation="none") %>%
-  add_header_above(c(" " = 1, "PI" = 6, "NI" = 6))
+kable(taba2, "latex", caption = "Table A2: Optimal lag-order, Schwarz information criterion (SBIC)", booktabs = T, align = "c", linesep = "", position = "!ht") %>%
+  footnote(general = "Optimal lag-order is marked with an asterisk(*).", footnote_as_chunk = T) %>%
+  column_spec(2:5, width = "2,2cm")
 ```
 
-```{r TableA3, eval = FALSE, tab.cap = NULL}
-taba3 <- read.table("C:/Papier-Guillaume/Article in R/Article in R/Table A3.csv", header = FALSE, sep = ",", stringsAsFactors = F)
+```{r TableA3, tab.cap = NULL}
+taba3 <- structure(list(Lags = c(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
+), USD = c("0.0357", "0.3323*", "0.4278", "0.6250", "0.0009", 
+"0.3791", "0.2967", "0.7245", "0.7711", "0.9740", "0.5735", "0.5284"
+), EUR = c("0.0008", "0.0799*", "0.0373", "0.0462", "0.0000", 
+"0.1094", "0.6681", "0.4197", "0.3182", "0.9160", "0.0087", "0.0599"
+), JPY = c("0.0016", "0.0399*", "0.0101", "0.0006", "0.0000", 
+"0.1305", "0.9975", "0.4419", "0.1346", "0.2123", "0.0049", "0.6490"
+), GBP = c("0.1205*", "0.1392", "0.0223", "0.0043", "0.0000", 
+"0.0344", "0.1529", "0.2681", "0.7415", "0.2747", "0.6417", "0.7168"
+)), class = "data.frame", row.names = c(NA, -12L))
 
-taba3 <- taba3[3:15,1:19]
-
-taba3 <- as.data.frame(cbind(formatC(as.numeric(taba3[,1]),format="f",digits=0,big.mark=","),
-               formatC(as.numeric(taba3[,3]),format="f",digits=2,big.mark=","),
-               formatC(as.numeric(taba3[,7]),format="f",digits=2,big.mark=","),
-               formatC(as.numeric(taba3[,8]),format="f",digits=2,big.mark=","),
-               formatC(as.numeric(taba3[,9]),format="f",digits=2,big.mark=","),
-               formatC(as.numeric(taba3[,13]),format="f",digits=2,big.mark=","),
-               formatC(as.numeric(taba3[,17]),format="f",digits=2,big.mark=","),
-               formatC(as.numeric(taba3[,18]),format="f",digits=2,big.mark=","),
-               formatC(as.numeric(taba3[,19]),format="f",digits=2,big.mark=",")), stringAsFactors = F)
-
-V22 <- c("", "", "", "", "", "", "", "", "", "", "", "", "*")
-taba3 <- add_column(taba3, V22, .after = 2)
-taba3$V22 <- with(taba3, paste0(V2, V22))
-taba3 <- select(taba3, -"V2")
-
-V33 <- c("", "", "", "", "", "", "*", "", "", "", "", "", "")
-taba3 <- add_column(taba3, V33, .after = 3)
-taba3$V33 <- with(taba3, paste0(V3, V33))
-taba3 <- select(taba3, -"V3")
-
-V44 <- c("", "*", "", "", "", "", "", "", "", "", "", "", "")
-taba3 <- add_column(taba3, V44, .after = 4)
-taba3$V44 <- with(taba3, paste0(V4, V44))
-taba3 <- select(taba3, -"V4")
-
-V55 <- c("", "*", "", "", "", "", "", "", "", "", "", "", "")
-taba3 <- add_column(taba3, V55, .after = 5)
-taba3$V55 <- with(taba3, paste0(V5, V55))
-taba3 <- select(taba3, -"V5")
-
-V66 <- c("", "", "*", "", "", "", "", "", "", "", "", "", "")
-taba3 <- add_column(taba3, V66, .after = 6)
-taba3$V66 <- with(taba3, paste0(V6, V66))
-taba3 <- select(taba3, -"V6")
-
-V77 <- c("", "*", "", "", "", "", "", "", "", "", "", "", "")
-taba3 <- add_column(taba3, V77, .after = 7)
-taba3$V77 <- with(taba3, paste0(V7, V77))
-taba3 <- select(taba3, -"V7")
-
-V88 <- c("", "*", "", "", "", "", "", "", "", "", "", "", "")
-taba3 <- add_column(taba3, V88, .after = 8)
-taba3$V88 <- with(taba3, paste0(V8, V88))
-taba3 <- select(taba3, -"V8")
-
-V99 <- c("", "*", "", "", "", "", "", "", "", "", "", "", "")
-taba3 <- add_column(taba3, V99, .after = 9)
-taba3$V99 <- with(taba3, paste0(V9, V99))
-taba3 <- select(taba3, -"V9")
-
-colnames(taba3) <- c("Lags", "LR", "AIC", "HQIC", "SBIC", "LR", "AIC", "HQIC", "SBIC")
-
-taba3[taba3 == " NA"] <- NA
-
-options(knitr.kable.NA = '')
-
-kable(taba3, "latex", caption = "Table A3: Optimal lag-order", booktabs = T, align = "c", linesep = "", position = "!h") %>%
-  footnote(general = "The optimal lag-order is marked with an asterisk(*).", footnote_as_chunk = T) %>%
-  add_header_above(c(" " = 1, "PI" = 4, "NI" = 4))
-```
-
-```{r TableA4, eval = FALSE, tab.cap = NULL}
-taba4 <- read.table("C:/Papier-Guillaume/Article in R/Article in R/Table A4.csv", header = F, sep = ",", stringsAsFactors = F)
-
-taba4 <- taba4[3:14,1:9]
-
-taba4 <- as.data.frame(cbind(formatC(as.numeric(taba4[,1]),format="f",digits=0,big.mark=","),
-               formatC(as.numeric(taba4[,4]),format="f",digits=4,big.mark=","),
-               formatC(as.numeric(taba4[,9]),format="f",digits=4,big.mark=",")), stringAsFactors = F)
-
-V22 <- c("*", "", "", "", "", "", "", "", "", "", "", "")
-taba4 <- add_column(taba4, V22, .after = 2)
-taba4$V22 <- with(taba4, paste0(V2, V22))
-taba4 <- select(taba4, -"V2")
-
-V33 <- c("", "*", "", "", "", "", "", "", "", "", "", "")
-taba4 <- add_column(taba4, V33, .after = 3)
-taba4$V33 <- with(taba4, paste0(V3, V33))
-taba4 <- select(taba4, -"V3")
-
-colnames(taba4) <- c("Lags", "PI", "NI")
-
-kable(taba4, "latex", caption = "Table A4: Lagrange-multiplier (LM) test for residual autocorrelation (p-values)", booktabs = T, align = "c", linesep = "", position = "!h") %>%
-  footnote(general = "The number of lags used in the estimated models is marked with an asterisk(*).", footnote_as_chunk = T, threeparttable = T) %>%
-  column_spec(1:3, width = "3cm")
+kable(taba3, "latex", caption = "Table A3: Lagrange-multiplier (LM) test for residual autocorrelation, p-values", booktabs = T, align = "c", linesep = "", position = "!ht") %>%
+  footnote(general = "Number of lags used is marked with an asterisk(*).", footnote_as_chunk = T) %>%
+  column_spec(2:5, width = "2,2cm")
 ```
 
 \captionsetup[figure]{labelformat=empty}
 
-```{r FigureA1, eval = FALSE, out.width='50%', fig.cap = "Figure A1: Eigenvalue stability condition", fig.subcap = c("PI", "NI"), fig.pos="!h"}
-knitr::include_graphics(c("images/CHF - PI - Stability.pdf", "images/CHF - NI - Stability.pdf"))
+```{r FigureA1, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Figure A1: Eigenvalue stability condition for each model", fig.pos="!ht"}
+knitr::include_graphics("gSTAB.png")
 ```
 
-```{r TableA5, eval = FALSE, message=FALSE, warning=FALSE}
-taba5 <- data.frame(Text_0 = c("PI", "NI"),
-                 Text_1 = c("1", "2"),
-                 Text_2 = c("\\(CT_{t-2}\\), \\(VIX_{t-2}\\), \\(SM_{t-2}\\), \\(SMUS_{t-2}\\)", "\\(ME2\\), \\(ER_{t-3}\\), \\(IRD_{t-3}\\), \\(SM_{t-3}\\), \\(SMUS_{t-3}\\)"))
-kable(taba5, "latex", caption = "Table A5: Exogenous variables for each model", booktabs = T, escape = F, align = "c",
-  col.names = c("Sample", "VAR lag length (\\(p)\\)", "Exogenous variables"), position = "!h")
+```{r TableA4}
+taba4 <- data.frame(Text_0 = c("USD", "EUR", "JPY", "GBP"),
+                 Text_1 = c("2", "2", "2", "1"),
+                 Text_2 = c("$USME$, \\(IRD^{USD}_{t-3}\\), \\(CT_{t-3}\\), \\(FSM^{USD}_{t-2}\\), \\(SM_{t-3}\\)",
+                            "\\(IRD^{EUR}_{t-3}\\), \\(CT_{t-3}\\), \\(ER^{EUR}_{t-3}\\), \\(FSM^{EUR}_{t-2}\\), \\(SM_{t-3}\\)",
+                            "$NIJPY$, \\(IRD^{JPY}_{t-3}\\), \\(CT_{t-3}\\), \\(ER^{JPY}_{t-3}\\), \\(FSM^{JPY}_{t-2}\\), \\(SM_{t-3}\\)",
+                            "$BREXIT$, \\(CT_{t-3}\\), \\(FSM^{GBP}_{t-2}\\), \\(SM_{t-3}\\)"))
+kable(taba4, "latex", caption = "Table A4: Exogenous variables for each model", booktabs = T, escape = F, align = "c",
+  col.names = c("Model", "VAR lag length (\\(p)\\)", "Exogenous variables"), position = "!ht")
 ```
 

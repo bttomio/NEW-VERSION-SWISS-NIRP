@@ -2,7 +2,7 @@
 
 # DATA
 
-G1 <- dplyr::select(CHF, c(Date, CTR, SPOTIRCHF, SPOTIRUSD, SPOTIREUR, SPOTIRGBP, SPOTIRJPY))
+G1 <- dplyr::select(CHF, c(Date, CTR, SPOTIRCHF, SPOTIRUSD, SPOTIREUR, SPOTIRJPY, SPOTIRGBP))
 
 G1$Date <- as.Date(G1$Date)
 
@@ -17,31 +17,27 @@ library(dplyr)
 #names(G1)[names(G1) == "NP"] <- "CT"
 
 library(ggplot2)
+library(cowplot)
 
-scaleFUN <- function(x) sprintf("%.2f", x) # SET AXIS TO 2 DECIMALS
-  
 gct <- ggplot(data=G1, aes(x=Date)) +
-  geom_line(aes(y = CTR, color = "black"), size = 1) +
+  geom_line(aes(y = CT, color = "black"), size = 1) +
   scale_x_date(date_labels = "%b-%y", date_breaks = "9 months", expand = c(0, 0)) + 
-  geom_line(aes(y=SPOTIRCHF*4, color="green")) + 
+  geom_line(aes(y=SPOTIRCHF*4, color="green3")) + 
   geom_line(aes(y=SPOTIRUSD*4, color="blue")) +
-  geom_line(aes(y=SPOTIRGBP*4, color="red")) +
-  geom_line(aes(y=SPOTIREUR*4, color="yellow2")) +
-  geom_line(aes(y=SPOTIRJPY*4, color="orange")) +
-  scale_y_continuous(labels = scaleFUN, breaks=c(-3.00, 0, 1, 3, 6, 9), "Carry trade ratio (Short/Long)",
-                     sec.axis = sec_axis(~./4, name = "Spot Next London Interbank Offered Rate (LIBOR)", breaks = seq(-0.75, 2.75, 0.75))) +
-  scale_colour_manual("", values = c("black", "green", "blue", "red", "yellow2", "orange"),
-                      breaks = c("black", "green", "blue", "red", "yellow2", "orange"),
-                      labels = c(
-                        (expression(paste(italic("CTR "), "(LHS)"))),
-                        (expression(paste(italic("CHF "), "(RHS)"))),
-                        (expression(paste(italic("USD "), "(RHS)"))),
-                        (expression(paste(italic("GBP "), "(RHS)"))),
-                        (expression(paste(italic("EUR "), "(RHS)"))),
-                        (expression(paste(italic("JPY "), "(RHS)"))))) + 
+  geom_line(aes(y=SPOTIREUR*4, color="red")) +
+  geom_line(aes(y=SPOTIRJPY*4, color="yellow2")) +
+  geom_line(aes(y=SPOTIRGBP*4, color="orange")) +
+  scale_y_continuous(labels = scales::number_format(accuracy = 0.01), 
+                     breaks=c(-3.00, 0, 1, 3, 6, 9), "Carry trade ratio (Short/Long)",
+                     sec.axis = sec_axis(~./4, name = "Spot Next London Interbank Offered Rate (LIBOR)", breaks = seq(-0.75, 2.75, 0.75),
+                                         labels = scales::number_format(accuracy = 0.01))) +
+  scale_colour_manual("", values = c("black", "green3", "blue", "red", "yellow2", "orange"),
+                      breaks = c("black", "green3", "blue", "red", "yellow2", "orange"),
+                      labels = c((expression(paste(italic("CT "), "(LHS)"))),"CHF (RHS)","USD (RHS)","EUR (RHS)","JPY (RHS)","GBP (RHS)")) + 
   theme_light() + 
   guides(col = guide_legend(ncol = 6)) +
-  theme(legend.position = "bottom", legend.direction = "horizontal",
+  theme(text = element_text(family = "CM Roman"),
+        legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         panel.grid.minor = element_blank(),
         axis.line.y.left = element_line(size = 1),
@@ -59,14 +55,14 @@ gct <- gct + geom_rect(data=rect, aes(xmin=xmin, xmax=xmax, ymin=ymin, ymax=ymax
                        alpha=0.1,
                        inherit.aes = FALSE) + 
   annotate(geom="text", x=as.Date("2017-11-03"), y=0.5, 
-                      label="Short < Long", color = "black", fontface = "bold", size = 3) +
+           label="Short < Long", color = "black", size = 3, family = "CM Roman") +
   annotate(geom="text", x=as.Date("2017-11-03"), y=11, 
-           label="Short > Long", color = "black", fontface = "bold", size = 3)
+           label="Short > Long", color = "black", size = 3, family = "CM Roman")
 
 ggsave(filename = "Figure 1.png", gct,
        width = 10, height = 5, dpi = 600, units = "in", device='png')
 
-# BLUE ####
+# BLUE (NEEDS UPDATE) ####
 
 scaleFUN <- function(x) sprintf("%.2f", x) # SET AXIS TO 2 DECIMALS
 

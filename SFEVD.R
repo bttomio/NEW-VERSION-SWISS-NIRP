@@ -418,3 +418,19 @@ SFEVD_GBP_RESP_CT <- cbind(select(SFEVD_GBP_CT, IRDGBPSPOT),
                            select(SFEVD_GBP_CT, SM))
 
 SFEVD_GBP <- cbind(SFEVD_GBP_IMP_CT, SFEVD_GBP_RESP_CT)
+
+# ALL TOGETHER ####
+
+colnames <- c("Steps", "$IRD$", "$VIX$", "$CT$", "$ER$", "$FSM$", "$SM$", "$IRD$", "$VIX$", "$ER$", "$FSM$", "$SM$")
+
+dflist <- list(SFEVD_USD = SFEVD_USD, SFEVD_EUR = SFEVD_EUR, SFEVD_JPY = SFEVD_JPY, SFEVD_GBP = SFEVD_GBP)
+
+list2env(lapply(dflist, setNames, colnames), .GlobalEnv)
+
+SFEVD_ALL <- rbind(SFEVD_USD, SFEVD_EUR, SFEVD_JPY, SFEVD_GBP)
+
+SFEVD_ALL[] <- lapply(SFEVD_ALL, function(x) if(is.numeric(x)) round(x * 100, 2) else x)
+
+SFEVD_ALL$Steps <- Steps
+
+dput(SFEVD_ALL)
