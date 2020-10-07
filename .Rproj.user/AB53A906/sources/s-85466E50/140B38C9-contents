@@ -694,6 +694,7 @@ Although such an appreciation is not harmful to Switzerland in the long run, it 
 Conversely, we should remember that central banks’ monetary policies are also more likely to influence carry trade activities when these monetary policies are not coordinated. The SNB’s actual negative interest rates policy may have created perverse incentives for more speculation on the Swiss financial market (Rossi, 2019). This finding vindicates the view that the SNB should strengthen its remit over asset price regulation in Switzerland. This entails that the SNB would benefit from consolidating its macro-prudential supervision, by setting up new instruments to respond to changing financial variables, through new types of monetary and financial condition indices for instance (Guillaumin and Vallet 2017).
 
 \newpage
+
 References {#references .unnumbered}
 ==========
 
@@ -703,6 +704,7 @@ nocite: '@*'
 <div id="refs"></div>
 
 \newpage
+
 # Appendix {.unnumbered}
 
 \captionsetup[table]{labelformat=empty}
@@ -741,6 +743,8 @@ kable(taba1, "latex", caption = "Table A1: Descriptive statistics", booktabs = T
   #column_spec(4, width = "2cm") %>%
   #column_spec(5, width = "2cm")
 ```
+
+\newpage
 
 ```{r TableA2, tab.cap = NULL}
 taba2 <- structure(list(Lags = c(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 
@@ -785,7 +789,7 @@ kable(taba3, "latex", caption = "Table A3: Lagrange-multiplier (LM) test for res
 knitr::include_graphics("gSTAB.png")
 ```
 
-```{r TableA4}
+```{r TableA4, tab.cap = NULL}
 taba4 <- data.frame(Text_0 = c("USD", "EUR", "JPY", "GBP"),
                  Text_1 = c("2", "2", "2", "1"),
                  Text_2 = c("$USME$, \\(IRD^{USD}_{t-3}\\), \\(CT_{t-3}\\), \\(FSM^{USD}_{t-2}\\), \\(SM_{t-3}\\)",
@@ -796,3 +800,32 @@ kable(taba4, "latex", caption = "Table A4: Exogenous variables for each model", 
   col.names = c("Model", "VAR lag length (\\(p)\\)", "Exogenous variables"), position = "!ht")
 ```
 
+\newpage
+
+```{r FigureA2, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Figure A2: Models estimated with new ordering of variables, impulse to the \\textit{CT} in each model (structural impulse responses)", fig.pos="!ht"}
+knitr::include_graphics("gSIRF_NO40.png")
+```
+
+```{r FigureA3, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Figure A3: Models estimated with new ordering of variables, impulse to the \\textit{CT} in each model (cumulative structural impulse responses)", fig.pos="!ht"}
+knitr::include_graphics("gCOIRF_NO40.png")
+```
+
+```{r FigureA4, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Figure A4: Models estimated with new ordering of variables, response to the \\textit{CT} shock in each model (structural impulse responses)", fig.pos="!ht"}
+knitr::include_graphics("gSIRF_NO40_RESP40.png")
+```
+
+```{r FigureA5, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Figure A5: Models estimated with new ordering of variables, response to the \\textit{CT} shock in each model (cumulative structural impulse responses)", fig.pos="!ht"}
+knitr::include_graphics("gCOIRF_NO40_RESP40.png")
+```
+
+\pagebreak
+
+```{r FigureA6, out.width='0.99\\columnwidth', out.height='0.99\\textheight', fig.align = "center", fig.cap = "Figure A6: Models estimated without \\textit{CT} (structural impulse responses)", fig.pos="!ht"}
+knitr::include_graphics("gSIRF_ROB1_ALL_FINAL.png")
+```
+
+\pagebreak
+
+```{r FigureA7, out.width='0.99\\columnwidth', out.height='0.99\\textheight', fig.align = "center", fig.cap = "Figure A7: Models estimated without \\textit{CT} (cumulative structural impulse responses)", fig.pos="!ht"}
+knitr::include_graphics("gCOIRF_ROB1_ALL_FINAL.png")
+```

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.21 (TeX Live 2020/W32TeX) (preloaded format=pdflatex 2020.10.6)  7 OCT 2020 11:08
+This is pdfTeX, Version 3.14159265-2.6-1.40.21 (TeX Live 2020/W32TeX) (preloaded format=pdflatex 2020.10.6)  7 OCT 2020 22:05
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -828,21 +828,60 @@ File: gCOIRF40_RESP40.png Graphic file (type png)
 Package pdftex.def Info: gCOIRF40_RESP40.png  used on input line 383.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
 [14] [15 <./gSIRF40_RESP40.png> <./gCOIRF40_RESP40.png>] [16] [17] [18] [19] [2
-0] [21] [22]
-<gSTAB.png, id=240, 722.7pt x 361.35pt>
+0] [21] [22] [23]
+<gSTAB.png, id=246, 722.7pt x 361.35pt>
 File: gSTAB.png Graphic file (type png)
 <use gSTAB.png>
-Package pdftex.def Info: gSTAB.png  used on input line 653.
+Package pdftex.def Info: gSTAB.png  used on input line 655.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-[23] [24] [25 <./gSTAB.png>] (./Manuscript---New.aux)
+[24]
+<gSIRF_NO40.png, id=253, 722.7pt x 361.35pt>
+File: gSIRF_NO40.png Graphic file (type png)
+<use gSIRF_NO40.png>
+Package pdftex.def Info: gSIRF_NO40.png  used on input line 682.
+(pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
+<gCOIRF_NO40.png, id=254, 722.7pt x 361.35pt>
+File: gCOIRF_NO40.png Graphic file (type png)
+<use gCOIRF_NO40.png>
+Package pdftex.def Info: gCOIRF_NO40.png  used on input line 691.
+(pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
+<gSIRF_NO40_RESP40.png, id=255, 722.7pt x 361.35pt>
+File: gSIRF_NO40_RESP40.png Graphic file (type png)
+<use gSIRF_NO40_RESP40.png>
+Package pdftex.def Info: gSIRF_NO40_RESP40.png  used on input line 700.
+(pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
+<gCOIRF_NO40_RESP40.png, id=256, 722.7pt x 361.35pt>
+File: gCOIRF_NO40_RESP40.png Graphic file (type png)
+<use gCOIRF_NO40_RESP40.png>
+Package pdftex.def Info: gCOIRF_NO40_RESP40.png  used on input line 709.
+(pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
+<gSIRF_ROB1_ALL_FINAL.png, id=257, 722.7pt x 1445.4pt>
+File: gSIRF_ROB1_ALL_FINAL.png Graphic file (type png)
+<use gSIRF_ROB1_ALL_FINAL.png>
+Package pdftex.def Info: gSIRF_ROB1_ALL_FINAL.png  used on input line 720.
+(pdftex.def)             Requested size: 321.95888pt x 643.91777pt.
+
+LaTeX Warning: Float too large for page by 17.98775pt on input line 725.
+
+<gCOIRF_ROB1_ALL_FINAL.png, id=258, 722.7pt x 1445.4pt>
+File: gCOIRF_ROB1_ALL_FINAL.png Graphic file (type png)
+<use gCOIRF_ROB1_ALL_FINAL.png>
+Package pdftex.def Info: gCOIRF_ROB1_ALL_FINAL.png  used on input line 731.
+(pdftex.def)             Requested size: 321.95888pt x 643.91777pt.
+
+LaTeX Warning: Float too large for page by 17.98775pt on input line 736.
+
+[25 <./gSTAB.png>] [26 <./gSIRF_NO40.png> <./gCOIRF_NO40.png>] [27 <./gSIRF_NO4
+0_RESP40.png> <./gCOIRF_NO40_RESP40.png>] [28 <./gSIRF_ROB1_ALL_FINAL.png>] [29
+ <./gCOIRF_ROB1_ALL_FINAL.png>] (./Manuscript---New.aux)
 Package rerunfilecheck Info: File `Manuscript---New.out' has not changed.
 (rerunfilecheck)             Checksum: 6404278F4D9D40C22F0F83FE6E0A5190;1340.
  ) 
 Here is how much of TeX's memory you used:
- 13993 strings out of 481860
- 209325 string characters out of 5929279
- 530789 words of memory out of 5000000
- 29934 multiletter control sequences out of 15000+600000
+ 14051 strings out of 481860
+ 210500 string characters out of 5929279
+ 528681 words of memory out of 5000000
+ 29982 multiletter control sequences out of 15000+600000
  595356 words of font info for 78 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  62i,14n,70p,1346b,365s stack positions out of 5000i,500n,10000p,200000b,80000s
@@ -863,10 +902,10 @@ g/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr8.pfb><c:/Users/Bruno/AppData/Roa
 ming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmri12.pfb><c:/Users/Bruno/AppDat
 a/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/Users/Bruno/A
 ppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy8.pfb>
-Output written on Manuscript---New.pdf (25 pages, 1003372 bytes).
+Output written on Manuscript---New.pdf (29 pages, 3354127 bytes).
 PDF statistics:
- 329 PDF objects out of 1000 (max. 8388607)
- 276 compressed objects within 3 object streams
- 107 named destinations out of 1000 (max. 500000)
- 103 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 366 PDF objects out of 1000 (max. 8388607)
+ 297 compressed objects within 3 object streams
+ 117 named destinations out of 1000 (max. 500000)
+ 133 words of extra memory for PDF output out of 10000 (max. 10000000)
 

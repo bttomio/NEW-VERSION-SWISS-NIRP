@@ -366,7 +366,7 @@ SIRF_ROB1_GBP_IMP_LSM <- sapply(SIRF_ROB1_GBP_IMP_LSM,as.numeric) %>%
   as.data.frame()
 
 ### PLOTS ####
-### COIRF_ROB1 ####
+############################# COIRF_ROB1 ####
 ## IMPULSE IRD ####
 ## WITH AND WITHOUT LCTR ####
 # RESPONSE LVIX ####
@@ -442,12 +442,12 @@ g1_COIRF_ROB1_IMP_IRD_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Market sentiment") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Market sentiment (", italic("VIX"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LER ####
@@ -515,12 +515,12 @@ g1_COIRF_ROB1_IMP_IRD_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Exchange rate") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
@@ -588,12 +588,12 @@ g1_COIRF_ROB1_IMP_IRD_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Foreign stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -669,12 +669,12 @@ g1_COIRF_ROB1_IMP_IRD_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -688,15 +688,15 @@ gCOIRF_ROB1_IRD_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
         panel.grid.minor = element_blank(),
         axis.title = element_blank(),
-        legend.text = element_text(size = 10),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index")
+        legend.text = element_text(size = 15),
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
 
 gCOIRF_ROB1_IRD_legend <- get_legend(gCOIRF_ROB1_IRD_legend)
 
@@ -706,12 +706,26 @@ gCOIRF_ROB1_IRD_temp1 <- plot_grid(g1_COIRF_ROB1_IMP_IRD_RESP_LVIX, g1_COIRF_ROB
 gCOIRF_ROB1_IRD_temp2 <- plot_grid(g1_COIRF_ROB1_IMP_IRD_RESP_LFSM, g1_COIRF_ROB1_IMP_IRD_RESP_LSM, ncol = 2, align = "hv")
 gCOIRF_ROB1_IRD_NL <- plot_grid(gCOIRF_ROB1_IRD_temp1, gCOIRF_ROB1_IRD_temp2, ncol = 1)
 gCOIRF_ROB1_IRD <- plot_grid(gCOIRF_ROB1_IRD_NL, gCOIRF_ROB1_IRD_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("IRD", fontface='italic', size = 9, fontfamily = "LM Roman 10")
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("IRD"))), size = 15, 
+                               fontfamily = "LM Roman 10", x = 0.53)
 gCOIRF_ROB1_IRD <- plot_grid(title, gCOIRF_ROB1_IRD, ncol = 1, rel_heights = c(0.05, 1))
 gCOIRF_ROB1_IRD_NL <- plot_grid(title, gCOIRF_ROB1_IRD_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gCOIRF_ROB1_IRD)
 ggsave(filename = "gCOIRF_ROB1_IRD.png", gCOIRF_ROB1_IRD,
        width = 10, height = 5, dpi = 600, units = "in", device='png')
+
+gCOIRF_ROB1_IRD_GL <- plot_grid(g1_COIRF_ROB1_IMP_IRD_RESP_LVIX, g1_COIRF_ROB1_IMP_IRD_RESP_LER, 
+                                g1_COIRF_ROB1_IMP_IRD_RESP_LFSM, g1_COIRF_ROB1_IMP_IRD_RESP_LSM,
+                                ncol = 1, align = "hv")
+gCOIRF_ROB1_IRD_GL_NL <- gCOIRF_ROB1_IRD_GL
+gCOIRF_ROB1_IRD_GL <- plot_grid(gCOIRF_ROB1_IRD_GL, gCOIRF_ROB1_IRD_legend, ncol = 1, rel_heights = c(1, 0.05))
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("IRD"))), size = 15, 
+                               fontfamily = "LM Roman 10", x = 0.53)
+gCOIRF_ROB1_IRD_GL <- plot_grid(title, gCOIRF_ROB1_IRD_GL, ncol = 1, rel_heights = c(0.05, 1))
+gCOIRF_ROB1_IRD_GL_NL <- plot_grid(title, gCOIRF_ROB1_IRD_GL_NL, ncol = 1, rel_heights = c(0.05, 1))
+print(gCOIRF_ROB1_IRD_GL)
+ggsave(filename = "gCOIRF_ROB1_IRD_GL.png", gCOIRF_ROB1_IRD_GL,
+       width = 5, height = 10, dpi = 600, units = "in", device='png')
 
 ## IMPULSE LVIX ####
 ## WITH AND WITHOUT LCTR ####
@@ -788,12 +802,12 @@ g1_COIRF_ROB1_IMP_LVIX_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Interest rate differential") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Interest rate diferential (", italic("IRD"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LER ####
@@ -861,12 +875,12 @@ g1_COIRF_ROB1_IMP_LVIX_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Exchange rate") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
@@ -934,12 +948,12 @@ g1_COIRF_ROB1_IMP_LVIX_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Foreign stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -1015,12 +1029,12 @@ g1_COIRF_ROB1_IMP_LVIX_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -1034,15 +1048,15 @@ gCOIRF_ROB1_LVIX_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
         panel.grid.minor = element_blank(),
         axis.title = element_blank(),
-        legend.text = element_text(size = 10),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index")
+        legend.text = element_text(size = 15),
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
 
 gCOIRF_ROB1_LVIX_legend <- get_legend(gCOIRF_ROB1_LVIX_legend)
 
@@ -1052,12 +1066,24 @@ gCOIRF_ROB1_LVIX_temp1 <- plot_grid(g1_COIRF_ROB1_IMP_LVIX_RESP_IRD, g1_COIRF_RO
 gCOIRF_ROB1_LVIX_temp2 <- plot_grid(g1_COIRF_ROB1_IMP_LVIX_RESP_LFSM, g1_COIRF_ROB1_IMP_LVIX_RESP_LSM, ncol = 2, align = "hv")
 gCOIRF_ROB1_LVIX_NL <- plot_grid(gCOIRF_ROB1_LVIX_temp1, gCOIRF_ROB1_LVIX_temp2, ncol = 1)
 gCOIRF_ROB1_LVIX <- plot_grid(gCOIRF_ROB1_LVIX_NL, gCOIRF_ROB1_LVIX_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("LVIX", fontface='italic', size = 9, fontfamily = "LM Roman 10")
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("VIX"))), size = 15, 
+                               fontfamily = "LM Roman 10", x = 0.53)
 gCOIRF_ROB1_LVIX <- plot_grid(title, gCOIRF_ROB1_LVIX, ncol = 1, rel_heights = c(0.05, 1))
 gCOIRF_ROB1_LVIX_NL <- plot_grid(title, gCOIRF_ROB1_LVIX_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gCOIRF_ROB1_LVIX)
 ggsave(filename = "gCOIRF_ROB1_LVIX.png", gCOIRF_ROB1_LVIX,
        width = 10, height = 5, dpi = 600, units = "in", device='png')
+
+gCOIRF_ROB1_LVIX_GL <- plot_grid(g1_COIRF_ROB1_IMP_LVIX_RESP_IRD, g1_COIRF_ROB1_IMP_LVIX_RESP_LER, 
+                                g1_COIRF_ROB1_IMP_LVIX_RESP_LFSM, g1_COIRF_ROB1_IMP_LVIX_RESP_LSM,
+                                ncol = 1, align = "hv")
+gCOIRF_ROB1_LVIX_GL_NL <- gCOIRF_ROB1_LVIX_GL
+gCOIRF_ROB1_LVIX_GL <- plot_grid(gCOIRF_ROB1_LVIX_GL, gCOIRF_ROB1_LVIX_legend, ncol = 1, rel_heights = c(1, 0.05))
+gCOIRF_ROB1_LVIX_GL <- plot_grid(title, gCOIRF_ROB1_LVIX_GL, ncol = 1, rel_heights = c(0.05, 1))
+gCOIRF_ROB1_LVIX_GL_NL <- plot_grid(title, gCOIRF_ROB1_LVIX_GL_NL, ncol = 1, rel_heights = c(0.05, 1))
+print(gCOIRF_ROB1_LVIX_GL)
+ggsave(filename = "gCOIRF_ROB1_LVIX_GL.png", gCOIRF_ROB1_LVIX_GL,
+       width = 5, height = 10, dpi = 600, units = "in", device='png')
 
 ## IMPULSE LER ####
 ## WITH AND WITHOUT LCTR ####
@@ -1134,12 +1160,12 @@ g1_COIRF_ROB1_IMP_LER_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Interest rate differential") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LVIX ####
@@ -1215,12 +1241,12 @@ g1_COIRF_ROB1_IMP_LER_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Market sentiment") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Market sentiment (", italic("VIX"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
@@ -1288,12 +1314,12 @@ g1_COIRF_ROB1_IMP_LER_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Foreign stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -1369,12 +1395,12 @@ g1_COIRF_ROB1_IMP_LER_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -1388,15 +1414,15 @@ gCOIRF_ROB1_LER_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
         panel.grid.minor = element_blank(),
         axis.title = element_blank(),
-        legend.text = element_text(size = 10),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index")
+        legend.text = element_text(size = 15),
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
 
 gCOIRF_ROB1_LER_legend <- get_legend(gCOIRF_ROB1_LER_legend)
 
@@ -1406,12 +1432,24 @@ gCOIRF_ROB1_LER_temp1 <- plot_grid(g1_COIRF_ROB1_IMP_LER_RESP_IRD, g1_COIRF_ROB1
 gCOIRF_ROB1_LER_temp2 <- plot_grid(g1_COIRF_ROB1_IMP_LER_RESP_LFSM, g1_COIRF_ROB1_IMP_LER_RESP_LSM, ncol = 2, align = "hv")
 gCOIRF_ROB1_LER_NL <- plot_grid(gCOIRF_ROB1_LER_temp1, gCOIRF_ROB1_LER_temp2, ncol = 1)
 gCOIRF_ROB1_LER <- plot_grid(gCOIRF_ROB1_LER_NL, gCOIRF_ROB1_LER_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("LER", fontface='italic', size = 9, fontfamily = "LM Roman 10")
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("ER"))), size = 15, 
+                               fontfamily = "LM Roman 10", x = 0.51)
 gCOIRF_ROB1_LER <- plot_grid(title, gCOIRF_ROB1_LER, ncol = 1, rel_heights = c(0.05, 1))
 gCOIRF_ROB1_LER_NL <- plot_grid(title, gCOIRF_ROB1_LER_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gCOIRF_ROB1_LER)
 ggsave(filename = "gCOIRF_ROB1_LER.png", gCOIRF_ROB1_LER,
        width = 10, height = 5, dpi = 600, units = "in", device='png')
+
+gCOIRF_ROB1_LER_GL <- plot_grid(g1_COIRF_ROB1_IMP_LER_RESP_IRD, g1_COIRF_ROB1_IMP_LER_RESP_LVIX, 
+                                g1_COIRF_ROB1_IMP_LER_RESP_LFSM, g1_COIRF_ROB1_IMP_LER_RESP_LSM,
+                                ncol = 1, align = "hv")
+gCOIRF_ROB1_LER_GL_NL <- gCOIRF_ROB1_LER_GL
+gCOIRF_ROB1_LER_GL <- plot_grid(gCOIRF_ROB1_LER_GL, gCOIRF_ROB1_LER_legend, ncol = 1, rel_heights = c(1, 0.05))
+gCOIRF_ROB1_LER_GL <- plot_grid(title, gCOIRF_ROB1_LER_GL, ncol = 1, rel_heights = c(0.05, 1))
+gCOIRF_ROB1_LER_GL_NL <- plot_grid(title, gCOIRF_ROB1_LER_GL_NL, ncol = 1, rel_heights = c(0.05, 1))
+print(gCOIRF_ROB1_LER_GL)
+ggsave(filename = "gCOIRF_ROB1_LER_GL.png", gCOIRF_ROB1_LER_GL,
+       width = 5, height = 10, dpi = 600, units = "in", device='png')
 
 ## IMPULSE LFSM ####
 ## WITH AND WITHOUT LCTR ####
@@ -1488,12 +1526,12 @@ g1_COIRF_ROB1_IMP_LFSM_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Interest rate differential") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Interest rate diferential (", italic("IRD"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LVIX ####
@@ -1569,12 +1607,12 @@ g1_COIRF_ROB1_IMP_LFSM_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Market sentiment") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Market sentiment (", italic("VIX"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LER ####
@@ -1642,12 +1680,12 @@ g1_COIRF_ROB1_IMP_LFSM_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Exchange rate") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -1723,12 +1761,12 @@ g1_COIRF_ROB1_IMP_LFSM_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -1742,15 +1780,15 @@ gCOIRF_ROB1_LFSM_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
         panel.grid.minor = element_blank(),
         axis.title = element_blank(),
-        legend.text = element_text(size = 10),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index")
+        legend.text = element_text(size = 15),
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
 
 gCOIRF_ROB1_LFSM_legend <- get_legend(gCOIRF_ROB1_LFSM_legend)
 
@@ -1760,12 +1798,24 @@ gCOIRF_ROB1_LFSM_temp1 <- plot_grid(g1_COIRF_ROB1_IMP_LFSM_RESP_IRD, g1_COIRF_RO
 gCOIRF_ROB1_LFSM_temp2 <- plot_grid(g1_COIRF_ROB1_IMP_LFSM_RESP_LER, g1_COIRF_ROB1_IMP_LFSM_RESP_LSM, ncol = 2, align = "hv")
 gCOIRF_ROB1_LFSM_NL <- plot_grid(gCOIRF_ROB1_LFSM_temp1, gCOIRF_ROB1_LFSM_temp2, ncol = 1)
 gCOIRF_ROB1_LFSM <- plot_grid(gCOIRF_ROB1_LFSM_NL, gCOIRF_ROB1_LFSM_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("LFSM", fontface='italic', size = 9, fontfamily = "LM Roman 10")
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("FSM"))), size = 15, 
+                               fontfamily = "LM Roman 10", x = 0.53)
 gCOIRF_ROB1_LFSM <- plot_grid(title, gCOIRF_ROB1_LFSM, ncol = 1, rel_heights = c(0.05, 1))
 gCOIRF_ROB1_LFSM_NL <- plot_grid(title, gCOIRF_ROB1_LFSM_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gCOIRF_ROB1_LFSM)
 ggsave(filename = "gCOIRF_ROB1_LFSM.png", gCOIRF_ROB1_LFSM,
        width = 10, height = 5, dpi = 600, units = "in", device='png')
+
+gCOIRF_ROB1_LFSM_GL <- plot_grid(g1_COIRF_ROB1_IMP_LFSM_RESP_IRD, g1_COIRF_ROB1_IMP_LFSM_RESP_LVIX, 
+                                g1_COIRF_ROB1_IMP_LFSM_RESP_LER, g1_COIRF_ROB1_IMP_LFSM_RESP_LSM,
+                                ncol = 1, align = "hv")
+gCOIRF_ROB1_LFSM_GL_NL <- gCOIRF_ROB1_LFSM_GL
+gCOIRF_ROB1_LFSM_GL <- plot_grid(gCOIRF_ROB1_LFSM_GL, gCOIRF_ROB1_LFSM_legend, ncol = 1, rel_heights = c(1, 0.05))
+gCOIRF_ROB1_LFSM_GL <- plot_grid(title, gCOIRF_ROB1_LFSM_GL, ncol = 1, rel_heights = c(0.05, 1))
+gCOIRF_ROB1_LFSM_GL_NL <- plot_grid(title, gCOIRF_ROB1_LFSM_GL_NL, ncol = 1, rel_heights = c(0.05, 1))
+print(gCOIRF_ROB1_LFSM_GL)
+ggsave(filename = "gCOIRF_ROB1_LFSM_GL.png", gCOIRF_ROB1_LFSM_GL,
+       width = 5, height = 10, dpi = 600, units = "in", device='png')
 
 ## IMPULSE LSM ####
 ## WITH AND WITHOUT LCTR ####
@@ -1842,12 +1892,12 @@ g1_COIRF_ROB1_IMP_LSM_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Interest rate differential") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Interest rate diferential (", italic("IRD"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LVIX ####
@@ -1923,12 +1973,12 @@ g1_COIRF_ROB1_IMP_LSM_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Market sentiment") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Market sentiment (", italic("VIX"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LER ####
@@ -1996,12 +2046,12 @@ g1_COIRF_ROB1_IMP_LSM_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Exchange rate") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
@@ -2069,12 +2119,12 @@ g1_COIRF_ROB1_IMP_LSM_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Foreign stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -2088,15 +2138,15 @@ gCOIRF_ROB1_LSM_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
         panel.grid.minor = element_blank(),
         axis.title = element_blank(),
-        legend.text = element_text(size = 10),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index")
+        legend.text = element_text(size = 15),
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
 
 gCOIRF_ROB1_LSM_legend <- get_legend(gCOIRF_ROB1_LSM_legend)
 
@@ -2106,12 +2156,24 @@ gCOIRF_ROB1_LSM_temp1 <- plot_grid(g1_COIRF_ROB1_IMP_LSM_RESP_IRD, g1_COIRF_ROB1
 gCOIRF_ROB1_LSM_temp2 <- plot_grid(g1_COIRF_ROB1_IMP_LSM_RESP_LER, g1_COIRF_ROB1_IMP_LSM_RESP_LFSM, ncol = 2, align = "hv")
 gCOIRF_ROB1_LSM_NL <- plot_grid(gCOIRF_ROB1_LSM_temp1, gCOIRF_ROB1_LSM_temp2, ncol = 1)
 gCOIRF_ROB1_LSM <- plot_grid(gCOIRF_ROB1_LSM_NL, gCOIRF_ROB1_LSM_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("LSM", fontface='italic', size = 9, fontfamily = "LM Roman 10")
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("SM"))), size = 15, 
+                               fontfamily = "LM Roman 10", x = 0.53)
 gCOIRF_ROB1_LSM <- plot_grid(title, gCOIRF_ROB1_LSM, ncol = 1, rel_heights = c(0.05, 1))
 gCOIRF_ROB1_LSM_NL <- plot_grid(title, gCOIRF_ROB1_LSM_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gCOIRF_ROB1_LSM)
 ggsave(filename = "gCOIRF_ROB1_LSM.png", gCOIRF_ROB1_LSM,
        width = 10, height = 5, dpi = 600, units = "in", device='png')
+
+gCOIRF_ROB1_LSM_GL <- plot_grid(g1_COIRF_ROB1_IMP_LSM_RESP_IRD, g1_COIRF_ROB1_IMP_LSM_RESP_LVIX, 
+                                g1_COIRF_ROB1_IMP_LSM_RESP_LER, g1_COIRF_ROB1_IMP_LSM_RESP_LFSM,
+                                ncol = 1, align = "hv")
+gCOIRF_ROB1_LSM_GL_NL <- gCOIRF_ROB1_LSM_GL
+gCOIRF_ROB1_LSM_GL <- plot_grid(gCOIRF_ROB1_LSM_GL, gCOIRF_ROB1_LSM_legend, ncol = 1, rel_heights = c(1, 0.05))
+gCOIRF_ROB1_LSM_GL <- plot_grid(title, gCOIRF_ROB1_LSM_GL, ncol = 1, rel_heights = c(0.05, 1))
+gCOIRF_ROB1_LSM_GL_NL <- plot_grid(title, gCOIRF_ROB1_LSM_GL_NL, ncol = 1, rel_heights = c(0.05, 1))
+print(gCOIRF_ROB1_LSM_GL)
+ggsave(filename = "gCOIRF_ROB1_LSM_GL.png", gCOIRF_ROB1_LSM_GL,
+       width = 5, height = 10, dpi = 600, units = "in", device='png')
 
 # MERGE THEM ALL ####
 
@@ -2119,18 +2181,31 @@ gCOIRF_ROB1_ALL_temp1 <- plot_grid(gCOIRF_ROB1_LVIX_NL, gCOIRF_ROB1_IRD_NL, gCOI
 gCOIRF_ROB1_ALL_temp2 <- plot_grid(NULL, gCOIRF_ROB1_LFSM_NL, gCOIRF_ROB1_LSM_NL, NULL, ncol = 4, rel_widths = c(0.17,0.33,0.33,0.17))
 gCOIRF_ROB1_ALL <- plot_grid(gCOIRF_ROB1_ALL_temp1, gCOIRF_ROB1_ALL_temp2, ncol = 1)
 gCOIRF_ROB1_ALL <- plot_grid(gCOIRF_ROB1_ALL, gCOIRF_ROB1_LSM_legend, ncol = 1, rel_heights = c(1, 0.05))
-ggsave(filename = "gCOIRF_ROB1_ALL", gCOIRF_ROB1_ALL,
-       width = 10, height = 5, dpi = 600, units = "in", device='png')
+ggsave(filename = "gCOIRF_ROB1_ALL.png", gCOIRF_ROB1_ALL,
+       width = 30, height = 10, dpi = 600, units = "in", device='png')
 
 gCOIRF_ROB1_ALL_v2_temp1 <- plot_grid(gCOIRF_ROB1_LVIX_NL, gCOIRF_ROB1_IRD_NL, ncol = 2, align = "hv")
 gCOIRF_ROB1_ALL_v2_temp2 <- plot_grid(gCOIRF_ROB1_LER_NL, gCOIRF_ROB1_LFSM_NL, ncol = 2, align = "hv")
 gCOIRF_ROB1_ALL_v2_temp3 <- plot_grid(NULL, gCOIRF_ROB1_LSM_NL, NULL, ncol = 3, rel_widths = c(0.25,0.5,0.25))
 gCOIRF_ROB1_ALL_v2 <- plot_grid(gCOIRF_ROB1_ALL_v2_temp1, gCOIRF_ROB1_ALL_v2_temp2, gCOIRF_ROB1_ALL_v2_temp3, ncol = 1)
 gCOIRF_ROB1_ALL_v2 <- plot_grid(gCOIRF_ROB1_ALL_v2, gCOIRF_ROB1_LSM_legend, ncol = 1, rel_heights = c(1, 0.05))
-ggsave(filename = "gCOIRF_ROB1_ALL_v2", gCOIRF_ROB1_ALL_v2,
-       width = 10, height = 5, dpi = 600, units = "in", device='png')
+ggsave(filename = "gCOIRF_ROB1_ALL_v2.png", gCOIRF_ROB1_ALL_v2,
+       width = 20, height = 15, dpi = 600, units = "in", device='png')
 
-### SIRF_ROB1 ####
+gCOIRF_ROB1_ALL_v3 <- plot_grid(gCOIRF_ROB1_LVIX_NL, gCOIRF_ROB1_IRD_NL, gCOIRF_ROB1_LER_NL, 
+                               gCOIRF_ROB1_LFSM_NL, gCOIRF_ROB1_LSM_NL, ncol = 1, align = "hv")
+gCOIRF_ROB1_ALL_v3 <- plot_grid(gCOIRF_ROB1_ALL_v3, gCOIRF_ROB1_LSM_legend, ncol = 1, rel_heights = c(1, 0.01))
+ggsave(filename = "gCOIRF_ROB1_ALL_v3.png", gCOIRF_ROB1_ALL_v3,
+       width = 10, height = 25, dpi = 600, units = "in", device='png')
+
+gCOIRF_ROB1_ALL_FINAL_temp1 <- plot_grid(gCOIRF_ROB1_LVIX_GL_NL, gCOIRF_ROB1_IRD_GL_NL, gCOIRF_ROB1_LER_GL_NL, ncol = 3, align = "hv")
+gCOIRF_ROB1_ALL_FINAL_temp2 <- plot_grid(NULL, gCOIRF_ROB1_LFSM_GL_NL, gCOIRF_ROB1_LSM_GL_NL, NULL, ncol = 4, rel_widths = c(0.17,0.33,0.33,0.17))
+gCOIRF_ROB1_ALL_FINAL <- plot_grid(gCOIRF_ROB1_ALL_FINAL_temp1, gCOIRF_ROB1_ALL_FINAL_temp2, ncol = 1)
+gCOIRF_ROB1_ALL_FINAL <- plot_grid(gCOIRF_ROB1_ALL_FINAL, gCOIRF_ROB1_LSM_legend, ncol = 1, rel_heights = c(1, 0.05))
+ggsave(filename = "gCOIRF_ROB1_ALL_FINAL.png", gCOIRF_ROB1_ALL_FINAL,
+       width = 10, height = 20, dpi = 600, units = "in", device='png')
+
+############################# SIRF_ROB1 ####
 ## IMPULSE IRD ####
 ## WITH AND WITHOUT LCTR ####
 # RESPONSE LVIX ####
@@ -2206,12 +2281,12 @@ g1_SIRF_ROB1_IMP_IRD_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Market sentiment") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Market sentiment (", italic("VIX"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LER ####
@@ -2279,12 +2354,12 @@ g1_SIRF_ROB1_IMP_IRD_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Exchange rate") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
@@ -2352,12 +2427,12 @@ g1_SIRF_ROB1_IMP_IRD_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Foreign stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -2433,12 +2508,12 @@ g1_SIRF_ROB1_IMP_IRD_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -2452,15 +2527,15 @@ gSIRF_ROB1_IRD_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
         panel.grid.minor = element_blank(),
         axis.title = element_blank(),
-        legend.text = element_text(size = 10),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index")
+        legend.text = element_text(size = 15),
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
 
 gSIRF_ROB1_IRD_legend <- get_legend(gSIRF_ROB1_IRD_legend)
 
@@ -2470,25 +2545,39 @@ gSIRF_ROB1_IRD_temp1 <- plot_grid(g1_SIRF_ROB1_IMP_IRD_RESP_LVIX, g1_SIRF_ROB1_I
 gSIRF_ROB1_IRD_temp2 <- plot_grid(g1_SIRF_ROB1_IMP_IRD_RESP_LFSM, g1_SIRF_ROB1_IMP_IRD_RESP_LSM, ncol = 2, align = "hv")
 gSIRF_ROB1_IRD_NL <- plot_grid(gSIRF_ROB1_IRD_temp1, gSIRF_ROB1_IRD_temp2, ncol = 1)
 gSIRF_ROB1_IRD <- plot_grid(gSIRF_ROB1_IRD_NL, gSIRF_ROB1_IRD_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("IRD", fontface='italic', size = 9, fontfamily = "LM Roman 10")
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("IRD"))), size = 15, 
+                               fontfamily = "LM Roman 10", x = 0.53)
 gSIRF_ROB1_IRD <- plot_grid(title, gSIRF_ROB1_IRD, ncol = 1, rel_heights = c(0.05, 1))
 gSIRF_ROB1_IRD_NL <- plot_grid(title, gSIRF_ROB1_IRD_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gSIRF_ROB1_IRD)
 ggsave(filename = "gSIRF_ROB1_IRD.png", gSIRF_ROB1_IRD,
        width = 10, height = 5, dpi = 600, units = "in", device='png')
 
+gSIRF_ROB1_IRD_GL <- plot_grid(g1_SIRF_ROB1_IMP_IRD_RESP_LVIX, g1_SIRF_ROB1_IMP_IRD_RESP_LER, 
+                                g1_SIRF_ROB1_IMP_IRD_RESP_LFSM, g1_SIRF_ROB1_IMP_IRD_RESP_LSM,
+                                ncol = 1, align = "hv")
+gSIRF_ROB1_IRD_GL_NL <- gSIRF_ROB1_IRD_GL
+gSIRF_ROB1_IRD_GL <- plot_grid(gSIRF_ROB1_IRD_GL, gSIRF_ROB1_IRD_legend, ncol = 1, rel_heights = c(1, 0.05))
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("IRD"))), size = 15, 
+                               fontfamily = "LM Roman 10", x = 0.53)
+gSIRF_ROB1_IRD_GL <- plot_grid(title, gSIRF_ROB1_IRD_GL, ncol = 1, rel_heights = c(0.05, 1))
+gSIRF_ROB1_IRD_GL_NL <- plot_grid(title, gSIRF_ROB1_IRD_GL_NL, ncol = 1, rel_heights = c(0.05, 1))
+print(gSIRF_ROB1_IRD_GL)
+ggsave(filename = "gSIRF_ROB1_IRD_GL.png", gSIRF_ROB1_IRD_GL,
+       width = 5, height = 10, dpi = 600, units = "in", device='png')
+
 ## IMPULSE LVIX ####
 ## WITH AND WITHOUT LCTR ####
 # RESPONSE IRD ####
 
 g_SIRF_ROB1_IMP_LVIX_RESP_IRD <- cbind(dplyr::select(SIRF_USD_IMP_LVIX, Steps, Upper_1_USD, IRDUSDSPOT, Lower_1_USD),
-                                       dplyr::select(SIRF_EUR_IMP_LVIX, Upper_1_EUR, IRDEURSPOT, Lower_1_EUR),
-                                       dplyr::select(SIRF_JPY_IMP_LVIX, Upper_1_JPY, IRDJPYSPOT, Lower_1_JPY),
-                                       dplyr::select(SIRF_GBP_IMP_LVIX, Upper_1_GBP, IRDGBPSPOT, Lower_1_GBP),
-                                       dplyr::select(SIRF_ROB1_USD_IMP_LVIX, Upper_1_USD, IRDUSDSPOT, Lower_1_USD),
-                                       dplyr::select(SIRF_ROB1_EUR_IMP_LVIX, Upper_1_EUR, IRDEURSPOT, Lower_1_EUR),
-                                       dplyr::select(SIRF_ROB1_JPY_IMP_LVIX, Upper_1_JPY, IRDJPYSPOT, Lower_1_JPY),
-                                       dplyr::select(SIRF_ROB1_GBP_IMP_LVIX, Upper_1_GBP, IRDGBPSPOT, Lower_1_GBP))
+                                        dplyr::select(SIRF_EUR_IMP_LVIX, Upper_1_EUR, IRDEURSPOT, Lower_1_EUR),
+                                        dplyr::select(SIRF_JPY_IMP_LVIX, Upper_1_JPY, IRDJPYSPOT, Lower_1_JPY),
+                                        dplyr::select(SIRF_GBP_IMP_LVIX, Upper_1_GBP, IRDGBPSPOT, Lower_1_GBP),
+                                        dplyr::select(SIRF_ROB1_USD_IMP_LVIX, Upper_1_USD, IRDUSDSPOT, Lower_1_USD),
+                                        dplyr::select(SIRF_ROB1_EUR_IMP_LVIX, Upper_1_EUR, IRDEURSPOT, Lower_1_EUR),
+                                        dplyr::select(SIRF_ROB1_JPY_IMP_LVIX, Upper_1_JPY, IRDJPYSPOT, Lower_1_JPY),
+                                        dplyr::select(SIRF_ROB1_GBP_IMP_LVIX, Upper_1_GBP, IRDGBPSPOT, Lower_1_GBP))
 
 colnames(g_SIRF_ROB1_IMP_LVIX_RESP_IRD)[15] <- "IRDUSDSPOT_ROB1"
 colnames(g_SIRF_ROB1_IMP_LVIX_RESP_IRD)[18] <- "IRDEURSPOT_ROB1"
@@ -2552,24 +2641,24 @@ g1_SIRF_ROB1_IMP_LVIX_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Interest rate differential") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Interest rate diferential (", italic("IRD"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LER ####
 
 g_SIRF_ROB1_IMP_LVIX_RESP_LER <- cbind(dplyr::select(SIRF_USD_IMP_LVIX, Steps, Upper_4_USD, LUSDCHF, Lower_4_USD),
-                                       dplyr::select(SIRF_EUR_IMP_LVIX, Upper_4_EUR, LEURCHF, Lower_4_EUR),
-                                       dplyr::select(SIRF_JPY_IMP_LVIX, Upper_4_JPY, LJPYCHF, Lower_4_JPY),
-                                       dplyr::select(SIRF_GBP_IMP_LVIX, Upper_4_GBP, LGBPCHF, Lower_4_GBP),
-                                       dplyr::select(SIRF_ROB1_USD_IMP_LVIX, Upper_3_USD, LUSDCHF, Lower_3_USD),
-                                       dplyr::select(SIRF_ROB1_EUR_IMP_LVIX, Upper_3_EUR, LEURCHF, Lower_3_EUR),
-                                       dplyr::select(SIRF_ROB1_JPY_IMP_LVIX, Upper_3_JPY, LJPYCHF, Lower_3_JPY),
-                                       dplyr::select(SIRF_ROB1_GBP_IMP_LVIX, Upper_3_GBP, LGBPCHF, Lower_3_GBP))
+                                        dplyr::select(SIRF_EUR_IMP_LVIX, Upper_4_EUR, LEURCHF, Lower_4_EUR),
+                                        dplyr::select(SIRF_JPY_IMP_LVIX, Upper_4_JPY, LJPYCHF, Lower_4_JPY),
+                                        dplyr::select(SIRF_GBP_IMP_LVIX, Upper_4_GBP, LGBPCHF, Lower_4_GBP),
+                                        dplyr::select(SIRF_ROB1_USD_IMP_LVIX, Upper_3_USD, LUSDCHF, Lower_3_USD),
+                                        dplyr::select(SIRF_ROB1_EUR_IMP_LVIX, Upper_3_EUR, LEURCHF, Lower_3_EUR),
+                                        dplyr::select(SIRF_ROB1_JPY_IMP_LVIX, Upper_3_JPY, LJPYCHF, Lower_3_JPY),
+                                        dplyr::select(SIRF_ROB1_GBP_IMP_LVIX, Upper_3_GBP, LGBPCHF, Lower_3_GBP))
 
 colnames(g_SIRF_ROB1_IMP_LVIX_RESP_LER)[15] <- "LUSDCHF_ROB1"
 colnames(g_SIRF_ROB1_IMP_LVIX_RESP_LER)[18] <- "LEURCHF_ROB1"
@@ -2625,24 +2714,24 @@ g1_SIRF_ROB1_IMP_LVIX_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Exchange rate") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
 
 g_SIRF_ROB1_IMP_LVIX_RESP_LFSM <- cbind(dplyr::select(SIRF_USD_IMP_LVIX, Steps, Upper_5_USD, LSMUSD_USD, Lower_5_USD),
-                                        dplyr::select(SIRF_EUR_IMP_LVIX, Upper_5_EUR, LSMEUR_EUR, Lower_5_EUR),
-                                        dplyr::select(SIRF_JPY_IMP_LVIX, Upper_5_JPY, LSMJPY_JPY, Lower_5_JPY),
-                                        dplyr::select(SIRF_GBP_IMP_LVIX, Upper_5_GBP, LSMGBP_GBP, Lower_5_GBP),
-                                        dplyr::select(SIRF_ROB1_USD_IMP_LVIX, Upper_4_USD, LSMUSD_USD, Lower_4_USD),
-                                        dplyr::select(SIRF_ROB1_EUR_IMP_LVIX, Upper_4_EUR, LSMEUR_EUR, Lower_4_EUR),
-                                        dplyr::select(SIRF_ROB1_JPY_IMP_LVIX, Upper_4_JPY, LSMJPY_JPY, Lower_4_JPY),
-                                        dplyr::select(SIRF_ROB1_GBP_IMP_LVIX, Upper_4_GBP, LSMGBP_GBP, Lower_4_GBP))
+                                         dplyr::select(SIRF_EUR_IMP_LVIX, Upper_5_EUR, LSMEUR_EUR, Lower_5_EUR),
+                                         dplyr::select(SIRF_JPY_IMP_LVIX, Upper_5_JPY, LSMJPY_JPY, Lower_5_JPY),
+                                         dplyr::select(SIRF_GBP_IMP_LVIX, Upper_5_GBP, LSMGBP_GBP, Lower_5_GBP),
+                                         dplyr::select(SIRF_ROB1_USD_IMP_LVIX, Upper_4_USD, LSMUSD_USD, Lower_4_USD),
+                                         dplyr::select(SIRF_ROB1_EUR_IMP_LVIX, Upper_4_EUR, LSMEUR_EUR, Lower_4_EUR),
+                                         dplyr::select(SIRF_ROB1_JPY_IMP_LVIX, Upper_4_JPY, LSMJPY_JPY, Lower_4_JPY),
+                                         dplyr::select(SIRF_ROB1_GBP_IMP_LVIX, Upper_4_GBP, LSMGBP_GBP, Lower_4_GBP))
 
 colnames(g_SIRF_ROB1_IMP_LVIX_RESP_LFSM)[15] <- "LSMUSD_USD_ROB1"
 colnames(g_SIRF_ROB1_IMP_LVIX_RESP_LFSM)[18] <- "LSMEUR_EUR_ROB1"
@@ -2698,24 +2787,24 @@ g1_SIRF_ROB1_IMP_LVIX_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Foreign stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
 
 g_SIRF_ROB1_IMP_LVIX_RESP_LSM <- cbind(dplyr::select(SIRF_USD_IMP_LVIX, Steps, Upper_6_USD, LSM_USD, Lower_6_USD),
-                                       dplyr::select(SIRF_EUR_IMP_LVIX, Upper_6_EUR, LSM_EUR, Lower_6_EUR),
-                                       dplyr::select(SIRF_JPY_IMP_LVIX, Upper_6_JPY, LSM_JPY, Lower_6_JPY),
-                                       dplyr::select(SIRF_GBP_IMP_LVIX, Upper_6_GBP, LSM_GBP, Lower_6_GBP),
-                                       dplyr::select(SIRF_ROB1_USD_IMP_LVIX, Upper_5_USD, LSM_USD, Lower_5_USD),
-                                       dplyr::select(SIRF_ROB1_EUR_IMP_LVIX, Upper_5_EUR, LSM_EUR, Lower_5_EUR),
-                                       dplyr::select(SIRF_ROB1_JPY_IMP_LVIX, Upper_5_JPY, LSM_JPY, Lower_5_JPY),
-                                       dplyr::select(SIRF_ROB1_GBP_IMP_LVIX, Upper_5_GBP, LSM_GBP, Lower_5_GBP))
+                                        dplyr::select(SIRF_EUR_IMP_LVIX, Upper_6_EUR, LSM_EUR, Lower_6_EUR),
+                                        dplyr::select(SIRF_JPY_IMP_LVIX, Upper_6_JPY, LSM_JPY, Lower_6_JPY),
+                                        dplyr::select(SIRF_GBP_IMP_LVIX, Upper_6_GBP, LSM_GBP, Lower_6_GBP),
+                                        dplyr::select(SIRF_ROB1_USD_IMP_LVIX, Upper_5_USD, LSM_USD, Lower_5_USD),
+                                        dplyr::select(SIRF_ROB1_EUR_IMP_LVIX, Upper_5_EUR, LSM_EUR, Lower_5_EUR),
+                                        dplyr::select(SIRF_ROB1_JPY_IMP_LVIX, Upper_5_JPY, LSM_JPY, Lower_5_JPY),
+                                        dplyr::select(SIRF_ROB1_GBP_IMP_LVIX, Upper_5_GBP, LSM_GBP, Lower_5_GBP))
 
 colnames(g_SIRF_ROB1_IMP_LVIX_RESP_LSM)[15] <- "LSM_USD_ROB1"
 colnames(g_SIRF_ROB1_IMP_LVIX_RESP_LSM)[18] <- "LSM_EUR_ROB1"
@@ -2779,12 +2868,12 @@ g1_SIRF_ROB1_IMP_LVIX_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -2798,15 +2887,15 @@ gSIRF_ROB1_LVIX_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
         panel.grid.minor = element_blank(),
         axis.title = element_blank(),
-        legend.text = element_text(size = 10),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index")
+        legend.text = element_text(size = 15),
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
 
 gSIRF_ROB1_LVIX_legend <- get_legend(gSIRF_ROB1_LVIX_legend)
 
@@ -2816,12 +2905,24 @@ gSIRF_ROB1_LVIX_temp1 <- plot_grid(g1_SIRF_ROB1_IMP_LVIX_RESP_IRD, g1_SIRF_ROB1_
 gSIRF_ROB1_LVIX_temp2 <- plot_grid(g1_SIRF_ROB1_IMP_LVIX_RESP_LFSM, g1_SIRF_ROB1_IMP_LVIX_RESP_LSM, ncol = 2, align = "hv")
 gSIRF_ROB1_LVIX_NL <- plot_grid(gSIRF_ROB1_LVIX_temp1, gSIRF_ROB1_LVIX_temp2, ncol = 1)
 gSIRF_ROB1_LVIX <- plot_grid(gSIRF_ROB1_LVIX_NL, gSIRF_ROB1_LVIX_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("LVIX", fontface='italic', size = 9, fontfamily = "LM Roman 10")
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("VIX"))), size = 15, 
+                               fontfamily = "LM Roman 10", x = 0.53)
 gSIRF_ROB1_LVIX <- plot_grid(title, gSIRF_ROB1_LVIX, ncol = 1, rel_heights = c(0.05, 1))
 gSIRF_ROB1_LVIX_NL <- plot_grid(title, gSIRF_ROB1_LVIX_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gSIRF_ROB1_LVIX)
 ggsave(filename = "gSIRF_ROB1_LVIX.png", gSIRF_ROB1_LVIX,
        width = 10, height = 5, dpi = 600, units = "in", device='png')
+
+gSIRF_ROB1_LVIX_GL <- plot_grid(g1_SIRF_ROB1_IMP_LVIX_RESP_IRD, g1_SIRF_ROB1_IMP_LVIX_RESP_LER, 
+                                 g1_SIRF_ROB1_IMP_LVIX_RESP_LFSM, g1_SIRF_ROB1_IMP_LVIX_RESP_LSM,
+                                 ncol = 1, align = "hv")
+gSIRF_ROB1_LVIX_GL_NL <- gSIRF_ROB1_LVIX_GL
+gSIRF_ROB1_LVIX_GL <- plot_grid(gSIRF_ROB1_LVIX_GL, gSIRF_ROB1_LVIX_legend, ncol = 1, rel_heights = c(1, 0.05))
+gSIRF_ROB1_LVIX_GL <- plot_grid(title, gSIRF_ROB1_LVIX_GL, ncol = 1, rel_heights = c(0.05, 1))
+gSIRF_ROB1_LVIX_GL_NL <- plot_grid(title, gSIRF_ROB1_LVIX_GL_NL, ncol = 1, rel_heights = c(0.05, 1))
+print(gSIRF_ROB1_LVIX_GL)
+ggsave(filename = "gSIRF_ROB1_LVIX_GL.png", gSIRF_ROB1_LVIX_GL,
+       width = 5, height = 10, dpi = 600, units = "in", device='png')
 
 ## IMPULSE LER ####
 ## WITH AND WITHOUT LCTR ####
@@ -2898,12 +2999,12 @@ g1_SIRF_ROB1_IMP_LER_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Interest rate differential") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LVIX ####
@@ -2979,12 +3080,12 @@ g1_SIRF_ROB1_IMP_LER_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Market sentiment") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Market sentiment (", italic("VIX"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
@@ -3052,12 +3153,12 @@ g1_SIRF_ROB1_IMP_LER_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Foreign stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -3133,12 +3234,12 @@ g1_SIRF_ROB1_IMP_LER_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -3152,15 +3253,15 @@ gSIRF_ROB1_LER_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
         panel.grid.minor = element_blank(),
         axis.title = element_blank(),
-        legend.text = element_text(size = 10),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index")
+        legend.text = element_text(size = 15),
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
 
 gSIRF_ROB1_LER_legend <- get_legend(gSIRF_ROB1_LER_legend)
 
@@ -3170,12 +3271,24 @@ gSIRF_ROB1_LER_temp1 <- plot_grid(g1_SIRF_ROB1_IMP_LER_RESP_IRD, g1_SIRF_ROB1_IM
 gSIRF_ROB1_LER_temp2 <- plot_grid(g1_SIRF_ROB1_IMP_LER_RESP_LFSM, g1_SIRF_ROB1_IMP_LER_RESP_LSM, ncol = 2, align = "hv")
 gSIRF_ROB1_LER_NL <- plot_grid(gSIRF_ROB1_LER_temp1, gSIRF_ROB1_LER_temp2, ncol = 1)
 gSIRF_ROB1_LER <- plot_grid(gSIRF_ROB1_LER_NL, gSIRF_ROB1_LER_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("LER", fontface='italic', size = 9, fontfamily = "LM Roman 10")
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("ER"))), size = 15, 
+                               fontfamily = "LM Roman 10", x = 0.51)
 gSIRF_ROB1_LER <- plot_grid(title, gSIRF_ROB1_LER, ncol = 1, rel_heights = c(0.05, 1))
 gSIRF_ROB1_LER_NL <- plot_grid(title, gSIRF_ROB1_LER_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gSIRF_ROB1_LER)
 ggsave(filename = "gSIRF_ROB1_LER.png", gSIRF_ROB1_LER,
        width = 10, height = 5, dpi = 600, units = "in", device='png')
+
+gSIRF_ROB1_LER_GL <- plot_grid(g1_SIRF_ROB1_IMP_LER_RESP_IRD, g1_SIRF_ROB1_IMP_LER_RESP_LVIX, 
+                                g1_SIRF_ROB1_IMP_LER_RESP_LFSM, g1_SIRF_ROB1_IMP_LER_RESP_LSM,
+                                ncol = 1, align = "hv")
+gSIRF_ROB1_LER_GL_NL <- gSIRF_ROB1_LER_GL
+gSIRF_ROB1_LER_GL <- plot_grid(gSIRF_ROB1_LER_GL, gSIRF_ROB1_LER_legend, ncol = 1, rel_heights = c(1, 0.05))
+gSIRF_ROB1_LER_GL <- plot_grid(title, gSIRF_ROB1_LER_GL, ncol = 1, rel_heights = c(0.05, 1))
+gSIRF_ROB1_LER_GL_NL <- plot_grid(title, gSIRF_ROB1_LER_GL_NL, ncol = 1, rel_heights = c(0.05, 1))
+print(gSIRF_ROB1_LER_GL)
+ggsave(filename = "gSIRF_ROB1_LER_GL.png", gSIRF_ROB1_LER_GL,
+       width = 5, height = 10, dpi = 600, units = "in", device='png')
 
 ## IMPULSE LFSM ####
 ## WITH AND WITHOUT LCTR ####
@@ -3252,12 +3365,12 @@ g1_SIRF_ROB1_IMP_LFSM_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Interest rate differential") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Interest rate diferential (", italic("IRD"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LVIX ####
@@ -3333,12 +3446,12 @@ g1_SIRF_ROB1_IMP_LFSM_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Market sentiment") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Market sentiment (", italic("VIX"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LER ####
@@ -3406,12 +3519,12 @@ g1_SIRF_ROB1_IMP_LFSM_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Exchange rate") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -3487,12 +3600,12 @@ g1_SIRF_ROB1_IMP_LFSM_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -3506,15 +3619,15 @@ gSIRF_ROB1_LFSM_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
         panel.grid.minor = element_blank(),
         axis.title = element_blank(),
-        legend.text = element_text(size = 10),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index")
+        legend.text = element_text(size = 15),
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
 
 gSIRF_ROB1_LFSM_legend <- get_legend(gSIRF_ROB1_LFSM_legend)
 
@@ -3524,12 +3637,24 @@ gSIRF_ROB1_LFSM_temp1 <- plot_grid(g1_SIRF_ROB1_IMP_LFSM_RESP_IRD, g1_SIRF_ROB1_
 gSIRF_ROB1_LFSM_temp2 <- plot_grid(g1_SIRF_ROB1_IMP_LFSM_RESP_LER, g1_SIRF_ROB1_IMP_LFSM_RESP_LSM, ncol = 2, align = "hv")
 gSIRF_ROB1_LFSM_NL <- plot_grid(gSIRF_ROB1_LFSM_temp1, gSIRF_ROB1_LFSM_temp2, ncol = 1)
 gSIRF_ROB1_LFSM <- plot_grid(gSIRF_ROB1_LFSM_NL, gSIRF_ROB1_LFSM_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("LFSM", fontface='italic', size = 9, fontfamily = "LM Roman 10")
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("FSM"))), size = 15, 
+                               fontfamily = "LM Roman 10", x = 0.53)
 gSIRF_ROB1_LFSM <- plot_grid(title, gSIRF_ROB1_LFSM, ncol = 1, rel_heights = c(0.05, 1))
 gSIRF_ROB1_LFSM_NL <- plot_grid(title, gSIRF_ROB1_LFSM_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gSIRF_ROB1_LFSM)
 ggsave(filename = "gSIRF_ROB1_LFSM.png", gSIRF_ROB1_LFSM,
        width = 10, height = 5, dpi = 600, units = "in", device='png')
+
+gSIRF_ROB1_LFSM_GL <- plot_grid(g1_SIRF_ROB1_IMP_LFSM_RESP_IRD, g1_SIRF_ROB1_IMP_LFSM_RESP_LVIX, 
+                                 g1_SIRF_ROB1_IMP_LFSM_RESP_LER, g1_SIRF_ROB1_IMP_LFSM_RESP_LSM,
+                                 ncol = 1, align = "hv")
+gSIRF_ROB1_LFSM_GL_NL <- gSIRF_ROB1_LFSM_GL
+gSIRF_ROB1_LFSM_GL <- plot_grid(gSIRF_ROB1_LFSM_GL, gSIRF_ROB1_LFSM_legend, ncol = 1, rel_heights = c(1, 0.05))
+gSIRF_ROB1_LFSM_GL <- plot_grid(title, gSIRF_ROB1_LFSM_GL, ncol = 1, rel_heights = c(0.05, 1))
+gSIRF_ROB1_LFSM_GL_NL <- plot_grid(title, gSIRF_ROB1_LFSM_GL_NL, ncol = 1, rel_heights = c(0.05, 1))
+print(gSIRF_ROB1_LFSM_GL)
+ggsave(filename = "gSIRF_ROB1_LFSM_GL.png", gSIRF_ROB1_LFSM_GL,
+       width = 5, height = 10, dpi = 600, units = "in", device='png')
 
 ## IMPULSE LSM ####
 ## WITH AND WITHOUT LCTR ####
@@ -3606,12 +3731,12 @@ g1_SIRF_ROB1_IMP_LSM_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Interest rate differential") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Interest rate diferential (", italic("IRD"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LVIX ####
@@ -3687,12 +3812,12 @@ g1_SIRF_ROB1_IMP_LSM_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Market sentiment") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Market sentiment (", italic("VIX"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LER ####
@@ -3760,12 +3885,12 @@ g1_SIRF_ROB1_IMP_LSM_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Exchange rate") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
@@ -3833,12 +3958,12 @@ g1_SIRF_ROB1_IMP_LSM_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Foreign stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -3852,15 +3977,15 @@ gSIRF_ROB1_LSM_legend <-
                       labels = c("With CT", "Without CT")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 15),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
         panel.grid.minor = element_blank(),
         axis.title = element_blank(),
-        legend.text = element_text(size = 10),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index")
+        legend.text = element_text(size = 15),
+        plot.title = element_text(hjust = 0.5, size = 15)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
 
 gSIRF_ROB1_LSM_legend <- get_legend(gSIRF_ROB1_LSM_legend)
 
@@ -3870,12 +3995,24 @@ gSIRF_ROB1_LSM_temp1 <- plot_grid(g1_SIRF_ROB1_IMP_LSM_RESP_IRD, g1_SIRF_ROB1_IM
 gSIRF_ROB1_LSM_temp2 <- plot_grid(g1_SIRF_ROB1_IMP_LSM_RESP_LER, g1_SIRF_ROB1_IMP_LSM_RESP_LFSM, ncol = 2, align = "hv")
 gSIRF_ROB1_LSM_NL <- plot_grid(gSIRF_ROB1_LSM_temp1, gSIRF_ROB1_LSM_temp2, ncol = 1)
 gSIRF_ROB1_LSM <- plot_grid(gSIRF_ROB1_LSM_NL, gSIRF_ROB1_LSM_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label("LSM", fontface='italic', size = 9, fontfamily = "LM Roman 10")
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("SM"))), size = 15, 
+                               fontfamily = "LM Roman 10", x = 0.51)
 gSIRF_ROB1_LSM <- plot_grid(title, gSIRF_ROB1_LSM, ncol = 1, rel_heights = c(0.05, 1))
 gSIRF_ROB1_LSM_NL <- plot_grid(title, gSIRF_ROB1_LSM_NL, ncol = 1, rel_heights = c(0.05, 1))
 print(gSIRF_ROB1_LSM)
 ggsave(filename = "gSIRF_ROB1_LSM.png", gSIRF_ROB1_LSM,
        width = 10, height = 5, dpi = 600, units = "in", device='png')
+
+gSIRF_ROB1_LSM_GL <- plot_grid(g1_SIRF_ROB1_IMP_LSM_RESP_IRD, g1_SIRF_ROB1_IMP_LSM_RESP_LVIX, 
+                                g1_SIRF_ROB1_IMP_LSM_RESP_LER, g1_SIRF_ROB1_IMP_LSM_RESP_LFSM,
+                                ncol = 1, align = "hv")
+gSIRF_ROB1_LSM_GL_NL <- gSIRF_ROB1_LSM_GL
+gSIRF_ROB1_LSM_GL <- plot_grid(gSIRF_ROB1_LSM_GL, gSIRF_ROB1_LSM_legend, ncol = 1, rel_heights = c(1, 0.05))
+gSIRF_ROB1_LSM_GL <- plot_grid(title, gSIRF_ROB1_LSM_GL, ncol = 1, rel_heights = c(0.05, 1))
+gSIRF_ROB1_LSM_GL_NL <- plot_grid(title, gSIRF_ROB1_LSM_GL_NL, ncol = 1, rel_heights = c(0.05, 1))
+print(gSIRF_ROB1_LSM_GL)
+ggsave(filename = "gSIRF_ROB1_LSM_GL.png", gSIRF_ROB1_LSM_GL,
+       width = 5, height = 10, dpi = 600, units = "in", device='png')
 
 # MERGE THEM ALL ####
 
@@ -3883,13 +4020,26 @@ gSIRF_ROB1_ALL_temp1 <- plot_grid(gSIRF_ROB1_LVIX_NL, gSIRF_ROB1_IRD_NL, gSIRF_R
 gSIRF_ROB1_ALL_temp2 <- plot_grid(NULL, gSIRF_ROB1_LFSM_NL, gSIRF_ROB1_LSM_NL, NULL, ncol = 4, rel_widths = c(0.17,0.33,0.33,0.17))
 gSIRF_ROB1_ALL <- plot_grid(gSIRF_ROB1_ALL_temp1, gSIRF_ROB1_ALL_temp2, ncol = 1)
 gSIRF_ROB1_ALL <- plot_grid(gSIRF_ROB1_ALL, gSIRF_ROB1_LSM_legend, ncol = 1, rel_heights = c(1, 0.05))
-ggsave(filename = "gSIRF_ROB1_ALL", gSIRF_ROB1_ALL,
-       width = 10, height = 5, dpi = 600, units = "in", device='png')
+ggsave(filename = "gSIRF_ROB1_ALL.png", gSIRF_ROB1_ALL,
+       width = 30, height = 10, dpi = 600, units = "in", device='png')
 
 gSIRF_ROB1_ALL_v2_temp1 <- plot_grid(gSIRF_ROB1_LVIX_NL, gSIRF_ROB1_IRD_NL, ncol = 2, align = "hv")
 gSIRF_ROB1_ALL_v2_temp2 <- plot_grid(gSIRF_ROB1_LER_NL, gSIRF_ROB1_LFSM_NL, ncol = 2, align = "hv")
 gSIRF_ROB1_ALL_v2_temp3 <- plot_grid(NULL, gSIRF_ROB1_LSM_NL, NULL, ncol = 3, rel_widths = c(0.25,0.5,0.25))
 gSIRF_ROB1_ALL_v2 <- plot_grid(gSIRF_ROB1_ALL_v2_temp1, gSIRF_ROB1_ALL_v2_temp2, gSIRF_ROB1_ALL_v2_temp3, ncol = 1)
 gSIRF_ROB1_ALL_v2 <- plot_grid(gSIRF_ROB1_ALL_v2, gSIRF_ROB1_LSM_legend, ncol = 1, rel_heights = c(1, 0.05))
-ggsave(filename = "gSIRF_ROB1_ALL_v2", gSIRF_ROB1_ALL_v2,
-       width = 10, height = 5, dpi = 600, units = "in", device='png')
+ggsave(filename = "gSIRF_ROB1_ALL_v2.png", gSIRF_ROB1_ALL_v2,
+       width = 20, height = 15, dpi = 600, units = "in", device='png')
+
+gSIRF_ROB1_ALL_v3 <- plot_grid(gSIRF_ROB1_LVIX_NL, gSIRF_ROB1_IRD_NL, gSIRF_ROB1_LER_NL, 
+                                gSIRF_ROB1_LFSM_NL, gSIRF_ROB1_LSM_NL, ncol = 1, align = "hv")
+gSIRF_ROB1_ALL_v3 <- plot_grid(gSIRF_ROB1_ALL_v3, gSIRF_ROB1_LSM_legend, ncol = 1, rel_heights = c(1, 0.01))
+ggsave(filename = "gSIRF_ROB1_ALL_v3.png", gSIRF_ROB1_ALL_v3,
+       width = 10, height = 25, dpi = 600, units = "in", device='png')
+
+gSIRF_ROB1_ALL_FINAL_temp1 <- plot_grid(gSIRF_ROB1_LVIX_GL_NL, gSIRF_ROB1_IRD_GL_NL, gSIRF_ROB1_LER_GL_NL, ncol = 3, align = "hv")
+gSIRF_ROB1_ALL_FINAL_temp2 <- plot_grid(NULL, gSIRF_ROB1_LFSM_GL_NL, gSIRF_ROB1_LSM_GL_NL, NULL, ncol = 4, rel_widths = c(0.17,0.33,0.33,0.17))
+gSIRF_ROB1_ALL_FINAL <- plot_grid(gSIRF_ROB1_ALL_FINAL_temp1, gSIRF_ROB1_ALL_FINAL_temp2, ncol = 1)
+gSIRF_ROB1_ALL_FINAL <- plot_grid(gSIRF_ROB1_ALL_FINAL, gSIRF_ROB1_LSM_legend, ncol = 1, rel_heights = c(1, 0.05))
+ggsave(filename = "gSIRF_ROB1_ALL_FINAL.png", gSIRF_ROB1_ALL_FINAL,
+       width = 10, height = 20, dpi = 600, units = "in", device='png')

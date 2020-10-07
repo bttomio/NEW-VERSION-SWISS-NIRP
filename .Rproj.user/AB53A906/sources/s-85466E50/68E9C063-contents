@@ -507,12 +507,12 @@ g1_COIRF_NO_IMP_LCTR_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Interest rate differential") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LVIX ####
@@ -588,12 +588,12 @@ g1_COIRF_NO_IMP_LCTR_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Market sentiment") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Market sentiment (", italic("VIX"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LER ####
@@ -669,12 +669,12 @@ g1_COIRF_NO_IMP_LCTR_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Exchange rate") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
@@ -750,12 +750,12 @@ g1_COIRF_NO_IMP_LCTR_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Foreign stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -831,12 +831,12 @@ g1_COIRF_NO_IMP_LCTR_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -847,18 +847,18 @@ gCOIRF_NO40_legend <-
   geom_line(aes(y = LSM_USD, color = "black"), size = 1) +
   scale_colour_manual("", values = c("red", "black"),
                       breaks = c("red", "black"),
-                      labels = c("First ordering", "New ordering")) + 
+                      labels = c("Original ordering", "New ordering")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
         panel.grid.minor = element_blank(),
         axis.title = element_blank(),
         legend.text = element_text(size = 10),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index")
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
 
 gCOIRF_NO40_legend <- get_legend(gCOIRF_NO40_legend)
 
@@ -946,12 +946,12 @@ g1_COIRF_NO_RESP_LCTR_IMP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Interest rate differential") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LVIX ####
@@ -1027,12 +1027,12 @@ g1_COIRF_NO_RESP_LCTR_IMP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Market sentiment") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Market sentiment (", italic("VIX"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LER ####
@@ -1108,12 +1108,12 @@ g1_COIRF_NO_RESP_LCTR_IMP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Exchange rate") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LFSM ####
@@ -1189,12 +1189,12 @@ g1_COIRF_NO_RESP_LCTR_IMP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Foreign stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LSM ####
@@ -1270,12 +1270,12 @@ g1_COIRF_NO_RESP_LCTR_IMP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # MERGE PLOTS ####
@@ -1363,12 +1363,12 @@ g1_SIRF_NO_IMP_LCTR_RESP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Interest rate differential") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LVIX ####
@@ -1444,12 +1444,12 @@ g1_SIRF_NO_IMP_LCTR_RESP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Market sentiment") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Market sentiment (", italic("VIX"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LER ####
@@ -1525,12 +1525,12 @@ g1_SIRF_NO_IMP_LCTR_RESP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Exchange rate") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
@@ -1606,12 +1606,12 @@ g1_SIRF_NO_IMP_LCTR_RESP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Foreign stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -1687,12 +1687,12 @@ g1_SIRF_NO_IMP_LCTR_RESP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -1703,18 +1703,18 @@ gSIRF_NO40_legend <-
   geom_line(aes(y = LSM_USD, color = "black"), size = 1) +
   scale_colour_manual("", values = c("red", "black"),
                       breaks = c("red", "black"),
-                      labels = c("First ordering", "New ordering")) + 
+                      labels = c("Original ordering", "New ordering")) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "bottom", legend.direction = "horizontal",
         legend.background = element_blank(),
         legend.margin = margin(t = 0, unit='cm'),
         panel.grid.minor = element_blank(),
         axis.title = element_blank(),
         legend.text = element_text(size = 10),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index")
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
 
 gSIRF_NO40_legend <- get_legend(gSIRF_NO40_legend)
 
@@ -1802,12 +1802,12 @@ g1_SIRF_NO_RESP_LCTR_IMP_IRD <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Interest rate differential") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LVIX ####
@@ -1883,12 +1883,12 @@ g1_SIRF_NO_RESP_LCTR_IMP_LVIX <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Market sentiment") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Market sentiment (", italic("VIX"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LER ####
@@ -1964,12 +1964,12 @@ g1_SIRF_NO_RESP_LCTR_IMP_LER <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Exchange rate") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LFSM ####
@@ -2045,12 +2045,12 @@ g1_SIRF_NO_RESP_LCTR_IMP_LFSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Foreign stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LSM ####
@@ -2126,12 +2126,12 @@ g1_SIRF_NO_RESP_LCTR_IMP_LSM <-
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   geom_hline(yintercept = 0, color = "grey") +
-  theme(text = element_text(family = "LM Roman 10"),
+  theme(text = element_text(family = "LM Roman 10", size = 11),
         legend.position = "none",
         panel.grid = element_blank(),
         axis.title = element_blank(),
-        plot.title = element_text(hjust = 0.5, size = 8)) + 
-  ggtitle("Swiss stock market index") +
+        plot.title = element_text(hjust = 0.5, size = 11)) + 
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # MERGE PLOTS ####
