@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.21 (TeX Live 2020/W32TeX) (preloaded format=pdflatex 2020.10.6)  7 OCT 2020 22:05
+This is pdfTeX, Version 3.14159265-2.6-1.40.21 (TeX Live 2020/W32TeX) (preloaded format=pdflatex 2020.10.8)  9 OCT 2020 10:00
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -623,24 +623,24 @@ File: l3backend-pdftex.def 2020-09-24 L3 backend support: PDF output (pdfTeX)
 ) (./Manuscript---New.aux)
 \openout1 = `Manuscript---New.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 106.
-LaTeX Font Info:    ... okay on input line 106.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 106.
-LaTeX Font Info:    ... okay on input line 106.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 106.
-LaTeX Font Info:    ... okay on input line 106.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 106.
-LaTeX Font Info:    ... okay on input line 106.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 106.
-LaTeX Font Info:    ... okay on input line 106.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 106.
-LaTeX Font Info:    ... okay on input line 106.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 106.
-LaTeX Font Info:    ... okay on input line 106.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 106.
-LaTeX Font Info:    ... okay on input line 106.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 106.
-LaTeX Font Info:    ... okay on input line 106.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 109.
+LaTeX Font Info:    ... okay on input line 109.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 109.
+LaTeX Font Info:    ... okay on input line 109.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 109.
+LaTeX Font Info:    ... okay on input line 109.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 109.
+LaTeX Font Info:    ... okay on input line 109.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 109.
+LaTeX Font Info:    ... okay on input line 109.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 109.
+LaTeX Font Info:    ... okay on input line 109.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 109.
+LaTeX Font Info:    ... okay on input line 109.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 109.
+LaTeX Font Info:    ... okay on input line 109.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 109.
+LaTeX Font Info:    ... okay on input line 109.
 
 (c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epsto
 pdf-base.sty
@@ -653,7 +653,7 @@ df-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring OFF on input line 106.
+Package hyperref Info: Link coloring OFF on input line 109.
 
 (c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/nameref.s
 ty
@@ -669,9 +669,9 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count306
 )
-LaTeX Info: Redefining \ref on input line 106.
-LaTeX Info: Redefining \pageref on input line 106.
-LaTeX Info: Redefining \nameref on input line 106.
+LaTeX Info: Redefining \ref on input line 109.
+LaTeX Info: Redefining \pageref on input line 109.
+LaTeX Info: Redefining \nameref on input line 109.
 (./Manuscript---New.out) (./Manuscript---New.out)
 \@outlinefile=\write3
 \openout3 = `Manuscript---New.out'.
@@ -716,173 +716,177 @@ Package caption Info: float package is loaded.
 Package caption Info: threeparttable package is loaded.
 Package caption Info: wrapfig package is loaded.
 Package caption Info: End \AtBeginDocument code.
-[1
-
-{c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdfte
-x.map}]
-<Manuscript---New_files/figure-latex/gct-1.pdf, id=48, 469.755pt x 325.215pt>
-File: Manuscript---New_files/figure-latex/gct-1.pdf Graphic file (type pdf)
-<use Manuscript---New_files/figure-latex/gct-1.pdf>
-Package pdftex.def Info: Manuscript---New_files/figure-latex/gct-1.pdf  used on
- input line 128.
-(pdftex.def)             Requested size: 465.0589pt x 321.96384pt.
-[2] [3 <./Manuscript---New_files/figure-latex/gct-1.pdf>] [4]
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 1
-60.
+11.
 (c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 1
-60.
+11.
 (c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-160.
+111.
 (c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-160.
+111.
 (c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.4> on input line 160.
+(Font)              <14.4> on input line 111.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 160.
+(Font)              <10> on input line 111.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 160.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 160
+(Font)              <7> on input line 111.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 111
 .
 (c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 160
+LaTeX Font Info:    Trying to load font information for U+msb on input line 111
 .
 (c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 1
+11.
+(c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/ts1lmr.fd
+File: ts1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
+)
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 160.
-[5]
+(Font)              <5> on input line 111.
+[1
+
+{c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdfte
+x.map}] [2]
+<Manuscript---New_files/figure-latex/gct-1.pdf, id=60, 469.755pt x 325.215pt>
+File: Manuscript---New_files/figure-latex/gct-1.pdf Graphic file (type pdf)
+<use Manuscript---New_files/figure-latex/gct-1.pdf>
+Package pdftex.def Info: Manuscript---New_files/figure-latex/gct-1.pdf  used on
+ input line 141.
+(pdftex.def)             Requested size: 465.0589pt x 321.96384pt.
+[3] [4 <./Manuscript---New_files/figure-latex/gct-1.pdf>] [5] [6]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 168.
+(Font)              <12> on input line 181.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 168.
+(Font)              <8> on input line 181.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 168.
+(Font)              <6> on input line 181.
 
-LaTeX Warning: Command \textasciicircum invalid in math mode on input line 174.
-
-
-
-LaTeX Warning: Command \textasciicircum invalid in math mode on input line 177.
+LaTeX Warning: Command \textasciicircum invalid in math mode on input line 187.
 
 
 
-LaTeX Warning: Command \textasciicircum invalid in math mode on input line 177.
+LaTeX Warning: Command \textasciicircum invalid in math mode on input line 190.
 
 
 
-LaTeX Warning: Command \textasciicircum invalid in math mode on input line 177.
+LaTeX Warning: Command \textasciicircum invalid in math mode on input line 190.
 
 
 
-LaTeX Warning: Command \textasciicircum invalid in math mode on input line 177.
+LaTeX Warning: Command \textasciicircum invalid in math mode on input line 190.
 
 
 
-Overfull \hbox (12.40945pt too wide) in paragraph at lines 168--181
+LaTeX Warning: Command \textasciicircum invalid in math mode on input line 190.
+
+
+
+Overfull \hbox (12.40945pt too wide) in paragraph at lines 181--194
  [][] 
  []
 
-[6] [7] [8] [9]
-Overfull \hbox (2.16995pt too wide) in paragraph at lines 288--324
+[7] [8] [9] [10]
+Overfull \hbox (2.16995pt too wide) in paragraph at lines 301--337
  [][] 
  []
 
-[10] [11]
-<gSIRF40.png, id=127, 722.7pt x 361.35pt>
+[11] [12]
+<gSIRF40.png, id=137, 722.7pt x 361.35pt>
 File: gSIRF40.png Graphic file (type png)
 <use gSIRF40.png>
-Package pdftex.def Info: gSIRF40.png  used on input line 338.
+Package pdftex.def Info: gSIRF40.png  used on input line 351.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-<gCOIRF40.png, id=128, 722.7pt x 361.35pt>
+<gCOIRF40.png, id=138, 722.7pt x 361.35pt>
 File: gCOIRF40.png Graphic file (type png)
 <use gCOIRF40.png>
-Package pdftex.def Info: gCOIRF40.png  used on input line 347.
+Package pdftex.def Info: gCOIRF40.png  used on input line 360.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[12 <./gSIRF40.png>] [13 <./gCOIRF40.png>]
-<gSIRF40_RESP40.png, id=142, 722.7pt x 361.35pt>
+[13 <./gSIRF40.png>] [14 <./gCOIRF40.png>]
+<gSIRF40_RESP40.png, id=152, 722.7pt x 361.35pt>
 File: gSIRF40_RESP40.png Graphic file (type png)
 <use gSIRF40_RESP40.png>
-Package pdftex.def Info: gSIRF40_RESP40.png  used on input line 374.
+Package pdftex.def Info: gSIRF40_RESP40.png  used on input line 387.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-<gCOIRF40_RESP40.png, id=143, 722.7pt x 361.35pt>
+<gCOIRF40_RESP40.png, id=153, 722.7pt x 361.35pt>
 File: gCOIRF40_RESP40.png Graphic file (type png)
 <use gCOIRF40_RESP40.png>
-Package pdftex.def Info: gCOIRF40_RESP40.png  used on input line 383.
+Package pdftex.def Info: gCOIRF40_RESP40.png  used on input line 396.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-[14] [15 <./gSIRF40_RESP40.png> <./gCOIRF40_RESP40.png>] [16] [17] [18] [19] [2
-0] [21] [22] [23]
-<gSTAB.png, id=246, 722.7pt x 361.35pt>
+[15] [16 <./gSIRF40_RESP40.png> <./gCOIRF40_RESP40.png>] [17] [18] [19] [20] [2
+1] [22] [23] [24]
+<gSTAB.png, id=256, 722.7pt x 361.35pt>
 File: gSTAB.png Graphic file (type png)
 <use gSTAB.png>
-Package pdftex.def Info: gSTAB.png  used on input line 655.
+Package pdftex.def Info: gSTAB.png  used on input line 668.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-[24]
-<gSIRF_NO40.png, id=253, 722.7pt x 361.35pt>
+[25]
+<gSIRF_NO40.png, id=264, 722.7pt x 361.35pt>
 File: gSIRF_NO40.png Graphic file (type png)
 <use gSIRF_NO40.png>
-Package pdftex.def Info: gSIRF_NO40.png  used on input line 682.
+Package pdftex.def Info: gSIRF_NO40.png  used on input line 695.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-<gCOIRF_NO40.png, id=254, 722.7pt x 361.35pt>
+<gCOIRF_NO40.png, id=265, 722.7pt x 361.35pt>
 File: gCOIRF_NO40.png Graphic file (type png)
 <use gCOIRF_NO40.png>
-Package pdftex.def Info: gCOIRF_NO40.png  used on input line 691.
+Package pdftex.def Info: gCOIRF_NO40.png  used on input line 704.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-<gSIRF_NO40_RESP40.png, id=255, 722.7pt x 361.35pt>
+<gSIRF_NO40_RESP40.png, id=266, 722.7pt x 361.35pt>
 File: gSIRF_NO40_RESP40.png Graphic file (type png)
 <use gSIRF_NO40_RESP40.png>
-Package pdftex.def Info: gSIRF_NO40_RESP40.png  used on input line 700.
+Package pdftex.def Info: gSIRF_NO40_RESP40.png  used on input line 713.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-<gCOIRF_NO40_RESP40.png, id=256, 722.7pt x 361.35pt>
+<gCOIRF_NO40_RESP40.png, id=267, 722.7pt x 361.35pt>
 File: gCOIRF_NO40_RESP40.png Graphic file (type png)
 <use gCOIRF_NO40_RESP40.png>
-Package pdftex.def Info: gCOIRF_NO40_RESP40.png  used on input line 709.
+Package pdftex.def Info: gCOIRF_NO40_RESP40.png  used on input line 722.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-<gSIRF_ROB1_ALL_FINAL.png, id=257, 722.7pt x 1445.4pt>
+<gSIRF_ROB1_ALL_FINAL.png, id=268, 722.7pt x 1445.4pt>
 File: gSIRF_ROB1_ALL_FINAL.png Graphic file (type png)
 <use gSIRF_ROB1_ALL_FINAL.png>
-Package pdftex.def Info: gSIRF_ROB1_ALL_FINAL.png  used on input line 720.
+Package pdftex.def Info: gSIRF_ROB1_ALL_FINAL.png  used on input line 733.
 (pdftex.def)             Requested size: 321.95888pt x 643.91777pt.
 
-LaTeX Warning: Float too large for page by 17.98775pt on input line 725.
+LaTeX Warning: Float too large for page by 17.98775pt on input line 738.
 
-<gCOIRF_ROB1_ALL_FINAL.png, id=258, 722.7pt x 1445.4pt>
+<gCOIRF_ROB1_ALL_FINAL.png, id=269, 722.7pt x 1445.4pt>
 File: gCOIRF_ROB1_ALL_FINAL.png Graphic file (type png)
 <use gCOIRF_ROB1_ALL_FINAL.png>
-Package pdftex.def Info: gCOIRF_ROB1_ALL_FINAL.png  used on input line 731.
+Package pdftex.def Info: gCOIRF_ROB1_ALL_FINAL.png  used on input line 744.
 (pdftex.def)             Requested size: 321.95888pt x 643.91777pt.
 
-LaTeX Warning: Float too large for page by 17.98775pt on input line 736.
+LaTeX Warning: Float too large for page by 17.98775pt on input line 749.
 
-[25 <./gSTAB.png>] [26 <./gSIRF_NO40.png> <./gCOIRF_NO40.png>] [27 <./gSIRF_NO4
-0_RESP40.png> <./gCOIRF_NO40_RESP40.png>] [28 <./gSIRF_ROB1_ALL_FINAL.png>] [29
+[26 <./gSTAB.png>] [27 <./gSIRF_NO40.png> <./gCOIRF_NO40.png>] [28 <./gSIRF_NO4
+0_RESP40.png> <./gCOIRF_NO40_RESP40.png>] [29 <./gSIRF_ROB1_ALL_FINAL.png>] [30
  <./gCOIRF_ROB1_ALL_FINAL.png>] (./Manuscript---New.aux)
 Package rerunfilecheck Info: File `Manuscript---New.out' has not changed.
 (rerunfilecheck)             Checksum: 6404278F4D9D40C22F0F83FE6E0A5190;1340.
  ) 
 Here is how much of TeX's memory you used:
- 14051 strings out of 481860
- 210500 string characters out of 5929279
- 528681 words of memory out of 5000000
- 29982 multiletter control sequences out of 15000+600000
- 595356 words of font info for 78 fonts, out of 8000000 for 9000
+ 14091 strings out of 481860
+ 211480 string characters out of 5929279
+ 530492 words of memory out of 5000000
+ 30015 multiletter control sequences out of 15000+600000
+ 605091 words of font info for 83 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  62i,14n,70p,1346b,365s stack positions out of 5000i,500n,10000p,200000b,80000s
 {c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ec.e
@@ -890,22 +894,25 @@ nc}{c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mat
 hex.enc}{c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/l
 m-mathsy.enc}{c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips
 /lm/lm-rm.enc}{c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvip
-s/lm/lm-mathit.enc}<c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/typ
-e1/public/lm/lmbx12.pfb><c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/font
-s/type1/public/lm/lmex10.pfb><c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist
-/fonts/type1/public/lm/lmmi12.pfb><c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf
--dist/fonts/type1/public/lm/lmmi8.pfb><c:/Users/Bruno/AppData/Roaming/TinyTeX/t
-exmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/Users/Bruno/AppData/Roaming/TinyT
-eX/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/Users/Bruno/AppData/Roaming/T
-inyTeX/texmf-dist/fonts/type1/public/lm/lmr7.pfb><c:/Users/Bruno/AppData/Roamin
-g/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr8.pfb><c:/Users/Bruno/AppData/Roa
-ming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmri12.pfb><c:/Users/Bruno/AppDat
-a/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/Users/Bruno/A
-ppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy8.pfb>
-Output written on Manuscript---New.pdf (29 pages, 3354127 bytes).
+s/lm/lm-mathit.enc}{c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc
+/dvips/lm/lm-ts1.enc}<c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/t
+ype1/public/lm/lmbx10.pfb><c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fo
+nts/type1/public/lm/lmbx12.pfb><c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-di
+st/fonts/type1/public/lm/lmex10.pfb><c:/Users/Bruno/AppData/Roaming/TinyTeX/tex
+mf-dist/fonts/type1/public/lm/lmmi12.pfb><c:/Users/Bruno/AppData/Roaming/TinyTe
+X/texmf-dist/fonts/type1/public/lm/lmmi8.pfb><c:/Users/Bruno/AppData/Roaming/Ti
+nyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/Users/Bruno/AppData/Roamin
+g/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/Users/Bruno/AppData/Ro
+aming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr17.pfb><c:/Users/Bruno/AppDat
+a/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr7.pfb><c:/Users/Bruno/App
+Data/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr8.pfb><c:/Users/Bruno/
+AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmri12.pfb><c:/Users/B
+runo/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/Us
+ers/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy8.pfb>
+Output written on Manuscript---New.pdf (30 pages, 3409338 bytes).
 PDF statistics:
- 366 PDF objects out of 1000 (max. 8388607)
- 297 compressed objects within 3 object streams
- 117 named destinations out of 1000 (max. 500000)
+ 386 PDF objects out of 1000 (max. 8388607)
+ 313 compressed objects within 4 object streams
+ 118 named destinations out of 1000 (max. 500000)
  133 words of extra memory for PDF output out of 10000 (max. 10000000)
 

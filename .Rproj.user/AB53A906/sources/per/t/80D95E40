@@ -1,0 +1,32 @@
+{
+    "id": "80D95E40",
+    "path": null,
+    "project_path": null,
+    "type": "r_dataframe",
+    "hash": "0",
+    "contents": "",
+    "dirty": false,
+    "created": 1602232608645.0,
+    "source_on_save": false,
+    "relative_order": 19,
+    "properties": {
+        "expression": "CHFPAPER",
+        "caption": "CHFPAPER",
+        "totalObservations": 302,
+        "displayedObservations": 302,
+        "variables": 75,
+        "cacheKey": "EB3C5CB3",
+        "object": "CHFPAPER",
+        "environment": "",
+        "contentUrl": "grid_resource/gridviewer.html?env=&obj=CHFPAPER&cache_key=EB3C5CB3&max_cols=50",
+        "preview": 0
+    },
+    "folds": "",
+    "lastKnownWriteTime": 2280344960176,
+    "encoding": "",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1602232608645,
+    "read_only": false,
+    "read_only_alternatives": []
+}
