@@ -1,0 +1,451 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  12pt,
+]{article}
+\usepackage{lmodern}
+\usepackage{setspace}
+\usepackage{amssymb,amsmath}
+\usepackage{ifxetex,ifluatex}
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\hypersetup{
+  pdftitle={Carry trade and negative policy rates in Switzerland},
+  pdfauthor={Bruno Thiago Tomio; Guillaume Vallet},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+\urlstyle{same} % disable monospaced font for URLs
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,grffile}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabu}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{soul}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabu}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+
+\title{Carry trade and negative policy rates in Switzerland}
+\author{Bruno Thiago Tomio\footnote{Université Grenoble Alpes and Universidade
+  de Blumenau,
+  \href{mailto:bttomio@furb.br}{\nolinkurl{bttomio@furb.br}}
+  (Corresponding author)} \and Guillaume Vallet\footnote{Université Grenoble Alpes,
+  \href{mailto:guillaume.vallet@univ-grenoble-alpes.fr}{\nolinkurl{guillaume.vallet@univ-grenoble-alpes.fr}}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\setstretch{1.5}
+\begin{figure}[!ht]
+
+{\centering \includegraphics[width=0.99\columnwidth,]{New-results_files/figure-latex/gct-1} 
+
+}
+
+\caption{Carry trade and LIBOR spot interest based on Swiss franc (CHF), US dollar (USD), British pound (GBP), euro (EUR), and Japanese yen (JPY), 2014-12-23 to 2020-09-15. \newline{} Sources: U.S. Commodity Futures Trading Commission; FRED Economic Data.}\label{fig:gct}
+\end{figure}
+
+\newpage
+
+\begin{table}[!ht]
+
+\caption{\label{tab:Table1}Description of variables}
+\centering
+\begin{tabular}[t]{c>{\raggedright\arraybackslash}p{11,5cm}c}
+\toprule
+Variable & Definition & Source\\
+\midrule
+\multirow{2}{*}[0pt]{$CT$} & Ratio of short positions over long positions (Short/Long) of \newline non-commercial traders & \multirow{2}{*}[0pt]{CFTC}\\
+$VIX$ & Market sentiment (CBOE DJIA Volatility Index) & FRED\\
+$SM$ & Domestic stock market: Swiss Market Index ($\textasciicircum$SSMI) & Yahoo Finance\\
+\multirow{2}{*}[0pt]{$ER$} & Nominal exchange rates: USDCHF, EURCHF, CHFJPY, \newline GBPCHF & \multirow{2}{*}[0pt]{Yahoo Finance}\\
+\multirow{3}{*}[0pt]{$IRD$} & Interest rate differential using the spot Next London interbank\newline  offered rate (LIBOR) based on CHF, USD, EUR, JPY, and GBP & \multirow{3}{*}[0pt]{FRED}\\
+\multirow{3}{*}[0pt]{$FSM$} & Foreign stock markets: S$\&$P 500 ($\textasciicircum$GSPC) - USD,\newline  EURONEXT 100 ($\textasciicircum$N100) - EUR, Nikkei 225 ($\textasciicircum$N225) - JPY,\newline  FTSE 100 ($\textasciicircum$FTSE) & \multirow{3}{*}[0pt]{Yahoo Finance}\\
+\bottomrule
+\multicolumn{3}{l}{\rule{0pt}{1em}\textit{Note: } All variables are in logarithms.}\\
+\end{tabular}
+\end{table}
+
+\newpage
+
+\begin{table}[!ht]
+
+\caption{\label{tab:Table2}Clemente-Montañés-Reyes unit-root tests, innovational outlier (IO) model}
+\centering
+\begin{tabular}[t]{l>{\centering\arraybackslash}p{2,3cm}>{\centering\arraybackslash}p{2,3cm}>{\centering\arraybackslash}p{2,3cm}>{\centering\arraybackslash}p{2,3cm}>{\centering\arraybackslash}p{2,3cm}}
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{2}{c}{Levels} & \multicolumn{2}{c}{First-differences} & \multicolumn{1}{c}{ } \\
+\cmidrule(l{3pt}r{3pt}){2-3} \cmidrule(l{3pt}r{3pt}){4-5}
+  & $(\rho - 1)$ & t-stat & $(\rho - 1)$ & t-stat & I($d$)\\
+\midrule
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{All models}}\\
+\hspace{1em}$CT$ & -0.0947 & -3.2999 & -1.3639 & -5.3965 & I(1)\\
+\hspace{1em}$VIX$ & -0.2047 & -6.1239 & -1.414 & -9.0607 & I(0)\\
+\hspace{1em}$SM$ & -0.0084 & -3.6672 & -1.1721 & -16.0158 & I(1)\\
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{USD model}}\\
+\hspace{1em}$ER\textsubscript{USD}$ & -0.1625 & -5.0048 & -1.664 & -9.4393 & I(0)\\
+\hspace{1em}$IRD\textsubscript{USD}$ & -0.0172 & -2.9166 & -0.886 & -17.0188 & I(1)\\
+\hspace{1em}$FSM\textsubscript{USD}$ & -0.0286 & -2.1007 & -1.1118 & -7.7101 & I(1)\\
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{EUR model}}\\
+\hspace{1em}$ER\textsubscript{EUR}$ & -0.0275 & -2.4613 & -0.9755 & -5.7627 & I(1)\\
+\hspace{1em}$IRD\textsubscript{EUR}$ & -0.0315 & -2.978 & -1.2941 & -5.3512 & I(1)\\
+\hspace{1em}$FSM\textsubscript{EUR}$ & -0.0927 & -4.1412 & -1.0172 & -17.4796 & I(1)\\
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{JPY model}}\\
+\hspace{1em}$ER\textsubscript{JPY}$ & -0.0649 & -3.7975 & -1.3008 & -15.5558 & I(1)\\
+\hspace{1em}$IRD\textsubscript{JPY}$ & -0.6779 & -23.477 & -0.8557 & -9.8054 & I(0)\\
+\hspace{1em}$FSM\textsubscript{JPY}$ & -0.0817 & -3.7495 & -1.4393 & -6.8584 & I(1)\\
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{GBP model}}\\
+\hspace{1em}$ER\textsubscript{GBP}$ & -0.1103 & -4.4843 & -1.0254 & -18.2913 & I(0)\\
+\hspace{1em}$IRD\textsubscript{GBP}$ & -0.0888 & -5.5611 & -0.7637 & -15.143 & I(0)\\
+\hspace{1em}$FSM\textsubscript{GBP}$ & -0.0476 & -2.781 & -1.0269 & -17.5209 & I(1)\\
+\bottomrule
+\multicolumn{6}{l}{\rule{0pt}{1em}\textit{Note: } Critical value (T $= \infty$, 5\% sig.) = -4.19 (Perron and Vogelsang 1992, Table 4).}\\
+\end{tabular}
+\end{table}
+
+\newpage
+
+\begin{table}[!ht]
+
+\caption{\label{tab:tab3}Structural forecast-error variance decomposition (SFEVD) for each model}
+\centering
+\begin{tabular}[t]{cccccccccccc}
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{6}{c}{Impulse - $CT$} & \multicolumn{5}{c}{Response - $CT$} \\
+\cmidrule(l{3pt}r{3pt}){2-7} \cmidrule(l{3pt}r{3pt}){8-12}
+Steps & $IRD$ & $VIX$ & $CT$ & $ER$ & $FSM$ & $SM$ & $IRD$ & $VIX$ & $ER$ & $FSM$ & $SM$\\
+\midrule
+\addlinespace[0.3em]
+\multicolumn{12}{l}{\textbf{USD model}}\\
+\hspace{1em}8 & 2.56 & 5.65 & 73.79 & 17.12 & 0.77 & 0.11 & 0.41 & 1.72 & 0.34 & 0.28 & 2.86\\
+\hspace{1em}16 & 4.26 & 18.83 & 53.65 & 16.93 & 6.23 & 0.10 & 0.36 & 1.78 & 0.64 & 1.50 & 6.62\\
+\hspace{1em}24 & 4.01 & 23.23 & 46.63 & 14.77 & 11.23 & 0.13 & 0.45 & 1.37 & 0.99 & 2.42 & 6.36\\
+\hspace{1em}32 & 5.32 & 23.16 & 44.21 & 14.28 & 12.89 & 0.14 & 0.62 & 1.76 & 0.97 & 2.77 & 5.52\\
+\hspace{1em}40 & 6.75 & 22.61 & 43.18 & 14.27 & 12.95 & 0.24 & 0.77 & 2.37 & 0.93 & 2.79 & 4.97\\
+\addlinespace[0.3em]
+\multicolumn{12}{l}{\textbf{EUR model}}\\
+\hspace{1em}8 & 4.26 & 5.82 & 82.32 & 3.73 & 3.57 & 0.30 & 12.77 & 2.33 & 9.89 & 2.36 & 6.05\\
+\hspace{1em}16 & 7.13 & 11.14 & 70.15 & 6.96 & 4.04 & 0.60 & 30.07 & 4.57 & 13.93 & 6.93 & 14.41\\
+\hspace{1em}24 & 12.37 & 9.10 & 63.28 & 9.13 & 5.55 & 0.58 & 39.79 & 11.65 & 13.31 & 8.48 & 14.85\\
+\hspace{1em}32 & 14.54 & 7.10 & 59.29 & 9.60 & 8.73 & 0.75 & 45.64 & 22.42 & 14.07 & 8.51 & 14.47\\
+\hspace{1em}40 & 14.60 & 5.65 & 58.82 & 9.26 & 10.53 & 1.13 & 49.50 & 32.21 & 14.57 & 8.55 & 15.76\\
+\addlinespace[0.3em]
+\multicolumn{12}{l}{\textbf{JPY model}}\\
+\hspace{1em}8 & 15.55 & 2.69 & 68.39 & 4.84 & 4.27 & 4.26 & 15.14 & 1.20 & 0.18 & 4.84 & 7.34\\
+\hspace{1em}16 & 14.75 & 6.41 & 54.25 & 7.56 & 8.26 & 8.77 & 21.15 & 1.18 & 0.84 & 12.95 & 13.16\\
+\hspace{1em}24 & 13.72 & 8.17 & 49.94 & 7.70 & 10.00 & 10.48 & 21.72 & 2.89 & 2.85 & 16.22 & 12.20\\
+\hspace{1em}32 & 13.34 & 8.93 & 48.55 & 7.56 & 10.73 & 10.88 & 22.13 & 5.15 & 4.72 & 16.20 & 10.81\\
+\hspace{1em}40 & 13.22 & 9.25 & 48.11 & 7.49 & 11.04 & 10.89 & 22.38 & 6.37 & 5.85 & 15.37 & 10.12\\
+\addlinespace[0.3em]
+\multicolumn{12}{l}{\textbf{GBP model}}\\
+\hspace{1em}8 & 2.02 & 1.06 & 95.61 & 0.61 & 0.70 & 0.01 & 0.22 & 5.70 & 0.71 & 1.35 & 0.50\\
+\hspace{1em}16 & 2.51 & 1.38 & 93.64 & 1.51 & 0.90 & 0.06 & 0.55 & 6.96 & 1.07 & 1.89 & 0.59\\
+\hspace{1em}24 & 2.50 & 1.39 & 92.37 & 2.34 & 1.31 & 0.09 & 0.89 & 6.21 & 1.29 & 1.66 & 0.52\\
+\hspace{1em}32 & 2.50 & 1.43 & 91.65 & 2.97 & 1.35 & 0.10 & 0.84 & 5.86 & 1.53 & 1.66 & 0.49\\
+\hspace{1em}40 & 2.51 & 1.56 & 91.18 & 3.24 & 1.41 & 0.10 & 0.84 & 5.77 & 1.70 & 1.82 & 0.62\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+
+\begin{figure}[!ht]
+
+{\centering \includegraphics[width=0.99\columnwidth,]{gSIRF40} 
+
+}
+
+\caption{Structural impulse responses of \textit{CT} in each model}\label{fig:fig2}
+\end{figure}
+
+\begin{figure}[!ht]
+
+{\centering \includegraphics[width=0.99\columnwidth,]{gCOIRF40} 
+
+}
+
+\caption{Cumulative structural impulse responses of \textit{CT} in each model}\label{fig:fig3}
+\end{figure}
+
+\newpage
+
+\begin{figure}[!ht]
+
+{\centering \includegraphics[width=0.99\columnwidth,]{gSIRF40_RESP40} 
+
+}
+
+\caption{Structural impulse responses to the \textit{CT} in each model}\label{fig:fig4}
+\end{figure}
+
+\begin{figure}[!ht]
+
+{\centering \includegraphics[width=0.99\columnwidth,]{gCOIRF40_RESP40} 
+
+}
+
+\caption{Cumulative structural impulse responses to the \textit{CT} in each model}\label{fig:fig5}
+\end{figure}
+
+\newpage
+
+\hypertarget{appendix}{%
+\section*{Appendix}\label{appendix}}
+\addcontentsline{toc}{section}{Appendix}
+
+\captionsetup[table]{labelformat=empty}
+
+\begin{table}[!ht]
+
+\caption{\label{tab:TableA1}Table A1: Descriptive statistics}
+\centering
+\begin{tabular}[t]{lccccccc}
+\toprule
+  & Obs. & Mean & Std. Dev. & Variance & Skewness & Min. & Max.\\
+\midrule
+\addlinespace[0.3em]
+\multicolumn{8}{l}{\textbf{All models}}\\
+\hspace{1em}$CT$ & 300 & 0.4677 & 0.6427 & 0.8017 & -0.0927 & -1.4978 & 2.3623\\
+\hspace{1em}$SM$ & 300 & 9.1080 & 0.0065 & 0.0808 & 0.1852 & 8.9337 & 9.3189\\
+\hspace{1em}$VIX$ & 300 & 2.7693 & 0.1237 & 0.3518 & 1.2612 & 2.2439 & 4.3295\\
+\addlinespace[0.3em]
+\multicolumn{8}{l}{\textbf{USD model}}\\
+\hspace{1em}$ER\textsubscript{USD}$ & 300 & -0.0233 & 0.0007 & 0.0261 & -0.9171 & -0.1282 & 0.0285\\
+\hspace{1em}$IRD\textsubscript{USD}$ & 300 & -1.8021 & 0.6957 & 0.8341 & -0.2632 & -3.2100 & -0.1316\\
+\hspace{1em}$FSM\textsubscript{USD}$ & 300 & 7.8229 & 0.0262 & 0.1618 & 0.0390 & 7.5241 & 8.1681\\
+\addlinespace[0.3em]
+\multicolumn{8}{l}{\textbf{EUR model}}\\
+\hspace{1em}$ER\textsubscript{EUR}$ & 300 & 0.0977 & 0.0013 & 0.0358 & 0.4088 & 0.0138 & 0.1850\\
+\hspace{1em}$IRD\textsubscript{EUR}$ & 300 & -0.3737 & 0.0201 & 0.1416 & -0.4454 & -0.8524 & 0.1371\\
+\hspace{1em}$FSM\textsubscript{EUR}$ & 300 & 6.8838 & 0.0077 & 0.0877 & -0.2409 & 6.6494 & 7.0671\\
+\addlinespace[0.3em]
+\multicolumn{8}{l}{\textbf{JPY model}}\\
+\hspace{1em}$ER\textsubscript{JPY}$ & 300 & 4.7381 & 0.0028 & 0.0530 & 0.9987 & 4.6401 & 4.9000\\
+\hspace{1em}$IRD\textsubscript{JPY}$ & 300 & -0.7347 & 0.0087 & 0.0934 & 4.7941 & -0.9631 & -0.0564\\
+\hspace{1em}$FSM\textsubscript{JPY}$ & 300 & 9.9106 & 0.0128 & 0.1131 & -0.4559 & 9.6371 & 10.0970\\
+\addlinespace[0.3em]
+\multicolumn{8}{l}{\textbf{GBP model}}\\
+\hspace{1em}$ER\textsubscript{GBP}$ & 300 & 0.2717 & 0.0051 & 0.0711 & 0.6231 & 0.1292 & 0.4376\\
+\hspace{1em}$IRD\textsubscript{GBP}$ & 300 & -1.2189 & 0.0476 & 0.2183 & 0.6979 & -1.5085 & -0.4819\\
+\hspace{1em}$FSM\textsubscript{GBP}$ & 300 & 8.8398 & 0.0071 & 0.0843 & -0.7238 & 8.5745 & 8.9718\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+
+\begin{table}[!ht]
+
+\caption{\label{tab:TableA2}Table A2: Optimal lag-order, Schwarz information criterion (SBIC)}
+\centering
+\begin{tabular}[t]{c>{\centering\arraybackslash}p{2,2cm}>{\centering\arraybackslash}p{2,2cm}>{\centering\arraybackslash}p{2,2cm}>{\centering\arraybackslash}p{2,2cm}}
+\toprule
+Lags & USD & EUR & JPY & GBP\\
+\midrule
+0 & -23.0834 & -25.6883 & -25.4000 & -24.7172\\
+1 & -36.7096* & -38.7301* & -37.3909* & -37.3747*\\
+2 & -36.3575 & -38.4805 & -37.1067 & -36.9528\\
+3 & -35.8499 & -38.0013 & -36.6470 & -36.3987\\
+4 & -35.2933 & -37.4466 & -36.0598 & -35.8351\\
+5 & -34.7587 & -36.9634 & -35.5710 & -35.3062\\
+6 & -34.1949 & -36.4634 & -35.0682 & -34.8301\\
+7 & -33.5908 & -35.8782 & -34.4888 & -34.2487\\
+8 & -33.0164 & -35.3312 & -33.9441 & -33.6740\\
+9 & -32.4984 & -34.8180 & -33.4155 & -33.1209\\
+10 & -31.9789 & -34.2236 & -32.8576 & -32.5282\\
+11 & -31.4046 & -33.6888 & -32.3173 & -31.9203\\
+12 & -30.8693 & -33.2388 & -31.9186 & -31.4202\\
+\bottomrule
+\multicolumn{5}{l}{\rule{0pt}{1em}\textit{Note: } Optimal lag-order is marked with an asterisk(*).}\\
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+
+\caption{\label{tab:TableA3}Table A3: Lagrange-multiplier (LM) test for residual autocorrelation, p-values}
+\centering
+\begin{tabular}[t]{c>{\centering\arraybackslash}p{2,2cm}>{\centering\arraybackslash}p{2,2cm}>{\centering\arraybackslash}p{2,2cm}>{\centering\arraybackslash}p{2,2cm}}
+\toprule
+Lags & USD & EUR & JPY & GBP\\
+\midrule
+1 & 0.0357 & 0.0008 & 0.0016 & 0.1205*\\
+2 & 0.3323* & 0.0799* & 0.0399* & 0.1392\\
+3 & 0.4278 & 0.0373 & 0.0101 & 0.0223\\
+4 & 0.6250 & 0.0462 & 0.0006 & 0.0043\\
+5 & 0.0009 & 0.0000 & 0.0000 & 0.0000\\
+6 & 0.3791 & 0.1094 & 0.1305 & 0.0344\\
+7 & 0.2967 & 0.6681 & 0.9975 & 0.1529\\
+8 & 0.7245 & 0.4197 & 0.4419 & 0.2681\\
+9 & 0.7711 & 0.3182 & 0.1346 & 0.7415\\
+10 & 0.9740 & 0.9160 & 0.2123 & 0.2747\\
+11 & 0.5735 & 0.0087 & 0.0049 & 0.6417\\
+12 & 0.5284 & 0.0599 & 0.6490 & 0.7168\\
+\bottomrule
+\multicolumn{5}{l}{\rule{0pt}{1em}\textit{Note: } Number of lags used is marked with an asterisk(*).}\\
+\end{tabular}
+\end{table}
+
+\newpage
+
+\captionsetup[figure]{labelformat=empty}
+
+\begin{figure}[!ht]
+
+{\centering \includegraphics[width=0.99\columnwidth,]{gSTAB} 
+
+}
+
+\caption{Figure A1: Eigenvalue stability condition for each model}\label{fig:FigureA1}
+\end{figure}
+
+\begin{table}[!ht]
+
+\caption{\label{tab:TableA4}Table A4: Exogenous variables for each model}
+\centering
+\begin{tabular}[t]{ccc}
+\toprule
+Model & VAR lag length (\(p)\) & Exogenous variables\\
+\midrule
+USD & 2 & $USME$, \(IRD^{USD}_{t-3}\), \(CT_{t-3}\), \(FSM^{USD}_{t-2}\), \(SM_{t-3}\)\\
+EUR & 2 & \(IRD^{EUR}_{t-3}\), \(CT_{t-3}\), \(ER^{EUR}_{t-3}\), \(FSM^{EUR}_{t-2}\), \(SM_{t-3}\)\\
+JPY & 2 & $NIJPY$, \(IRD^{JPY}_{t-3}\), \(CT_{t-3}\), \(ER^{JPY}_{t-3}\), \(FSM^{JPY}_{t-2}\), \(SM_{t-3}\)\\
+GBP & 1 & $BREXIT$, \(CT_{t-3}\), \(FSM^{GBP}_{t-2}\), \(SM_{t-3}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+
+\begin{figure}[!ht]
+
+{\centering \includegraphics[width=0.99\columnwidth,]{gSIRF_NO40} 
+
+}
+
+\caption{Figure A2: Models estimated with new ordering of variables, impulse to the \textit{CT} in each model (structural impulse responses)}\label{fig:FigureA2}
+\end{figure}
+
+\begin{figure}[!ht]
+
+{\centering \includegraphics[width=0.99\columnwidth,]{gCOIRF_NO40} 
+
+}
+
+\caption{Figure A3: Models estimated with new ordering of variables, impulse to the \textit{CT} in each model (cumulative structural impulse responses)}\label{fig:FigureA3}
+\end{figure}
+
+\newpage
+
+\begin{figure}[!ht]
+
+{\centering \includegraphics[width=0.99\columnwidth,]{gSIRF_NO40_RESP40} 
+
+}
+
+\caption{Figure A4: Models estimated with new ordering of variables, response to the \textit{CT} shock in each model (structural impulse responses)}\label{fig:FigureA4}
+\end{figure}
+
+\begin{figure}[!ht]
+
+{\centering \includegraphics[width=0.99\columnwidth,]{gCOIRF_NO40_RESP40} 
+
+}
+
+\caption{Figure A5: Models estimated with new ordering of variables, response to the \textit{CT} shock in each model (cumulative structural impulse responses)}\label{fig:FigureA5}
+\end{figure}
+
+\pagebreak
+
+\begin{figure}[!ht]
+
+{\centering \includegraphics[width=0.99\columnwidth,height=0.99\textheight,]{gSIRF_ROB1_ALL_FINAL} 
+
+}
+
+\caption{Figure A6: Models estimated without \textit{CT} (structural impulse responses)}\label{fig:FigureA6}
+\end{figure}
+
+\pagebreak
+
+\begin{figure}[!ht]
+
+{\centering \includegraphics[width=0.99\columnwidth,height=0.99\textheight,]{gCOIRF_ROB1_ALL_FINAL} 
+
+}
+
+\caption{Figure A7: Models estimated without \textit{CT} (cumulative structural impulse responses)}\label{fig:FigureA7}
+\end{figure}
+
+\end{document}

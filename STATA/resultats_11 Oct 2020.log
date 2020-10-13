@@ -1,0 +1,1792 @@
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\resultats_11 Oct 2020.log
+  log type:  text
+ opened on:  11 Oct 2020, 22:21:44
+
+. 
+. capture log
+
+. 
+. set more off
+
+. 
+. global data "C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CER\"
+
+. 
+. cd "$data\"
+C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CER
+
+. 
+. import excel "C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF_CER.xlsx", firstrow
+
+. 
+. format Obs %tw
+
+. 
+. tsset Obs
+        time variable:  Obs, 1960w2 to 1991w10
+                delta:  1 week
+
+. 
+. set matsize 11000
+
+. 
+. * LOG VARIABLES
+. 
+. gen LVIX = ln(VIX) 
+(96 missing values generated)
+
+. gen LSM = ln(SM) 
+(116 missing values generated)
+
+. gen LSMUSD = ln(SMUSD) 
+
+. gen LSMEUR = ln(SMEUR) 
+(541 missing values generated)
+
+. gen LSMJPY = ln(SMJPY)
+
+. gen LSMGBP = ln(SMGBP) 
+
+. gen LUSDCHF = ln(USDCHF) 
+(735 missing values generated)
+
+. gen LCHFJPY = ln(CHFJPY)
+(745 missing values generated)
+
+. gen LJPYCHF = ln(JPYCHF)  
+(745 missing values generated)
+
+. gen LEURCHF = ln(EURCHF) 
+(701 missing values generated)
+
+. gen LGBPCHF = ln(GBPCHF)
+(737 missing values generated)
+
+. 
+. * FIRST DIFFERENCES
+. 
+. gen DCERUSD = d.CERUSD
+(736 missing values generated)
+
+. gen DCEREUR = d.CEREUR
+(702 missing values generated)
+
+. gen DCERJPY = d.CERJPY
+(746 missing values generated)
+
+. gen DCERGBP = d.CERGBP
+(738 missing values generated)
+
+. gen DIRDUSDSPOT = d.IRDUSDSPOT
+(594 missing values generated)
+
+. gen DIRDEURSPOT = d.IRDEURSPOT
+(594 missing values generated)
+
+. gen DIRDJPYSPOT = d.IRDJPYSPOT
+(594 missing values generated)
+
+. gen DIRDGBPSPOT = d.IRDGBPSPOT
+(594 missing values generated)
+
+. gen DLVIX = d.LVIX
+(97 missing values generated)
+
+. gen DLSM = d.SM 
+(117 missing values generated)
+
+. gen DLSMUSD = d.SMUSD 
+(1 missing value generated)
+
+. gen DLSMEUR = d.SMEUR 
+(542 missing values generated)
+
+. gen DLSMJPY = d.SMJPY
+(1 missing value generated)
+
+. gen DLSMGBP = d.SMGBP 
+(1 missing value generated)
+
+. gen DLUSDCHF = d.USDCHF 
+(736 missing values generated)
+
+. gen DLCHFJPY = d.CHFJPY 
+(746 missing values generated)
+
+. gen DLEURCHF = d.EURCHF 
+(702 missing values generated)
+
+. gen DLGBPCHF = d.GBPCHF
+(738 missing values generated)
+
+. 
+. *Group of variables
+. 
+. global levelvar CERUSD CEREUR CERJPY CERGBP IRDUSDSPOT LVIX LSM LSMUSD IRDEURSPOT LSMEUR IRDJPYSPOT LSMJPY IRDGBPSPOT LSMGBP LUSDCHF LCHFJPY LEURCHF LGBPCHF
+
+. 
+. *Generate time dummy, following changes in IR (Switzerland, SNB)
+. 
+. *NI dummy is equal to one in the period of negative interest rates (23 December 
+. *> 2014, onwards). There is also a restriction in the data due to the Covid-19 crisis
+. 
+. gen NI=(Obs>=1321)
+
+. 
+. * COVID crisis
+. 
+. gen CC=(Obs>=1594)
+
+. 
+. *USME dummy is equal to one to the recent ME in the U.S.
+. 
+. gen USME=(Obs>=1562)
+
+. 
+. * ZLBEUR is equal to one when IR reaches 0 (ECB)
+. 
+. gen ZLBEUR=(Obs>=1386)
+
+. 
+. * EURPEG is equal to one when the Swiss franc was pegged to the euro (6 September 2011 to 15 January 2015)
+. 
+. gen EURPEG=(Obs>=1149 & Obs<=1324)
+
+. 
+. gen NOEURPEG=(Obs>=1325)
+
+. 
+. * NIJPY is equal to one when the BOJ placed a NIRP
+. 
+. gen NIJPY=(Obs>=1413)
+
+. 
+. * PIJPY is equal to one when the BOJ had positive rates
+. 
+. gen PIJPY=(Obs<=1412)
+
+. 
+. * ZLBGBP
+. 
+. gen ZLBGBP=(Obs>=1406 & Obs<=1470)
+
+. 
+. * BREXIT (effective date)
+. 
+. gen BREXIT=(Obs>=1588)
+
+. 
+. ***Unit root tests
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD00000000.tmp"
+
+. ****************************************************
+. *NI
+. ****************************************************
+. 
+. * US
+. 
+. *LEVELS*
+. *TODA-YAMAMOTO APPROACH*
+. ***************
+. *************NI
+. ***************
+. *IRDUSDSPOT CERUSD LSMUSD LSM: I(1)*****
+. *5% CLEMIO*
+. *12 LAGS MAX*
+. 
+. set more off
+
+. 
+. matrix A1 = (1, 0, 0, 0, 0, 0 \ ., 1, 0, 0, 0, 0 \ ., ., 1, 0, 0, 0 \ ., ., ., 1, 0, 0 \ ., ., ., ., 1, 0 \ ., ., ., ., ., 1)
+
+. 
+. matrix B1 = (., 0, 0, 0, 0, 0 \ 0, ., 0, 0, 0, 0 \ 0, 0, ., 0, 0, 0 \ 0, 0, 0, ., 0, 0 \ 0, 0, 0, 0, ., 0 \ 0, 0, 0, 0, 0, .)
+
+. 
+. * GENERATE LAGS
+. 
+. foreach i of varlist $levelvar {
+  2.    forvalues j=1/13 {
+  3.     gen `i'_`j'NI=l`j'.`i' if NI==1
+  4.   }
+  5. }
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+
+. *FIRST STEP(L9, LR; L2, FPE, AIC; L1, HQIC, SBIC)
+. 
+. quietly: svar IRDUSDSPOT LVIX CERUSD LUSDCHF LSMUSD LSM if NI==1, exog(USME) lags(1/12) small aeq(A1) beq(B1) lutstats
+
+. 
+. varsoc
+
+   Selection-order criteria (lutstats)
+   Sample:  1985w22 - 1991w10                   Number of obs      =       301
+  +---------------------------------------------------------------------------+
+  |lag |    LL      LR      df    p      FPE       AIC      HQIC      SBIC    |
+  |----+----------------------------------------------------------------------|
+  |  0 |  1995.18                      7.6e-14  -30.2843  -30.2843  -30.2843  |
+  |  1 |  4235.63  4480.9   36  0.000  3.3e-20  -44.9318  -44.7544  -44.4884* |
+  |  2 |  4305.56  139.85   36  0.000  2.7e-20* -45.1572* -44.8024* -44.2705  |
+  |  3 |  4331.21  51.306   36  0.047  2.8e-20  -45.0885  -44.5562  -43.7583  |
+  |  4 |  4352.22  42.024   36  0.226  3.1e-20  -44.9889  -44.2792  -43.2154  |
+  |  5 |   4371.7   38.95   36  0.338  3.5e-20  -44.8791   -43.992  -42.6622  |
+  |  6 |  4394.09  44.782   36  0.150  3.9e-20  -44.7887  -43.7241  -42.1284  |
+  |  7 |  4411.88  35.583   36  0.488  4.4e-20  -44.6677  -43.4257   -41.564  |
+  |  8 |   4428.7  33.631   36  0.582  5.0e-20  -44.5402  -43.1208  -40.9932  |
+  |  9 |  4459.68  61.972*  36  0.005  5.2e-20  -44.5069  -42.9101  -40.5165  |
+  | 10 |  4475.45  31.542   36  0.681  6.0e-20  -44.3725  -42.5983  -39.9387  |
+  | 11 |   4489.8  28.694   36  0.802  7.0e-20  -44.2286   -42.277  -39.3515  |
+  | 12 |  4502.85  26.093   36  0.888  8.3e-20  -44.0761   -41.947  -38.7556  |
+  +---------------------------------------------------------------------------+
+   Endogenous:  IRDUSDSPOT LVIX CERUSD LUSDCHF LSMUSD LSM
+    Exogenous:  USME  _cons
+
+. 
+. varlmar, mlag(12)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   48.1407    36     0.08498   |
+  |   2  |   46.0648    36     0.12146   |
+  |   3  |   28.1452    36     0.82199   |
+  |   4  |   75.0034    36     0.00015   |
+  |   5  |   44.2965    36     0.16142   |
+  |   6  |   30.0803    36     0.74545   |
+  |   7  |   33.6853    36     0.57917   |
+  |   8  |   23.6984    36     0.94263   |
+  |   9  |   44.7140    36     0.15119   |
+  |  10  |   38.7968    36     0.34472   |
+  |  11  |   47.7143    36     0.09163   |
+  |  12  |   33.2002    36     0.60247   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT LVIX CERUSD LUSDCHF LSMUSD LSM if NI==1, exog(USME CERUSD_2NI IRDUSDSPOT_2NI LSM_2NI LSMUSD_2NI) lags(1) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.225952               |   1.22595   |
+  |   .9948744               |   .994874   |
+  |   .8885916               |   .888592   |
+  |   .8341957               |   .834196   |
+  |   .7101845               |   .710185   |
+  |   .1928883               |   .192888   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. *********************************** STABLE (BEST)
+. 
+. quietly: svar IRDUSDSPOT LVIX CERUSD LUSDCHF LSMUSD LSM if NI==1, exog(USME CERUSD_3NI IRDUSDSPOT_3NI LSM_3NI LSMUSD_3NI) lags(1/2) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   .9621808 + .04729234i  |   .963342   |
+  |   .9621808 - .04729234i  |   .963342   |
+  |   .8260372 +  .1168106i  |   .834255   |
+  |   .8260372 -  .1168106i  |   .834255   |
+  |   .6373825               |   .637382   |
+  |   .3125692 +  .1250482i  |   .336655   |
+  |   .3125692 -  .1250482i  |   .336655   |
+  |  -.2886247               |   .288625   |
+  | -.03217206 +  .1936794i  |   .196333   |
+  | -.03217206 -  .1936794i  |   .196333   |
+  | -.04881313               |   .048813   |
+  | -.02363798               |   .023638   |
+  +----------------------------------------+
+   All the eigenvalues lie inside the unit circle.
+   VAR satisfies stability condition.
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD00000000.tmp"
+
+. ****************************************************
+. *NI - WITHOUT ZLBEUR/EURPEG/NOEURPEG
+. ****************************************************
+. 
+. * EUR
+. 
+. *LEVELS*
+. *TODA-YAMAMOTO APPROACH*
+. ***************
+. *************NI
+. ***************
+. *IRDEURSPOT CEREUR LEURCHF LSMEUR SM: I(1)*****
+. *5% CLEMIO*
+. *12 LAGS MAX*
+. 
+. set more off
+
+. 
+. matrix A1 = (1, 0, 0, 0, 0, 0 \ ., 1, 0, 0, 0, 0 \ ., ., 1, 0, 0, 0 \ ., ., ., 1, 0, 0 \ ., ., ., ., 1, 0 \ ., ., ., ., ., 1)
+
+. 
+. matrix B1 = (., 0, 0, 0, 0, 0 \ 0, ., 0, 0, 0, 0 \ 0, 0, ., 0, 0, 0 \ 0, 0, 0, ., 0, 0 \ 0, 0, 0, 0, ., 0 \ 0, 0, 0, 0, 0, .)
+
+. 
+. * GENERATE LAGS
+. 
+. foreach i of varlist $levelvar {
+  2.    forvalues j=1/13 {
+  3.     gen `i'_`j'NI=l`j'.`i' if NI==1
+  4.   }
+  5. }
+CERUSD_1NI already defined
+r(110);
+
+end of do-file
+
+r(110);
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD00000000.tmp"
+
+. quietly: svar IRDEURSPOT LVIX CEREUR LEURCHF LSMEUR LSM if NI==1, lags(1/12) small aeq(A1) beq(B1) lutstats
+
+. 
+. varsoc
+
+   Selection-order criteria (lutstats)
+   Sample:  1985w22 - 1991w10                   Number of obs      =       301
+  +---------------------------------------------------------------------------+
+  |lag |    LL      LR      df    p      FPE       AIC      HQIC      SBIC    |
+  |----+----------------------------------------------------------------------|
+  |  0 |   2456.8                      3.4e-15  -33.3515  -33.3515  -33.3515  |
+  |  1 |  4628.65  4343.7   36  0.000  2.3e-21  -47.5432  -47.3658  -47.0998* |
+  |  2 |  4727.79  198.29   36  0.000  1.5e-21* -47.9628* -47.6079*  -47.076  |
+  |  3 |  4756.62  57.642   36  0.012  1.6e-21  -47.9151  -47.3828  -46.5849  |
+  |  4 |  4793.12  73.004   36  0.000  1.6e-21  -47.9184  -47.2087  -46.1449  |
+  |  5 |  4816.93  47.621   36  0.093  1.8e-21  -47.8374  -46.9503  -45.6205  |
+  |  6 |  4838.45  43.036   36  0.195  1.9e-21  -47.7412  -46.6767  -45.0809  |
+  |  7 |  4856.38  35.867   36  0.475  2.2e-21  -47.6211  -46.3792  -44.5175  |
+  |  8 |  4876.98  41.208   36  0.253  2.4e-21  -47.5188  -46.0995  -43.9718  |
+  |  9 |  4900.83  47.688   36  0.092  2.7e-21  -47.4381  -45.8413  -43.4477  |
+  | 10 |  4920.98  40.312   36  0.285  3.0e-21  -47.3328  -45.5586   -42.899  |
+  | 11 |  4942.28  42.585   36  0.209  3.3e-21  -47.2351  -45.2835  -42.3579  |
+  | 12 |   4978.1  71.648*  36  0.000  3.4e-21  -47.2339  -45.1049  -41.9134  |
+  +---------------------------------------------------------------------------+
+   Endogenous:  IRDEURSPOT LVIX CEREUR LEURCHF LSMEUR LSM
+    Exogenous:  _cons
+
+. 
+. varlmar, mlag(12)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   61.7836    36     0.00476   |
+  |   2  |   60.3694    36     0.00667   |
+  |   3  |   65.8556    36     0.00173   |
+  |   4  |  103.9390    36     0.00000   |
+  |   5  |   68.1544    36     0.00096   |
+  |   6  |   41.9169    36     0.22964   |
+  |   7  |   41.7421    36     0.23532   |
+  |   8  |   30.6584    36     0.72038   |
+  |   9  |   54.4591    36     0.02489   |
+  |  10  |   39.3876    36     0.32081   |
+  |  11  |   48.2966    36     0.08265   |
+  |  12  |   46.0862    36     0.12103   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDEURSPOT LVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_2NI LEURCHF_2NI IRDEURSPOT_2NI LSM_2NI LSMEUR_2NI) lags(1) small aeq(A1) beq(B1) luts
+> tats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.087431 +  .3993876i  |   1.15845   |
+  |   1.087431 -  .3993876i  |   1.15845   |
+  |   1.027503               |    1.0275   |
+  |   .9002718               |   .900272   |
+  |    .790919               |   .790919   |
+  | -.04673045               |    .04673   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** WORKS - SMALL AUTOCORRELATION PROBLEM
+. 
+. quietly: svar IRDEURSPOT LVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_3NI LEURCHF_3NI IRDEURSPOT_3NI LSM_3NI LSMEUR_3NI) lags(1/2) small aeq(A1) beq(B1) lu
+> tstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |    .997415 +  .2024203i  |   1.01775   |
+  |    .997415 -  .2024203i  |   1.01775   |
+  |   1.004024               |   1.00402   |
+  |   .8781041               |   .878104   |
+  |   .6176247               |   .617625   |
+  |  -.1416646 +  .3518962i  |   .379341   |
+  |  -.1416646 -  .3518962i  |   .379341   |
+  |   .1744268 +  .1722065i  |   .245112   |
+  |   .1744268 -  .1722065i  |   .245112   |
+  |   .1364587 +   .160667i  |   .210796   |
+  |   .1364587 -   .160667i  |   .210796   |
+  |  -.1867589               |   .186759   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD00000000.tmp"
+
+. ** UNSTABLE
+. 
+. quietly: svar IRDEURSPOT LVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_4NI LEURCHF_4NI IRDEURSPOT_4NI LSM_4NI LSMEUR_4NI) lags(1/3) small aeq(A1) beq(B1) lu
+> tstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.059995               |   1.05999   |
+  |    1.03039               |   1.03039   |
+  |    .994913 + .07344919i  |   .997621   |
+  |    .994913 - .07344919i  |   .997621   |
+  |    .686055 +  .2389654i  |   .726482   |
+  |    .686055 -  .2389654i  |   .726482   |
+  |   .2982725 +  .4525414i  |   .541996   |
+  |   .2982725 -  .4525414i  |   .541996   |
+  |  .04654822 +  .5279517i  |       .53   |
+  |  .04654822 -  .5279517i  |       .53   |
+  | -.06722756 +  .5159535i  |   .520315   |
+  | -.06722756 -  .5159535i  |   .520315   |
+  |  -.1294351 +  .5011812i  |   .517625   |
+  |  -.1294351 -  .5011812i  |   .517625   |
+  |  -.4533613               |   .453361   |
+  |  -.3016302 +  .2845664i  |   .414679   |
+  |  -.3016302 -  .2845664i  |   .414679   |
+  | -.08837381               |   .088374   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDEURSPOT LVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_5NI LEURCHF_5NI IRDEURSPOT_5NI LSM_5NI LSMEUR_5NI) lags(1/4) small aeq(A1) beq(B1) lu
+> tstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.043637 + .06080608i  |   1.04541   |
+  |   1.043637 - .06080608i  |   1.04541   |
+  |   1.005225               |   1.00523   |
+  |   .8579552 +  .2108511i  |   .883485   |
+  |   .8579552 -  .2108511i  |   .883485   |
+  |   .6410608 +  .4243464i  |   .768784   |
+  |   .6410608 -  .4243464i  |   .768784   |
+  |  -.2987155 +  .6864735i  |    .74865   |
+  |  -.2987155 -  .6864735i  |    .74865   |
+  |   .2113137 +  .6322791i  |   .666656   |
+  |   .2113137 -  .6322791i  |   .666656   |
+  |   .6555611               |   .655561   |
+  |  .03459399 +  .6390574i  |   .639993   |
+  |  .03459399 -  .6390574i  |   .639993   |
+  |   .2687423 +  .5025008i  |    .56985   |
+  |   .2687423 -  .5025008i  |    .56985   |
+  |  -.5510748               |   .551075   |
+  |  -.5000919 +  .2283773i  |   .549771   |
+  |  -.5000919 -  .2283773i  |   .549771   |
+  |   -.425198 +  .2597397i  |   .498255   |
+  |   -.425198 -  .2597397i  |   .498255   |
+  |  -.1774065 +  .4343225i  |   .469158   |
+  |  -.1774065 -  .4343225i  |   .469158   |
+  |   .1434799               |    .14348   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDEURSPOT LVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_6NI LEURCHF_6NI IRDEURSPOT_6NI LSM_6NI LSMEUR_6NI) lags(1/5) small aeq(A1) beq(B1) lu
+> tstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.056595               |   1.05659   |
+  |   .9737525               |   .973753   |
+  |   .8880391 +  .1683224i  |   .903851   |
+  |   .8880391 -  .1683224i  |   .903851   |
+  |   .8809083               |   .880908   |
+  |   .7255721 +  .3674008i  |   .813289   |
+  |   .7255721 -  .3674008i  |   .813289   |
+  |  -.3504407 +  .6522118i  |   .740398   |
+  |  -.3504407 -  .6522118i  |   .740398   |
+  |  .04380976 +  .7390936i  |   .740391   |
+  |  .04380976 -  .7390936i  |   .740391   |
+  |  -.7035815               |   .703581   |
+  |  -.1729825 +  .6595948i  |     .6819   |
+  |  -.1729825 -  .6595948i  |     .6819   |
+  |   .4113196 +  .5265772i  |   .668182   |
+  |   .4113196 -  .5265772i  |   .668182   |
+  |  -.5877358 +  .2521805i  |   .639553   |
+  |  -.5877358 -  .2521805i  |   .639553   |
+  |   .5448356 +  .2820514i  |   .613514   |
+  |   .5448356 -  .2820514i  |   .613514   |
+  |   .1507554 +  .5536193i  |   .573778   |
+  |   .1507554 -  .5536193i  |   .573778   |
+  |  -.4896449 +   .178864i  |   .521291   |
+  |  -.4896449 -   .178864i  |   .521291   |
+  |  .05918635 +   .503696i  |   .507161   |
+  |  .05918635 -   .503696i  |   .507161   |
+  |  -.3222411 +  .3581726i  |   .481796   |
+  |  -.3222411 -  .3581726i  |   .481796   |
+  |   .3518985               |   .351899   |
+  |   .2133883               |   .213388   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDEURSPOT LVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_7NI LEURCHF_7NI IRDEURSPOT_7NI LSM_7NI LSMEUR_7NI) lags(1/6) small aeq(A1) beq(B1) lu
+> tstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.139478               |   1.13948   |
+  |   1.013427               |   1.01343   |
+  |   .9506519               |   .950652   |
+  |   .6897752 +  .6510062i  |   .948472   |
+  |   .6897752 -  .6510062i  |   .948472   |
+  |   .8688888 +   .107709i  |   .875539   |
+  |   .8688888 -   .107709i  |   .875539   |
+  |  -.1493524 +  .8365964i  |   .849823   |
+  |  -.1493524 -  .8365964i  |   .849823   |
+  |  -.4282251 +  .6935405i  |   .815092   |
+  |  -.4282251 -  .6935405i  |   .815092   |
+  |    .104172 +  .7826562i  |   .789558   |
+  |    .104172 -  .7826562i  |   .789558   |
+  |  -.7618628 +  .1187555i  |   .771063   |
+  |  -.7618628 -  .1187555i  |   .771063   |
+  |   .7349373 +  .2330913i  |   .771015   |
+  |   .7349373 -  .2330913i  |   .771015   |
+  |   .4342804 +  .5165783i  |   .674872   |
+  |   .4342804 -  .5165783i  |   .674872   |
+  |  -.5417741 +  .3963264i  |   .671263   |
+  |  -.5417741 -  .3963264i  |   .671263   |
+  |  -.2147084 +  .6136501i  |   .650128   |
+  |  -.2147084 -  .6136501i  |   .650128   |
+  |   .1786392 +  .6147091i  |    .64014   |
+  |   .1786392 -  .6147091i  |    .64014   |
+  |    .531096 +  .3349023i  |   .627871   |
+  |    .531096 -  .3349023i  |   .627871   |
+  |  -.4828275 +  .1956091i  |   .520946   |
+  |  -.4828275 -  .1956091i  |   .520946   |
+  |   .3181351 +  .3791983i  |   .494976   |
+  |   .3181351 -  .3791983i  |   .494976   |
+  |  -.4358351               |   .435835   |
+  |  -.2206173 +   .306296i  |   .377477   |
+  |  -.2206173 -   .306296i  |   .377477   |
+  |  -.2462496               |    .24625   |
+  |  .01885008               |    .01885   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDEURSPOT LVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_8NI LEURCHF_8NI IRDEURSPOT_8NI LSM_8NI LSMEUR_8NI) lags(1/7) small aeq(A1) beq(B1) lu
+> tstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.059574 +  .1074523i  |   1.06501   |
+  |   1.059574 -  .1074523i  |   1.06501   |
+  |   1.026819               |   1.02682   |
+  |   .9649073               |   .964907   |
+  |   .8195143 +  .4115011i  |   .917026   |
+  |   .8195143 -  .4115011i  |   .917026   |
+  |   .8716971 +  .1696533i  |   .888053   |
+  |   .8716971 -  .1696533i  |   .888053   |
+  |   .5788359 +  .5999021i  |   .833627   |
+  |   .5788359 -  .5999021i  |   .833627   |
+  |   .3256845 +  .7570261i  |   .824111   |
+  |   .3256845 -  .7570261i  |   .824111   |
+  |    .678037 +  .4643868i  |   .821821   |
+  |    .678037 -  .4643868i  |   .821821   |
+  |   .1057206 +  .8036339i  |   .810558   |
+  |   .1057206 -  .8036339i  |   .810558   |
+  |  -.7864781               |   .786478   |
+  |  -.3742838 +  .6868106i  |   .782175   |
+  |  -.3742838 -  .6868106i  |   .782175   |
+  |  -.6504384 +  .4261331i  |   .777599   |
+  |  -.6504384 -  .4261331i  |   .777599   |
+  |  -.4481859 +  .6152317i  |   .761171   |
+  |  -.4481859 -  .6152317i  |   .761171   |
+  |  -.1263288 +  .7366905i  |   .747444   |
+  |  -.1263288 -  .7366905i  |   .747444   |
+  |  -.7364621 +  .1255991i  |   .747095   |
+  |  -.7364621 -  .1255991i  |   .747095   |
+  |  -.3043507 +  .6612011i  |   .727885   |
+  |  -.3043507 -  .6612011i  |   .727885   |
+  |   .5115289 +  .5035329i  |   .717779   |
+  |   .5115289 -  .5035329i  |   .717779   |
+  |  -.6836062               |   .683606   |
+  |  -.1305996 +  .6591961i  |   .672009   |
+  |  -.1305996 -  .6591961i  |   .672009   |
+  |  .02860172 +  .6375128i  |   .638154   |
+  |  .02860172 -  .6375128i  |   .638154   |
+  |   .2955378 +  .5389685i  |   .614678   |
+  |   .2955378 -  .5389685i  |   .614678   |
+  |  -.5072487               |   .507249   |
+  |  -.4063835 +  .2723368i  |   .489198   |
+  |  -.4063835 -  .2723368i  |   .489198   |
+  |   .3669218               |   .366922   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDEURSPOT LVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_9NI LEURCHF_9NI IRDEURSPOT_9NI LSM_9NI LSMEUR_9NI) lags(1/8) small aeq(A1) beq(B1) lu
+> tstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.015222 + .05114616i  |   1.01651   |
+  |   1.015222 - .05114616i  |   1.01651   |
+  |   .9762498 +  .1231951i  |   .983992   |
+  |   .9762498 -  .1231951i  |   .983992   |
+  |   .9290558 +    .23162i  |   .957493   |
+  |   .9290558 -    .23162i  |   .957493   |
+  |   .5720848 +  .7045604i  |   .907572   |
+  |   .5720848 -  .7045604i  |   .907572   |
+  |   .6710607 +  .5346608i  |   .858012   |
+  |   .6710607 -  .5346608i  |   .858012   |
+  |  -.1590124 +  .8308755i  |   .845954   |
+  |  -.1590124 -  .8308755i  |   .845954   |
+  |   .7515578 +  .3802651i  |   .842283   |
+  |   .7515578 -  .3802651i  |   .842283   |
+  |  -.4186009 +  .7242986i  |   .836562   |
+  |  -.4186009 -  .7242986i  |   .836562   |
+  |  -.6215138 +  .5544182i  |   .832862   |
+  |  -.6215138 -  .5544182i  |   .832862   |
+  |   .7748592 +  .2980731i  |   .830213   |
+  |   .7748592 -  .2980731i  |   .830213   |
+  |   .3310223 +  .7586567i  |   .827729   |
+  |   .3310223 -  .7586567i  |   .827729   |
+  |   .8198401               |    .81984   |
+  |  .02646278 +  .8071616i  |   .807595   |
+  |  .02646278 -  .8071616i  |   .807595   |
+  |  -.8026653 + .06152464i  |    .80502   |
+  |  -.8026653 - .06152464i  |    .80502   |
+  |   -.747311 +  .2256546i  |   .780637   |
+  |   -.747311 -  .2256546i  |   .780637   |
+  |  -.2980883 +  .6833571i  |   .745542   |
+  |  -.2980883 -  .6833571i  |   .745542   |
+  |   .2975574 +  .6704888i  |    .73355   |
+  |   .2975574 -  .6704888i  |    .73355   |
+  | -.00722904 +  .7295799i  |   .729616   |
+  | -.00722904 -  .7295799i  |   .729616   |
+  |   .1481435 +  .7007584i  |   .716246   |
+  |   .1481435 -  .7007584i  |   .716246   |
+  |  -.3512198 +  .6054925i  |   .699983   |
+  |  -.3512198 -  .6054925i  |   .699983   |
+  |  -.4590106 +  .4819287i  |   .665542   |
+  |  -.4590106 -  .4819287i  |   .665542   |
+  |  -.5859143 +  .3099183i  |   .662831   |
+  |  -.5859143 -  .3099183i  |   .662831   |
+  |   .4123225 +  .5112541i  |   .656803   |
+  |   .4123225 -  .5112541i  |   .656803   |
+  |  -.6381197 + .05902574i  |   .640844   |
+  |  -.6381197 - .05902574i  |   .640844   |
+  |  .05824728               |   .058247   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDEURSPOT LVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_10NI LEURCHF_10NI IRDEURSPOT_10NI LSM_10NI LSMEUR_10NI) lags(1/9) small aeq(A1) beq(B
+> 1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.044656 +  .1903574i  |   1.06186   |
+  |   1.044656 -  .1903574i  |   1.06186   |
+  |   .9873003 +  .1343754i  |   .996403   |
+  |   .9873003 -  .1343754i  |   .996403   |
+  |   .9911567               |   .991157   |
+  |   .7702401 +  .6089754i  |   .981897   |
+  |   .7702401 -  .6089754i  |   .981897   |
+  |   .9348838 +  .1593315i  |   .948364   |
+  |   .9348838 -  .1593315i  |   .948364   |
+  |   .8962565 +  .3009315i  |   .945429   |
+  |   .8962565 -  .3009315i  |   .945429   |
+  |   .1695629 +  .8893573i  |   .905377   |
+  |   .1695629 -  .8893573i  |   .905377   |
+  |  -.4654287 +  .7432614i  |   .876961   |
+  |  -.4654287 -  .7432614i  |   .876961   |
+  |  -.3001293 +  .8225033i  |   .875551   |
+  |  -.3001293 -  .8225033i  |   .875551   |
+  |  -.3907966 +  .7580791i  |   .852881   |
+  |  -.3907966 -  .7580791i  |   .852881   |
+  | -.00071849 +  .8527153i  |   .852716   |
+  | -.00071849 -  .8527153i  |   .852716   |
+  |    .309329 +  .7884592i  |   .846967   |
+  |    .309329 -  .7884592i  |   .846967   |
+  |   .5920263 +  .5925919i  |   .837652   |
+  |   .5920263 -  .5925919i  |   .837652   |
+  |   .5174961 +   .648413i  |   .829603   |
+  |   .5174961 -   .648413i  |   .829603   |
+  |  -.7876569 +  .2215798i  |    .81823   |
+  |  -.7876569 -  .2215798i  |    .81823   |
+  |  -.7135834 +  .3971496i  |   .816657   |
+  |  -.7135834 -  .3971496i  |   .816657   |
+  |    .422326 +    .69498i  |   .813238   |
+  |    .422326 -    .69498i  |   .813238   |
+  |    .657275 +  .4509407i  |   .797093   |
+  |    .657275 -  .4509407i  |   .797093   |
+  |  -.7874781 + .04657252i  |   .788854   |
+  |  -.7874781 - .04657252i  |   .788854   |
+  |  -.7509499 +  .2199509i  |   .782499   |
+  |  -.7509499 -  .2199509i  |   .782499   |
+  |   .1670109 +  .7634275i  |   .781482   |
+  |   .1670109 -  .7634275i  |   .781482   |
+  |  -.6415776 +  .4336372i  |   .774379   |
+  |  -.6415776 -  .4336372i  |   .774379   |
+  |    -.12149 +  .7647102i  |   .774301   |
+  |    -.12149 -  .7647102i  |   .774301   |
+  |  -.4591026 +  .6004288i  |   .755837   |
+  |  -.4591026 -  .6004288i  |   .755837   |
+  |  -.4316658 +  .5010059i  |   .661319   |
+  |  -.4316658 -  .5010059i  |   .661319   |
+  |  -.6450586               |   .645059   |
+  |    .511106 +  .3019155i  |   .593618   |
+  |    .511106 -  .3019155i  |   .593618   |
+  | -.04944411 +  .5774422i  |   .579555   |
+  | -.04944411 -  .5774422i  |   .579555   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDEURSPOT LVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_11NI LEURCHF_11NI IRDEURSPOT_11NI LSM_11NI LSMEUR_11NI) lags(1/10) small aeq(A1) beq(
+> B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.028784               |   1.02878   |
+  |   .9847225 +  .0607435i  |   .986594   |
+  |   .9847225 -  .0607435i  |   .986594   |
+  |   .9699013 +  .1560011i  |   .982367   |
+  |   .9699013 -  .1560011i  |   .982367   |
+  |   .8940436 +  .2086274i  |   .918063   |
+  |   .8940436 -  .2086274i  |   .918063   |
+  |   .7482742 +  .5144061i  |   .908035   |
+  |   .7482742 -  .5144061i  |   .908035   |
+  |   .6101821 +  .6487886i  |   .890645   |
+  |   .6101821 -  .6487886i  |   .890645   |
+  |   .8332933 +  .3027349i  |   .886581   |
+  |   .8332933 -  .3027349i  |   .886581   |
+  |   -.337309 +  .8160491i  |   .883014   |
+  |   -.337309 -  .8160491i  |   .883014   |
+  |  .00885297 +  .8782702i  |   .878315   |
+  |  .00885297 -  .8782702i  |   .878315   |
+  |   -.413458 +  .7734788i  |    .87705   |
+  |   -.413458 -  .7734788i  |    .87705   |
+  |   .2477174 +  .8387844i  |   .874599   |
+  |   .2477174 -  .8387844i  |   .874599   |
+  |  -.8727345               |   .872735   |
+  |   .3882718 +  .7692615i  |   .861695   |
+  |   .3882718 -  .7692615i  |   .861695   |
+  |   .5322639 +  .6570253i  |   .845569   |
+  |   .5322639 -  .6570253i  |   .845569   |
+  |   .7481782 +  .3907893i  |   .844089   |
+  |   .7481782 -  .3907893i  |   .844089   |
+  |  -.8158026 +  .2136211i  |   .843308   |
+  |  -.8158026 -  .2136211i  |   .843308   |
+  |  -.7843224 +  .2971758i  |   .838734   |
+  |  -.7843224 -  .2971758i  |   .838734   |
+  |   .8327551               |   .832755   |
+  |   -.830018               |   .830018   |
+  |  -.5038476 +  .6475443i  |   .820473   |
+  |  -.5038476 -  .6475443i  |   .820473   |
+  |  -.3626735 +  .7344234i  |   .819091   |
+  |  -.3626735 -  .7344234i  |   .819091   |
+  | -.06803757 +  .8162076i  |   .819038   |
+  | -.06803757 -  .8162076i  |   .819038   |
+  |   -.681781 +  .4338199i  |     .8081   |
+  |   -.681781 -  .4338199i  |     .8081   |
+  |  -.6325592 +  .4742385i  |    .79059   |
+  |  -.6325592 -  .4742385i  |    .79059   |
+  |   .6488031 +  .4447843i  |   .786625   |
+  |   .6488031 -  .4447843i  |   .786625   |
+  |   .3126313 +  .7159443i  |   .781226   |
+  |   .3126313 -  .7159443i  |   .781226   |
+  |   .1663594 +  .7292663i  |   .748001   |
+  |   .1663594 -  .7292663i  |   .748001   |
+  |  .06378409 +  .7418716i  |   .744609   |
+  |  .06378409 -  .7418716i  |   .744609   |
+  |  -.6962164 +  .2554122i  |   .741588   |
+  |  -.6962164 -  .2554122i  |   .741588   |
+  |  -.2554773 +  .6343036i  |    .68382   |
+  |  -.2554773 -  .6343036i  |    .68382   |
+  |  -.4692795 +  .4311467i  |   .637268   |
+  |  -.4692795 -  .4311467i  |   .637268   |
+  |  .02259748 +  .2690621i  |   .270009   |
+  |  .02259748 -  .2690621i  |   .270009   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD00000000.tmp"
+
+. quietly: svar IRDEURSPOT LEURVIX CEREUR LEURCHF LSMEUR LSM if NI==1, lags(1/12) small aeq(A1) beq(B1) lutstats
+variable LEURVIX not found
+r(111);
+
+end of do-file
+
+r(111);
+
+. LEURVIX = ln(EURVIX)
+unrecognized command:  LEURVIX
+r(199);
+
+. gen LEURVIX = ln(EURVIX)
+(948 missing values generated)
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD00000000.tmp"
+
+. quietly: svar IRDEURSPOT LEURVIX CEREUR LEURCHF LSMEUR LSM if NI==1, lags(1/12) small aeq(A1) beq(B1) lutstats
+
+. 
+. varsoc
+
+   Selection-order criteria (lutstats)
+   Sample:  1985w22 - 1991w10                   Number of obs      =       301
+  +---------------------------------------------------------------------------+
+  |lag |    LL      LR      df    p      FPE       AIC      HQIC      SBIC    |
+  |----+----------------------------------------------------------------------|
+  |  0 |  2600.66                      1.3e-15  -34.3074  -34.3074  -34.3074  |
+  |  1 |  4709.07  4216.8   36  0.000  1.4e-21  -48.0776  -47.9002  -47.6342* |
+  |  2 |  4803.15  188.17   36  0.000  9.3e-22* -48.4635* -48.1087* -47.5768  |
+  |  3 |  4825.83  45.346   36  0.137  1.0e-21   -48.375  -47.8427  -47.0448  |
+  |  4 |  4861.39  71.133   36  0.000  1.0e-21  -48.3721  -47.6624  -46.5986  |
+  |  5 |  4881.63   40.47   36  0.279  1.1e-21  -48.2673  -47.3802  -46.0504  |
+  |  6 |  4903.25  43.241   36  0.190  1.3e-21  -48.1718  -47.1073  -45.5115  |
+  |  7 |  4922.39  38.279   36  0.366  1.4e-21  -48.0598  -46.8178  -44.9561  |
+  |  8 |  4947.56  50.345   36  0.057  1.5e-21  -47.9878  -46.5685  -44.4408  |
+  |  9 |  4966.94   38.75   36  0.347  1.7e-21  -47.8773  -46.2806   -43.887  |
+  | 10 |  4991.55  49.218   36  0.070  1.9e-21  -47.8017  -46.0275  -43.3679  |
+  | 11 |  5010.89  38.687   36  0.349  2.1e-21   -47.691  -45.7394  -42.8139  |
+  | 12 |  5055.03  88.273*  36  0.000  2.0e-21   -47.745   -45.616  -42.4245  |
+  +---------------------------------------------------------------------------+
+   Endogenous:  IRDEURSPOT LEURVIX CEREUR LEURCHF LSMEUR LSM
+    Exogenous:  _cons
+
+. 
+. varlmar, mlag(12)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   62.4056    36     0.00410   |
+  |   2  |   58.9028    36     0.00937   |
+  |   3  |   68.4252    36     0.00089   |
+  |   4  |   94.0536    36     0.00000   |
+  |   5  |   58.9293    36     0.00932   |
+  |   6  |   35.7939    36     0.47832   |
+  |   7  |   61.0446    36     0.00568   |
+  |   8  |   38.8244    36     0.34358   |
+  |   9  |   35.1844    36     0.50720   |
+  |  10  |   60.5612    36     0.00637   |
+  |  11  |   44.2491    36     0.16262   |
+  |  12  |   50.4885    36     0.05514   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDEURSPOT LEURVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_2NI LEURCHF_2NI IRDEURSPOT_2NI LSM_2NI LSMEUR_2NI) lags(1) small aeq(A1) beq(B1) l
+> utstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |    1.07544 +  .4035634i  |   1.14867   |
+  |    1.07544 -  .4035634i  |   1.14867   |
+  |   1.040624               |   1.04062   |
+  |   .8648297 + .01618332i  |   .864981   |
+  |   .8648297 - .01618332i  |   .864981   |
+  | -.07593927               |   .075939   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** WORKS - SMALL AUTOCORRELATION PROBLEM
+. 
+. quietly: svar IRDEURSPOT LEURVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_3NI LEURCHF_3NI IRDEURSPOT_3NI LSM_3NI LSMEUR_3NI) lags(1/2) small aeq(A1) beq(B1)
+>  lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   .9624511 + .07022919i  |    .96501   |
+  |   .9624511 - .07022919i  |    .96501   |
+  |   .9163882 +  .1586584i  |   .930021   |
+  |   .9163882 -  .1586584i  |   .930021   |
+  |   .7733442               |   .773344   |
+  |   -.052322 +  .3509744i  |   .354853   |
+  |   -.052322 -  .3509744i  |   .354853   |
+  |   .0826983 +  .1961641i  |   .212883   |
+  |   .0826983 -  .1961641i  |   .212883   |
+  |   .1174588 + .05581788i  |   .130047   |
+  |   .1174588 - .05581788i  |   .130047   |
+  | -.01099761               |   .010998   |
+  +----------------------------------------+
+   All the eigenvalues lie inside the unit circle.
+   VAR satisfies stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDEURSPOT LEURVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_4NI LEURCHF_4NI IRDEURSPOT_4NI LSM_4NI LSMEUR_4NI) lags(1/3) small aeq(A1) beq(B1)
+>  lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.063794 + .03144686i  |   1.06426   |
+  |   1.063794 - .03144686i  |   1.06426   |
+  |    1.00776               |   1.00776   |
+  |   .7677642 +  .2394991i  |   .804252   |
+  |   .7677642 -  .2394991i  |   .804252   |
+  |   .7736402               |    .77364   |
+  |   .3349528 +  .4771439i  |   .582975   |
+  |   .3349528 -  .4771439i  |   .582975   |
+  |  .05451247 +  .5381091i  |   .540863   |
+  |  .05451247 -  .5381091i  |   .540863   |
+  | -.09638985 +   .520524i  |   .529373   |
+  | -.09638985 -   .520524i  |   .529373   |
+  |  -.4352962               |   .435296   |
+  |  -.2756485 +  .3205282i  |   .422753   |
+  |  -.2756485 -  .3205282i  |   .422753   |
+  |  -.3360455               |   .336046   |
+  |   .0443478 +  .1930278i  |   .198057   |
+  |   .0443478 -  .1930278i  |   .198057   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDEURSPOT LEURVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_5NI LEURCHF_5NI IRDEURSPOT_5NI LSM_5NI LSMEUR_5NI) lags(1/4) small aeq(A1) beq(B1)
+>  lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.029442 + .09035721i  |    1.0334   |
+  |   1.029442 - .09035721i  |    1.0334   |
+  |   1.015429               |   1.01543   |
+  |   .8618792 +  .1946048i  |   .883576   |
+  |   .8618792 -  .1946048i  |   .883576   |
+  |   .5604359 +   .433782i  |     .7087   |
+  |   .5604359 -   .433782i  |     .7087   |
+  |  -.2298877 +  .6647156i  |   .703346   |
+  |  -.2298877 -  .6647156i  |   .703346   |
+  |   .2308222 +  .6216107i  |   .663083   |
+  |   .2308222 -  .6216107i  |   .663083   |
+  |   .5968069               |   .596807   |
+  |   .2761659 +  .5032435i  |    .57404   |
+  |   .2761659 -  .5032435i  |    .57404   |
+  |  -.4665287 +  .3106807i  |    .56051   |
+  |  -.4665287 -  .3106807i  |    .56051   |
+  |  -.5535616               |   .553562   |
+  |  -.1617361 +  .4059479i  |   .436981   |
+  |  -.1617361 -  .4059479i  |   .436981   |
+  |   .3732594               |   .373259   |
+  |   -.323508 +  .1496105i  |   .356428   |
+  |   -.323508 -  .1496105i  |   .356428   |
+  |  -.1051478 +  .3136709i  |   .330825   |
+  |  -.1051478 -  .3136709i  |   .330825   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDEURSPOT LEURVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_6NI LEURCHF_6NI IRDEURSPOT_6NI LSM_6NI LSMEUR_6NI) lags(1/5) small aeq(A1) beq(B1)
+>  lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.035211               |   1.03521   |
+  |   .9777729               |   .977773   |
+  |   .9185405 +  .2386334i  |   .949032   |
+  |   .9185405 -  .2386334i  |   .949032   |
+  |    .874054               |   .874054   |
+  |   .7563106 +  .3395386i  |   .829031   |
+  |   .7563106 -  .3395386i  |   .829031   |
+  |   -.164521 +   .717433i  |   .736055   |
+  |   -.164521 -   .717433i  |   .736055   |
+  |   .5384277 +  .4458728i  |   .699076   |
+  |   .5384277 -  .4458728i  |   .699076   |
+  |   .1912523 +  .6714867i  |   .698192   |
+  |   .1912523 -  .6714867i  |   .698192   |
+  |  -.6885389               |   .688539   |
+  |   .3418641 +  .5292887i  |   .630093   |
+  |   .3418641 -  .5292887i  |   .630093   |
+  | -.05273846 +  .6166097i  |   .618861   |
+  | -.05273846 -  .6166097i  |   .618861   |
+  |  -.5559437 +  .2674117i  |   .616914   |
+  |  -.5559437 -  .2674117i  |   .616914   |
+  |  -.2767379 +  .5207916i  |   .589752   |
+  |  -.2767379 -  .5207916i  |   .589752   |
+  |  -.3881733 +  .3594655i  |    .52905   |
+  |  -.3881733 -  .3594655i  |    .52905   |
+  |   .5007146 +  .1285987i  |   .516965   |
+  |   .5007146 -  .1285987i  |   .516965   |
+  |  -.4540602 +  .1480418i  |   .477585   |
+  |  -.4540602 -  .1480418i  |   .477585   |
+  | -.06546135 +  .3978933i  |   .403242   |
+  | -.06546135 -  .3978933i  |   .403242   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDEURSPOT LEURVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_7NI LEURCHF_7NI IRDEURSPOT_7NI LSM_7NI LSMEUR_7NI) lags(1/6) small aeq(A1) beq(B1)
+>  lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.134537               |   1.13454   |
+  |   .9955802               |    .99558   |
+  |   .6911143 +  .6509077i  |   .949379   |
+  |   .6911143 -  .6509077i  |   .949379   |
+  |   .9378127               |   .937813   |
+  |    .873999 +  .2380451i  |   .905836   |
+  |    .873999 -  .2380451i  |   .905836   |
+  |   .8519349               |   .851935   |
+  |  -.1768591 +  .8086722i  |   .827786   |
+  |  -.1768591 -  .8086722i  |   .827786   |
+  |   .8046521               |   .804652   |
+  |   .6348878 +  .4364783i  |   .770452   |
+  |   .6348878 -  .4364783i  |   .770452   |
+  |  -.4233083 +  .6329826i  |   .761483   |
+  |  -.4233083 -  .6329826i  |   .761483   |
+  |  .07833759 +  .7419474i  |   .746072   |
+  |  .07833759 -  .7419474i  |   .746072   |
+  |   .3845384 +  .6192843i  |    .72896   |
+  |   .3845384 -  .6192843i  |    .72896   |
+  |  -.7080692 +  .1228888i  |   .718654   |
+  |  -.7080692 -  .1228888i  |   .718654   |
+  |  -.6547878 +  .2417655i  |   .697995   |
+  |  -.6547878 -  .2417655i  |   .697995   |
+  |   .1598161 +  .5612985i  |   .583607   |
+  |   .1598161 -  .5612985i  |   .583607   |
+  |  -.1917405 +  .5472865i  |   .579903   |
+  |  -.1917405 -  .5472865i  |   .579903   |
+  |  -.2892651 +    .46229i  |   .545331   |
+  |  -.2892651 -    .46229i  |   .545331   |
+  |   .2759618 +  .4094751i  |   .493786   |
+  |   .2759618 -  .4094751i  |   .493786   |
+  |  -.3683361 +  .3052965i  |   .478411   |
+  |  -.3683361 -  .3052965i  |   .478411   |
+  |  -.4599314               |   .459931   |
+  |  -.0847736               |   .084774   |
+  | -.00215478               |   .002155   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDEURSPOT LEURVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_8NI LEURCHF_8NI IRDEURSPOT_8NI LSM_8NI LSMEUR_8NI) lags(1/7) small aeq(A1) beq(B1)
+>  lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.057647 + .09327052i  |   1.06175   |
+  |   1.057647 - .09327052i  |   1.06175   |
+  |   1.032957               |   1.03296   |
+  |   .9035933               |   .903593   |
+  |   .7959612 +  .4075468i  |   .894231   |
+  |   .7959612 -  .4075468i  |   .894231   |
+  |   .8609745 +  .1799955i  |   .879588   |
+  |   .8609745 -  .1799955i  |   .879588   |
+  |   .7074941 +  .5131043i  |    .87397   |
+  |   .7074941 -  .5131043i  |    .87397   |
+  |   .3077341 +  .7759234i  |    .83472   |
+  |   .3077341 -  .7759234i  |    .83472   |
+  |  -.3753021 +  .7335307i  |   .823965   |
+  |  -.3753021 -  .7335307i  |   .823965   |
+  |   -.124807 +   .779004i  |   .788938   |
+  |   -.124807 -   .779004i  |   .788938   |
+  |   .5626387 +  .5359331i  |   .777037   |
+  |   .5626387 -  .5359331i  |   .777037   |
+  |  -.7739021               |   .773902   |
+  |  -.5294793 +  .5636012i  |   .773301   |
+  |  -.5294793 -  .5636012i  |   .773301   |
+  |   .1285403 +  .7334533i  |   .744632   |
+  |   .1285403 -  .7334533i  |   .744632   |
+  |  -.7319178               |   .731918   |
+  |  -.3408182 +  .6453065i  |   .729779   |
+  |  -.3408182 -  .6453065i  |   .729779   |
+  |  -.6763313 + .09913354i  |   .683558   |
+  |  -.6763313 - .09913354i  |   .683558   |
+  |   .3145091 +  .6012309i  |   .678524   |
+  |   .3145091 -  .6012309i  |   .678524   |
+  |   -.603787 +  .2912895i  |   .670379   |
+  |   -.603787 -  .2912895i  |   .670379   |
+  | -.09993305 +  .6104517i  |   .618577   |
+  | -.09993305 -  .6104517i  |   .618577   |
+  |   .2274786 +  .5479215i  |   .593266   |
+  |   .2274786 -  .5479215i  |   .593266   |
+  |   .5781693               |   .578169   |
+  |  -.4526224 +  .3578754i  |   .577011   |
+  |  -.4526224 -  .3578754i  |   .577011   |
+  |   .3120069 +  .3599056i  |    .47632   |
+  |   .3120069 -  .3599056i  |    .47632   |
+  |  -.3881413               |   .388141   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDEURSPOT LEURVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_9NI LEURCHF_9NI IRDEURSPOT_9NI LSM_9NI LSMEUR_9NI) lags(1/8) small aeq(A1) beq(B1)
+>  lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.013508 + .05332818i  |   1.01491   |
+  |   1.013508 - .05332818i  |   1.01491   |
+  |   .9596349 +  .1323404i  |   .968717   |
+  |   .9596349 -  .1323404i  |   .968717   |
+  |   .9106998 +  .1954346i  |   .931434   |
+  |   .9106998 -  .1954346i  |   .931434   |
+  |    .869033 +  .2900412i  |   .916156   |
+  |    .869033 -  .2900412i  |   .916156   |
+  |     .68336 +  .5521376i  |   .878542   |
+  |     .68336 -  .5521376i  |   .878542   |
+  |   .5294191 +  .6964763i  |   .874851   |
+  |   .5294191 -  .6964763i  |   .874851   |
+  |   .3142271 +  .7703134i  |   .831938   |
+  |   .3142271 -  .7703134i  |   .831938   |
+  |  .05159562 +     .8197i  |   .821322   |
+  |  .05159562 -     .8197i  |   .821322   |
+  |  -.8106285 +  .0642387i  |    .81317   |
+  |  -.8106285 -  .0642387i  |    .81317   |
+  |   .3618061 +  .7258472i  |   .811023   |
+  |   .3618061 -  .7258472i  |   .811023   |
+  |   -.127104 +  .7896986i  |   .799862   |
+  |   -.127104 -  .7896986i  |   .799862   |
+  |  -.3954482 +  .6924986i  |   .797454   |
+  |  -.3954482 -  .6924986i  |   .797454   |
+  |  -.6010879 +  .5208869i  |    .79538   |
+  |  -.6010879 -  .5208869i  |    .79538   |
+  |  -.2928921 +  .7304501i  |   .786984   |
+  |  -.2928921 -  .7304501i  |   .786984   |
+  |   .7293895 +  .2268652i  |   .763857   |
+  |   .7293895 -  .2268652i  |   .763857   |
+  |   .6107846 +  .4058035i  |   .733304   |
+  |   .6107846 -  .4058035i  |   .733304   |
+  |  -.4433666 +   .549633i  |   .706166   |
+  |  -.4433666 -   .549633i  |   .706166   |
+  | -.02160357 +  .6976878i  |   .698022   |
+  | -.02160357 -  .6976878i  |   .698022   |
+  |  -.6623009 +  .2130149i  |   .695714   |
+  |  -.6623009 -  .2130149i  |   .695714   |
+  |  -.6859335 +  .1156412i  |   .695613   |
+  |  -.6859335 -  .1156412i  |   .695613   |
+  |   .4235333 +  .5363237i  |   .683391   |
+  |   .4235333 -  .5363237i  |   .683391   |
+  |  -.5625058 +  .3446571i  |   .659698   |
+  |  -.5625058 -  .3446571i  |   .659698   |
+  |  -.2981078 +  .4715616i  |   .557888   |
+  |  -.2981078 -  .4715616i  |   .557888   |
+  |  -.2044462 +  .4498813i  |   .494157   |
+  |  -.2044462 -  .4498813i  |   .494157   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDEURSPOT LEURVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_10NI LEURCHF_10NI IRDEURSPOT_10NI LSM_10NI LSMEUR_10NI) lags(1/9) small aeq(A1) be
+> q(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.010561 +  .1767184i  |    1.0259   |
+  |   1.010561 -  .1767184i  |    1.0259   |
+  |   1.008834 +  .1225114i  |   1.01625   |
+  |   1.008834 -  .1225114i  |   1.01625   |
+  |   .7594715 +  .6110033i  |   .974742   |
+  |   .7594715 -  .6110033i  |   .974742   |
+  |   .9106474 +  .2903813i  |   .955824   |
+  |   .9106474 -  .2903813i  |   .955824   |
+  |      .9195 +  .1797667i  |   .936908   |
+  |      .9195 -  .1797667i  |   .936908   |
+  |   .1580022 +  .8942164i  |   .908068   |
+  |   .1580022 -  .8942164i  |   .908068   |
+  |   .9055581               |   .905558   |
+  |   .2825169 +  .8377642i  |   .884118   |
+  |   .2825169 -  .8377642i  |   .884118   |
+  |  -.4966987 +  .7238008i  |   .877837   |
+  |  -.4966987 -  .7238008i  |   .877837   |
+  |  -.2402047 +  .8282139i  |   .862344   |
+  |  -.2402047 -  .8282139i  |   .862344   |
+  |   .4817408 +  .7125949i  |   .860154   |
+  |   .4817408 -  .7125949i  |   .860154   |
+  |  -.3923916 +  .7622263i  |   .857298   |
+  |  -.3923916 -  .7622263i  |   .857298   |
+  |   .6289538 +  .5824016i  |    .85719   |
+  |   .6289538 -  .5824016i  |    .85719   |
+  |   -.713615 +  .4092362i  |    .82263   |
+  |   -.713615 -  .4092362i  |    .82263   |
+  | -.01933177 +  .8222473i  |   .822475   |
+  | -.01933177 -  .8222473i  |   .822475   |
+  |  -.7804458 +  .2125884i  |   .808882   |
+  |  -.7804458 -  .2125884i  |   .808882   |
+  |  -.8008166 + .05963592i  |   .803034   |
+  |  -.8008166 - .05963592i  |   .803034   |
+  |   .5085145 +  .6189077i  |    .80102   |
+  |   .5085145 -  .6189077i  |    .80102   |
+  |   .3177398 +  .7043643i  |   .772714   |
+  |   .3177398 -  .7043643i  |   .772714   |
+  |  -.2857194 +    .68751i  |   .744517   |
+  |  -.2857194 -    .68751i  |   .744517   |
+  |  -.7156071 +  .1963673i  |    .74206   |
+  |  -.7156071 -  .1963673i  |    .74206   |
+  |  -.5361893 +  .4961097i  |   .730496   |
+  |  -.5361893 -  .4961097i  |   .730496   |
+  |   .5918797 +  .3785575i  |   .702586   |
+  |   .5918797 -  .3785575i  |   .702586   |
+  | -.05657107 +    .69744i  |   .699731   |
+  | -.05657107 -    .69744i  |   .699731   |
+  |  -.6286406 +    .29406i  |   .694017   |
+  |  -.6286406 -    .29406i  |   .694017   |
+  |   -.398783 +  .5310825i  |   .664136   |
+  |   -.398783 -  .5310825i  |   .664136   |
+  |   .6036108               |   .603611   |
+  |   .4467342               |   .446734   |
+  |  -.2909244               |   .290924   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDEURSPOT LEURVIX CEREUR LEURCHF LSMEUR LSM if NI==1, exog(CEREUR_11NI LEURCHF_11NI IRDEURSPOT_11NI LSM_11NI LSMEUR_11NI) lags(1/10) small aeq(A1) b
+> eq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.013007               |   1.01301   |
+  |   .9653918 +  .1640291i  |   .979228   |
+  |   .9653918 -  .1640291i  |   .979228   |
+  |   .9610159 +  .1005117i  |   .966258   |
+  |   .9610159 -  .1005117i  |   .966258   |
+  |   .9426046               |   .942605   |
+  |   .8833564 +  .2845673i  |   .928061   |
+  |   .8833564 -  .2845673i  |   .928061   |
+  |   .7367943 +    .54217i  |   .914775   |
+  |   .7367943 -    .54217i  |   .914775   |
+  |    .793397 +  .3900754i  |   .884103   |
+  |    .793397 -  .3900754i  |   .884103   |
+  |   .2753956 +  .8374322i  |   .881553   |
+  |   .2753956 -  .8374322i  |   .881553   |
+  |  -.4191764 +  .7629523i  |    .87052   |
+  |  -.4191764 -  .7629523i  |    .87052   |
+  |   .5975119 +  .6313617i  |   .869274   |
+  |   .5975119 -  .6313617i  |   .869274   |
+  |  -.8624564               |   .862456   |
+  |  -.8191431 +  .2274388i  |   .850132   |
+  |  -.8191431 -  .2274388i  |   .850132   |
+  |  -.3042114 +  .7875184i  |   .844233   |
+  |  -.3042114 -  .7875184i  |   .844233   |
+  |   .4968801 +  .6789609i  |   .841355   |
+  |   .4968801 -  .6789609i  |   .841355   |
+  |  .01882223 +  .8372225i  |   .837434   |
+  |  .01882223 -  .8372225i  |   .837434   |
+  |  -.6540723 +  .5129222i  |   .831204   |
+  |  -.6540723 -  .5129222i  |   .831204   |
+  |   .3285971 +  .7589282i  |   .827012   |
+  |   .3285971 -  .7589282i  |   .827012   |
+  |  -.8233106 + .05592964i  |   .825208   |
+  |  -.8233106 - .05592964i  |   .825208   |
+  |  -.3657575 +  .7360893i  |   .821953   |
+  |  -.3657575 -  .7360893i  |   .821953   |
+  |   .4998022 +  .6485827i  |   .818817   |
+  |   .4998022 -  .6485827i  |   .818817   |
+  | -.08651595 +  .8085215i  |   .813137   |
+  | -.08651595 -  .8085215i  |   .813137   |
+  |   .7911141 +  .1827238i  |   .811942   |
+  |   .7911141 -  .1827238i  |   .811942   |
+  |  -.7434754 +  .3118911i  |   .806245   |
+  |  -.7434754 -  .3118911i  |   .806245   |
+  |  -.1291669 +  .7853572i  |   .795908   |
+  |  -.1291669 -  .7853572i  |   .795908   |
+  |  -.6287964 +  .4654647i  |   .782331   |
+  |  -.6287964 -  .4654647i  |   .782331   |
+  |  -.4077248 +  .6599822i  |   .775768   |
+  |  -.4077248 -  .6599822i  |   .775768   |
+  |   .2080797 +  .7441796i  |   .772723   |
+  |   .2080797 -  .7441796i  |   .772723   |
+  |  -.5548101 +   .523265i  |   .762641   |
+  |  -.5548101 -   .523265i  |   .762641   |
+  |  -.6545549 +  .2846789i  |   .713782   |
+  |  -.6545549 -  .2846789i  |   .713782   |
+  |   .1612429 +  .6400531i  |   .660051   |
+  |   .1612429 -  .6400531i  |   .660051   |
+  |   .5587075 +  .3142843i  |   .641037   |
+  |   .5587075 -  .3142843i  |   .641037   |
+  |   .2010669               |   .201067   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+end of do-file
+
+. exit, clear

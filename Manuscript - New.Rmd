@@ -37,12 +37,9 @@ bibliography: Carry trade and negative policy rates in Switzerland.bib
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
-library("xlsx")
 library("kableExtra")
 library("tidyverse")
 library("tibble")
-library("readxl")
-library("openxlsx")
 library("ggplot2")
 library("gghighlight")
 library("dplyr")

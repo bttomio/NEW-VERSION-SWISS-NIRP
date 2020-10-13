@@ -1,0 +1,1352 @@
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CER\resultats_11 Oct 2020.log
+  log type:  text
+ opened on:  11 Oct 2020, 22:04:10
+
+. 
+. capture log
+
+. 
+. set more off
+
+. 
+. global data "C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CER\"
+
+. 
+. cd "$data\"
+C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CER
+
+. 
+. import excel "C:\Papier-Guillaume\LATEST DATA AND ESTIMATIONS\CTF\Final version\NEW VERSION\STATA\CHF_CER.xlsx", firstrow
+
+. 
+. format Obs %tw
+
+. 
+. tsset Obs
+        time variable:  Obs, 1960w2 to 1991w12
+                delta:  1 week
+
+. 
+. set matsize 11000
+
+. 
+. * LOG VARIABLES
+. 
+. gen LVIX = ln(VIX) 
+(96 missing values generated)
+
+. gen LSM = ln(SM) 
+(116 missing values generated)
+
+. gen LSMUSD = ln(SMUSD) 
+
+. gen LSMEUR = ln(SMEUR) 
+(541 missing values generated)
+
+. gen LSMJPY = ln(SMJPY)
+
+. gen LSMGBP = ln(SMGBP) 
+
+. gen LUSDCHF = ln(USDCHF) 
+(735 missing values generated)
+
+. gen LCHFJPY = ln(CHFJPY)
+(745 missing values generated)
+
+. gen LJPYCHF = ln(JPYCHF)  
+(745 missing values generated)
+
+. gen LEURCHF = ln(EURCHF) 
+(701 missing values generated)
+
+. gen LGBPCHF = ln(GBPCHF)
+(737 missing values generated)
+
+. 
+. * FIRST DIFFERENCES
+. 
+. gen DCERUSD = d.CERUSD
+(738 missing values generated)
+
+. gen DCEREUR = d.CEREUR
+(704 missing values generated)
+
+. gen DCERJPY = d.CERJPY
+(748 missing values generated)
+
+. gen DCERGBP = d.CERGBP
+(740 missing values generated)
+
+. gen DIRDUSDSPOT = d.IRDUSDSPOT
+(594 missing values generated)
+
+. gen DIRDEURSPOT = d.IRDEURSPOT
+(594 missing values generated)
+
+. gen DIRDJPYSPOT = d.IRDJPYSPOT
+(594 missing values generated)
+
+. gen DIRDGBPSPOT = d.IRDGBPSPOT
+(594 missing values generated)
+
+. gen DLVIX = d.LVIX
+(97 missing values generated)
+
+. gen DLSM = d.SM 
+(117 missing values generated)
+
+. gen DLSMUSD = d.SMUSD 
+(1 missing value generated)
+
+. gen DLSMEUR = d.SMEUR 
+(542 missing values generated)
+
+. gen DLSMJPY = d.SMJPY
+(1 missing value generated)
+
+. gen DLSMGBP = d.SMGBP 
+(1 missing value generated)
+
+. gen DLUSDCHF = d.USDCHF 
+(736 missing values generated)
+
+. gen DLCHFJPY = d.CHFJPY 
+(746 missing values generated)
+
+. gen DLEURCHF = d.EURCHF 
+(702 missing values generated)
+
+. gen DLGBPCHF = d.GBPCHF
+(738 missing values generated)
+
+. 
+. *Group of variables
+. 
+. global levelvar CERUSD CEREUR CERJPY CERGBP IRDUSDSPOT LVIX LSM LSMUSD IRDEURSPOT LSMEUR IRDJPYSPOT LSMJPY IRDGBPSPOT LSMGBP LUSDCHF LCHFJPY LEURCHF LGBPCHF
+
+. 
+. *Generate time dummy, following changes in IR (Switzerland, SNB)
+. 
+. *NI dummy is equal to one in the period of negative interest rates (23 December 
+. *> 2014, onwards). There is also a restriction in the data due to the Covid-19 crisis
+. 
+. gen NI=(Obs>=1321)
+
+. 
+. * COVID crisis
+. 
+. gen CC=(Obs>=1594)
+
+. 
+. *USME dummy is equal to one to the recent ME in the U.S.
+. 
+. gen USME=(Obs>=1562)
+
+. 
+. * ZLBEUR is equal to one when IR reaches 0 (ECB)
+. 
+. gen ZLBEUR=(Obs>=1386)
+
+. 
+. * EURPEG is equal to one when the Swiss franc was pegged to the euro (6 September 2011 to 15 January 2015)
+. 
+. gen EURPEG=(Obs>=1149 & Obs<=1324)
+
+. 
+. gen NOEURPEG=(Obs>=1325)
+
+. 
+. * NIJPY is equal to one when the BOJ placed a NIRP
+. 
+. gen NIJPY=(Obs>=1413)
+
+. 
+. * PIJPY is equal to one when the BOJ had positive rates
+. 
+. gen PIJPY=(Obs<=1412)
+
+. 
+. * ZLBGBP
+. 
+. gen ZLBGBP=(Obs>=1406 & Obs<=1470)
+
+. 
+. * BREXIT (effective date)
+. 
+. gen BREXIT=(Obs>=1588)
+
+. 
+. ***Unit root tests
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD00000000.tmp"
+
+. 
+. clemio1 LUSDCHF if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LUSDCHF    T =  273      optimal breakpoint : 1985w47
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00536       -0.15438      -0.00868
+t-statistic:           1.828         -4.941    
+P-value:               0.069         -4.270  (5% crit. value)
+
+. putexcel B2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 CERUSD if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+CERUSD    T =  271       optimal breakpoint : 1990w32
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.06711       -0.01859       0.04194
+t-statistic:          -3.641         -2.895    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel C2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 IRDUSDSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+IRDUSDSPOT    T =  273   optimal breakpoint : 1990w32
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.05936       -0.01722      -0.03881
+t-statistic:           3.611         -2.934    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel D2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LVIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LVIX    T =  273         optimal breakpoint : 1990w30
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.17658       -0.20443       0.54864
+t-statistic:           4.700         -6.160    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel E2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LSM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LSM    T = 1357          optimal breakpoint : 1965w30
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00674       -0.00850       0.06937
+t-statistic:           2.074         -3.712    
+P-value:               0.038         -4.270  (5% crit. value)
+
+. putexcel F2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LSMUSD if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LSMUSD    T =  273       optimal breakpoint : 1987w14
+
+AR( 8)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.01055       -0.03071       0.23458
+t-statistic:           2.318         -2.303    
+P-value:               0.021         -4.270  (5% crit. value)
+
+. putexcel G2=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. * EUR
+. 
+. clemio1 LEURCHF if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LEURCHF    T =  273      optimal breakpoint : 1989w39
+
+AR(12)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.00150       -0.02755       0.00315
+t-statistic:          -1.797         -2.484    
+P-value:               0.073         -4.270  (5% crit. value)
+
+. putexcel B11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 CEREUR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+CEREUR    T =  271       optimal breakpoint :  1990w8
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.00894       -0.03925       0.01352
+t-statistic:          -2.493         -3.204    
+P-value:               0.013         -4.270  (5% crit. value)
+
+. putexcel C11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 IRDEURSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+IRDEURSPOT    T =  273   optimal breakpoint :  1990w8
+
+AR(12)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00729       -0.03171      -0.01071
+t-statistic:           2.437         -3.008    
+P-value:               0.015         -4.270  (5% crit. value)
+
+. putexcel D11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LVIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LVIX    T =  273         optimal breakpoint : 1990w30
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.17658       -0.20443       0.54864
+t-statistic:           4.700         -6.160    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel E11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LSM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LSM    T = 1357          optimal breakpoint : 1965w30
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00674       -0.00850       0.06937
+t-statistic:           2.074         -3.712    
+P-value:               0.038         -4.270  (5% crit. value)
+
+. putexcel F11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LSMEUR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LSMEUR    T =  273       optimal breakpoint : 1987w28
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.01058       -0.09199       0.62710
+t-statistic:           2.528         -4.006    
+P-value:               0.012         -4.270  (5% crit. value)
+
+. putexcel G11=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. * JPY
+. 
+. clemio1 LCHFJPY if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LCHFJPY    T =  273      optimal breakpoint : 1985w47
+
+AR( 2)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.01205       -0.06554       0.32129
+t-statistic:          -3.697         -3.846    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel B20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 CERJPY if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+CERJPY    T =  271       optimal breakpoint : 1985w43
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.55155       -1.11404       1.29673
+t-statistic:          -1.303        -14.245    
+P-value:               0.194         -4.270  (5% crit. value)
+
+. putexcel C20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 IRDJPYSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+IRDJPYSPOT    T =  273   optimal breakpoint : 1988w35
+
+AR( 4)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.04698       -0.67729      -0.52358
+t-statistic:          13.341        -23.537    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel D20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LVIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LVIX    T =  273         optimal breakpoint : 1990w30
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.17658       -0.20443       0.54864
+t-statistic:           4.700         -6.160    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel E20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LSM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LSM    T = 1357          optimal breakpoint : 1965w30
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00674       -0.00850       0.06937
+t-statistic:           2.074         -3.712    
+P-value:               0.038         -4.270  (5% crit. value)
+
+. putexcel F20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LSMJPY if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LSMJPY    T =  273       optimal breakpoint : 1987w38
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.01503       -0.08101       0.79505
+t-statistic:           3.006         -3.757    
+P-value:               0.003         -4.270  (5% crit. value)
+
+. putexcel G20=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. * GBP
+. 
+. clemio1 LGBPCHF if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LGBPCHF    T =  273      optimal breakpoint : 1986w44
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.01558       -0.10988       0.04068
+t-statistic:          -3.917         -4.576    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel B29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 CERGBP if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+CERGBP    T =  271       optimal breakpoint : 1990w33
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.06278       -0.10448       0.13414
+t-statistic:          -3.946         -5.070    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel C29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 IRDGBPSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+IRDGBPSPOT    T =  273   optimal breakpoint : 1990w33
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.05438       -0.08895      -0.11435
+t-statistic:           4.648         -5.597    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel D29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LVIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LVIX    T =  273         optimal breakpoint : 1990w30
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.17658       -0.20443       0.54864
+t-statistic:           4.700         -6.160    
+P-value:               0.000         -4.270  (5% crit. value)
+
+. putexcel E29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LSM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LSM    T = 1357          optimal breakpoint : 1965w30
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00674       -0.00850       0.06937
+t-statistic:           2.074         -3.712    
+P-value:               0.038         -4.270  (5% crit. value)
+
+. putexcel F29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. clemio1 LSMGBP if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+LSMGBP    T =  273       optimal breakpoint : 1986w46
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00423       -0.04317       0.37839
+t-statistic:           1.299         -2.580    
+P-value:               0.195         -4.270  (5% crit. value)
+
+. putexcel G29=rscalars using results, sheet("CLEMIO") modify
+file results.xlsx saved
+
+. 
+. ** FIRST DIFFERENCE *****
+. 
+. * USD
+. 
+. clemio1 DLUSDCHF if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DLUSDCHF    T =  273     optimal breakpoint : 1990w33
+
+AR( 6)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.00193       -1.66309       0.00024
+t-statistic:          -0.911         -9.475    
+P-value:               0.363         -4.270  (5% crit. value)
+
+. putexcel B2=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DCERUSD if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DCERUSD    T =  271      optimal breakpoint : 1990w34
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.01403       -0.93741       0.00610
+t-statistic:          -0.876        -17.928    
+P-value:               0.382         -4.270  (5% crit. value)
+
+. putexcel C2=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DIRDUSDSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DIRDUSDSPOT    T =  273  optimal breakpoint : 1990w34
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.01029       -0.88575      -0.00560
+t-statistic:           0.731        -17.119    
+P-value:               0.465         -4.270  (5% crit. value)
+
+. putexcel D2=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DLVIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DLVIX    T =  273        optimal breakpoint :  1986w4
+
+AR( 5)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.01613       -1.41061      -0.01594
+t-statistic:           0.571         -9.079    
+P-value:               0.568         -4.270  (5% crit. value)
+
+. putexcel E2=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DLSM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DLSM    T = 1356         optimal breakpoint :  1969w1
+
+AR( 6)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:       -19.62852       -1.17391      22.38026
+t-statistic:          -1.977        -16.051    
+P-value:               0.048         -4.270  (5% crit. value)
+
+. putexcel F2=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DLSMUSD if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DLSMUSD    T =  273      optimal breakpoint : 1990w34
+
+AR( 7)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        26.45944       -1.12110       3.79668
+t-statistic:           2.730         -7.750    
+P-value:               0.007         -4.270  (5% crit. value)
+
+. putexcel G2=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. * EUR
+. 
+. clemio1 DLEURCHF if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DLEURCHF    T =  273     optimal breakpoint :  1988w1
+
+AR(11)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.00083       -0.97448       0.00045
+t-statistic:          -1.118         -5.789    
+P-value:               0.265         -4.270  (5% crit. value)
+
+. putexcel B11=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DCEREUR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DCEREUR    T =  271      optimal breakpoint : 1986w34
+
+AR(10)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00455       -1.69221      -0.00609
+t-statistic:           1.640         -9.248    
+P-value:               0.102         -4.270  (5% crit. value)
+
+. putexcel C11=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DIRDEURSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DIRDEURSPOT    T =  273  optimal breakpoint : 1985w39
+
+AR(12)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.01492       -1.29116       0.01676
+t-statistic:          -0.647         -5.369    
+P-value:               0.518         -4.270  (5% crit. value)
+
+. putexcel D11=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DLVIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DLVIX    T =  273        optimal breakpoint :  1986w4
+
+AR( 5)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.01613       -1.41061      -0.01594
+t-statistic:           0.571         -9.079    
+P-value:               0.568         -4.270  (5% crit. value)
+
+. putexcel E11=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DLSM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DLSM    T = 1356         optimal breakpoint :  1969w1
+
+AR( 6)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:       -19.62852       -1.17391      22.38026
+t-statistic:          -1.977        -16.051    
+P-value:               0.048         -4.270  (5% crit. value)
+
+. putexcel F11=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DLSMEUR if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DLSMEUR    T =  273      optimal breakpoint : 1990w34
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         6.79657       -1.02438       0.38341
+t-statistic:           1.496        -17.686    
+P-value:               0.136         -4.270  (5% crit. value)
+
+. putexcel G11=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. * JPY
+. 
+. clemio1 DLCHFJPY if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DLCHFJPY    T =  273     optimal breakpoint : 1986w48
+
+AR( 1)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.28589       -1.29965      -0.22796
+t-statistic:           1.414        -15.604    
+P-value:               0.158         -4.270  (5% crit. value)
+
+. putexcel B20=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DCERJPY if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DCERJPY    T =  271      optimal breakpoint : 1986w50
+
+AR( 7)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.04865       -4.00069      -0.06433
+t-statistic:           0.256        -11.331    
+P-value:               0.799         -4.270  (5% crit. value)
+
+. putexcel C20=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DIRDJPYSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DIRDJPYSPOT    T =  273  optimal breakpoint : 1990w36
+
+AR( 2)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.00028       -0.85581      -0.00183
+t-statistic:          -0.031         -9.854    
+P-value:               0.975         -4.270  (5% crit. value)
+
+. putexcel D20=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DLVIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DLVIX    T =  273        optimal breakpoint :  1986w4
+
+AR( 5)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.01613       -1.41061      -0.01594
+t-statistic:           0.571         -9.079    
+P-value:               0.568         -4.270  (5% crit. value)
+
+. putexcel E20=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DLSM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DLSM    T = 1356         optimal breakpoint :  1969w1
+
+AR( 6)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:       -19.62852       -1.17391      22.38026
+t-statistic:          -1.977        -16.051    
+P-value:               0.048         -4.270  (5% crit. value)
+
+. putexcel F20=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DLSMJPY if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DLSMJPY    T =  273      optimal breakpoint : 1990w34
+
+AR(12)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:       207.63287       -1.44817      13.94642
+t-statistic:           2.099         -6.942    
+P-value:               0.037         -4.270  (5% crit. value)
+
+. putexcel G20=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. * GBP
+. 
+. clemio1 DLGBPCHF if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DLGBPCHF    T =  273     optimal breakpoint : 1986w48
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00081       -1.02596      -0.00131
+t-statistic:           0.289        -18.483    
+P-value:               0.773         -4.270  (5% crit. value)
+
+. putexcel B29=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DCERGBP if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DCERGBP    T =  271      optimal breakpoint : 1990w34
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        -0.01244       -1.05565       0.00356
+t-statistic:          -0.874        -18.917    
+P-value:               0.383         -4.270  (5% crit. value)
+
+. putexcel C29=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DIRDGBPSPOT if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DIRDGBPSPOT    T =  273  optimal breakpoint : 1990w34
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.00535       -0.76347      -0.00291
+t-statistic:           0.565        -15.233    
+P-value:               0.573         -4.270  (5% crit. value)
+
+. putexcel D29=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DLVIX if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DLVIX    T =  273        optimal breakpoint :  1986w4
+
+AR( 5)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:         0.01613       -1.41061      -0.01594
+t-statistic:           0.571         -9.079    
+P-value:               0.568         -4.270  (5% crit. value)
+
+. putexcel E29=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DLSM
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DLSM    T = 1356         optimal breakpoint :  1969w1
+
+AR( 6)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:       -19.62852       -1.17391      22.38026
+t-statistic:          -1.977        -16.051    
+P-value:               0.048         -4.270  (5% crit. value)
+
+. putexcel F29=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+. clemio1 DLSMGBP if NI==1
+
+Clemente-Montañés-Reyes unit-root test with single mean shift, IO model
+
+DLSMGBP    T =  273      optimal breakpoint : 1990w34
+
+AR( 0)               du1            (rho - 1)     const
+-------------------------------------------------------------------------
+Coefficient:        23.84046       -1.03747      -1.33527
+t-statistic:           0.879        -17.826    
+P-value:               0.380         -4.270  (5% crit. value)
+
+. putexcel G29=rscalars using results, sheet("CLEMIO-FD") modify
+file results.xlsx saved
+
+. 
+end of do-file
+
+. do "C:\Users\Bruno\AppData\Local\Temp\STD00000000.tmp"
+
+. ****************************************************
+. *NI
+. ****************************************************
+. 
+. * US
+. 
+. *LEVELS*
+. *TODA-YAMAMOTO APPROACH*
+. ***************
+. *************NI
+. ***************
+. *IRDUSDSPOT CERUSD LSMUSD LSM: I(1)*****
+. *5% CLEMIO*
+. *12 LAGS MAX*
+. 
+. set more off
+
+. 
+. matrix A1 = (1, 0, 0, 0, 0, 0 \ ., 1, 0, 0, 0, 0 \ ., ., 1, 0, 0, 0 \ ., ., ., 1, 0, 0 \ ., ., ., ., 1, 0 \ ., ., ., ., ., 1)
+
+. 
+. matrix B1 = (., 0, 0, 0, 0, 0 \ 0, ., 0, 0, 0, 0 \ 0, 0, ., 0, 0, 0 \ 0, 0, 0, ., 0, 0 \ 0, 0, 0, 0, ., 0 \ 0, 0, 0, 0, 0, .)
+
+. 
+. * GENERATE LAGS
+. 
+. foreach i of varlist $levelvar {
+  2.    forvalues j=1/13 {
+  3.     gen `i'_`j'NI=l`j'.`i' if NI==1
+  4.   }
+  5. }
+(1321 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1321 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1321 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1321 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+(1320 missing values generated)
+
+. *FIRST STEP(L9, LR; L2, FPE, AIC; L1, HQIC, SBIC)
+. 
+. quietly: svar IRDUSDSPOT LVIX CERUSD LUSDCHF LSMUSD LSM if NI==1, exog(USME) lags(1/12) small aeq(A1) beq(B1) lutstats
+
+. 
+. varsoc
+
+   Selection-order criteria (lutstats)
+   Sample:  1985w22 - 1991w10                   Number of obs      =       301
+  +---------------------------------------------------------------------------+
+  |lag |    LL      LR      df    p      FPE       AIC      HQIC      SBIC    |
+  |----+----------------------------------------------------------------------|
+  |  0 |  1995.18                      7.6e-14  -30.2843  -30.2843  -30.2843  |
+  |  1 |  4235.63  4480.9   36  0.000  3.3e-20  -44.9318  -44.7544  -44.4884* |
+  |  2 |  4305.56  139.85   36  0.000  2.7e-20* -45.1572* -44.8024* -44.2705  |
+  |  3 |  4331.21  51.306   36  0.047  2.8e-20  -45.0885  -44.5562  -43.7583  |
+  |  4 |  4352.22  42.024   36  0.226  3.1e-20  -44.9889  -44.2792  -43.2154  |
+  |  5 |   4371.7   38.95   36  0.338  3.5e-20  -44.8791   -43.992  -42.6622  |
+  |  6 |  4394.09  44.782   36  0.150  3.9e-20  -44.7887  -43.7241  -42.1284  |
+  |  7 |  4411.88  35.583   36  0.488  4.4e-20  -44.6677  -43.4257   -41.564  |
+  |  8 |   4428.7  33.631   36  0.582  5.0e-20  -44.5402  -43.1208  -40.9932  |
+  |  9 |  4459.68  61.972*  36  0.005  5.2e-20  -44.5069  -42.9101  -40.5165  |
+  | 10 |  4475.45  31.542   36  0.681  6.0e-20  -44.3725  -42.5983  -39.9387  |
+  | 11 |   4489.8  28.694   36  0.802  7.0e-20  -44.2286   -42.277  -39.3515  |
+  | 12 |  4502.85  26.093   36  0.888  8.3e-20  -44.0761   -41.947  -38.7556  |
+  +---------------------------------------------------------------------------+
+   Endogenous:  IRDUSDSPOT LVIX CERUSD LUSDCHF LSMUSD LSM
+    Exogenous:  USME  _cons
+
+. 
+. varlmar, mlag(12)
+
+   Lagrange-multiplier test
+  +--------------------------------------+
+  | lag  |      chi2    df   Prob > chi2 |
+  |------+-------------------------------|
+  |   1  |   48.1407    36     0.08498   |
+  |   2  |   46.0648    36     0.12146   |
+  |   3  |   28.1452    36     0.82199   |
+  |   4  |   75.0034    36     0.00015   |
+  |   5  |   44.2965    36     0.16142   |
+  |   6  |   30.0803    36     0.74545   |
+  |   7  |   33.6853    36     0.57917   |
+  |   8  |   23.6984    36     0.94263   |
+  |   9  |   44.7140    36     0.15119   |
+  |  10  |   38.7968    36     0.34472   |
+  |  11  |   47.7143    36     0.09163   |
+  |  12  |   33.2002    36     0.60247   |
+  +--------------------------------------+
+   H0: no autocorrelation at lag order
+
+. 
+. ** UNSTABLE
+. 
+. quietly: svar IRDUSDSPOT LVIX CERUSD LUSDCHF LSMUSD LSM if NI==1, exog(USME CERUSD_2NI IRDUSDSPOT_2NI LSM_2NI LSMUSD_2NI) lags(1) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   1.225952               |   1.22595   |
+  |   .9948744               |   .994874   |
+  |   .8885916               |   .888592   |
+  |   .8341957               |   .834196   |
+  |   .7101845               |   .710185   |
+  |   .1928883               |   .192888   |
+  +----------------------------------------+
+   At least one eigenvalue is at least 1.0.
+   VAR does not satisfy stability condition.
+
+. 
+. *********************************** STABLE (BEST)
+. 
+. quietly: svar IRDUSDSPOT LVIX CERUSD LUSDCHF LSMUSD LSM if NI==1, exog(USME CERUSD_3NI IRDUSDSPOT_3NI LSM_3NI LSMUSD_3NI) lags(1/2) small aeq(A1) beq(B1) lutstats
+
+. 
+. set more off
+
+. 
+. varstable, graph
+
+   Eigenvalue stability condition
+  +----------------------------------------+
+  |        Eigenvalue        |   Modulus   |
+  |--------------------------+-------------|
+  |   .9621808 + .04729234i  |   .963342   |
+  |   .9621808 - .04729234i  |   .963342   |
+  |   .8260372 +  .1168106i  |   .834255   |
+  |   .8260372 -  .1168106i  |   .834255   |
+  |   .6373825               |   .637382   |
+  |   .3125692 +  .1250482i  |   .336655   |
+  |   .3125692 -  .1250482i  |   .336655   |
+  |  -.2886247               |   .288625   |
+  | -.03217206 +  .1936794i  |   .196333   |
+  | -.03217206 -  .1936794i  |   .196333   |
+  | -.04881313               |   .048813   |
+  | -.02363798               |   .023638   |
+  +----------------------------------------+
+   All the eigenvalues lie inside the unit circle.
+   VAR satisfies stability condition.
+
+. 
+end of do-file
+
+. exit, clear
