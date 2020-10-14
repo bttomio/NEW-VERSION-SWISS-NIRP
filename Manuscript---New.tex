@@ -172,12 +172,13 @@ To our knowledge, no research has to this day investigated the Swiss franc carry
 \hypertarget{data-specification}{%
 \subsection[Data specification]{\texorpdfstring{Data specification\footnote{Data and command (Stata Do-file) are available at \url{https://bttomio.github.io}.}}{Data specification}}\label{data-specification}}
 
-We collected two samples consisting of data which illustrate SNB monetary policy. We cross-analyzed them against the backdrop of the structural vector autoregressive (SVAR) framework model devised by Nishigaki (2007). It is a five-variable model, as indicated in Table 1. The PI period goes from October 2, 2007, to December 16, 2014. Our starting date coincides the beginning of monetary loosening in the US. Meanwhile, on December 18, 2014, the SNB dropped below the symbolical zero lower bound by setting the policy rate at -0.25\% per year. Our NI period ranges from December 23, 2014, to November 12, 2019. In an effort to factor in the recent change in monetary policy in the US, a dummy variable (ME2) is created (equal to one from August 6, 2019, through November 12, 2019).
+To investigate the behaviour of the Swiss franc carry trade in the context of the SNB's negative policy interest rate, we structured a dataset for four target currencies currencies: US dollar (USD), euro (EUR), Japanese yen (JPY), and British pound (GBP). We cross-analysed them against the backdrop of the structural vector autoregressive (SVAR) framework model devised by Nishigaki (2007). Table 1 defines the six variables present in each dataset. On December 18, 2014, the SNB started with the negative policy interest rate by setting it at -0.25\% per year. We rule out the possibility of sample-selection bias by using the longest available sample. Our period ranges from December 23, 2014, to September 15, 2020. The use of weekly data is the reason for the mismatch between the our period initial date and the start of the negative policy interest rates in Switzerland.
 
 \begin{table}[!ht]
 
 \caption{\label{tab:Table1}Description of variables}
 \centering
+\begin{threeparttable}
 \begin{tabular}[t]{c>{\raggedright\arraybackslash}p{11,5cm}c}
 \toprule
 Variable & Definition & Source\\
@@ -185,21 +186,34 @@ Variable & Definition & Source\\
 \multirow{2}{*}[0pt]{$CT$} & Ratio of short positions over long positions (Short/Long) of \newline non-commercial traders & \multirow{2}{*}[0pt]{CFTC}\\
 $VIX$ & Market sentiment (CBOE DJIA Volatility Index) & FRED\\
 $SM$ & Domestic stock market: Swiss Market Index ($\textasciicircum$SSMI) & Yahoo Finance\\
-\multirow{2}{*}[0pt]{$ER$} & Nominal exchange rates: USDCHF, EURCHF, CHFJPY, \newline GBPCHF & \multirow{2}{*}[0pt]{Yahoo Finance}\\
-\multirow{3}{*}[0pt]{$IRD$} & Interest rate differential using the spot Next London interbank\newline  offered rate (LIBOR) based on CHF, USD, EUR, JPY, and GBP & \multirow{3}{*}[0pt]{FRED}\\
-\multirow{3}{*}[0pt]{$FSM$} & Foreign stock markets: S$\&$P 500 ($\textasciicircum$GSPC) - USD,\newline  EURONEXT 100 ($\textasciicircum$N100) - EUR, Nikkei 225 ($\textasciicircum$N225) - JPY,\newline  FTSE 100 ($\textasciicircum$FTSE) & \multirow{3}{*}[0pt]{Yahoo Finance}\\
+\multirow{2}{*}[0pt]{\(ER_{i}\)} & Nominal exchange rates: USDCHF, EURCHF, CHFJPY, \newline GBPCHF & \multirow{2}{*}[0pt]{Yahoo Finance}\\
+\multirow{3}{*}[0pt]{\(IRD_{i}\)} & Interest rate differential using the spot Next London interbank\newline  offered rate (LIBOR): CHF minus target currency (USD, EUR, JPY, and GBP) & \multirow{3}{*}[0pt]{FRED}\\
+\multirow{3}{*}[0pt]{\(FSM_{i}\)} & Foreign stock markets: S$\&$P 500 ($\textasciicircum$GSPC) - USD,\newline  EURONEXT 100 ($\textasciicircum$N100) - EUR, Nikkei 225 ($\textasciicircum$N225) - JPY,\newline  FTSE 100 ($\textasciicircum$FTSE) & \multirow{3}{*}[0pt]{Yahoo Finance}\\
 \bottomrule
-\multicolumn{3}{l}{\rule{0pt}{1em}\textit{Note: } All variables are in logarithms.}\\
 \end{tabular}
+\begin{tablenotes}[para]
+\item \textit{Notes:} 
+\item Yahoo Finance data is gathered using the R package quantmod (function GetSymbols), developed by Ryan and Ulrich (2020). The R package BatchGetSymbols, written by Perlin (2020), was used to confirm that the collected data was clean. R code used to collect data can be supplied upon request. All variables are in natural logarithms, execpt the interest rate differentials.
+\end{tablenotes}
+\end{threeparttable}
 \end{table}
 
-As a proxy of the carry trade, we use weekly data of Swiss franc futures contracts in the US financial market in which non-commercial traders engage in. According to the Commodity Futures Trading Commission (2020), traders are classified either as commercial or non-commercial. After filling a statement and being verified, a trading entity is classified as commercial if it uses futures contracts for hedging, as defined in the CFTC Regulation 1.3, 17 CFR 1.3(z). This categorization drew criticism on alleged grounds of naivete (Hartzmark 1987, p.~1296), as all other traders that do not qualify as hedgers are classified as non-commercial or speculators. Our study benefits from abundant past literature on the behaviour of speculators, prime among which is the CFTC data (e.g.~Houthakker 1957; Chalupa 1982; Goldsteing 1983; Chang et al.~1997; Adrangi and Chatruth 1998; Klitgaard and Weir 2004; Mogford and Pain 2006; Galati et al.~2007; Nishigaki 2007; Brunnermeier et al.~2008; Gubler 2014; Mulligan and Steenkamp 2018; Kang et al.~2020).
+As a proxy of the carry trade, we use weekly data of Swiss franc futures contracts in the US financial market in which non-commercial traders engage in. This data is also known as the volume of carry trade, in contrast to the carry trade excess returns (prices). According to the Commodity Futures Trading Commission (2020), traders are classified either as commercial or non-commercial. After filling a statement and being verified, a trading entity is classified as commercial if it uses futures contracts for hedging, as defined in the CFTC Regulation 1.3, 17 CFR 1.3(z). This categorization drew criticism on alleged grounds of naivete (Hartzmark 1987, p.~1296), as all other traders that do not qualify as hedgers are classified as non-commercial or speculators. Our study benefits from abundant past literature on the behaviour of speculators, prime among which is the CFTC data (e.g.~Houthakker 1957; Chalupa 1982; Goldsteing 1983; Chang et al.~1997; Adrangi and Chatruth 1998; Klitgaard and Weir 2004; Mogford and Pain 2006; Galati et al.~2007; Nishigaki 2007; Brunnermeier et al.~2008; Gubler 2014; Mulligan and Steenkamp 2018; Tomio 2020; Kang et al.~2020).
 
-In the present study, we use a ratio of short to long positions (\(CT\)). On day \(t\) of a specific week, we divide the given number of contracts for each type of position. This ratio facilitates comparative analysis between countries. In this framework, a higher (lower) \(CT\) would indicate an increase (decrease) in Swiss franc carry trade activity. Additionally, the reporting day \(t\) of the CFTC data is used as the reference for the other variables.
+In the present study, we use a ratio of short to long positions (\(CT\)). On day \(t\) of a specific week, we divide the given number of contracts for each type of position. This ratio facilitates comparative analysis between countries. In this framework, a higher (lower) \(CT\) would indicate an increase (decrease) in Swiss franc carry trade activity. Additionally, the reporting day \(t\) of the CFTC data is used as the reference for the other variables (Figure 2 presents all the time series).
+
+\begin{figure}[!ht]
+
+{\centering \includegraphics[width=0.99\columnwidth]{PLOTALL} 
+
+}
+
+\caption{Actual evolution the variables}\label{fig:F2}
+\end{figure}
 
 Nevertheless, any results derived from the use of our proxy of carry trade should be weighed against its own shortcomings, as previously highlighted by Galati et al.~(2007), Curcuru et al.~(2011), and Bank for International Settlements (2015). The first caveat relates to the restrictiveness of the official definition of trading activity, as contracts classified as a speculator (non-commercial) may not be used in carry trade strategy. Second, over-the-counter contracts, which are not subject to CFTC reporting requirements, are largely used in carry trade activities. Third, only a small fraction of the overall foreign exchange market activity is executed through exchanges, as pointed out by the BIS Triennial Bank Survey of Foreign Exchange and Derivative Market Activity (Galati et al.~2007).
 
-As acknowledged by market participants, CFTC data is a reliable indicator of carry trade trends (Bank for International Settlements 2015). This is, in large part, because it features robust, extensive publicly accessible data on speculative traders.
+Most importantly, as acknowledged by market participants, CFTC data is a reliable indicator of carry trade trends (Bank for International Settlements 2015). This is, in large part, because it features robust, extensive publicly accessible data on speculative traders.
 
 \hypertarget{the-svar-model}{%
 \subsection{The SVAR model}\label{the-svar-model}}
@@ -429,7 +443,7 @@ Conversely, we should remember that central banks' monetary policies are also mo
 
 \hypertarget{refs}{}
 \leavevmode\hypertarget{ref-adrangi_futures_1998}{}%
-Adrangi, Bahram, and Arjun Chatruth. 1998. ``Futures Commitments and Exchange Rate Volatility.'' \emph{Journal of Business Finance \& Accounting} 25 (3-4): 501--20.
+Adrangi, Bahram, and Arjun Chatruth. 1998. ``Futures Commitments and Exchange Rate Volatility.'' \emph{Journal of Business Finance \& Accounting} 25 (3): 501--20.
 
 \leavevmode\hypertarget{ref-agrippino_funding_2013}{}%
 Agrippino, Silvia Miranda, and Helene Rey. 2013. ``Funding Flows and Credit in Carry Trade Economies.'' In \emph{Liquidity and Funding Markets}, edited by Alexandra Heath, Matthew Lilley, and Mark Manning. Reserve Bank of Australia. \url{https://ho.website.rba.gov.au/publications/confs/2013/pdf/mirandaagrippino-rey.pdf}.
@@ -462,13 +476,13 @@ Chang, Eric C., J. Michael Pinegar, and Barry Schachter. 1997. ``Interday Variat
 Chen, Hao, Hua Liao, Bao-Jun Tang, and Yi-Ming Wei. 2016. ``Impacts of OPEC's Political Risk on the International Crude Oil Prices: An Empirical Analysis Based on the SVAR Models.'' \emph{Energy Economics} 57 (June): 42--49.
 
 \leavevmode\hypertarget{ref-clarida_currency_2009}{}%
-Clarida, Richard, Josh Davis, and Niels Pedersen. 2009. ``Currency Carry Trade Regimes: Beyond the Fama Regression.'' \emph{Journal of International Money and Finance}, The Global Financial Crisis: Causes, Threats and Opportunities, 28 (8): 1375--89.
+Clarida, Richard, Josh Davis, and Niels Pedersen. 2009. ``Currency Carry Trade Regimes: Beyond the Fama Regression.'' \emph{Journal of International Money and Finance} 28 (8): 1375--89.
 
 \leavevmode\hypertarget{ref-clemente_testing_1998}{}%
 Clemente, Jesús, Antonio Montañés, and Marcelo Reyes. 1998. ``Testing for a Unit Root in Variables with a Double Change in the Mean.'' \emph{Economics Letters} 59 (2): 175--82.
 
 \leavevmode\hypertarget{ref-commodity_futures_trading_commission_explanatory_2020}{}%
-Commission, Commodity Futures Trading. 2020. ``Explanatory Notes.'' \url{https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm}.
+Commission, Commodity Futures Trading. 2020. ``Explanatory Notes.'' 2020. \url{https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm}.
 
 \leavevmode\hypertarget{ref-curcuru_measuring_2011}{}%
 Curcuru, Stephanie, Clara Vega, and Jasper Hoek. 2011. ``Measuring Carry Trade Activity.'' In \emph{IFC Bulletins Chapters}, 34:436--53. Bank for International Settlements.
@@ -531,7 +545,7 @@ Kay, Benjamin S. 2018. ``Implications of Central Banks' Negative Policy Rates on
 Klitgaard, Thomas, and Laura Weir. 2004. ``Exchange Rate Changes and Net Positions of Speculators in the Futures Market.'' \emph{Economic Policy Review}, 17--28.
 
 \leavevmode\hypertarget{ref-kugler_puzzle_2002}{}%
-Kugler, Peter, and Beatrice Weder. 2002. ``The Puzzle of the Swiss Interest Rate Island: Stylized Facts and a New Interpretation.'' \emph{Aussenwirtschaft} 57 (01): 49--64.
+Kugler, Peter, and Beatrice Weder. 2002. ``The Puzzle of the Swiss Interest Rate Island: Stylized Facts and a New Interpretation.'' \emph{Aussenwirtschaft} 57 (1): 49--64.
 
 \leavevmode\hypertarget{ref-menkhoff_carry_2012}{}%
 Menkhoff, Lukas, Lucio Sarno, Maik Schmeling, and Andreas Schrimpf. 2012. ``Carry Trades and Global Foreign Exchange Volatility.'' \emph{The Journal of Finance} 67 (2): 681--718.
@@ -545,6 +559,9 @@ Mulligan, Nicholas, and Daan Steenkamp. 2018. ``Reassessing the Information Cont
 \leavevmode\hypertarget{ref-nishigaki_relationship_2007}{}%
 Nishigaki, Hideki. 2007. ``Relationship Between the Yen Carry Trade and the Related Financial Variables.'' \emph{Economics Bulletin} 13 (2): 1--7.
 
+\leavevmode\hypertarget{ref-perlin_batchgetsymbols_2020}{}%
+Perlin, Marcelo. 2020. \emph{BatchGetSymbols: Downloads and Organizes Financial Data for Multiple Tickers}. \url{https://CRAN.R-project.org/package=BatchGetSymbols}.
+
 \leavevmode\hypertarget{ref-perron_nonstationarity_1992}{}%
 Perron, Pierre, and Timothy J. Vogelsang. 1992. ``Nonstationarity and Level Shifts with an Application to Purchasing Power Parity.'' \emph{Journal of Business \& Economic Statistics} 10 (3): 301--20.
 
@@ -557,11 +574,17 @@ Ranaldo, Angelo, and Paul Söderlind. 2010. ``Safe Haven Currencies.'' \emph{Rev
 \leavevmode\hypertarget{ref-rossi_dangerous_2019}{}%
 Rossi, Sergio. 2019. ``The Dangerous Ineffectiveness of Negative Interest Rates: The Case of Switzerland.'' \emph{Review of Keynesian Economics} 7 (2): 220--32.
 
+\leavevmode\hypertarget{ref-ryan_quantmod_2020}{}%
+Ryan, Jeffrey A., and Joshua M. Ulrich. 2020. \emph{Quantmod: Quantitative Financial Modelling Framework}. \url{https://CRAN.R-project.org/package=quantmod}.
+
 \leavevmode\hypertarget{ref-spronk_carry_2013}{}%
 Spronk, Richard, Willem F. C. Verschoor, and Remco C. J. Zwinkels. 2013. ``Carry Trade and Foreign Exchange Rate Puzzles.'' \emph{European Economic Review} 60 (May): 17--31.
 
 \leavevmode\hypertarget{ref-toda_statistical_1995}{}%
 Toda, Hiro Y., and Taku Yamamoto. 1995. ``Statistical Inference in Vector Autoregressions with Possibly Integrated Processes.'' \emph{Journal of Econometrics} 66 (1): 225--50.
+
+\leavevmode\hypertarget{ref-tomio_carry_2020}{}%
+Tomio, Bruno Thiago. 2020. ``Carry Trade in Developing and Developed Countries: A Granger Causality Analysis with the Toda-Yamamoto Approach.'' \emph{Economics Bulletin} 40 (3): 2154--64.
 
 \newpage
 

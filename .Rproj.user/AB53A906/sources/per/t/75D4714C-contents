@@ -130,7 +130,7 @@ P_LCTR <- ggplot(data=G_LCTR, aes(x=Date)) +
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 9, face = "bold")) +
-  ggtitle("Carry trade ratio") +
+  ggtitle(expression(paste("Carry trade (", italic("CT"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.01))
 
 # LSM
@@ -147,7 +147,7 @@ P_LSM <- ggplot(data=G_LSM, aes(x=Date)) +
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 9, face = "bold")) +
-  ggtitle("Swiss Market Index (SSMI)") +
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.01))
 
 # LVIX
@@ -164,7 +164,7 @@ P_LVIX <- ggplot(data=G_LVIX, aes(x=Date)) +
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 9, face = "bold")) +
-  ggtitle("Market sentiment") +
+  ggtitle(expression(paste("Market sentiment (", italic("VIX"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.01))
 
 # IRDUSDSPOT
@@ -181,7 +181,7 @@ P_IRDUSDSPOT <- ggplot(data=G_IRDUSDSPOT, aes(x=Date)) +
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 9, face = "bold")) +
-  ggtitle("Interest rate differential, USD") +
+  ggtitle(expression(paste("Interest rate differential, USD (", italic("IRD"[USD]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.01))
 
 # LUSDCHF
@@ -198,7 +198,7 @@ P_LUSDCHF <- ggplot(data=G_LUSDCHF, aes(x=Date)) +
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 9, face = "bold")) +
-  ggtitle("USDCHF") +
+  ggtitle(expression(paste("Nominal exchange rate, USDCHF (", italic("ER"[USD]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.01))
 
 # LSMUSD
@@ -215,7 +215,7 @@ P_LSMUSD <- ggplot(data=G_LSMUSD, aes(x=Date)) +
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 9, face = "bold")) +
-  ggtitle("S&P 500 (^GSPC)") +
+  ggtitle(expression(paste("Foreign stock market, S&P 500 (", italic("FSM"[USD]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.01))
 
 # IRDEURSPOT
@@ -232,7 +232,7 @@ P_IRDEURSPOT <- ggplot(data=G_IRDEURSPOT, aes(x=Date)) +
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 9, face = "bold")) +
-  ggtitle("Interest rate differential, EUR") +
+  ggtitle(expression(paste("Interest rate differential, EUR (", italic("IRD"[EUR]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.01))
 
 # LEURCHF
@@ -249,7 +249,7 @@ P_LEURCHF <- ggplot(data=G_LEURCHF, aes(x=Date)) +
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 9, face = "bold")) +
-  ggtitle("EURCHF") +
+  ggtitle(expression(paste("Nominal exchange rate, EURCHF (", italic("ER"[EUR]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.01))
 
 # LSMEUR
@@ -266,7 +266,7 @@ P_LSMEUR <- ggplot(data=G_LSMEUR, aes(x=Date)) +
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 9, face = "bold")) +
-  ggtitle("EURONEXT 100 (^N100)") +
+  ggtitle(expression(paste("Foreign stock market, EURONEXT 100 (", italic("FSM"[EUR]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.01))
 
 # IRDJPYSPOT
@@ -283,7 +283,7 @@ P_IRDJPYSPOT <- ggplot(data=G_IRDJPYSPOT, aes(x=Date)) +
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 9, face = "bold")) +
-  ggtitle("Interest rate differential, JPY") +
+  ggtitle(expression(paste("Interest rate differential, JPY (", italic("IRD"[JPY]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.01))
 
 # LJPYCHF
@@ -300,7 +300,7 @@ P_LJPYCHF <- ggplot(data=G_LJPYCHF, aes(x=Date)) +
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 9, face = "bold")) +
-  ggtitle("JPYCHF") +
+  ggtitle(expression(paste("Nominal exchange rate, CHFJPY (", italic("ER"[JPY]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.01))
 
 # LSMJPY
@@ -317,7 +317,7 @@ P_LSMJPY <- ggplot(data=G_LSMJPY, aes(x=Date)) +
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 9, face = "bold")) +
-  ggtitle("Nikkei 225 (^N225)") +
+  ggtitle(expression(paste("Foreign stock market, Nikkei 225 (", italic("FSM"[JPY]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.01))
 
 # IRDGBPSPOT
@@ -334,7 +334,7 @@ P_IRDGBPSPOT <- ggplot(data=G_IRDGBPSPOT, aes(x=Date)) +
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 9, face = "bold")) +
-  ggtitle("Interest rate differential, GBP") +
+  ggtitle(expression(paste("Interest rate differential, GBP (", italic("IRD"[GBP]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.01))
 
 # LGBPCHF
@@ -351,7 +351,7 @@ P_LGBPCHF <- ggplot(data=G_LGBPCHF, aes(x=Date)) +
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 9, face = "bold")) +
-  ggtitle("GBPCHF") +
+  ggtitle(expression(paste("Nominal exchange rate, GBPCHF (", italic("ER"[GBP]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.01))
 
 # LSMGBP
@@ -368,7 +368,7 @@ P_LSMGBP <- ggplot(data=G_LSMGBP, aes(x=Date)) +
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 9, face = "bold")) +
-  ggtitle("FTSE 100 (^FTSE)") +
+  ggtitle(expression(paste("Foreign stock market, FTSE 100 (", italic("FSM"[GBP]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.01))
 
 # MERGE THEM ALL ####

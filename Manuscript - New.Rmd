@@ -480,32 +480,43 @@ Data and SVAR Methodology
 
 ## Data specification^[Data and command (Stata Do-file) are available at https://bttomio.github.io.]
 
-We collected two samples consisting of data which illustrate SNB monetary policy. We cross-analyzed them against the backdrop of the structural vector autoregressive (SVAR) framework model devised by Nishigaki (2007). It is a five-variable model, as indicated in Table 1. The PI period goes from October 2, 2007, to December 16, 2014. Our starting date coincides the beginning of monetary loosening in the US. Meanwhile, on December 18, 2014, the SNB dropped below the symbolical zero lower bound by setting the policy rate at -0.25% per year. Our NI period ranges from December 23, 2014, to November 12, 2019. In an effort to factor in the recent change in monetary policy in the US, a dummy variable (ME2) is created (equal to one from August 6, 2019, through November 12, 2019).
+To investigate the behaviour of the Swiss franc carry trade in the context of the SNB's negative policy interest rate, we structured a dataset for four target currencies currencies: US dollar (USD), euro (EUR), Japanese yen (JPY), and British pound (GBP). We cross-analysed them against the backdrop of the structural vector autoregressive (SVAR) framework model devised by Nishigaki (2007). Table 1 defines the six variables present in each dataset. On December 18, 2014, the SNB started with the negative policy interest rate by setting it at -0.25% per year. We rule out the possibility of sample-selection bias by using the longest available sample. Our period ranges from December 23, 2014, to September 15, 2020. The use of weekly data is the reason for the mismatch between the our period initial date and the start of the negative policy interest rates in Switzerland.
 
 ```{r Table1}
-df <- data.frame(Variables = c("\\multirow{2}{*}[0pt]{$CT$}", "$VIX$", "$SM$", "\\multirow{2}{*}[0pt]{$ER$}", "\\multirow{3}{*}[0pt]{$IRD$}", "\\multirow{3}{*}[0pt]{$FSM$}"),
+df <- data.frame(Variables = c("\\multirow{2}{*}[0pt]{$CT$}", "$VIX$", "$SM$", "\\multirow{2}{*}[0pt]{\\(ER_{i}\\)}",
+                               "\\multirow{3}{*}[0pt]{\\(IRD_{i}\\)}", "\\multirow{3}{*}[0pt]{\\(FSM_{i}\\)}"),
                  Text_1 = c("Ratio of short positions over long positions (Short/Long) of \nnon-commercial traders",
                             "Market sentiment (CBOE DJIA Volatility Index)",
                             "Domestic stock market: Swiss Market Index ($\\textasciicircum$SSMI)",
                             "Nominal exchange rates: USDCHF, EURCHF, CHFJPY, \nGBPCHF",
-                            "Interest rate differential using the spot Next London interbank\n offered rate (LIBOR) based on CHF, USD, EUR, JPY, and GBP",
+                            "Interest rate differential using the spot Next London interbank\n offered rate (LIBOR): CHF minus target currency (USD, EUR, JPY, and GBP)",
                             "Foreign stock markets: S$\\&$P 500 ($\\textasciicircum$GSPC) - USD,\n EURONEXT 100 ($\\textasciicircum$N100) - EUR, Nikkei 225 ($\\textasciicircum$N225) - JPY,\n FTSE 100 ($\\textasciicircum$FTSE)"),
                  Text_2 = c("\\multirow{2}{*}[0pt]{CFTC}", "FRED", "Yahoo Finance", "\\multirow{2}{*}[0pt]{Yahoo Finance}", "\\multirow{3}{*}[0pt]{FRED}", "\\multirow{3}{*}[0pt]{Yahoo Finance}"), stringsAsFactors = F)
 colnames(df) <- c("Variable", "Definition", "Source")
 df %>%
 mutate_all(linebreak) %>%
 kable("latex", caption = "Description of variables", booktabs = T, linesep = "", position = "!ht", align = "clc", escape = F) %>%
-  footnote(general = "All variables are in logarithms.", footnote_as_chunk = T) %>%
-  column_spec(2, width = "11,5cm")
+  column_spec(2, width = "11,5cm") %>%
+    footnote(
+    general = "Yahoo Finance data is gathered using the R package quantmod (function GetSymbols), developed by Ryan and Ulrich (2020). The R package BatchGetSymbols, written by Perlin (2020), was used to confirm that the collected data was clean. R code used to collect data can be supplied upon request. All variables are in natural logarithms, execpt the interest rate differentials.",
+    general_title = "Notes:",
+    footnote_as_chunk = T,
+    escape = F,
+    threeparttable = T
+  )
 ```
 
-As a proxy of the carry trade, we use weekly data of Swiss franc futures contracts in the US financial market in which non-commercial traders engage in. According to the  Commodity Futures Trading Commission (2020), traders are classified either as commercial or non-commercial. After filling a statement and being verified, a trading entity is classified as commercial if it uses futures contracts for hedging, as defined in the  CFTC Regulation 1.3, 17 CFR 1.3(z).  This categorization drew criticism on alleged grounds of naivete (Hartzmark 1987, p. 1296), as all other traders that do not qualify as hedgers are classified as non-commercial or speculators. Our study benefits from abundant past literature on the behaviour of speculators, prime among which is the CFTC data (e.g. Houthakker 1957; Chalupa 1982; Goldsteing 1983; Chang et al. 1997; Adrangi and Chatruth 1998; Klitgaard and Weir 2004; Mogford and Pain 2006; Galati et al. 2007; Nishigaki 2007; Brunnermeier et al. 2008; Gubler 2014; Mulligan and Steenkamp 2018; Kang et al. 2020).
+As a proxy of the carry trade, we use weekly data of Swiss franc futures contracts in the US financial market in which non-commercial traders engage in. This data is also known as the volume of carry trade, in contrast to the carry trade excess returns (prices). According to the Commodity Futures Trading Commission (2020), traders are classified either as commercial or non-commercial. After filling a statement and being verified, a trading entity is classified as commercial if it uses futures contracts for hedging, as defined in the  CFTC Regulation 1.3, 17 CFR 1.3(z).  This categorization drew criticism on alleged grounds of naivete (Hartzmark 1987, p. 1296), as all other traders that do not qualify as hedgers are classified as non-commercial or speculators. Our study benefits from abundant past literature on the behaviour of speculators, prime among which is the CFTC data (e.g. Houthakker 1957; Chalupa 1982; Goldsteing 1983; Chang et al. 1997; Adrangi and Chatruth 1998; Klitgaard and Weir 2004; Mogford and Pain 2006; Galati et al. 2007; Nishigaki 2007; Brunnermeier et al. 2008; Gubler 2014; Mulligan and Steenkamp 2018; Tomio 2020; Kang et al. 2020).
 
-In the present study, we use a ratio of short to long positions ($CT$). On day $t$ of a specific week, we divide the given number of contracts for each type of position. This ratio facilitates comparative analysis between countries. In this framework, a higher (lower) $CT$ would indicate an increase (decrease) in Swiss franc carry trade activity. Additionally, the reporting day $t$ of the CFTC data is used as the reference for the other variables.
+In the present study, we use a ratio of short to long positions ($CT$). On day $t$ of a specific week, we divide the given number of contracts for each type of position. This ratio facilitates comparative analysis between countries. In this framework, a higher (lower) $CT$ would indicate an increase (decrease) in Swiss franc carry trade activity. Additionally, the reporting day $t$ of the CFTC data is used as the reference for the other variables (Figure 2 presents all the time series).
+
+```{r F2, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Actual evolution the variables", fig.pos="!ht"}
+knitr::include_graphics("PLOTALL.png")
+```
 
 Nevertheless, any results derived from the use of our proxy of carry trade should be weighed against its own shortcomings, as previously highlighted by Galati et al. (2007), Curcuru et al. (2011), and Bank for International Settlements (2015). The first caveat relates to the restrictiveness of the official definition of trading activity, as contracts classified as a speculator (non-commercial) may not be used in carry trade strategy. Second, over-the-counter contracts, which are not subject to CFTC reporting requirements, are largely used in carry trade activities. Third, only a small fraction of the overall foreign exchange market activity is executed through exchanges, as pointed out by the BIS Triennial Bank Survey of Foreign Exchange and Derivative Market Activity (Galati et al. 2007).
 
-As acknowledged by market participants, CFTC data is a reliable indicator of carry trade trends (Bank for International Settlements 2015). This is, in large part, because it features robust, extensive publicly accessible data on speculative traders.
+Most importantly, as acknowledged by market participants, CFTC data is a reliable indicator of carry trade trends (Bank for International Settlements 2015). This is, in large part, because it features robust, extensive publicly accessible data on speculative traders.
 
 ## The SVAR model
 
