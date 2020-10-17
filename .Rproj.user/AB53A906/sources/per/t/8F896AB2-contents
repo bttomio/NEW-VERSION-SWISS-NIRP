@@ -520,7 +520,7 @@ g1_COIRF_ROB1_IMP_IRD_RESP_LER <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
+  ggtitle(expression(paste("Exchange rate (", italic("ER"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
@@ -593,7 +593,7 @@ g1_COIRF_ROB1_IMP_IRD_RESP_LFSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -674,7 +674,7 @@ g1_COIRF_ROB1_IMP_IRD_RESP_LSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -696,7 +696,7 @@ gCOIRF_ROB1_IRD_legend <-
         axis.title = element_blank(),
         legend.text = element_text(size = 15),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")")))
 
 gCOIRF_ROB1_IRD_legend <- get_legend(gCOIRF_ROB1_IRD_legend)
 
@@ -706,7 +706,7 @@ gCOIRF_ROB1_IRD_temp1 <- plot_grid(g1_COIRF_ROB1_IMP_IRD_RESP_LVIX, g1_COIRF_ROB
 gCOIRF_ROB1_IRD_temp2 <- plot_grid(g1_COIRF_ROB1_IMP_IRD_RESP_LFSM, g1_COIRF_ROB1_IMP_IRD_RESP_LSM, ncol = 2, align = "hv")
 gCOIRF_ROB1_IRD_NL <- plot_grid(gCOIRF_ROB1_IRD_temp1, gCOIRF_ROB1_IRD_temp2, ncol = 1)
 gCOIRF_ROB1_IRD <- plot_grid(gCOIRF_ROB1_IRD_NL, gCOIRF_ROB1_IRD_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("IRD"))), size = 15, 
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("IRD"[i]))), size = 15, 
                                fontfamily = "LM Roman 10", x = 0.53)
 gCOIRF_ROB1_IRD <- plot_grid(title, gCOIRF_ROB1_IRD, ncol = 1, rel_heights = c(0.05, 1))
 gCOIRF_ROB1_IRD_NL <- plot_grid(title, gCOIRF_ROB1_IRD_NL, ncol = 1, rel_heights = c(0.05, 1))
@@ -807,7 +807,7 @@ g1_COIRF_ROB1_IMP_LVIX_RESP_IRD <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Interest rate diferential (", italic("IRD"), ")"))) +
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LER ####
@@ -880,7 +880,7 @@ g1_COIRF_ROB1_IMP_LVIX_RESP_LER <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
+  ggtitle(expression(paste("Exchange rate (", italic("ER"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
@@ -953,7 +953,7 @@ g1_COIRF_ROB1_IMP_LVIX_RESP_LFSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -1034,7 +1034,7 @@ g1_COIRF_ROB1_IMP_LVIX_RESP_LSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -1056,7 +1056,7 @@ gCOIRF_ROB1_LVIX_legend <-
         axis.title = element_blank(),
         legend.text = element_text(size = 15),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")")))
 
 gCOIRF_ROB1_LVIX_legend <- get_legend(gCOIRF_ROB1_LVIX_legend)
 
@@ -1165,7 +1165,7 @@ g1_COIRF_ROB1_IMP_LER_RESP_IRD <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Interest rate differential (", italic("IRD"), ")"))) +
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LVIX ####
@@ -1319,7 +1319,7 @@ g1_COIRF_ROB1_IMP_LER_RESP_LFSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -1400,7 +1400,7 @@ g1_COIRF_ROB1_IMP_LER_RESP_LSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -1422,7 +1422,7 @@ gCOIRF_ROB1_LER_legend <-
         axis.title = element_blank(),
         legend.text = element_text(size = 15),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")")))
 
 gCOIRF_ROB1_LER_legend <- get_legend(gCOIRF_ROB1_LER_legend)
 
@@ -1432,7 +1432,7 @@ gCOIRF_ROB1_LER_temp1 <- plot_grid(g1_COIRF_ROB1_IMP_LER_RESP_IRD, g1_COIRF_ROB1
 gCOIRF_ROB1_LER_temp2 <- plot_grid(g1_COIRF_ROB1_IMP_LER_RESP_LFSM, g1_COIRF_ROB1_IMP_LER_RESP_LSM, ncol = 2, align = "hv")
 gCOIRF_ROB1_LER_NL <- plot_grid(gCOIRF_ROB1_LER_temp1, gCOIRF_ROB1_LER_temp2, ncol = 1)
 gCOIRF_ROB1_LER <- plot_grid(gCOIRF_ROB1_LER_NL, gCOIRF_ROB1_LER_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("ER"))), size = 15, 
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("ER"[i]))), size = 15, 
                                fontfamily = "LM Roman 10", x = 0.51)
 gCOIRF_ROB1_LER <- plot_grid(title, gCOIRF_ROB1_LER, ncol = 1, rel_heights = c(0.05, 1))
 gCOIRF_ROB1_LER_NL <- plot_grid(title, gCOIRF_ROB1_LER_NL, ncol = 1, rel_heights = c(0.05, 1))
@@ -1531,7 +1531,7 @@ g1_COIRF_ROB1_IMP_LFSM_RESP_IRD <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Interest rate diferential (", italic("IRD"), ")"))) +
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LVIX ####
@@ -1685,7 +1685,7 @@ g1_COIRF_ROB1_IMP_LFSM_RESP_LER <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
+  ggtitle(expression(paste("Exchange rate (", italic("ER"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -1766,7 +1766,7 @@ g1_COIRF_ROB1_IMP_LFSM_RESP_LSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -1788,7 +1788,7 @@ gCOIRF_ROB1_LFSM_legend <-
         axis.title = element_blank(),
         legend.text = element_text(size = 15),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")")))
 
 gCOIRF_ROB1_LFSM_legend <- get_legend(gCOIRF_ROB1_LFSM_legend)
 
@@ -1798,7 +1798,7 @@ gCOIRF_ROB1_LFSM_temp1 <- plot_grid(g1_COIRF_ROB1_IMP_LFSM_RESP_IRD, g1_COIRF_RO
 gCOIRF_ROB1_LFSM_temp2 <- plot_grid(g1_COIRF_ROB1_IMP_LFSM_RESP_LER, g1_COIRF_ROB1_IMP_LFSM_RESP_LSM, ncol = 2, align = "hv")
 gCOIRF_ROB1_LFSM_NL <- plot_grid(gCOIRF_ROB1_LFSM_temp1, gCOIRF_ROB1_LFSM_temp2, ncol = 1)
 gCOIRF_ROB1_LFSM <- plot_grid(gCOIRF_ROB1_LFSM_NL, gCOIRF_ROB1_LFSM_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("FSM"))), size = 15, 
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("FSM"[i]))), size = 15, 
                                fontfamily = "LM Roman 10", x = 0.53)
 gCOIRF_ROB1_LFSM <- plot_grid(title, gCOIRF_ROB1_LFSM, ncol = 1, rel_heights = c(0.05, 1))
 gCOIRF_ROB1_LFSM_NL <- plot_grid(title, gCOIRF_ROB1_LFSM_NL, ncol = 1, rel_heights = c(0.05, 1))
@@ -1897,7 +1897,7 @@ g1_COIRF_ROB1_IMP_LSM_RESP_IRD <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Interest rate diferential (", italic("IRD"), ")"))) +
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LVIX ####
@@ -2051,7 +2051,7 @@ g1_COIRF_ROB1_IMP_LSM_RESP_LER <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
+  ggtitle(expression(paste("Exchange rate (", italic("ER"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
@@ -2124,7 +2124,7 @@ g1_COIRF_ROB1_IMP_LSM_RESP_LFSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -2146,7 +2146,7 @@ gCOIRF_ROB1_LSM_legend <-
         axis.title = element_blank(),
         legend.text = element_text(size = 15),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")")))
 
 gCOIRF_ROB1_LSM_legend <- get_legend(gCOIRF_ROB1_LSM_legend)
 
@@ -2359,7 +2359,7 @@ g1_SIRF_ROB1_IMP_IRD_RESP_LER <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
+  ggtitle(expression(paste("Exchange rate (", italic("ER"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
@@ -2432,7 +2432,7 @@ g1_SIRF_ROB1_IMP_IRD_RESP_LFSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -2513,7 +2513,7 @@ g1_SIRF_ROB1_IMP_IRD_RESP_LSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -2535,7 +2535,7 @@ gSIRF_ROB1_IRD_legend <-
         axis.title = element_blank(),
         legend.text = element_text(size = 15),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")")))
 
 gSIRF_ROB1_IRD_legend <- get_legend(gSIRF_ROB1_IRD_legend)
 
@@ -2545,7 +2545,7 @@ gSIRF_ROB1_IRD_temp1 <- plot_grid(g1_SIRF_ROB1_IMP_IRD_RESP_LVIX, g1_SIRF_ROB1_I
 gSIRF_ROB1_IRD_temp2 <- plot_grid(g1_SIRF_ROB1_IMP_IRD_RESP_LFSM, g1_SIRF_ROB1_IMP_IRD_RESP_LSM, ncol = 2, align = "hv")
 gSIRF_ROB1_IRD_NL <- plot_grid(gSIRF_ROB1_IRD_temp1, gSIRF_ROB1_IRD_temp2, ncol = 1)
 gSIRF_ROB1_IRD <- plot_grid(gSIRF_ROB1_IRD_NL, gSIRF_ROB1_IRD_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("IRD"))), size = 15, 
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("IRD"[i]))), size = 15, 
                                fontfamily = "LM Roman 10", x = 0.53)
 gSIRF_ROB1_IRD <- plot_grid(title, gSIRF_ROB1_IRD, ncol = 1, rel_heights = c(0.05, 1))
 gSIRF_ROB1_IRD_NL <- plot_grid(title, gSIRF_ROB1_IRD_NL, ncol = 1, rel_heights = c(0.05, 1))
@@ -2646,7 +2646,7 @@ g1_SIRF_ROB1_IMP_LVIX_RESP_IRD <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Interest rate diferential (", italic("IRD"), ")"))) +
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LER ####
@@ -2719,7 +2719,7 @@ g1_SIRF_ROB1_IMP_LVIX_RESP_LER <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
+  ggtitle(expression(paste("Exchange rate (", italic("ER"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
@@ -2792,7 +2792,7 @@ g1_SIRF_ROB1_IMP_LVIX_RESP_LFSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -2873,7 +2873,7 @@ g1_SIRF_ROB1_IMP_LVIX_RESP_LSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -2895,7 +2895,7 @@ gSIRF_ROB1_LVIX_legend <-
         axis.title = element_blank(),
         legend.text = element_text(size = 15),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")")))
 
 gSIRF_ROB1_LVIX_legend <- get_legend(gSIRF_ROB1_LVIX_legend)
 
@@ -3004,7 +3004,7 @@ g1_SIRF_ROB1_IMP_LER_RESP_IRD <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Interest rate differential (", italic("IRD"), ")"))) +
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LVIX ####
@@ -3158,7 +3158,7 @@ g1_SIRF_ROB1_IMP_LER_RESP_LFSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -3239,7 +3239,7 @@ g1_SIRF_ROB1_IMP_LER_RESP_LSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -3261,7 +3261,7 @@ gSIRF_ROB1_LER_legend <-
         axis.title = element_blank(),
         legend.text = element_text(size = 15),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")")))
 
 gSIRF_ROB1_LER_legend <- get_legend(gSIRF_ROB1_LER_legend)
 
@@ -3271,7 +3271,7 @@ gSIRF_ROB1_LER_temp1 <- plot_grid(g1_SIRF_ROB1_IMP_LER_RESP_IRD, g1_SIRF_ROB1_IM
 gSIRF_ROB1_LER_temp2 <- plot_grid(g1_SIRF_ROB1_IMP_LER_RESP_LFSM, g1_SIRF_ROB1_IMP_LER_RESP_LSM, ncol = 2, align = "hv")
 gSIRF_ROB1_LER_NL <- plot_grid(gSIRF_ROB1_LER_temp1, gSIRF_ROB1_LER_temp2, ncol = 1)
 gSIRF_ROB1_LER <- plot_grid(gSIRF_ROB1_LER_NL, gSIRF_ROB1_LER_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("ER"))), size = 15, 
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("ER"[i]))), size = 15, 
                                fontfamily = "LM Roman 10", x = 0.51)
 gSIRF_ROB1_LER <- plot_grid(title, gSIRF_ROB1_LER, ncol = 1, rel_heights = c(0.05, 1))
 gSIRF_ROB1_LER_NL <- plot_grid(title, gSIRF_ROB1_LER_NL, ncol = 1, rel_heights = c(0.05, 1))
@@ -3370,7 +3370,7 @@ g1_SIRF_ROB1_IMP_LFSM_RESP_IRD <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Interest rate diferential (", italic("IRD"), ")"))) +
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LVIX ####
@@ -3524,7 +3524,7 @@ g1_SIRF_ROB1_IMP_LFSM_RESP_LER <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
+  ggtitle(expression(paste("Exchange rate (", italic("ER"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -3605,7 +3605,7 @@ g1_SIRF_ROB1_IMP_LFSM_RESP_LSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -3627,7 +3627,7 @@ gSIRF_ROB1_LFSM_legend <-
         axis.title = element_blank(),
         legend.text = element_text(size = 15),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")")))
 
 gSIRF_ROB1_LFSM_legend <- get_legend(gSIRF_ROB1_LFSM_legend)
 
@@ -3637,7 +3637,7 @@ gSIRF_ROB1_LFSM_temp1 <- plot_grid(g1_SIRF_ROB1_IMP_LFSM_RESP_IRD, g1_SIRF_ROB1_
 gSIRF_ROB1_LFSM_temp2 <- plot_grid(g1_SIRF_ROB1_IMP_LFSM_RESP_LER, g1_SIRF_ROB1_IMP_LFSM_RESP_LSM, ncol = 2, align = "hv")
 gSIRF_ROB1_LFSM_NL <- plot_grid(gSIRF_ROB1_LFSM_temp1, gSIRF_ROB1_LFSM_temp2, ncol = 1)
 gSIRF_ROB1_LFSM <- plot_grid(gSIRF_ROB1_LFSM_NL, gSIRF_ROB1_LFSM_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("FSM"))), size = 15, 
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("FSM"[i]))), size = 15, 
                                fontfamily = "LM Roman 10", x = 0.53)
 gSIRF_ROB1_LFSM <- plot_grid(title, gSIRF_ROB1_LFSM, ncol = 1, rel_heights = c(0.05, 1))
 gSIRF_ROB1_LFSM_NL <- plot_grid(title, gSIRF_ROB1_LFSM_NL, ncol = 1, rel_heights = c(0.05, 1))
@@ -3736,7 +3736,7 @@ g1_SIRF_ROB1_IMP_LSM_RESP_IRD <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Interest rate diferential (", italic("IRD"), ")"))) +
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LVIX ####
@@ -3890,7 +3890,7 @@ g1_SIRF_ROB1_IMP_LSM_RESP_LER <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
+  ggtitle(expression(paste("Exchange rate (", italic("ER"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
@@ -3963,7 +3963,7 @@ g1_SIRF_ROB1_IMP_LSM_RESP_LFSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Foreign stock market (", italic("FSM"), ")"))) +
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -3985,7 +3985,7 @@ gSIRF_ROB1_LSM_legend <-
         axis.title = element_blank(),
         legend.text = element_text(size = 15),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")")))
+  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")")))
 
 gSIRF_ROB1_LSM_legend <- get_legend(gSIRF_ROB1_LSM_legend)
 

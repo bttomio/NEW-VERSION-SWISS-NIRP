@@ -471,7 +471,7 @@ g1_COIRF_IMP_LCTR_RESP_IRD <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 11)) + 
-  ggtitle(expression(paste("Interest rate differential (", italic("IRD"), ")"))) +
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LVIX ####
@@ -555,7 +555,7 @@ g1_COIRF_IMP_LCTR_RESP_LER <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 11)) + 
-  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
+  ggtitle(expression(paste("Exchange rate (", italic("ER"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
@@ -597,7 +597,7 @@ g1_COIRF_IMP_LCTR_RESP_LFSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 11)) + 
-  ggtitle(expression(paste("Foreign stock market index (", italic("FSM"), ")"))) +
+  ggtitle(expression(paste("Foreign stock market index (", italic("FSM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -733,7 +733,7 @@ g1_COIRF_RESP_LCTR_IMP_IRD <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 11)) + 
-  ggtitle(expression(paste("Interest rate differential (", italic("IRD"), ")"))) +
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LVIX ####
@@ -817,7 +817,7 @@ g1_COIRF_RESP_LCTR_IMP_LER <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 11)) + 
-  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
+  ggtitle(expression(paste("Exchange rate (", italic("ER"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LFSM ####
@@ -859,7 +859,7 @@ g1_COIRF_RESP_LCTR_IMP_LFSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 11)) + 
-  ggtitle(expression(paste("Foreign stock market index (", italic("FSM"), ")"))) +
+  ggtitle(expression(paste("Foreign stock market index (", italic("FSM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LSM ####
@@ -996,7 +996,7 @@ g1_SIRF_IMP_LCTR_RESP_IRD <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 11)) + 
-  ggtitle(expression(paste("Interest rate differential (", italic("IRD"), ")"))) +
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LVIX ####
@@ -1080,7 +1080,7 @@ g1_SIRF_IMP_LCTR_RESP_LER <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 11)) + 
-  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
+  ggtitle(expression(paste("Exchange rate (", italic("ER"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LFSM ####
@@ -1122,7 +1122,7 @@ g1_SIRF_IMP_LCTR_RESP_LFSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 11)) + 
-  ggtitle(expression(paste("Foreign stock market index (", italic("FSM"), ")"))) +
+  ggtitle(expression(paste("Foreign stock market index (", italic("FSM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # RESPONSE LSM ####
@@ -1258,7 +1258,7 @@ g1_SIRF_RESP_LCTR_IMP_IRD <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 11)) + 
-  ggtitle(expression(paste("Interest rate differential (", italic("IRD"), ")"))) +
+  ggtitle(expression(paste("Interest rate differential (", italic("IRD"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LVIX ####
@@ -1342,7 +1342,7 @@ g1_SIRF_RESP_LCTR_IMP_LER <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 11)) + 
-  ggtitle(expression(paste("Exchange rate (", italic("ER"), ")"))) +
+  ggtitle(expression(paste("Exchange rate (", italic("ER"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LFSM ####
@@ -1384,7 +1384,7 @@ g1_SIRF_RESP_LCTR_IMP_LFSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 11)) + 
-  ggtitle(expression(paste("Foreign stock market index (", italic("FSM"), ")"))) +
+  ggtitle(expression(paste("Foreign stock market index (", italic("FSM"[i]), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # IMPULSE LSM ####

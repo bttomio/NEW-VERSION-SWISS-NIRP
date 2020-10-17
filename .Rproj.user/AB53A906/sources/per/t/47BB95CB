@@ -3,7 +3,7 @@
     "path": "C:/Papier-Guillaume/LATEST DATA AND ESTIMATIONS/CTF/Final version/NEW VERSION/Final results.Rmd",
     "project_path": "Final results.Rmd",
     "type": "r_markdown",
-    "hash": "1778685124",
+    "hash": "139128275",
     "contents": "",
     "dirty": false,
     "created": 1601220666212.0,
@@ -11,15 +11,15 @@
     "relative_order": 2,
     "properties": {
         "tempName": "Untitled1",
-        "cursorPosition": "47,297",
+        "cursorPosition": "47,0",
         "scrollLine": "0"
     },
-    "folds": "",
-    "lastKnownWriteTime": 1601327920,
+    "folds": "53|24|431|0|\n",
+    "lastKnownWriteTime": 1602684622,
     "encoding": "UTF-8",
     "collab_server": "",
     "source_window": "",
-    "last_content_update": 1601327920776,
+    "last_content_update": 1602794489196,
     "read_only": false,
     "read_only_alternatives": []
 }
