@@ -81,7 +81,7 @@ Of particular interest is the side effect of the above-mentioned “forward prem
 
 Another strand of research has collected data on broader capital flows to explore the negative impact of carry trade activity (e.g. Dodd and Griffith-Jones 2007; Spronk et al. 2013; Fritz and Prates 2014; Prates and Paula 2017; Goda and Priewe 2019). This is an arduous undertaking, as the balance of payments makes it impossible to distinguish carry trade from other types of flows. Agrippino and Rey (2013) went down a similar path but relied on the Bank of International Settlements for international banking statistics.
 
-In dealing with the data on speculative positions in the US futures market, our approach is indebted to Nishigaki (2007). Our paper explores the impacts of the carry trade using CFTC data, not estimated carry trade returns. There lies the distinctiveness of our undertaking with regard to previous approaches.
+In dealing with the data on speculative positions in the US futures market, our approach is indebted to Nishigaki (2007) abd Gubler (2014). Our paper explores the impacts of the carry trade using CFTC data, not estimated carry trade returns. There lies the distinctiveness of our undertaking with regard to previous approaches.
 
 To our knowledge, no research has to this day investigated the Swiss franc carry trade in periods of negative policy interest rates using CFTC data. Hameed and Rose (2018) assert that negative interest rates in Switzerland bear no effect on carry trade returns. They find no sufficient evidence that negative interest rates on exchange rate behaviour. This contradicts the view held by the SNB that the effects of a negative interest rate policy would become apparent in the exchange rate channel (Jordan 2016). More in line with our results, Kay (2018) points out that negative policy interest rates encourage carry trade, which may also increase risks with their unpredictable unwind.
 
@@ -122,11 +122,7 @@ As a proxy of the carry trade, we use weekly data of Swiss franc futures contrac
 
 Our study benefits from abundant past literature on the behaviour of speculators, prime among which is the CFTC data (e.g. Houthakker 1957; Chalupa 1982; Goldsteing 1983; Chang et al. 1997; Adrangi and Chatruth 1998; Klitgaard and Weir 2004; Mogford and Pain 2006; Galati et al. 2007; Nishigaki 2007; Brunnermeier et al. 2008; Gubler 2014; Mulligan and Steenkamp 2018; Tomio 2020; Kang et al. 2020).
 
-In the present study, we use a ratio of short to long positions ($CT$). On day $t$ of a specific week, we divide the given number of contracts for each type of position. This ratio facilitates comparative analysis between countries. In this framework, a higher (lower) $CT$ would indicate an increase (decrease) in Swiss franc carry trade activity. Additionally, the reporting day $t$ of the CFTC data is used as the reference for the other variables (Figure 2 presents all the time series).
-
-```{r F2, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Actual evolution the variables", fig.pos="!ht"}
-knitr::include_graphics("PLOTALL.png")
-```
+In the present study, we use a ratio of short to long positions ($CT$). On day $t$ of a specific week, we divide the given number of contracts for each type of position. This ratio facilitates comparative analysis between countries. In this framework, a higher (lower) $CT$ would indicate an increase (decrease) in Swiss franc carry trade activity. Additionally, the reporting day $t$ of the CFTC data is used as the reference for the other variables^[Figure A1 in the Appendix presents the actual evolution of all the time series.].
 
 Nevertheless, any results derived from the use of our proxy of carry trade should be weighed against its own shortcomings, as previously highlighted by Galati et al. (2007), Curcuru et al. (2011), and Bank for International Settlements (2015). The first caveat relates to the restrictiveness of the official definition of trading activity, as contracts classified as a speculator (non-commercial) may not be used in carry trade strategy. Second, over-the-counter contracts, which are not subject to CFTC reporting requirements, are largely used in carry trade activities. Third, only a small fraction of the overall foreign exchange market activity is executed through exchanges, as pointed out by the BIS Triennial Bank Survey of Foreign Exchange and Derivative Market Activity (Galati et al. 2007).
 
@@ -167,9 +163,11 @@ g(SM,IRD_{i}) & g(SM,VIX) & g(SM,CT) & g(SM,ER_{i}) & g(SM,FSM_{i}) & 1
 =\mathbf{B}v_{i,t}$}
 \end{equation}
 
-EXPLAIN THE VARIABLES
+The choice of employing a lower-triangular contemporaneous-effect matrix $\mathbf{A}$ imposes some important restrictions. The identification assumptions used in the SVAR model follow the model proposed by Nishigaki (2007). The first equation represents the interest rate differentials ($IRD_{i}$) between Switzerland and the major currencies. We assume this first variable as being exogenous to the other variables in the model. As a borrowing cost, the interest rate differentials impact the global market sentiment ($VIX$) in the second equation. The Swiss franc carry trade activity ($CT$) appears is the third equation, depending on both interest rate differentials and market sentiment. An increase in the policy rate in Switzerland would increase the cost of borrowing, causing a decrease in carry trade. Further, a pessimism in the market sentiment would hinder the carry trade activity (Brunnermeier et al. 2008).
 
-Additionally, we follow in the footsteps of Chen et al. (2016) in estimating the SVAR model using the method formulated by Toda and Yamamoto (1995). Amiri and Ventelou (2012) favour this approach because it reduces the risks of a possible misspecification of the models in the presence of non-stationary variables. By using this approach, we can capture long-term information with level variables. The long-term effect is preferable due to the fact that our proxy of carry trade indicates trends of this speculative activity.
+The fourth equation shows the exchange rates ($ER_{i}$) depend on interest rate differentials, market sentiment, and carry trade. Based on the interest rate parity, exchange rates are impacted by the differences in interest rates. Following Grisse and Nitschka (2015), the Swiss franc depreciates against major currencies (US dollar, Japanese yen, and British pound) in response to increases in global risk. As for the relation between the foreign exchange and the carry trade activity, a depreciation in the exchange rate is usually associated with a build-up in short positions (Mogford and Pain, 2006). In the fifth and sixth equations, we state that stock market indices ($SM$ and $FSM_{i}$) are affected by all the other variables in the model. This is a linkage with portfolio rebalancing, based on the uncovered equity parity condition (UEP) (Curcuru et al. 2014; Girardin and Namim 2019).
+
+In order to estimate the SVAR model, we follow in the footsteps of Chen et al. (2016), who use the approach formulated by Toda and Yamamoto (1995). Additionally, Amiri and Ventelou (2012) favour this approach because it reduces the risks of a possible misspecification of the models in the presence of non-stationary variables. By using this approach, we can capture long-term information with level variables. The long-term effect is preferable due to the fact that our proxy of carry trade indicates trends of this speculative activity.
 
 The application of this technique is straightforward. First, we apply unit roots tests developed by Clemente et al. (1998). These tests consider one structural break with unknown breakpoints. We choose the innovational outlier (IO) model, which is more relevant to our data (the mean of series shifts gradually). The results are presented in Table 2^[ Variables that are not stationary in levels must be added as lagged exogenous variables in the SVAR model. The number of lags of these variables is specified by $d$ plus $p$. In doing so, we are proceeding with a modified Wald test (MWald test). Therefore, as asserted by Toda and Yamamoto (1995, p. 226), “it is clearly desirable to have a testing procedure which is robust to the integration and cointegration properties of the process so as to avoid the possible pretest biases.”].
 
@@ -208,8 +206,7 @@ kable(tab2, "latex", caption = "Clemente-Montañés-Reyes unit-root tests, innov
   footnote(general = "Critical value (T $= \\\\infty$, 5\\\\% sig.) = -4.19 (Perron and Vogelsang 1992, Table 4).", footnote_as_chunk = T, escape = F)
 ```
 
-The structure of the exogenous variables of the final estimated models is provided in Table 3 (see Appendix B for more details on the models specification). We explore the results of these models in the next section.
-
+The structure of the exogenous variables of the final estimated models is provided in Table 3 (see Appendix B for more details on the models specification). Three time dummies are added: (1) $USME$, monetary easing in the US (8/6/2019-9/15/2020); (2) $NIJPY$, negative policy interest rate in Japan (9/27/2016-9/15/2020); and (3) BREXIT, effective date of withdrawal of the United Kingdom from the European Union (2/4/2020-9/15/2020). 
 ```{r Table3}
 taba4 <- data.frame(Text_0 = c("USD", "EUR", "JPY", "GBP"),
                  Text_1 = c("2", "2", "2", "1"),
@@ -384,6 +381,12 @@ kable(taba1, "latex", caption = "Table A1: Descriptive statistics", booktabs = T
   #column_spec(3, width = "2cm") %>%
   #column_spec(4, width = "2cm") %>%
   #column_spec(5, width = "2cm")
+```
+
+\newpage
+
+```{r F2, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Figure A1: Actual evolution the variables", fig.pos="!ht"}
+knitr::include_graphics("PLOTALL.png")
 ```
 
 \newpage
