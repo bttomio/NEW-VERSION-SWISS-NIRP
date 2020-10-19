@@ -2199,7 +2199,7 @@ ggsave(filename = "gCOIRF_ROB1_ALL_v3.png", gCOIRF_ROB1_ALL_v3,
        width = 10, height = 25, dpi = 600, units = "in", device='png')
 
 gCOIRF_ROB1_ALL_FINAL_temp1 <- plot_grid(gCOIRF_ROB1_LVIX_GL_NL, gCOIRF_ROB1_IRD_GL_NL, gCOIRF_ROB1_LER_GL_NL, ncol = 3, align = "hv")
-gCOIRF_ROB1_ALL_FINAL_temp2 <- plot_grid(NULL, gCOIRF_ROB1_LFSM_GL_NL, gCOIRF_ROB1_LSM_GL_NL, NULL, ncol = 4, rel_widths = c(0.17,0.33,0.33,0.17))
+gCOIRF_ROB1_ALL_FINAL_temp2 <- plot_grid(NULL, gCOIRF_ROB1_LFSM_GL_NL, NULL, gCOIRF_ROB1_LSM_GL_NL, NULL, ncol = 5, rel_widths = c(0.16,0.33,0.02,0.33,0.16))
 gCOIRF_ROB1_ALL_FINAL <- plot_grid(gCOIRF_ROB1_ALL_FINAL_temp1, gCOIRF_ROB1_ALL_FINAL_temp2, ncol = 1)
 gCOIRF_ROB1_ALL_FINAL <- plot_grid(gCOIRF_ROB1_ALL_FINAL, gCOIRF_ROB1_LSM_legend, ncol = 1, rel_heights = c(1, 0.05))
 ggsave(filename = "gCOIRF_ROB1_ALL_FINAL.png", gCOIRF_ROB1_ALL_FINAL,
@@ -4038,7 +4038,7 @@ ggsave(filename = "gSIRF_ROB1_ALL_v3.png", gSIRF_ROB1_ALL_v3,
        width = 10, height = 25, dpi = 600, units = "in", device='png')
 
 gSIRF_ROB1_ALL_FINAL_temp1 <- plot_grid(gSIRF_ROB1_LVIX_GL_NL, gSIRF_ROB1_IRD_GL_NL, gSIRF_ROB1_LER_GL_NL, ncol = 3, align = "hv")
-gSIRF_ROB1_ALL_FINAL_temp2 <- plot_grid(NULL, gSIRF_ROB1_LFSM_GL_NL, gSIRF_ROB1_LSM_GL_NL, NULL, ncol = 4, rel_widths = c(0.17,0.33,0.33,0.17))
+gSIRF_ROB1_ALL_FINAL_temp2 <- plot_grid(NULL, gSIRF_ROB1_LFSM_GL_NL, NULL, gSIRF_ROB1_LSM_GL_NL, NULL, ncol = 5, rel_widths = c(0.16,0.33,0.02,0.33,0.16))
 gSIRF_ROB1_ALL_FINAL <- plot_grid(gSIRF_ROB1_ALL_FINAL_temp1, gSIRF_ROB1_ALL_FINAL_temp2, ncol = 1)
 gSIRF_ROB1_ALL_FINAL <- plot_grid(gSIRF_ROB1_ALL_FINAL, gSIRF_ROB1_LSM_legend, ncol = 1, rel_heights = c(1, 0.05))
 ggsave(filename = "gSIRF_ROB1_ALL_FINAL.png", gSIRF_ROB1_ALL_FINAL,

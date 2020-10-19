@@ -108,7 +108,7 @@ mutate_all(linebreak) %>%
 kable("latex", caption = "Description of variables", booktabs = T, linesep = "", position = "!ht", align = "clc", escape = F) %>%
   column_spec(2, width = "11,5cm") %>%
     footnote(
-    general = "Yahoo Finance data is gathered using the R package quantmod (function GetSymbols), developed by Ryan and Ulrich (2020). The R package BatchGetSymbols, written by Perlin (2020), was used to confirm that the collected data was clean. R code used to collect data can be supplied upon request. All variables are in natural logarithms, execpt the interest rate differentials.",
+    general = "Yahoo Finance data is gathered using the R package quantmod (function GetSymbols), developed by Ryan and Ulrich (2020). The R package BatchGetSymbols, written by Perlin (2020), was used to confirm that the collected data was clean. R code used to collect data can be supplied upon request. All variables are in natural logarithms, execpt the interest rate differentials. Check Appendix A for more details on the data.",
     general_title = "Notes:",
     footnote_as_chunk = T,
     escape = F,
@@ -122,7 +122,7 @@ As a proxy of the carry trade, we use weekly data of Swiss franc futures contrac
 
 Our study benefits from abundant past literature on the behaviour of speculators, prime among which is the CFTC data (e.g. Houthakker 1957; Chalupa 1982; Goldsteing 1983; Chang et al. 1997; Adrangi and Chatruth 1998; Klitgaard and Weir 2004; Mogford and Pain 2006; Galati et al. 2007; Nishigaki 2007; Brunnermeier et al. 2008; Gubler 2014; Mulligan and Steenkamp 2018; Tomio 2020; Kang et al. 2020).
 
-In the present study, we use a ratio of short to long positions ($CT$). On day $t$ of a specific week, we divide the given number of contracts for each type of position. This ratio facilitates comparative analysis between countries. In this framework, a higher (lower) $CT$ would indicate an increase (decrease) in Swiss franc carry trade activity. Additionally, the reporting day $t$ of the CFTC data is used as the reference for the other variables^[Figure A1 in the Appendix presents the actual evolution of all the time series.].
+In the present study, we use a ratio of short to long positions ($CT$). On day $t$ of a specific week, we divide the given number of contracts for each type of position. This ratio facilitates comparative analysis between countries. In this framework, a higher (lower) $CT$ would indicate an increase (decrease) in Swiss franc carry trade activity. Additionally, the reporting day $t$ of the CFTC data is used as the reference for the other variables.
 
 Nevertheless, any results derived from the use of our proxy of carry trade should be weighed against its own shortcomings, as previously highlighted by Galati et al. (2007), Curcuru et al. (2011), and Bank for International Settlements (2015). The first caveat relates to the restrictiveness of the official definition of trading activity, as contracts classified as a speculator (non-commercial) may not be used in carry trade strategy. Second, over-the-counter contracts, which are not subject to CFTC reporting requirements, are largely used in carry trade activities. Third, only a small fraction of the overall foreign exchange market activity is executed through exchanges, as pointed out by the BIS Triennial Bank Survey of Foreign Exchange and Derivative Market Activity (Galati et al. 2007).
 
@@ -340,13 +340,13 @@ nocite: '@*'
 
 \newpage
 
-# Appendix {.unnumbered}
+# Appendixes {.unnumbered}
 
-Explain appendix!
-
-# Appendix A - Descriptive statistics {.unnumbered}
+# Appendix A - Descriptive statistics and actual evolution of the variables {.unnumbered}
 
 \captionsetup[table]{labelformat=empty}
+
+\captionsetup[figure]{labelformat=empty}
 
 ```{r TableA1, tab.cap = NULL}
 taba1 <- structure(list(` ` = c("$CT$", "$SM$", "$VIX$", "$ER\\textsubscript{USD}$", 
@@ -371,7 +371,7 @@ taba1 <- structure(list(` ` = c("$CT$", "$SM$", "$VIX$", "$ER\\textsubscript{USD
 -15L))
 
 kable(taba1, "latex", caption = "Table A1: Descriptive statistics", booktabs = T, align = "lccccccc", position = "!ht", escape = F) %>%
-  pack_rows("All models", 1, 3) %>%
+  pack_rows("Present in all models", 1, 3) %>%
   pack_rows("USD model", 4, 6) %>%
   pack_rows("EUR model", 7, 9) %>%
   pack_rows("JPY model", 10, 12) %>%
@@ -434,8 +434,6 @@ kable(tabb2, "latex", caption = "Table B2: Lagrange-multiplier (LM) test for res
   column_spec(2:5, width = "2,2cm")
 ```
 
-\captionsetup[figure]{labelformat=empty}
-
 ```{r FigureB1, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Figure B1: Eigenvalue stability condition for each model", fig.pos="!ht"}
 knitr::include_graphics("gSTAB.png")
 ```
@@ -444,11 +442,11 @@ knitr::include_graphics("gSTAB.png")
 
 # Appendix C - Structural IRFs {.unnumbered}
 
-````{r fig2, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Structural impulse responses of \\textit{CT} in each model", fig.pos="h"}
+````{r figc1, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Figure C1: Structural impulse responses of \\textit{CT} in each model", fig.pos="h"}
 knitr::include_graphics("gSIRF40.png")
 ```
 
-````{r fig4, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Structural impulse responses to the \\textit{CT} shock in each model", fig.pos="!ht"}
+````{r figc2, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Figure C2: Structural impulse responses to the \\textit{CT} shock in each model", fig.pos="!ht"}
 knitr::include_graphics("gSIRF40_RESP40.png")
 ```
 
@@ -456,32 +454,104 @@ knitr::include_graphics("gSIRF40_RESP40.png")
 
 # Appendix D - Robustness checks {.unnumbered}
 
-Explain the procedures!
+In the first robustness check, we follow the results of the Granger causality tests on Table D1 to re-estimate the models with a new ordering: 
 
-```{r FigureA2, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Figure A2: Models estimated with new ordering of variables, impulse to the \\textit{CT} in each model (structural impulse responses)", fig.pos="!ht"}
+(1) USD model, $IRD_{i}$$\rightarrow$$VIX$$\rightarrow$$ER_{i}$$\rightarrow$$FSM_{i}$$\rightarrow$$SM$$\rightarrow$$CT$; 
+
+(2) EUR model, $IRD_{i}$$\rightarrow$$VIX$$\rightarrow$$SM$$\rightarrow$$CT$$\rightarrow$$FSM_{i}$$\rightarrow$$ER_{i}$; 
+
+(3) JPY model, $IRD_{i}$$\rightarrow$$VIX$$\rightarrow$$ER_{i}$$\rightarrow$$SM_{i}$$\rightarrow$$SM$$\rightarrow$$CT$; 
+
+(4) GBP model, $CT$$\rightarrow$$IRD_{i}$$\rightarrow$$VIX$$\rightarrow$$ER_{i}$$\rightarrow$$SM_{i}$$\rightarrow$$SM$. 
+
+As shown by Figures D2 to D5, results do not change significantly.
+
+```{r TableD1, tab.cap = NULL}
+tabd1 <- structure(list(c("$IRD_{USD}$", "$VIX$", "$CT$", "$ER_{USD}$", 
+"$FSM_{USD}$", "$SM$", "All", "$IRD_{EUR}$", "$VIX$", "$CT$", 
+"$ER_{EUR}$", "$FSM_{EUR}$", "$SM$", "All", "$IRD_{JPY}$", "$VIX$", 
+"$CT$", "$ER_{JPY}$", "$FSM_{JPY}$", "$SM$", "All", "$IRD_{GBP}$", 
+"$VIX$", "$CT$", "$ER_{GBP}$", "$FSM_{GBP}$", "$SM$", "All"), 
+    `$IRD_{i}$` = c("-", "0.6421    ", "0.9104    ", "0.4633    ", 
+    "0.4813    ", "0.0158**  ", "0.0358**  ", "-", "0.1008    ", 
+    "0.0729*   ", "0.0766*   ", "0.0322**  ", "0.4919    ", "0.0055*** ", 
+    "-", "0.6141    ", "0.0551*   ", "0.7415    ", "0.4635    ", 
+    "0.3341    ", "0.2153    ", "-", "0.1908    ", "0.5679    ", 
+    "0.0075*** ", "0.0006*** ", "0.8352    ", "0.0001*** "), 
+    `$VIX$` = c("0.5497    ", "-", "0.5839    ", "0.5005    ", 
+    "0.3120    ", "0.4324    ", "0.5197    ", "0.4692    ", "-", 
+    "0.3845    ", "0.2981    ", "0.2028    ", "0.8784    ", "0.4350    ", 
+    "0.7302    ", "-", "0.4391    ", "0.3752    ", "0.2999    ", 
+    "0.4248    ", "0.5817    ", "0.0043*** ", "-", "0.1107    ", 
+    "0.0702*   ", "0.0426**  ", "0.5970    ", "0.0007*** "), 
+    `$CT$` = c("0.2530    ", "0.6978    ", "-", "0.0000*** ", 
+    "0.3539    ", "0.6675    ", "0.0017*** ", "0.7431    ", "0.5713    ", 
+    "-", "0.1245    ", "0.3467    ", "0.3635    ", "0.3123    ", 
+    "0.0803*   ", "0.1320    ", "-", "0.0417**  ", "0.0545*   ", 
+    "0.2098    ", "0.0577*   ", "0.2294    ", "0.1407    ", "-", 
+    "0.2130    ", "0.5225    ", "0.9654    ", "0.5662    "), 
+    `$ER_{i}$` = c("0.4785    ", "0.7599    ", "0.9338    ", 
+    "-", "0.1767    ", "0.2363    ", "0.4773    ", "0.4996    ", 
+    "0.1452    ", "0.0478**  ", "-", "0.0211**  ", "0.0681*   ", 
+    "0.0153**  ", "0.0155**  ", "0.2409    ", "0.4465    ", "-", 
+    "0.5159    ", "0.5457    ", "0.0239**  ", "0.1687    ", "0.7714    ", 
+    "0.2685    ", "-", "0.4795    ", "0.8428    ", "0.5304    "
+    ), `$FSM_{i}$` = c("0.0092*** ", "0.4727    ", "0.8884    ", 
+    "0.6443    ", "-", "0.0415**  ", "0.0325**  ", "0.9176    ", 
+    "0.9330    ", "0.3248    ", "0.9074    ", "-", "0.4475    ", 
+    "0.9216    ", "0.4414    ", "0.0917*   ", "0.0629*   ", "0.7173    ", 
+    "-", "0.0018*** ", "0.0004*** ", "0.0045*** ", "0.2163    ", 
+    "0.2763    ", "0.0024*** ", "-", "0.9712    ", "0.0011*** "
+    ), `$SM$` = c("0.0387**  ", "0.5135    ", "0.4060    ", "0.0504*   ", 
+    "0.8032    ", "-", "0.0504*   ", "0.7385    ", "0.4257    ", 
+    "0.1803    ", "0.7975    ", "0.8051    ", "-", "0.7079    ", 
+    "0.7020    ", "0.5010    ", "0.0959*   ", "0.7141    ", "0.5626    ", 
+    "-", "0.4220    ", "0.0387**  ", "0.5135    ", "0.4060    ", 
+    "0.0504*   ", "0.8032    ", "-", "0.0504*   ")), row.names = c(NA, 
+-28L), class = "data.frame")
+
+kable(tabd1, "latex", caption = "Table D1: Granger causality tests for each model, p-values", booktabs = T, align = "lcccccc", position = "!ht", escape = F) %>%
+  pack_rows("USD model", 1, 7) %>%
+  pack_rows("EUR model", 8, 14) %>%
+  pack_rows("JPY model", 15, 21) %>%
+  pack_rows("GBP model", 22, 28) %>%
+  footnote(
+    general = "‘***’, ‘**’, and ‘*’ denote significance at 1%, 5%, and 10%, respectively. ",
+    general_title = "Note: ",
+    footnote_as_chunk = T) %>%
+  kable_styling(font_size = 9)
+```
+
+\pagebreak
+
+```{r FigureD2, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Figure D2: Models estimated with new ordering of variables, impulse to the \\textit{CT} in each model (structural impulse responses)", fig.pos="!ht"}
 knitr::include_graphics("gSIRF_NO40.png")
 ```
 
-```{r FigureA3, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Figure A3: Models estimated with new ordering of variables, impulse to the \\textit{CT} in each model (cumulative structural impulse responses)", fig.pos="!ht"}
+```{r FigureD3, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Figure D3: Models estimated with new ordering of variables, impulse to the \\textit{CT} in each model (cumulative structural impulse responses)", fig.pos="!ht"}
 knitr::include_graphics("gCOIRF_NO40.png")
 ```
 
-```{r FigureA4, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Figure A4: Models estimated with new ordering of variables, response to the \\textit{CT} shock in each model (structural impulse responses)", fig.pos="!ht"}
+\pagebreak
+
+```{r FigureD4, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Figure D4: Models estimated with new ordering of variables, response to the \\textit{CT} shock in each model (structural impulse responses)", fig.pos="!ht"}
 knitr::include_graphics("gSIRF_NO40_RESP40.png")
 ```
 
-```{r FigureA5, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Figure A5: Models estimated with new ordering of variables, response to the \\textit{CT} shock in each model (cumulative structural impulse responses)", fig.pos="!ht"}
+```{r FigureD5, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Figure D5: Models estimated with new ordering of variables, response to the \\textit{CT} shock in each model (cumulative structural impulse responses)", fig.pos="!ht"}
 knitr::include_graphics("gCOIRF_NO40_RESP40.png")
 ```
 
 \pagebreak
 
-```{r FigureA6, out.width='0.99\\columnwidth', out.height='0.99\\textheight', fig.align = "center", fig.cap = "Figure A6: Models estimated without \\textit{CT} (structural impulse responses)", fig.pos="!ht"}
+In the second robustness check, we re-estimate the models without ($CT$) (Figures D6 and D7 present the comparisons of the results).
+
+```{r FigureD6, out.width='0.99\\columnwidth', out.height='0.88\\textheight', fig.align = "center", fig.cap = "Figure D6: Models estimated without \\textit{CT} (structural impulse responses)", fig.pos="!ht"}
 knitr::include_graphics("gSIRF_ROB1_ALL_FINAL.png")
 ```
 
 \pagebreak
 
-```{r FigureA7, out.width='0.99\\columnwidth', out.height='0.99\\textheight', fig.align = "center", fig.cap = "Figure A7: Models estimated without \\textit{CT} (cumulative structural impulse responses)", fig.pos="!ht"}
+```{r FigureD7, out.width='0.99\\columnwidth', out.height='0.88\\textheight', fig.align = "center", fig.cap = "Figure D7: Models estimated without \\textit{CT} (cumulative structural impulse responses)", fig.pos="!ht"}
 knitr::include_graphics("gCOIRF_ROB1_ALL_FINAL.png")
 ```

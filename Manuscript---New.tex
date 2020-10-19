@@ -178,7 +178,7 @@ $SM$ & Domestic stock market: Swiss Market Index ($\textasciicircum$SSMI) & Yaho
 \end{tabular}
 \begin{tablenotes}[para]
 \item \textit{Notes:} 
-\item Yahoo Finance data is gathered using the R package quantmod (function GetSymbols), developed by Ryan and Ulrich (2020). The R package BatchGetSymbols, written by Perlin (2020), was used to confirm that the collected data was clean. R code used to collect data can be supplied upon request. All variables are in natural logarithms, execpt the interest rate differentials.
+\item Yahoo Finance data is gathered using the R package quantmod (function GetSymbols), developed by Ryan and Ulrich (2020). The R package BatchGetSymbols, written by Perlin (2020), was used to confirm that the collected data was clean. R code used to collect data can be supplied upon request. All variables are in natural logarithms, execpt the interest rate differentials. Check Appendix A for more details on the data.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -189,7 +189,7 @@ As a proxy of the carry trade, we use weekly data of Swiss franc futures contrac
 
 Our study benefits from abundant past literature on the behaviour of speculators, prime among which is the CFTC data (e.g.~Houthakker 1957; Chalupa 1982; Goldsteing 1983; Chang et al.~1997; Adrangi and Chatruth 1998; Klitgaard and Weir 2004; Mogford and Pain 2006; Galati et al.~2007; Nishigaki 2007; Brunnermeier et al.~2008; Gubler 2014; Mulligan and Steenkamp 2018; Tomio 2020; Kang et al.~2020).
 
-In the present study, we use a ratio of short to long positions (\(CT\)). On day \(t\) of a specific week, we divide the given number of contracts for each type of position. This ratio facilitates comparative analysis between countries. In this framework, a higher (lower) \(CT\) would indicate an increase (decrease) in Swiss franc carry trade activity. Additionally, the reporting day \(t\) of the CFTC data is used as the reference for the other variables\footnote{Figure A1 in the Appendix presents the actual evolution of all the time series.}.
+In the present study, we use a ratio of short to long positions (\(CT\)). On day \(t\) of a specific week, we divide the given number of contracts for each type of position. This ratio facilitates comparative analysis between countries. In this framework, a higher (lower) \(CT\) would indicate an increase (decrease) in Swiss franc carry trade activity. Additionally, the reporting day \(t\) of the CFTC data is used as the reference for the other variables.
 
 Nevertheless, any results derived from the use of our proxy of carry trade should be weighed against its own shortcomings, as previously highlighted by Galati et al.~(2007), Curcuru et al.~(2011), and Bank for International Settlements (2015). The first caveat relates to the restrictiveness of the official definition of trading activity, as contracts classified as a speculator (non-commercial) may not be used in carry trade strategy. Second, over-the-counter contracts, which are not subject to CFTC reporting requirements, are largely used in carry trade activities. Third, only a small fraction of the overall foreign exchange market activity is executed through exchanges, as pointed out by the BIS Triennial Bank Survey of Foreign Exchange and Derivative Market Activity (Galati et al.~2007).
 
@@ -584,17 +584,17 @@ Tomio, Bruno Thiago. 2020. ``Carry Trade in Developing and Developed Countries: 
 
 \newpage
 
-\hypertarget{appendix}{%
-\section*{Appendix}\label{appendix}}
-\addcontentsline{toc}{section}{Appendix}
+\hypertarget{appendixes}{%
+\section*{Appendixes}\label{appendixes}}
+\addcontentsline{toc}{section}{Appendixes}
 
-Explain appendix!
-
-\hypertarget{appendix-a---descriptive-statistics}{%
-\section*{Appendix A - Descriptive statistics}\label{appendix-a---descriptive-statistics}}
-\addcontentsline{toc}{section}{Appendix A - Descriptive statistics}
+\hypertarget{appendix-a---descriptive-statistics-and-actual-evolution-of-the-variables}{%
+\section*{Appendix A - Descriptive statistics and actual evolution of the variables}\label{appendix-a---descriptive-statistics-and-actual-evolution-of-the-variables}}
+\addcontentsline{toc}{section}{Appendix A - Descriptive statistics and actual evolution of the variables}
 
 \captionsetup[table]{labelformat=empty}
+
+\captionsetup[figure]{labelformat=empty}
 
 \begin{table}[!ht]
 
@@ -605,7 +605,7 @@ Explain appendix!
   & Obs. & Mean & Std. Dev. & Variance & Skewness & Min. & Max.\\
 \midrule
 \addlinespace[0.3em]
-\multicolumn{8}{l}{\textbf{All models}}\\
+\multicolumn{8}{l}{\textbf{Present in all models}}\\
 \hspace{1em}$CT$ & 300 & 0.4677 & 0.6427 & 0.8017 & -0.0927 & -1.4978 & 2.3623\\
 \hspace{1em}$SM$ & 300 & 9.1080 & 0.0065 & 0.0808 & 0.1852 & 8.9337 & 9.3189\\
 \hspace{1em}$VIX$ & 300 & 2.7693 & 0.1237 & 0.3518 & 1.2612 & 2.2439 & 4.3295\\
@@ -705,8 +705,6 @@ Lags & USD & EUR & JPY & GBP\\
 \end{tabular}
 \end{table}
 
-\captionsetup[figure]{labelformat=empty}
-
 \begin{figure}[!ht]
 
 {\centering \includegraphics[width=0.99\columnwidth]{gSTAB} 
@@ -728,7 +726,7 @@ Lags & USD & EUR & JPY & GBP\\
 
 }
 
-\caption{Structural impulse responses of \textit{CT} in each model}\label{fig:fig2}
+\caption{Figure C1: Structural impulse responses of \textit{CT} in each model}\label{fig:figc1}
 \end{figure}
 
 \begin{figure}[!ht]
@@ -737,7 +735,7 @@ Lags & USD & EUR & JPY & GBP\\
 
 }
 
-\caption{Structural impulse responses to the \textit{CT} shock in each model}\label{fig:fig4}
+\caption{Figure C2: Structural impulse responses to the \textit{CT} shock in each model}\label{fig:figc2}
 \end{figure}
 
 \newpage
@@ -746,7 +744,73 @@ Lags & USD & EUR & JPY & GBP\\
 \section*{Appendix D - Robustness checks}\label{appendix-d---robustness-checks}}
 \addcontentsline{toc}{section}{Appendix D - Robustness checks}
 
-Explain the procedures!
+In the first robustness check, we follow the results of the Granger causality tests on Table D1 to re-estimate the models with a new ordering:
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  USD model, \(IRD_{i}\)\(\rightarrow\)\(VIX\)\(\rightarrow\)\(ER_{i}\)\(\rightarrow\)\(FSM_{i}\)\(\rightarrow\)\(SM\)\(\rightarrow\)\(CT\);
+\item
+  EUR model, \(IRD_{i}\)\(\rightarrow\)\(VIX\)\(\rightarrow\)\(SM\)\(\rightarrow\)\(CT\)\(\rightarrow\)\(FSM_{i}\)\(\rightarrow\)\(ER_{i}\);
+\item
+  JPY model, \(IRD_{i}\)\(\rightarrow\)\(VIX\)\(\rightarrow\)\(ER_{i}\)\(\rightarrow\)\(SM_{i}\)\(\rightarrow\)\(SM\)\(\rightarrow\)\(CT\);
+\item
+  GBP model, \(CT\)\(\rightarrow\)\(IRD_{i}\)\(\rightarrow\)\(VIX\)\(\rightarrow\)\(ER_{i}\)\(\rightarrow\)\(SM_{i}\)\(\rightarrow\)\(SM\).
+\end{enumerate}
+
+As shown by Figures D2 to D5, results do not change significantly.
+
+\begin{table}[!ht]
+
+\caption{\label{tab:TableD1}Table D1: Granger causality tests for each model, p-values}
+\centering
+\fontsize{9}{11}\selectfont
+\begin{tabular}[t]{lcccccc}
+\toprule
+ & $IRD_{i}$ & $VIX$ & $CT$ & $ER_{i}$ & $FSM_{i}$ & $SM$\\
+\midrule
+\addlinespace[0.3em]
+\multicolumn{7}{l}{\textbf{USD model}}\\
+\hspace{1em}$IRD_{USD}$ & - & 0.5497 & 0.2530 & 0.4785 & 0.0092*** & 0.0387**\\
+\hspace{1em}$VIX$ & 0.6421 & - & 0.6978 & 0.7599 & 0.4727 & 0.5135\\
+\hspace{1em}$CT$ & 0.9104 & 0.5839 & - & 0.9338 & 0.8884 & 0.4060\\
+\hspace{1em}$ER_{USD}$ & 0.4633 & 0.5005 & 0.0000*** & - & 0.6443 & 0.0504*\\
+\hspace{1em}$FSM_{USD}$ & 0.4813 & 0.3120 & 0.3539 & 0.1767 & - & 0.8032\\
+\hspace{1em}$SM$ & 0.0158** & 0.4324 & 0.6675 & 0.2363 & 0.0415** & -\\
+\hspace{1em}All & 0.0358** & 0.5197 & 0.0017*** & 0.4773 & 0.0325** & 0.0504*\\
+\addlinespace[0.3em]
+\multicolumn{7}{l}{\textbf{EUR model}}\\
+\hspace{1em}$IRD_{EUR}$ & - & 0.4692 & 0.7431 & 0.4996 & 0.9176 & 0.7385\\
+\hspace{1em}$VIX$ & 0.1008 & - & 0.5713 & 0.1452 & 0.9330 & 0.4257\\
+\hspace{1em}$CT$ & 0.0729* & 0.3845 & - & 0.0478** & 0.3248 & 0.1803\\
+\hspace{1em}$ER_{EUR}$ & 0.0766* & 0.2981 & 0.1245 & - & 0.9074 & 0.7975\\
+\hspace{1em}$FSM_{EUR}$ & 0.0322** & 0.2028 & 0.3467 & 0.0211** & - & 0.8051\\
+\hspace{1em}$SM$ & 0.4919 & 0.8784 & 0.3635 & 0.0681* & 0.4475 & -\\
+\hspace{1em}All & 0.0055*** & 0.4350 & 0.3123 & 0.0153** & 0.9216 & 0.7079\\
+\addlinespace[0.3em]
+\multicolumn{7}{l}{\textbf{JPY model}}\\
+\hspace{1em}$IRD_{JPY}$ & - & 0.7302 & 0.0803* & 0.0155** & 0.4414 & 0.7020\\
+\hspace{1em}$VIX$ & 0.6141 & - & 0.1320 & 0.2409 & 0.0917* & 0.5010\\
+\hspace{1em}$CT$ & 0.0551* & 0.4391 & - & 0.4465 & 0.0629* & 0.0959*\\
+\hspace{1em}$ER_{JPY}$ & 0.7415 & 0.3752 & 0.0417** & - & 0.7173 & 0.7141\\
+\hspace{1em}$FSM_{JPY}$ & 0.4635 & 0.2999 & 0.0545* & 0.5159 & - & 0.5626\\
+\hspace{1em}$SM$ & 0.3341 & 0.4248 & 0.2098 & 0.5457 & 0.0018*** & -\\
+\hspace{1em}All & 0.2153 & 0.5817 & 0.0577* & 0.0239** & 0.0004*** & 0.4220\\
+\addlinespace[0.3em]
+\multicolumn{7}{l}{\textbf{GBP model}}\\
+\hspace{1em}$IRD_{GBP}$ & - & 0.0043*** & 0.2294 & 0.1687 & 0.0045*** & 0.0387**\\
+\hspace{1em}$VIX$ & 0.1908 & - & 0.1407 & 0.7714 & 0.2163 & 0.5135\\
+\hspace{1em}$CT$ & 0.5679 & 0.1107 & - & 0.2685 & 0.2763 & 0.4060\\
+\hspace{1em}$ER_{GBP}$ & 0.0075*** & 0.0702* & 0.2130 & - & 0.0024*** & 0.0504*\\
+\hspace{1em}$FSM_{GBP}$ & 0.0006*** & 0.0426** & 0.5225 & 0.4795 & - & 0.8032\\
+\hspace{1em}$SM$ & 0.8352 & 0.5970 & 0.9654 & 0.8428 & 0.9712 & -\\
+\hspace{1em}All & 0.0001*** & 0.0007*** & 0.5662 & 0.5304 & 0.0011*** & 0.0504*\\
+\bottomrule
+\multicolumn{7}{l}{\rule{0pt}{1em}\textit{Note: } ‘***’, ‘**’, and ‘*’ denote significance at 1\%, 5\%, and 10\%, respectively. }\\
+\end{tabular}
+\end{table}
+
+\pagebreak
 
 \begin{figure}[!ht]
 
@@ -754,7 +818,7 @@ Explain the procedures!
 
 }
 
-\caption{Figure A2: Models estimated with new ordering of variables, impulse to the \textit{CT} in each model (structural impulse responses)}\label{fig:FigureA2}
+\caption{Figure D2: Models estimated with new ordering of variables, impulse to the \textit{CT} in each model (structural impulse responses)}\label{fig:FigureD2}
 \end{figure}
 
 \begin{figure}[!ht]
@@ -763,8 +827,10 @@ Explain the procedures!
 
 }
 
-\caption{Figure A3: Models estimated with new ordering of variables, impulse to the \textit{CT} in each model (cumulative structural impulse responses)}\label{fig:FigureA3}
+\caption{Figure D3: Models estimated with new ordering of variables, impulse to the \textit{CT} in each model (cumulative structural impulse responses)}\label{fig:FigureD3}
 \end{figure}
+
+\pagebreak
 
 \begin{figure}[!ht]
 
@@ -772,7 +838,7 @@ Explain the procedures!
 
 }
 
-\caption{Figure A4: Models estimated with new ordering of variables, response to the \textit{CT} shock in each model (structural impulse responses)}\label{fig:FigureA4}
+\caption{Figure D4: Models estimated with new ordering of variables, response to the \textit{CT} shock in each model (structural impulse responses)}\label{fig:FigureD4}
 \end{figure}
 
 \begin{figure}[!ht]
@@ -781,29 +847,31 @@ Explain the procedures!
 
 }
 
-\caption{Figure A5: Models estimated with new ordering of variables, response to the \textit{CT} shock in each model (cumulative structural impulse responses)}\label{fig:FigureA5}
+\caption{Figure D5: Models estimated with new ordering of variables, response to the \textit{CT} shock in each model (cumulative structural impulse responses)}\label{fig:FigureD5}
+\end{figure}
+
+\pagebreak
+
+In the second robustness check, we re-estimate the models without (\(CT\)) (Figures D6 and D7 present the comparisons of the results).
+
+\begin{figure}[!ht]
+
+{\centering \includegraphics[width=0.99\columnwidth,height=0.88\textheight]{gSIRF_ROB1_ALL_FINAL} 
+
+}
+
+\caption{Figure D6: Models estimated without \textit{CT} (structural impulse responses)}\label{fig:FigureD6}
 \end{figure}
 
 \pagebreak
 
 \begin{figure}[!ht]
 
-{\centering \includegraphics[width=0.99\columnwidth,height=0.99\textheight]{gSIRF_ROB1_ALL_FINAL} 
+{\centering \includegraphics[width=0.99\columnwidth,height=0.88\textheight]{gCOIRF_ROB1_ALL_FINAL} 
 
 }
 
-\caption{Figure A6: Models estimated without \textit{CT} (structural impulse responses)}\label{fig:FigureA6}
-\end{figure}
-
-\pagebreak
-
-\begin{figure}[!ht]
-
-{\centering \includegraphics[width=0.99\columnwidth,height=0.99\textheight]{gCOIRF_ROB1_ALL_FINAL} 
-
-}
-
-\caption{Figure A7: Models estimated without \textit{CT} (cumulative structural impulse responses)}\label{fig:FigureA7}
+\caption{Figure D7: Models estimated without \textit{CT} (cumulative structural impulse responses)}\label{fig:FigureD7}
 \end{figure}
 
 \end{document}
