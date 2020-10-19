@@ -139,17 +139,15 @@ The paper contains four sections. Section 2 provides a review of the literature 
 \hypertarget{literature-review}{%
 \section{Literature review}\label{literature-review}}
 
-From the investors' perspective, the usual carry trade strategy is to derive profit from country-to-country interest rate differentials. This is only achievable in situations when the hypothesis of uncovered interest rate parity (UIP) does not apply. The UIP holds that the interest rate differential between one specific country and another country invariably matches the currency depreciation forecast for that particular country. Furthermore, as widely documented by the literature, the UIP has repeatedly been proven invalid (see Farhi and Gabaix 2016). The invalidity of the UIP, on which all carry trade-derived profit relies, is referred to as the ``forward premium puzzle'' (Brunnermeier et al.~2008). In other words, the gaps in the current understanding of international finance theory are what ensures the sustainability of the carry trade.
+From the investors' perspective, the usual carry trade strategy is to derive profit from country-to-country interest rate differentials. This is only achievable in situations when the hypothesis of uncovered interest rate parity (UIP) does not hold. According to the UIP, the interest rate differential between the domestic country and the foreign country invariably matches the expected depreciation of the domestic country currency. Furthermore, as widely documented by the literature, the UIP has repeatedly been proven invalid (see Farhi and Gabaix 2016 or Dupuy et al.~2021). The invalidity of the UIP, on which all carry trade-derived profit relies, is referred to as the ``forward premium puzzle'' (Brunnermeier et al.~2008). In other words, the gaps in the current understanding of international finance theory are what ensures the sustainability of the carry trade.
 
-The literature on carry trade is extensive. A large body of empirical studies of hypothetical portfolios shows evidence of carry trade strategies. Overall, the data used to investigate these portfolios relates to the estimated profitability of carry trade (e.g.~Burnside et al.~2007; Clarida et al.~2009; Darvas 2009; Menkhoff et al.~2012; Cenedese et al.~2014; Doskov and Swinkels 2015). However, excessive attention has been paid to carry trade-generated profits, which has hindered research from exploring other aspects of carry trade such as its impact on domestic economies and on the stability of the international financial system.
+The literature on carry trade is extensive. One large body of this literature focus on empirical studies of hypothetical portfolios of carry trade. Overall, the data used to investigate these portfolios relates to the estimated profitability (excess returns) of carry trade (e.g.~Burnside et al.~2007; Clarida et al.~2009; Darvas 2009; Menkhoff et al.~2012; Cenedese et al.~2014; Doskov and Swinkels 2015). However, excessive attention has been paid to the simulation of carry trade-generated profits.
 
-Of particular interest is the side effect of the above-mentioned ``forward premium puzzle'', which is characterized by dramatic exchange rate fluctuations which disrupt the exchange rate equilibrium. Carry trade no doubt accounts to a large extent for foreign exchange rate puzzles (Spronk et al.~2013). As carry traders constantly seek to evade state regulations affecting their speculative investments, they are incentivized to make their capital as mobile as possible. The likelihood of a crash due to losses in carry trade positions is high, both for investment currencies and for speculators. To that extent, carry trade also increases the global risk (Brunnermeier et al.~2008).
+In this paper, we focus on the research that explores other aspects of carry trade, such as its impact on domestic economies, via exchange rates and financial markets, and on the stability of the international financial system. Of particular interest is the side effect of the above-mentioned ``forward premium puzzle'', which is characterized by dramatic exchange rate fluctuations which disrupt the exchange rate equilibrium. Carry trade no doubt accounts to a large extent for foreign exchange rate puzzles (Spronk et al.~2013). As carry traders constantly seek to evade state regulations affecting their speculative investments, they are incentivized to make their capital as mobile as possible. The likelihood of a crash due to losses in carry trade positions is high, both for investment currencies and for speculators. To that extent, carry trade also increases the global risk (Brunnermeier et al.~2008).
 
-Another strand of research has collected data on broader capital flows to explore the negative impact of carry trade activity (e.g.~Dodd and Griffith-Jones 2007; Spronk et al.~2013; Fritz and Prates 2014; Prates and Paula 2017; Goda and Priewe 2019). This is an arduous undertaking, as the balance of payments makes it impossible to distinguish carry trade from other types of flows. Agrippino and Rey (2013) went down a similar path but relied on the Bank of International Settlements for international banking statistics.
+In another strand of research, research has collected data on broader capital flows to explore the negative impact of carry trade activity (e.g.~Dodd and Griffith-Jones 2007; Spronk et al.~2013; Fritz and Prates 2014; Prates and Paula 2017; Goda and Priewe 2019). This is an arduous undertaking, as the balance of payments makes it impossible to distinguish carry trade from other types of flows. Agrippino and Rey (2013) went down a similar path but relied on the data from banking statistics, supplied by the Bank of International Settlements for international.
 
-In dealing with the data on speculative positions in the US futures market, our approach is indebted to Nishigaki (2007) abd Gubler (2014). Our paper explores the impacts of the carry trade using CFTC data, not estimated carry trade returns. There lies the distinctiveness of our undertaking with regard to previous approaches.
-
-To our knowledge, no research has to this day investigated the Swiss franc carry trade in periods of negative policy interest rates using CFTC data. Hameed and Rose (2018) assert that negative interest rates in Switzerland bear no effect on carry trade returns. They find no sufficient evidence that negative interest rates on exchange rate behaviour. This contradicts the view held by the SNB that the effects of a negative interest rate policy would become apparent in the exchange rate channel (Jordan 2016). More in line with our results, Kay (2018) points out that negative policy interest rates encourage carry trade, which may also increase risks with their unpredictable unwind.
+Our paper explores the impacts of the carry trade using CFTC data, i.e.~quantity data (Dupuy et al.~2021), not price (expected excess returns). There lies the distinctiveness of our undertaking with regard to previous approaches. In dealing with the data on speculative positions in the US futures market, our approach is indebted to Nishigaki (2007) and Gubler (2014).
 
 \hypertarget{data-and-svar-methodology}{%
 \section{Data and SVAR methodology}\label{data-and-svar-methodology}}
@@ -237,53 +235,13 @@ The fourth equation shows the exchange rates (\(ER_{i}\)) depend on interest rat
 
 In order to estimate the SVAR model, we follow in the footsteps of Chen et al.~(2016), who use the approach formulated by Toda and Yamamoto (1995). Additionally, Amiri and Ventelou (2012) favour this approach because it reduces the risks of a possible misspecification of the models in the presence of non-stationary variables. By using this approach, we can capture long-term information with level variables. The long-term effect is preferable due to the fact that our proxy of carry trade indicates trends of this speculative activity.
 
-The application of this technique is straightforward. First, we apply unit roots tests developed by Clemente et al.~(1998). These tests consider one structural break with unknown breakpoints. We choose the innovational outlier (IO) model, which is more relevant to our data (the mean of series shifts gradually). The results are presented in Table 2\footnote{Variables that are not stationary in levels must be added as lagged exogenous variables in the SVAR model. The number of lags of these variables is specified by \(d\) plus \(p\). In doing so, we are proceeding with a modified Wald test (MWald test). Therefore, as asserted by Toda and Yamamoto (1995, p.~226), ``it is clearly desirable to have a testing procedure which is robust to the integration and cointegration properties of the process so as to avoid the possible pretest biases.''}.
+The application of this technique is straightforward. First, we apply unit roots tests developed by Clemente et al.~(1998). These tests consider one structural break with unknown breakpoints. We opt for the innovational outlier (IO) model, which is more relevant to our data because the mean of series shifts gradually (check Appendix B for more details and results).
+
+The structure of the exogenous variables of the final estimated models is provided in Table 2 (see Appendix C for more details on the models specification). Three time dummies are added: (1) \(USME\), monetary easing in the US (8/6/2019-9/15/2020); (2) \(NIJPY\), negative policy interest rate in Japan (9/27/2016-9/15/2020); and (3) BREXIT, effective date of withdrawal of the United Kingdom from the European Union (2/4/2020-9/15/2020).
 
 \begin{table}[!ht]
 
-\caption{\label{tab:Table2}Clemente-Montañés-Reyes unit-root tests, innovational outlier (IO) model}
-\centering
-\begin{tabular}[t]{l>{\centering\arraybackslash}p{2,3cm}>{\centering\arraybackslash}p{2,3cm}>{\centering\arraybackslash}p{2,3cm}>{\centering\arraybackslash}p{2,3cm}>{\centering\arraybackslash}p{2,3cm}}
-\toprule
-\multicolumn{1}{c}{ } & \multicolumn{2}{c}{Levels} & \multicolumn{2}{c}{First-differences} & \multicolumn{1}{c}{ } \\
-\cmidrule(l{3pt}r{3pt}){2-3} \cmidrule(l{3pt}r{3pt}){4-5}
-  & $(\rho - 1)$ & t-stat & $(\rho - 1)$ & t-stat & I($d$)\\
-\midrule
-\addlinespace[0.3em]
-\multicolumn{6}{l}{\textbf{All models}}\\
-\hspace{1em}$CT$ & -0.0947 & -3.2999 & -1.3639 & -5.3965 & I(1)\\
-\hspace{1em}$VIX$ & -0.2047 & -6.1239 & -1.414 & -9.0607 & I(0)\\
-\hspace{1em}$SM$ & -0.0084 & -3.6672 & -1.1721 & -16.0158 & I(1)\\
-\addlinespace[0.3em]
-\multicolumn{6}{l}{\textbf{USD model}}\\
-\hspace{1em}$ER\textsubscript{USD}$ & -0.1625 & -5.0048 & -1.664 & -9.4393 & I(0)\\
-\hspace{1em}$IRD\textsubscript{USD}$ & -0.0172 & -2.9166 & -0.886 & -17.0188 & I(1)\\
-\hspace{1em}$FSM\textsubscript{USD}$ & -0.0286 & -2.1007 & -1.1118 & -7.7101 & I(1)\\
-\addlinespace[0.3em]
-\multicolumn{6}{l}{\textbf{EUR model}}\\
-\hspace{1em}$ER\textsubscript{EUR}$ & -0.0275 & -2.4613 & -0.9755 & -5.7627 & I(1)\\
-\hspace{1em}$IRD\textsubscript{EUR}$ & -0.0315 & -2.978 & -1.2941 & -5.3512 & I(1)\\
-\hspace{1em}$FSM\textsubscript{EUR}$ & -0.0927 & -4.1412 & -1.0172 & -17.4796 & I(1)\\
-\addlinespace[0.3em]
-\multicolumn{6}{l}{\textbf{JPY model}}\\
-\hspace{1em}$ER\textsubscript{JPY}$ & -0.0649 & -3.7975 & -1.3008 & -15.5558 & I(1)\\
-\hspace{1em}$IRD\textsubscript{JPY}$ & -0.6779 & -23.477 & -0.8557 & -9.8054 & I(0)\\
-\hspace{1em}$FSM\textsubscript{JPY}$ & -0.0817 & -3.7495 & -1.4393 & -6.8584 & I(1)\\
-\addlinespace[0.3em]
-\multicolumn{6}{l}{\textbf{GBP model}}\\
-\hspace{1em}$ER\textsubscript{GBP}$ & -0.1103 & -4.4843 & -1.0254 & -18.2913 & I(0)\\
-\hspace{1em}$IRD\textsubscript{GBP}$ & -0.0888 & -5.5611 & -0.7637 & -15.143 & I(0)\\
-\hspace{1em}$FSM\textsubscript{GBP}$ & -0.0476 & -2.781 & -1.0269 & -17.5209 & I(1)\\
-\bottomrule
-\multicolumn{6}{l}{\rule{0pt}{1em}\textit{Note: } Critical value (T $= \infty$, 5\% sig.) = -4.19 (Perron and Vogelsang 1992, Table 4).}\\
-\end{tabular}
-\end{table}
-
-The structure of the exogenous variables of the final estimated models is provided in Table 3 (see Appendix B for more details on the models specification). Three time dummies are added: (1) \(USME\), monetary easing in the US (8/6/2019-9/15/2020); (2) \(NIJPY\), negative policy interest rate in Japan (9/27/2016-9/15/2020); and (3) BREXIT, effective date of withdrawal of the United Kingdom from the European Union (2/4/2020-9/15/2020).
-
-\begin{table}[!ht]
-
-\caption{\label{tab:Table3}Exogenous variables for each model}
+\caption{\label{tab:Table2}Exogenous variables for each model}
 \centering
 \begin{tabular}[t]{ccc}
 \toprule
@@ -299,6 +257,8 @@ GBP & 1 & $BREXIT$, \(CT_{t-3}\), \(FSM^{GBP}_{t-2}\), \(SM_{t-3}\)\\
 
 \hypertarget{empirical-assessment}{%
 \section{Empirical assessment}\label{empirical-assessment}}
+
+Hameed and Rose (2018) assert that negative interest rates in Switzerland bear no effect on carry trade returns. They find no sufficient evidence that negative interest rates on exchange rate behaviour. This contradicts the view held by the SNB that the effects of a negative interest rate policy would become apparent in the exchange rate channel (Jordan 2016). More in line with our results, Kay (2018) points out that negative policy interest rates encourage carry trade, which may also increase risks with their unpredictable unwind.
 
 \hypertarget{determinants-of-the-carry-trade-activity-in-switzerland}{%
 \subsection{Determinants of the carry trade activity in Switzerland}\label{determinants-of-the-carry-trade-activity-in-switzerland}}
@@ -489,6 +449,9 @@ Donnelly, Brent. 2019. \emph{The Art of Currency Trading: A Professional's Guide
 \leavevmode\hypertarget{ref-doskov_empirical_2015}{}%
 Doskov, Nikolay, and Laurens Swinkels. 2015. ``Empirical Evidence on the Currency Carry Trade, 1900--2012.'' \emph{Journal of International Money and Finance} 51 (March): 370--89.
 
+\leavevmode\hypertarget{ref-dupuy_attractive_2021}{}%
+Dupuy, Philippe, Jessica James, and Ian W. Marsh. 2021. ``Attractive and Non-Attractive Currencies.'' \emph{Journal of International Money and Finance} 110 (February): 102253. \url{https://doi.org/10.1016/j.jimonfin.2020.102253}.
+
 \leavevmode\hypertarget{ref-farhi_rare_2016}{}%
 Farhi, Emmanuel, and Xavier Gabaix. 2016. ``Rare Disasters and Exchange Rates.'' \emph{The Quarterly Journal of Economics} 131 (1): 1--52.
 
@@ -646,15 +609,64 @@ Tomio, Bruno Thiago. 2020. ``Carry Trade in Developing and Developed Countries: 
 
 \newpage
 
-\hypertarget{appendix-b---model-specification}{%
-\section*{Appendix B - Model specification}\label{appendix-b---model-specification}}
-\addcontentsline{toc}{section}{Appendix B - Model specification}
+\hypertarget{appendix-b---unit-root-tests}{%
+\section{Appendix B - Unit root tests}\label{appendix-b---unit-root-tests}}
 
-We require the maximum lag length \(p\) of the SVAR model. In order to attain the value of \(p\), we first generate tests for the optimal lag length. To that end, we use the information criteria Schwarz's Bayesian (SBIC) as shown in Table B1. Following these results, we proceed with the Lagrange-multiplier (LM) test for residual autocorrelation (see Table B2). The correct lag order cannot be achieved by merely verifying the optimal lag length. The lag order \(p\) may not have autocorrelated residuals. Finally, the last procedure to validate the model is the stability test, where no eigenvalue can be larger than one (see Figure B1).
+Variables that are not stationary in levels must be added as lagged exogenous variables in the SVAR model. The number of lags of these variables is specified by \(d\) plus \(p\). In doing so, we are proceeding with a modified Wald test (MWald test). Therefore, as asserted by Toda and Yamamoto (1995, p.~226), ``it is clearly desirable to have a testing procedure which is robust to the integration and cointegration properties of the process so as to avoid the possible pretest biases.''
+
+Table B1 present the results of the unit root tests.
 
 \begin{table}[!ht]
 
-\caption{\label{tab:TableB1}Table B1: Optimal lag-order, Schwarz information criterion (SBIC)}
+\caption{\label{tab:TableB2}Table B1: Clemente-Montañés-Reyes unit-root tests, innovational outlier (IO) model}
+\centering
+\begin{tabular}[t]{l>{\centering\arraybackslash}p{2,3cm}>{\centering\arraybackslash}p{2,3cm}>{\centering\arraybackslash}p{2,3cm}>{\centering\arraybackslash}p{2,3cm}>{\centering\arraybackslash}p{2,3cm}}
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{2}{c}{Levels} & \multicolumn{2}{c}{First-differences} & \multicolumn{1}{c}{ } \\
+\cmidrule(l{3pt}r{3pt}){2-3} \cmidrule(l{3pt}r{3pt}){4-5}
+  & $(\rho - 1)$ & t-stat & $(\rho - 1)$ & t-stat & I($d$)\\
+\midrule
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{All models}}\\
+\hspace{1em}$CT$ & -0.0947 & -3.2999 & -1.3639 & -5.3965 & I(1)\\
+\hspace{1em}$VIX$ & -0.2047 & -6.1239 & -1.414 & -9.0607 & I(0)\\
+\hspace{1em}$SM$ & -0.0084 & -3.6672 & -1.1721 & -16.0158 & I(1)\\
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{USD model}}\\
+\hspace{1em}$ER\textsubscript{USD}$ & -0.1625 & -5.0048 & -1.664 & -9.4393 & I(0)\\
+\hspace{1em}$IRD\textsubscript{USD}$ & -0.0172 & -2.9166 & -0.886 & -17.0188 & I(1)\\
+\hspace{1em}$FSM\textsubscript{USD}$ & -0.0286 & -2.1007 & -1.1118 & -7.7101 & I(1)\\
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{EUR model}}\\
+\hspace{1em}$ER\textsubscript{EUR}$ & -0.0275 & -2.4613 & -0.9755 & -5.7627 & I(1)\\
+\hspace{1em}$IRD\textsubscript{EUR}$ & -0.0315 & -2.978 & -1.2941 & -5.3512 & I(1)\\
+\hspace{1em}$FSM\textsubscript{EUR}$ & -0.0927 & -4.1412 & -1.0172 & -17.4796 & I(1)\\
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{JPY model}}\\
+\hspace{1em}$ER\textsubscript{JPY}$ & -0.0649 & -3.7975 & -1.3008 & -15.5558 & I(1)\\
+\hspace{1em}$IRD\textsubscript{JPY}$ & -0.6779 & -23.477 & -0.8557 & -9.8054 & I(0)\\
+\hspace{1em}$FSM\textsubscript{JPY}$ & -0.0817 & -3.7495 & -1.4393 & -6.8584 & I(1)\\
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{GBP model}}\\
+\hspace{1em}$ER\textsubscript{GBP}$ & -0.1103 & -4.4843 & -1.0254 & -18.2913 & I(0)\\
+\hspace{1em}$IRD\textsubscript{GBP}$ & -0.0888 & -5.5611 & -0.7637 & -15.143 & I(0)\\
+\hspace{1em}$FSM\textsubscript{GBP}$ & -0.0476 & -2.781 & -1.0269 & -17.5209 & I(1)\\
+\bottomrule
+\multicolumn{6}{l}{\rule{0pt}{1em}\textit{Note: } Critical value (T $= \infty$, 5\% sig.) = -4.19 (Perron and Vogelsang 1992, Table 4).}\\
+\end{tabular}
+\end{table}
+
+\newpage
+
+\hypertarget{appendix-c---model-specification}{%
+\section*{Appendix C - Model specification}\label{appendix-c---model-specification}}
+\addcontentsline{toc}{section}{Appendix C - Model specification}
+
+We require the maximum lag length \(p\) of the SVAR model. In order to attain the value of \(p\), we first generate tests for the optimal lag length. To that end, we use the information criteria Schwarz's Bayesian (SBIC) as shown in Table C1. Following these results, we proceed with the Lagrange-multiplier (LM) test for residual autocorrelation (see Table C2). The correct lag order cannot be achieved by merely verifying the optimal lag length. The lag order \(p\) may not have autocorrelated residuals. Finally, the last procedure to validate the model is the stability test, where no eigenvalue can be larger than one (see Figure C1).
+
+\begin{table}[!ht]
+
+\caption{\label{tab:TableC1}Table C1: Optimal lag-order, Schwarz information criterion (SBIC)}
 \centering
 \begin{tabular}[t]{c>{\centering\arraybackslash}p{2,2cm}>{\centering\arraybackslash}p{2,2cm}>{\centering\arraybackslash}p{2,2cm}>{\centering\arraybackslash}p{2,2cm}}
 \toprule
@@ -682,7 +694,7 @@ Lags & USD & EUR & JPY & GBP\\
 
 \begin{table}[!ht]
 
-\caption{\label{tab:TableB2}Table B2: Lagrange-multiplier (LM) test for residual autocorrelation, p-values}
+\caption{\label{tab:TableC2}Table C2: Lagrange-multiplier (LM) test for residual autocorrelation, p-values}
 \centering
 \begin{tabular}[t]{c>{\centering\arraybackslash}p{2,2cm}>{\centering\arraybackslash}p{2,2cm}>{\centering\arraybackslash}p{2,2cm}>{\centering\arraybackslash}p{2,2cm}}
 \toprule
@@ -711,14 +723,14 @@ Lags & USD & EUR & JPY & GBP\\
 
 }
 
-\caption{Figure B1: Eigenvalue stability condition for each model}\label{fig:FigureB1}
+\caption{Figure C1: Eigenvalue stability condition for each model}\label{fig:FigureC1}
 \end{figure}
 
 \newpage
 
-\hypertarget{appendix-c---structural-irfs}{%
-\section*{Appendix C - Structural IRFs}\label{appendix-c---structural-irfs}}
-\addcontentsline{toc}{section}{Appendix C - Structural IRFs}
+\hypertarget{appendix-d---structural-irfs}{%
+\section*{Appendix D - Structural IRFs}\label{appendix-d---structural-irfs}}
+\addcontentsline{toc}{section}{Appendix D - Structural IRFs}
 
 \begin{figure}[h]
 
@@ -726,7 +738,7 @@ Lags & USD & EUR & JPY & GBP\\
 
 }
 
-\caption{Figure C1: Structural impulse responses of \textit{CT} in each model}\label{fig:figc1}
+\caption{Figure D1: Structural impulse responses of \textit{CT} in each model}\label{fig:figc1}
 \end{figure}
 
 \begin{figure}[!ht]
@@ -735,14 +747,14 @@ Lags & USD & EUR & JPY & GBP\\
 
 }
 
-\caption{Figure C2: Structural impulse responses to the \textit{CT} shock in each model}\label{fig:figc2}
+\caption{Figure D2: Structural impulse responses to the \textit{CT} shock in each model}\label{fig:figc2}
 \end{figure}
 
 \newpage
 
-\hypertarget{appendix-d---robustness-checks}{%
-\section*{Appendix D - Robustness checks}\label{appendix-d---robustness-checks}}
-\addcontentsline{toc}{section}{Appendix D - Robustness checks}
+\hypertarget{appendix-e---robustness-checks}{%
+\section*{Appendix E - Robustness checks}\label{appendix-e---robustness-checks}}
+\addcontentsline{toc}{section}{Appendix E - Robustness checks}
 
 In the first robustness check, we follow the results of the Granger causality tests on Table D1 to re-estimate the models with a new ordering:
 
@@ -758,7 +770,7 @@ In the first robustness check, we follow the results of the Granger causality te
   GBP model, \(CT\)\(\rightarrow\)\(IRD_{i}\)\(\rightarrow\)\(VIX\)\(\rightarrow\)\(ER_{i}\)\(\rightarrow\)\(SM_{i}\)\(\rightarrow\)\(SM\).
 \end{enumerate}
 
-As shown by Figures D2 to D5, results do not change significantly.
+As shown by Figures E2 to E5, results do not change significantly.
 
 \begin{table}[!ht]
 
@@ -814,32 +826,23 @@ As shown by Figures D2 to D5, results do not change significantly.
 
 \begin{figure}[!ht]
 
-{\centering \includegraphics[width=0.99\columnwidth]{gSIRF_NO40} 
-
-}
-
-\caption{Figure D2: Models estimated with new ordering of variables, impulse to the \textit{CT} in each model (structural impulse responses)}\label{fig:FigureD2}
-\end{figure}
-
-\begin{figure}[!ht]
-
 {\centering \includegraphics[width=0.99\columnwidth]{gCOIRF_NO40} 
 
 }
 
-\caption{Figure D3: Models estimated with new ordering of variables, impulse to the \textit{CT} in each model (cumulative structural impulse responses)}\label{fig:FigureD3}
+\caption{Figure E2: Models estimated with new ordering of variables, impulse to the \textit{CT} in each model (cumulative structural impulse responses)}\label{fig:FigureD2}
 \end{figure}
-
-\pagebreak
 
 \begin{figure}[!ht]
 
-{\centering \includegraphics[width=0.99\columnwidth]{gSIRF_NO40_RESP40} 
+{\centering \includegraphics[width=0.99\columnwidth]{gSIRF_NO40} 
 
 }
 
-\caption{Figure D4: Models estimated with new ordering of variables, response to the \textit{CT} shock in each model (structural impulse responses)}\label{fig:FigureD4}
+\caption{Figure E3: Models estimated with new ordering of variables, impulse to the \textit{CT} in each model (structural impulse responses)}\label{fig:FigureD3}
 \end{figure}
+
+\pagebreak
 
 \begin{figure}[!ht]
 
@@ -847,31 +850,40 @@ As shown by Figures D2 to D5, results do not change significantly.
 
 }
 
-\caption{Figure D5: Models estimated with new ordering of variables, response to the \textit{CT} shock in each model (cumulative structural impulse responses)}\label{fig:FigureD5}
+\caption{Figure E4: Models estimated with new ordering of variables, response to the \textit{CT} shock in each model (cumulative structural structural impulse responses)}\label{fig:FigureD4}
+\end{figure}
+
+\begin{figure}[!ht]
+
+{\centering \includegraphics[width=0.99\columnwidth]{gSIRF_NO40_RESP40} 
+
+}
+
+\caption{Figure E5: Models estimated with new ordering of variables, response to the \textit{CT} shock in each model (impulse responses)}\label{fig:FigureD5}
 \end{figure}
 
 \pagebreak
 
-In the second robustness check, we re-estimate the models without (\(CT\)) (Figures D6 and D7 present the comparisons of the results).
+In the second robustness check, we re-estimate the models without carry trade (\(CT\)). Figures E6 and E7 present these results with the original estimates.
 
 \begin{figure}[!ht]
 
-{\centering \includegraphics[width=0.99\columnwidth,height=0.88\textheight]{gSIRF_ROB1_ALL_FINAL} 
+{\centering \includegraphics[width=0.99\columnwidth,height=0.86\textheight]{gCOIRF_ROB1_ALL_FINAL} 
 
 }
 
-\caption{Figure D6: Models estimated without \textit{CT} (structural impulse responses)}\label{fig:FigureD6}
+\caption{Figure E6: Models estimated without carry trade (\textit{CT}) (cumulative  structural impulse responses)}\label{fig:FigureD6}
 \end{figure}
 
 \pagebreak
 
 \begin{figure}[!ht]
 
-{\centering \includegraphics[width=0.99\columnwidth,height=0.88\textheight]{gCOIRF_ROB1_ALL_FINAL} 
+{\centering \includegraphics[width=0.99\columnwidth,height=0.86\textheight]{gSIRF_ROB1_ALL_FINAL} 
 
 }
 
-\caption{Figure D7: Models estimated without \textit{CT} (cumulative structural impulse responses)}\label{fig:FigureD7}
+\caption{Figure E7: Models estimated without carry trade (\textit{CT}) (structural impulse responses)}\label{fig:FigureD7}
 \end{figure}
 
 \end{document}

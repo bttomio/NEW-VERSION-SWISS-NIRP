@@ -674,7 +674,7 @@ g1_COIRF_ROB1_IMP_IRD_RESP_LSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Swiss stock market (", italic("SM"[i]), ")"))) +
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -685,7 +685,8 @@ gCOIRF_ROB1_IRD_legend <-
   geom_line(aes(y = LSM_USD, color = "black"), size = 1) +
   scale_colour_manual("", values = c("red", "black"),
                       breaks = c("red", "black"),
-                      labels = c("With CT", "Without CT")) + 
+                      labels = c(expression(paste("With ", italic("CT"))), 
+                                 expression(paste("Without ", italic("CT"))))) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   theme(text = element_text(family = "LM Roman 10", size = 15),
@@ -719,7 +720,7 @@ gCOIRF_ROB1_IRD_GL <- plot_grid(g1_COIRF_ROB1_IMP_IRD_RESP_LVIX, g1_COIRF_ROB1_I
                                 ncol = 1, align = "hv")
 gCOIRF_ROB1_IRD_GL_NL <- gCOIRF_ROB1_IRD_GL
 gCOIRF_ROB1_IRD_GL <- plot_grid(gCOIRF_ROB1_IRD_GL, gCOIRF_ROB1_IRD_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("IRD"))), size = 15, 
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("IRD"[i]))), size = 15, 
                                fontfamily = "LM Roman 10", x = 0.53)
 gCOIRF_ROB1_IRD_GL <- plot_grid(title, gCOIRF_ROB1_IRD_GL, ncol = 1, rel_heights = c(0.05, 1))
 gCOIRF_ROB1_IRD_GL_NL <- plot_grid(title, gCOIRF_ROB1_IRD_GL_NL, ncol = 1, rel_heights = c(0.05, 1))
@@ -1034,7 +1035,7 @@ g1_COIRF_ROB1_IMP_LVIX_RESP_LSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -1045,7 +1046,8 @@ gCOIRF_ROB1_LVIX_legend <-
   geom_line(aes(y = LSM_USD, color = "black"), size = 1) +
   scale_colour_manual("", values = c("red", "black"),
                       breaks = c("red", "black"),
-                      labels = c("With CT", "Without CT")) + 
+                      labels = c(expression(paste("With ", italic("CT"))), 
+                                 expression(paste("Without ", italic("CT"))))) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   theme(text = element_text(family = "LM Roman 10", size = 15),
@@ -1400,7 +1402,7 @@ g1_COIRF_ROB1_IMP_LER_RESP_LSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -1411,7 +1413,8 @@ gCOIRF_ROB1_LER_legend <-
   geom_line(aes(y = LSM_USD, color = "black"), size = 1) +
   scale_colour_manual("", values = c("red", "black"),
                       breaks = c("red", "black"),
-                      labels = c("With CT", "Without CT")) + 
+                      labels = c(expression(paste("With ", italic("CT"))), 
+                                 expression(paste("Without ", italic("CT"))))) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   theme(text = element_text(family = "LM Roman 10", size = 15),
@@ -1766,7 +1769,7 @@ g1_COIRF_ROB1_IMP_LFSM_RESP_LSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -1777,7 +1780,8 @@ gCOIRF_ROB1_LFSM_legend <-
   geom_line(aes(y = LSM_USD, color = "black"), size = 1) +
   scale_colour_manual("", values = c("red", "black"),
                       breaks = c("red", "black"),
-                      labels = c("With CT", "Without CT")) + 
+                      labels = c(expression(paste("With ", italic("CT"))), 
+                                 expression(paste("Without ", italic("CT"))))) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   theme(text = element_text(family = "LM Roman 10", size = 15),
@@ -2135,7 +2139,8 @@ gCOIRF_ROB1_LSM_legend <-
   geom_line(aes(y = LSM_USD, color = "black"), size = 1) +
   scale_colour_manual("", values = c("red", "black"),
                       breaks = c("red", "black"),
-                      labels = c("With CT", "Without CT")) + 
+                      labels = c(expression(paste("With ", italic("CT"))), 
+                                 expression(paste("Without ", italic("CT"))))) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   theme(text = element_text(family = "LM Roman 10", size = 15),
@@ -2513,7 +2518,7 @@ g1_SIRF_ROB1_IMP_IRD_RESP_LSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -2524,7 +2529,8 @@ gSIRF_ROB1_IRD_legend <-
   geom_line(aes(y = LSM_USD, color = "black"), size = 1) +
   scale_colour_manual("", values = c("red", "black"),
                       breaks = c("red", "black"),
-                      labels = c("With CT", "Without CT")) + 
+                      labels = c(expression(paste("With ", italic("CT"))), 
+                                 expression(paste("Without ", italic("CT"))))) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   theme(text = element_text(family = "LM Roman 10", size = 15),
@@ -2558,7 +2564,7 @@ gSIRF_ROB1_IRD_GL <- plot_grid(g1_SIRF_ROB1_IMP_IRD_RESP_LVIX, g1_SIRF_ROB1_IMP_
                                 ncol = 1, align = "hv")
 gSIRF_ROB1_IRD_GL_NL <- gSIRF_ROB1_IRD_GL
 gSIRF_ROB1_IRD_GL <- plot_grid(gSIRF_ROB1_IRD_GL, gSIRF_ROB1_IRD_legend, ncol = 1, rel_heights = c(1, 0.05))
-title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("IRD"))), size = 15, 
+title <- ggdraw() + draw_label(substitute(paste(bold("Impulse = "), italic("IRD"[i]))), size = 15, 
                                fontfamily = "LM Roman 10", x = 0.53)
 gSIRF_ROB1_IRD_GL <- plot_grid(title, gSIRF_ROB1_IRD_GL, ncol = 1, rel_heights = c(0.05, 1))
 gSIRF_ROB1_IRD_GL_NL <- plot_grid(title, gSIRF_ROB1_IRD_GL_NL, ncol = 1, rel_heights = c(0.05, 1))
@@ -2873,7 +2879,7 @@ g1_SIRF_ROB1_IMP_LVIX_RESP_LSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -2884,7 +2890,8 @@ gSIRF_ROB1_LVIX_legend <-
   geom_line(aes(y = LSM_USD, color = "black"), size = 1) +
   scale_colour_manual("", values = c("red", "black"),
                       breaks = c("red", "black"),
-                      labels = c("With CT", "Without CT")) + 
+                      labels = c(expression(paste("With ", italic("CT"))), 
+                                 expression(paste("Without ", italic("CT"))))) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   theme(text = element_text(family = "LM Roman 10", size = 15),
@@ -3239,7 +3246,7 @@ g1_SIRF_ROB1_IMP_LER_RESP_LSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -3250,7 +3257,8 @@ gSIRF_ROB1_LER_legend <-
   geom_line(aes(y = LSM_USD, color = "black"), size = 1) +
   scale_colour_manual("", values = c("red", "black"),
                       breaks = c("red", "black"),
-                      labels = c("With CT", "Without CT")) + 
+                      labels = c(expression(paste("With ", italic("CT"))), 
+                                 expression(paste("Without ", italic("CT"))))) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   theme(text = element_text(family = "LM Roman 10", size = 15),
@@ -3605,7 +3613,7 @@ g1_SIRF_ROB1_IMP_LFSM_RESP_LSM <-
         panel.grid = element_blank(),
         axis.title = element_blank(),
         plot.title = element_text(hjust = 0.5, size = 15)) + 
-  ggtitle(expression(paste("Foreign stock market (", italic("FSM"[i]), ")"))) +
+  ggtitle(expression(paste("Swiss stock market (", italic("SM"), ")"))) +
   scale_y_continuous(labels = scales::number_format(accuracy = 0.001))
 
 # EXTRACT LEGEND ####
@@ -3616,7 +3624,8 @@ gSIRF_ROB1_LFSM_legend <-
   geom_line(aes(y = LSM_USD, color = "black"), size = 1) +
   scale_colour_manual("", values = c("red", "black"),
                       breaks = c("red", "black"),
-                      labels = c("With CT", "Without CT")) + 
+                      labels = c(expression(paste("With ", italic("CT"))), 
+                                 expression(paste("Without ", italic("CT"))))) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   theme(text = element_text(family = "LM Roman 10", size = 15),
@@ -3974,7 +3983,8 @@ gSIRF_ROB1_LSM_legend <-
   geom_line(aes(y = LSM_USD, color = "black"), size = 1) +
   scale_colour_manual("", values = c("red", "black"),
                       breaks = c("red", "black"),
-                      labels = c("With CT", "Without CT")) + 
+                      labels = c(expression(paste("With ", italic("CT"))), 
+                                 expression(paste("Without ", italic("CT"))))) + 
   scale_x_continuous(expand = c(0, 0)) +
   theme_light() +
   theme(text = element_text(family = "LM Roman 10", size = 15),
