@@ -382,3 +382,6 @@ PLOTALL <- plot_grid(PLOTALL1, PLOTALL2, PLOTALL3, PLOTALL4, PLOTALL5, ncol = 1)
 print(PLOTALL)
 ggsave(filename = "PLOTALL.png", PLOTALL,
        width = 12, height = 7, dpi = 600, units = "in", device='png')
+
+ggsave(filename = "PLOTALL-larger.png", PLOTALL,
+       width = 12, height = 12, dpi = 600, units = "in", device='png')
