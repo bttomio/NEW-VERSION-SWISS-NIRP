@@ -1,0 +1,25 @@
+{
+    "id": "9D78A349",
+    "path": "C:/Papier-Guillaume/LATEST DATA AND ESTIMATIONS/CTF/Final version/NEW VERSION/IRFS40 - Stata.R",
+    "project_path": "IRFS40 - Stata.R",
+    "type": "r_source",
+    "hash": "679570424",
+    "contents": "",
+    "dirty": false,
+    "created": 1601322130261.0,
+    "source_on_save": false,
+    "relative_order": 9,
+    "properties": {
+        "tempName": "Untitled1",
+        "cursorPosition": "954,29",
+        "scrollLine": "645"
+    },
+    "folds": "60|17|112|0|\n113|17|165|0|\n166|17|218|0|\n219|16|271|0|\n272|16|324|0|\n325|16|377|0|\n378|16|430|0|\n434|38|475|0|\n476|16|517|0|\n518|15|559|0|\n560|16|601|0|\n602|15|643|0|\n644|17|683|0|\n684|14|694|0|\n696|37|737|0|\n738|15|779|0|\n780|14|821|0|\n822|15|863|0|\n864|14|905|0|\n906|17|945|0|\n",
+    "lastKnownWriteTime": 1602886561,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1603445945696,
+    "read_only": false,
+    "read_only_alternatives": []
+}
