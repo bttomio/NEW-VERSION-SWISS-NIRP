@@ -106,6 +106,7 @@
 \usepackage{threeparttablex}
 \usepackage[normalem]{ulem}
 \usepackage{makecell}
+\usepackage{xcolor}
 
 \title{Carry trade and negative policy rates in Switzerland}
 \author{Bruno Thiago Tomio\footnote{Université Grenoble Alpes and Universidade de Blumenau, \href{mailto:bttomio@furb.br}{\nolinkurl{bttomio@furb.br}} (Corresponding author)} \and Guillaume Vallet\footnote{Université Grenoble Alpes, \href{mailto:guillaume.vallet@univ-grenoble-alpes.fr}{\nolinkurl{guillaume.vallet@univ-grenoble-alpes.fr}}}}
@@ -114,7 +115,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Recently, the Swiss National Bank (SNB) stunned the world of central banking twice by anchoring the Swiss franc to the euro and setting negative policy rates. This article aims to investigate the interactions of the Swiss carry trade with a set of related financial variables in both periods of positive and negative policy rates in Switzerland. Using a structural vector autoregressive model (SVAR), we examine the behaviour of the carry trade based on five financial variables: nominal exchange rate (USDCHF), interest rate differential between Switzerland and the US, US market sentiment, Swiss stock market index, and US stock market index. There is evidence that while the Swiss franc acted as a target currency during the period of positive policy rates in Switzerland, it reinforced its role funding currency when the policy interest rate turned negative. We conclude that, as long as instability in the International Monetary System is present, the Swiss franc will retain its status of safe haven currency. This paradigm entails far-reaching systemic risks as financial markets are closely intertwined. The SNB would benefit from solidifying its macro-prudential supervision by establishing new instruments capable of forecasting the impact of trends in financial variables on its monetary policy.
+Recently, the Swiss National Bank (SNB) stunned the world of central banking twice by anchoring the Swiss franc to the euro and setting negative policy rates. This article aims to investigate the behaviour of the Swiss franc carry trade in the period of negative policy rates in Switzerland. We focus on four major currencies: US dollar, euro, Japanese yen, and British pound. Using a structural vector autoregressive model (SVAR) for each major currency, we examine the linkages between the Swiss franc carry trade activity and five financial variables: interest rate differential between Switzerland and major currency, global market sentiment, nominal exchange rates, Swiss stock market index, and major currency stock market index. Results show evidence that the carry trade is impacted differently in each model. Additionnaly, for the euro model, we find support that the carry trade activity appreciates the Swiss franc, contradicting the SNB policy of a cheaper Swiss franc. We also show that the impacts of the Swiss franc carry trade entail far-reaching systemic risks as financial markets are closely intertwined. The SNB would benefit from solidifying its macro-prudential supervision by establishing new instruments capable of forecasting the impact of trends in financial variables on its monetary policy.
 \end{abstract}
 
 \setstretch{1.5}
@@ -135,9 +136,9 @@ The Swiss franc presents us with a twofold interest. In times of turmoil, the Sw
 
 In this study, we concentrate ourselves in broadening the understanding of how the Swiss franc carry trade behave in this context of negative rates. To achieve this goal, our empirical analysis explore the linkages between the Swiss franc and four major currencies. Our contribution to the literature is linked to the empirical assessment of two key questions. First, we analyse the determinants of the carry trade activity in Switzerland. Anticipating our approach, we estimate the impulse-response functions of a six-variable structural vector autoregressive model (SVAR) model for each major currency. Besides the carry trade, our research scope encompasses the following five financial variables: interest rate differential between Switzerland and major currency, global market sentiment, nominal exchange rates, Swiss stock market index, and major currency stock market index. The main hypothesis is that Swiss franc carry trade is impacted differently by the major currencies.
 
-Our results partially confirm this hypothesis. For the US dollar, the Japanese yen and the British pound, the impact of the variables on carry trade is very similar. In contrast, in the model for the euro, an increase in the interest rate differential and a smaller EURCHF exchange rate diminish the Swiss franc carry trade activity. Also in this model, a higher market sentiment increases the Swiss carry trade. These results indicate that the Swiss franc act more as a safe heaven currency to the euro than to the other major currencies.
+Our results partially confirm this hypothesis. Apart the similarities on the lack of statistical significance of the structural impulse-response functions, there are only two similar results. One is on the market sentiment shock, which impacts negatively the Swiss franc carry trade activity in the US dollar, the euro, and the Japanese yen models. The second similarity is the impact of the US and Japanese stock market indices. In this case, a higher foreign stock market index impacts positively the carry trade.
 
-The second key question for us in this paper is: how the carry trade impacts the other variables in the model? Along with the goals of financial stability and higher economic activity, the SNB also aims to keep the Swiss franc depreciated. By setting their policy rate to negative values, borrowing in Switzerland gains an incentive, which increases the Swiss franc carry trade activity. In this sense, we test the hypothesis that the exchange rate is also depreciating in this context of increased Swiss carry trade. All models confirm that higher carry trade activity lower the value of the Swiss franc cheaper in the short-run. The model for the US dollar is the only that shows an appreciation of the Swiss franc in the long-run. In the US model, we assert profits come from both interest rate differentials and exchange rate volatility. In this case, the US dollar acts as a target currency while the Swiss franc acts more as a funding currency than as a safe heaven currency.
+The second key question for us in this paper is: how the carry trade impacts the other variables in the model? Along with the goals of financial stability and higher economic activity, the SNB also aims to keep the Swiss franc depreciated. By setting their policy rate to negative values, borrowing in Switzerland gains an incentive, which increases the Swiss franc carry trade activity. In this sense, we test the hypothesis that the exchange rate is also depreciating in this context of increased Swiss carry trade. None of the models validates this hypothesis. We only find statistically significant results for the euro model, in which an increase in the Swiss franc carry trade activity leads to an appreciation of the Swiss franc in the short and medium run. In this case, carry traders funding themselves in Swiss franc and investing in euro assert profits only from interest rate differentials. A Swiss franc more expensive in relation to the euro is clearly a setback for the objectives of the SNB. Notably, after a failed attempt to set a fixed regime with the euro from September 2011 to January 2015.
 
 The paper contains four sections. Section \ref{two} provides a review of the literature on our topic of interest. Section \ref{three} contains a description of the data and the estimation methodology of structural vector-autoregressive models (SVAR). Section \ref{four} unveils our empirical assessment. In the Section \ref{five}, we summarize our key findings and suggest some policy implications.
 
@@ -168,6 +169,7 @@ To investigate the behaviour of the Swiss franc carry trade in the context of th
 
 
 
+
 \begin{table}[!ht]
 
 \caption{\label{tab:Table1}Description of variables}
@@ -180,12 +182,13 @@ Variable & Definition & Source\\
 \multirow{2}{*}[0pt]{$CT$} & Ratio of short positions over long positions of non-commercial \newline traders & \multirow{2}{*}[0pt]{CFTC}\\
 $VIX$ & Market sentiment (CBOE DJIA Volatility Index) & FRED\\
 $SM$ & Domestic stock market: Swiss Market Index ($\textasciicircum$SSMI) & Yahoo Finance\\
-\multirow{2}{*}[0pt]{\(ER_{i}\)} & Nominal exchange rates: USDCHF, EURCHF, CHFJPY, \newline GBPCHF & \multirow{2}{*}[0pt]{Yahoo Finance}\\
+\multirow{2}{*}[0pt]{\(ER_{i}\)} & Nominal exchange rates: USDCHF, EURCHF, CHFJPY$\textsuperscript{a}$, \newline GBPCHF & \multirow{2}{*}[0pt]{Yahoo Finance}\\
 \multirow{3}{*}[0pt]{\(IRD_{i}\)} & Interest rate differential using the spot Next London interbank\newline  offered rate (LIBOR): CHF minus major currency (USD, EUR, JPY, and GBP) & \multirow{3}{*}[0pt]{FRED}\\
 \multirow{3}{*}[0pt]{\(FSM_{i}\)} & Foreign stock markets: S$\&$P 500 ($\textasciicircum$GSPC) - USD,\newline  EURONEXT 100 ($\textasciicircum$N100) - EUR, Nikkei 225 ($\textasciicircum$N225) - JPY,\newline  FTSE 100 ($\textasciicircum$FTSE) & \multirow{3}{*}[0pt]{Yahoo Finance}\\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}[para]
+\item[a] It follows the order of priority, with higher-ranked currency on top (Donnelly \protect\hyperlink{ref-donnelly_art_2019}{2019}).
 \item \textit{Notes:} 
 \item Yahoo Finance data is gathered using the R package quantmod (function GetSymbols), developed by Ryan and Ulrich (\protect\hyperlink{ref-ryan_quantmod_2020}{2020}). The R package BatchGetSymbols, written by Perlin (\protect\hyperlink{ref-perlin_batchgetsymbols_2020}{2020}), was used to confirm that the collected data was clean. R code used to collect data can be supplied upon request. All variables are in natural logarithms, execpt the interest rate differentials. Check Appendix \ref{appendixa} for more details on the data.
 \end{tablenotes}
@@ -274,45 +277,47 @@ In the following subsections, we address two key questions and their hypotheses.
 \hypertarget{four-one}{%
 \subsection{Determinants of the carry trade activity in Switzerland}\label{four-one}}
 
-We test the hypothesis that the models for the four major currencies (US dollar, euro, Japanese yen, and British) present similar results. With the exception of the euro, the models for the US dollar, the Japanese yen, and the British pound have a very close behaviour. Therefore, our hypothesis is partially validated. With Figure \ref{fig:Figure1}, we assess the cumulative\footnote{See Figure \ref{fig:FigureD1} in Appendix \ref{appendixd} for the structural impulse-response functions.} responses of carry trade to impulses (shocks) of interest rate differentials, market sentiment, exchange rates, foreign stock market indexes, and Swiss market index.
+We test the hypothesis that the models for the four major currencies (US dollar, euro, Japanese yen, and British) present similar results. Only two similarities are found: (1) an increase in the market sentiment shock impacts negatively the Swiss franc carry trade activity in the US dollar, the euro, and the Japanese yen models; (2) a higher foreign stock market index impacts positively the carry trade for the US dollar and the Japanese yen models. Therefore, our hypothesis is partially validated. With Figure \ref{fig:Figure1}, we assess the cumulative\footnote{See Figure \ref{fig:FigureD1} in Appendix \ref{appendixd} for the structural impulse-response functions (non-cumulative).} responses of carry trade to the impulses (shocks) of interest rate differentials, market sentiment, exchange rates, foreign stock market indexes, and Swiss market index.
 
 \begin{figure}[h]
-
-{\centering \includegraphics[width=0.99\columnwidth]{gCOIRF40} 
-
-}
-
-\caption{Cumulative structural response of carry trade (\textit{CT}) in each model}\label{fig:Figure1}
-\end{figure}
-
-An increase in the the interest rate differential decreases the Swiss franc carry trade activity for the euro and the Japanese yen models. For the euro, the magnitude of the shock is much stronger. Results are not statistically significant for the US and the British pound models. The difference in the results may be related to the stability of the interest rate differentials. By looking at the actual evolution of the data, the interest rate differentials for the euro and the Japanese yen are more stable. Overall, by setting the policy interest rate at -0.25\% and later at -0.75\%, the SNB has fostered this speculative activity.
-
-Regarding the results for the market sentiment and the exchange rate, only the euro model presents statistically significant results. An increase in the market sentiment impact positively on the Swiss franc carry trade. Similarly, an increase in the exchange rate (EURCHF), i.e.~a depreciation of the Swiss franc, drop this carry trade activity. Both results may be related to the characteristics of the euro\footnote{We do not take into account the EURCHF peg because it ended in January 2015, while the initial date of negative interest rate policy in Switzerland is December 18, 2014. Accominotti et al. (\protect\hyperlink{ref-accominotti_currency_2019}{2019}) investigate the impact of currency regime shifting on the carry trade activity. They suggest that the fxed-to-foating regime switch by the SNB created carry trade losses, starting a global fight-to-safety phenomenon.}. Hossfeld and MacDonald (\protect\hyperlink{ref-hossfeld_carry_2015}{2015}) do not classify the euro as a safe heaven currency, as the Swiss franc, the US dollar, and the British pound. They rather conclude that the euro is a hedge currency. As far the Japanese yen is concerned, they point out that it is a ``carry funding vehicle'', not a safe heaven currency.
-
-We find robust evidence that bullish financial markets (higher stock market indices or prices) impact negatively the Swiss franc carry trade. This result is found in the euro and Japanese yen models for changes in both foreign stock market indices and Swiss stock market index. For the US model, increasing Swiss stock market prices let fall the carry trade. However, this substitution effect needs to be interpreted with caution since the presence of diversified portfolios to diminish risk is common practice in the financial market. Another possibility is the search for higher yields in the financial markets, not risk mitigation, as indicated by Curcuru et al. (\protect\hyperlink{ref-curcuru_uncovered_2014}{2014}) in a study of the uncovered equity parity condition (UEP).
-
-\hypertarget{four-two}{%
-\subsection{How the carry trade impacts the other variables in the model?}\label{four-two}}
-
-As shown by Figure \ref{fig:Figure2}, our main hypothesis of a depreciation of the Swiss franc with higher carry trade activity is validated. With the negative interest rate policy, the SNB is extending the role of the Swiss franc as a funding currency. In this scenario, an increase in the Swiss franc carry trade activity is very plausible. With statistically significant results for all models, a higher carry trade activity leads to a depreciation in the Swiss franc. Note that for the Japanese yen model, the exchange rate used is CHFJPY. Therefore, the negative impact means a depreciation in the Swiss franc.
-
-\begin{figure}[!ht]
 
 {\centering \includegraphics[width=0.99\columnwidth]{gCOIRF40_RESP40} 
 
 }
 
-\caption{Cumulative structural responses to the carry trade (\textit{CT}) shock in each model}\label{fig:Figure2}
+\caption{Cumulative structural responses to the carry trade (\textit{CT}) impulse in each model}\label{fig:Figure1}
 \end{figure}
 
-As far the other variables are concerned, we find robust evidence for some models but not all. Notably, there is no significant result for the British pound model. Concerning the impact on interest rate differentials, an increase in Swiss franc carry trade shows a negative effect on the euro model and a positive effect on the Japanese yen model. These results reinforce the argument on the characterisation of these countries, being the euro a hedge currency and the Japanese yen a carry ``carry funding vehicle'' (Hossfeld and MacDonald (\protect\hyperlink{ref-hossfeld_carry_2015}{2015})).
+An increase in the the interest rate differential decreases the Swiss franc carry trade activity for the euro model. For the Japanese yen model, this increase impacts positively the carry trade. For the euro, the magnitude of the shock is much stronger. Results are not statistically significant for the US and the British pound models. Moreover, the difference in the results may be related to the stability of the interest rate differentials during the period of analysis. By looking at the actual evolution of the data, the interest rate differentials for the euro and the Japanese yen are more stable.
 
-As shown by the Japanese yen model, an increased Swiss franc carry trade activity impacts negatively the market sentiment and the Swiss stock market index. Nevertheless, this increment benefits the Japanese stock market, as shown by the positive impact. For the US model, there is evidence that the market sentiment and the US stock market are positively impacted by the higher carry trade in Switzerland.
+Regarding the results for the market sentiment and the exchange, only the British pound model do not present statistically significant results. For the US dollar, the euro, and the Japanese yen models, an increase in the market sentiment impact negatively the Swiss franc carry trade. Similarly, an increase in the exchange rates (USDCHF, EURCHF, and CHFJPY), i.e.~a depreciation of the Swiss franc, drop this carry trade activity.
+
+We also find robust evidence that bullish foreign financial markets (higher foreign stock market indices or prices) have a positive impact on the Swiss franc carry trade. This result is found in the US dollar and Japanese yen models. Additionally, for the Japanese yen model, increasing Swiss stock market prices let fall the carry trade. Moreover, this substitution effect needs to be interpreted with caution since the presence of diversified portfolios to diminish risk is common practice in the financial market. Another possibility is the search for higher yields in the financial markets, not risk mitigation, as indicated by Curcuru et al. (\protect\hyperlink{ref-curcuru_uncovered_2014}{2014}) in a study of the uncovered equity parity condition (UEP).
+
+\hypertarget{four-two}{%
+\subsection{How the carry trade impacts the other variables in the model?}\label{four-two}}
+
+Figure \ref{fig:Figure2} provides the cumulative\footnote{See Figure \ref{fig:FigureD2} in Appendix \ref{appendixd} for the structural impulse-response functions (non-cumulative).} responses of interest rate differentials, market sentiment, exchange rates, foreign stock market indexes, and Swiss market index to the carry trade impulses (shocks). Our main hypothesis of a depreciation of the Swiss franc with higher carry trade activity cannot be validated.
+
+With the negative interest rate policy, the SNB is extending the role of the Swiss franc as a funding currency. In this scenario, an increase in the Swiss franc carry trade activity is very plausible. With statistically significant for the euro, a higher carry trade activity (impulse in carry trade) leads to a appreciation in the Swiss franc in the currency pair EURCHF. Moreover, this result may be related to the characteristics of the euro\footnote{We do not take into account the EURCHF peg because it ended in January 2015, while the initial date of negative interest rate policy in Switzerland is December 18, 2014. Accominotti et al. (\protect\hyperlink{ref-accominotti_currency_2019}{2019}) investigate the impact of currency regime shifting on the carry trade activity. They suggest that the fixed-to-floating regime switch by the SNB created carry trade losses, starting a global fight-to-safety phenomenon.}. Hossfeld and MacDonald (\protect\hyperlink{ref-hossfeld_carry_2015}{2015}) do not classify the euro as a safe heaven currency, as the Swiss franc, the US dollar, and the British pound. They rather conclude that the euro is a hedge currency. As far the Japanese yen is concerned, they point out that it is a ``carry funding vehicle'', not a safe heaven currency.
+
+\begin{figure}[!ht]
+
+{\centering \includegraphics[width=0.99\columnwidth]{gCOIRF40} 
+
+}
+
+\caption{Cumulative structural carry trade (\textit{CT}) responses in each model}\label{fig:Figure2}
+\end{figure}
+
+On the carry trade impact on interest rate differentials, we find an inversely relationship in the euro model. Hence, the market-driven interest rate differentials is impacted negatively with an increased Swiss franc carry trade activity. The models for the US dollar, the Japanese yen, and the British pound do not present statistically significant results.
+
+As far the other variables are concerned, we find robust evidence that higher Swiss franc carry trade activity leads to a higher market sentiment index (euro and British pound models), lower foreign stock market indices and lower stock market index in Switzerland (US dollar, euro, and Japanese yen models). More importantly, these results mean that an increased speculative activity is problematic for the financial markets. By putting the impacts of all three variables together, the increase in the Swiss franc carry trade results in an increased systemic risk. Therefore, this is consistent with the adverse side effects of the negative interest rate policy which have been highlighted by a number of authors (see Rossi \protect\hyperlink{ref-rossi_dangerous_2019}{2019}).
 
 \hypertarget{four-three}{%
-\subsection{Analysis of the strucutral forecast-error variance decomposition and robustness checks}\label{four-three}}
+\subsection{Analysis of the structural forecast-error variance decomposition and robustness checks}\label{four-three}}
 
-Initially, we seek to determine the extent to which financial variables may account for carry trade fluctuations. By breaking the carry trade variances down into six components, we may isolate the weight of each financial variable. Table \ref{tab:Table3} shows the results of the variance decomposition for each period.
+By breaking the variables variances down into single components, we may isolate the weight of the impact of each variable. In this sense with the use of the analysis of the structural forecast-error variance decomposition, we seek to determine the extent to which each variable may account for the other variable fluctuation. Table \ref{tab:Table3} displays the results of the variance decomposition for carry trade (\(CT\)). These results are linked to the Figures \ref{fig:Figure1} (Responses to the \(CT\) impulse) and \ref{fig:Figure2} (\(CT\) responses).
 
 \begin{table}[!ht]
 
@@ -321,7 +326,7 @@ Initially, we seek to determine the extent to which financial variables may acco
 \resizebox{\linewidth}{!}{
 \begin{tabular}[t]{cccccccccccc}
 \toprule
-\multicolumn{1}{c}{ } & \multicolumn{6}{c}{Impulse - $CT$} & \multicolumn{5}{c}{Response - $CT$} \\
+\multicolumn{1}{c}{ } & \multicolumn{6}{c}{Responses to the $CT$ impulse} & \multicolumn{5}{c}{$CT$ responses} \\
 \cmidrule(l{3pt}r{3pt}){2-7} \cmidrule(l{3pt}r{3pt}){8-12}
 Steps & $IRD_{i}$ & $VIX$ & $CT$ & $ER_{i}$ & $FSM_{i}$ & $SM$ & $IRD_{i}$ & $VIX$ & $ER_{i}$ & $FSM_{i}$ & $SM$\\
 \midrule
@@ -357,28 +362,22 @@ Steps & $IRD_{i}$ & $VIX$ & $CT$ & $ER_{i}$ & $FSM_{i}$ & $SM$ & $IRD_{i}$ & $VI
 \end{tabular}}
 \end{table}
 
-In the short-term -- within four weeks after the initial shock -- the forecast-error variance in carry trade is almost exclusively due to uncertainty in the carry trade equation (90.54\% in the PI period; 87.44\% in the NI period). Differences are very subtle; results do not differ much from one period to the other. Notably, there are changes in the variables \(IRD\), \(VIX\), and \(ER\) between the two periods. As opposed to the PI period, the examination of the NI period reveals that the error in the \(IRD\) and \(ER\) equations amplify their impact on the variance of \(CT\). Also, \(VIX\) appears as a less significant factor.
+As for the impact of the variables on the carry trade fluctuations, results are found in Table \ref{tab:Table3} (Responses to the \(CT\) impulse). These results are closely related to what we described in Section \ref{four-one}. Overall, there are significant differences in the determinants of Swiss franc carry trade activity. In particular, for the US dollar model in the long-term (40 steps or weeks), we find that carry trade is sensitive to disturbances in the market sentiment equation (22.61\%). Additionally for the US model, 14.27\% is attributed to the error in the exchange rate equation and 12.95\% is attributed to the US stock market index disturbances. For the other models, results show a different picture. The errors in predicting the carry trade in the euro model are sensitive to disturbances in the interest rate differential (14.60\%) and foreign exchange market index (10.53\%) equations. For the Japanese yen model, the significant shares in the error variance of carry trade are found in three equations: interest rate differential (13.22\%), foreign exchange market index (11.04\%), and Swiss stock market index (10.89\%). In the GBP model, carry trade disturbances is almost completely explained by the errors in its own equation, matching the lack of statistical significance in the impulse-response functions.
 
-However, after four weeks, the results of the variance decomposition of the carry trade equation begin to differ sharply. Beyond twenty weeks, in the PI period, 36.25\% of the variance is attributed to the error in the \(VIX\), \(ER\), and \(SMUS\) equations (14.30\%, 13.13\%, and 8.82\%, respectively). As for the NI period, \(SMUS\), \(ER\), \(IRD\), and \(SM\) contribute approximately to half (49.91\%) of carry trade fluctuations (19.71\%, 11.79\%, 9.70\%, and 8.71\%, respectively).
+The decomposition of carry trade responses to the impulses on the variables are presented in Table \ref{tab:Table3} (\(CT\) responses), being associated with Section \ref{four-two}. For the US dollar and the British pound model, the error variance in the variables forecasts are not due to uncertainty in the carry trade. Differently, the euro model shows that almost half (49.50\%) of the disturbances in the interest rate differential equation is attributed to the carry trade equation in the long-term (40 steps). For the market sentiment equation, the contribution of carry trade is 32.21\%, and for the Swiss market index, 15.76\%. These results are very expressive and give robust support to our paper contributions. Similarly, for the Japanese yen model, disturbances in the interest rate differential equation have a contribution of 22.38\% from the carry trade equation. Contributions are also significative for the Japanese and Swiss stock market indices equations (15.37\% and 10.12\%, respectively.
 
-By switching from positive policy rates to negative ones, the SNB played a decisive part in effecting change with regard to the relationship between carry trade and financial factors. Notably, during the NI period, the impact of \(VIX\) on \(CT\) is negligible. Another difference is the substantial impact of Swiss stock prices. Similar to the NI period, factors such as US stock prices and the exchange rate still maintain a meaningful influence on carry trade meaningfully in the PI period.
-
-We follow with the results for the impact of carry trade on the fluctuations in the financial variables. As displayed in Table 3, the error on the carry trade equation bears no significant impact on the forecast-error variance of the financial variables. Interestingly, in the short-term (4 weeks), \(CT\) accounts for 6.58\% of the \(ER\) fluctuations for the PI period. Also, after four weeks ahead, 3.10\% of the Swiss stock prices fluctuations are directly tied to carry trade activity during the NI period. Twenty weeks onwards after the initial shock, there is no consistent \(CT\) impact on \(IRD\) for both periods (2.54\% in the PI period; 5.13\% in the NI period). Besides, \(CT\) effect on \(ER\) (7.39\%) has been established in the long-term in the PI period, while on the NI period \(CT\) has an established effect on \(SM\) (4.66\%) and \(SMUS\) (4.51\%).
+Other two robustness checks are computed, as presented in Appendix \ref{appendixe}. Both exercises compare the results presented in Figures \ref{fig:Figure1} and \ref{fig:Figure2} with the results from models (1) with a new ordering of the variables, following the Granger causality tests and (2) with the exclusion of the variable carry trade (\(CT\)). The results do not change significantly, remain practically the same.
 
 \hypertarget{five}{%
 \section{Main conclusions and policy implications}\label{five}}
 
-The present paper takes a novel approach to the study of the Swiss carry trade using data from real positions by speculators in the US futures market. In a complementary way, we explore two different periods of policy interest rates in Switzerland. Notably, we clarify NI with new empirical results.
+The present paper takes a novel approach to the study of the Swiss carry trade using data from real positions (volumes) by speculators in the US futures market. In a complementary way, we explore four different major currencies (US dollar, euro, Japanese yen, and British pound) to explore the behaviour of carry trade in the context of a negative interest rate policy.
 
-We initially formulated two key research questions: (1) what are the impacts of the financial variables on the carry trade?; (2) what is the impact of the carry trade on the financial variables? With regard to question (1), we find unprecedented results in the effects of the \(IRD\) on the carry trade. First of all, the contribution of \(IRD\) is more substantial in both short and long-term in the NI period than in the PI period. Additionally, an initial positive shock on \(IRD\) has a positive impact on the short-run and a negative in the long-run. Therefore, the role of a safe haven currency may be reinforced in the near future on the basis of the current downward movement in the US policy rate. Yet, the Swiss franc may still hold its funding currency characteristic with respect to other currencies with positive policy interest rates.
+We initially formulated two key research questions with one hypothesis for each. Our first key question was set to investigate the determinants of the Swiss franc carry trade activity in a period of negative policy interest rates. In terms of hypothesis, we set that the Swiss franc carry trade is impacted differently by the four major currencies. Second, we formulated one key question about how the carry trade activity impacts the other variables (interest rate differential between Switzerland and major currency, global market sentiment, nominal exchange rates, Swiss stock market index, and major currency stock market index). For this question, we tested the hypothesis that the Swiss franc carry trade activity depreciates the Swiss franc. This hypothesis was formulated taking into consideration the SNB exchange rate policies. By seeking to foster the international competitively of Swiss firms, the SNB is very keen to depreciate the Swiss franc in relation to other currencies.
 
-About question (2), evidence of carry trade impact on the financial variables is lacking and inconclusive. More importantly, according to the variance decomposition for NI, the unwinding of the carry trade would impact the market sentiment and both Swiss and US stock markets negatively in the long-run. Moreover, there is evidence of systemic risk in the NI period. Nonetheless, our results need to be interpreted with caution because of the given weight of the forecast in the variance decomposition.
+The first hypothesis is partially confirmed, while the second cannot be validated. On the one hand, although the four major currencies analysed are similar in general spectrum, they present different behaviours in our analysis. The only similarities found are related to (1) the negative market sentiment shock on the Swiss franc carry trade activity in the US dollar, the euro, and the Japanese yen models, and (2) the positive impact of the US and Japanese stock market indices on carry trade. On the other hand, none of the four major currencies present a depreciation of the Swiss franc with an increase in the Swiss franc carry trade activity. With negative policy interest rates, the SNB is clearly creating an incentive to foster the Swiss franc as a funding currency in the carry trade strategy. Surprisingly, what we found for the euro model is that the increase carry trade activity appreciates the Swiss Franc.
 
-Our findings are consistent with the existing literature stressing the negative impact of carry trade activities on global financial and monetary risk. Specifically, carry trade activities contribute to a negative impact on monetary policies in the sense that they increase exchange rate volatility but reduce the predictability of exchange rate movements. As far as the SNB is concerned, we might suppose that carry trade activities may have played a role in the recent reappreciation of the Swiss franc (Gubler 2014).
-
-Although such an appreciation is not harmful to Switzerland in the long run, it could nevertheless cause disturbances in the short term when some thresholds are crossed, as demonstrated by the 2008 crisis. Presumably, it would be complicated for the SNB to fix the exchange rate floor against the euro a second time. Therefore, the SNB could benefit from announcing exchange rate targets against the USD and the EUR (through crawling pegs), as the Fed would design these targets in conjunction with the ECB. Likewise, this could be very useful to manage carry trade activities, since exchange rate changes seem to predict carry trade activities (Gubler 2014).
-
-Conversely, we should remember that central banks' monetary policies are also more likely to influence carry trade activities when these monetary policies are not coordinated. The SNB's actual negative interest rates policy may have created perverse incentives for more speculation on the Swiss financial market (Rossi, 2019). This finding vindicates the view that the SNB should strengthen its remit over asset price regulation in Switzerland. This entails that the SNB would benefit from consolidating its macro-prudential supervision, by setting up new instruments to respond to changing financial variables, through new types of monetary and financial condition indices for instance (Guillaumin and Vallet 2017).
+More importantly, our results point out to a possible increase in the systemic risk with higher speculative activity in Swiss franc. In this sense, our findings are consistent with the existing literature stressing the negative impact of carry trade activities on global financial and monetary risk. Conversely, we should remember that central banks' monetary policies are also more likely to influence carry trade activities when these monetary policies are not coordinated. The SNB's actual negative interest rates policy may have created perverse incentives for more speculation on the Swiss financial market (Rossi, 2019). This finding vindicates the view that the SNB should strengthen its remit over asset price regulation in Switzerland. This entails that the SNB would benefit from consolidating its macro-prudential supervision, by setting up new instruments to respond to changing financial variables, through new types of monetary and financial condition indices for instance (Guillaumin and Vallet 2017). For future research, a comparative analysis between positive and negative policy interest rates would shed more light in the actual dynamics of the Swiss franc carry trade activity.
 
 \newpage
 
@@ -528,6 +527,9 @@ Prates, Daniela Magalhães, and Luiz Fernando De Paula. 2017. ``Capital Account 
 \leavevmode\hypertarget{ref-ranaldo_safe_2010}{}%
 Ranaldo, Angelo, and Paul Söderlind. 2010. ``Safe Haven Currencies.'' \emph{Review of Finance} 14 (3): 385--407.
 
+\leavevmode\hypertarget{ref-rossi_dangerous_2019}{}%
+Rossi, Sergio. 2019. ``The Dangerous Ineffectiveness of Negative Interest Rates: The Case of Switzerland.'' \emph{Review of Keynesian Economics} 7 (2): 220--32.
+
 \leavevmode\hypertarget{ref-ryan_quantmod_2020}{}%
 Ryan, Jeffrey A., and Joshua M. Ulrich. 2020. \emph{Quantmod: Quantitative Financial Modelling Framework}. \url{https://CRAN.R-project.org/package=quantmod}.
 
@@ -622,7 +624,7 @@ Tomio, Bruno Thiago. 2020. ``Carry Trade in Developing and Developed Countries: 
 
 Variables that are not stationary in levels must be added as lagged exogenous variables in the SVAR model. The number of lags of these variables is specified by \(d\) plus \(p\). In doing so, we are proceeding with a modified Wald test (MWald test). Therefore, as asserted by Toda and Yamamoto (\protect\hyperlink{ref-toda_statistical_1995}{1995}, 226), ``it is clearly desirable to have a testing procedure which is robust to the integration and cointegration properties of the process so as to avoid the possible pretest biases.'' Table \ref{tab:TableB1} presents the results of the unit root tests.
 
-
+(Donnelly \protect\hyperlink{ref-donnelly_art_2019}{2019}) (Perron and Vogelsang \protect\hyperlink{ref-perron_nonstationarity_1992}{1992}, Table 4)
 
 \begin{table}[!ht]
 
@@ -660,7 +662,7 @@ Variables that are not stationary in levels must be added as lagged exogenous va
 \hspace{1em}$IRD_{GBP}$ & -0.0888 & -5.5611 & -0.7637 & -15.143 & I(0)\\
 \hspace{1em}$FSM_{GBP}$ & -0.0476 & -2.781 & -1.0269 & -17.5209 & I(1)\\
 \bottomrule
-\multicolumn{6}{l}{\rule{0pt}{1em}\textit{Note: } Critical value (T $= \infty$, 5\% sig.) = -4.19 (Perron and Vogelsang \protect\hyperlink{ref-perron_nonstationarity_1992}{1992}, Table 4).}\\
+\multicolumn{6}{l}{\rule{0pt}{1em}\textit{Note: } Critical value (T $= \infty$, 5\% sig.) = -4.19 (Donnelly \protect\hyperlink{ref-donnelly_art_2019}{2019}).}\\
 \end{tabular}
 \end{table}
 
@@ -754,7 +756,7 @@ Lags & USD & EUR & JPY & GBP\\
 
 }
 
-\caption{Figure D.1: Impact on carry trade (\textit{CT}) in each model}\label{fig:figc1}
+\caption{Figure D.1: Responses to the carry trade (\textit{CT}) impulse in each model}\label{fig:FigureD1}
 \end{figure}
 
 \begin{figure}[!ht]
@@ -763,7 +765,7 @@ Lags & USD & EUR & JPY & GBP\\
 
 }
 
-\caption{Figure D.2: Response to the carry trade (\textit{CT}) shock in each model}\label{fig:figc2}
+\caption{Figure D.2: Carry trade (\textit{CT}) responses in each model}\label{fig:FigureD2}
 \end{figure}
 
 \newpage
@@ -846,27 +848,27 @@ As shown by Figures \ref{fig:FigureE1} to \ref{fig:FigureE4}, results do not cha
 
 \begin{figure}[!ht]
 
-{\centering \includegraphics[width=0.99\columnwidth]{gCOIRF_NO40} 
+{\centering \includegraphics[width=0.99\columnwidth]{gCOIRF_NO40_RESP40} 
 
 }
 
-\caption{Figure E.1: Models estimated with new ordering of variables, impact on carry trade (\textit{CT}) in each model (cumulative structural impulse responses)}\label{fig:FigureE1}
+\caption{Figure E.1: Models estimated with new ordering of variables, responses to the carry trade (\textit{CT}) impulse in each model (cumulative structural impulse responses)}\label{fig:FigureE1}
 \end{figure}
 
 \begin{figure}[!ht]
 
-{\centering \includegraphics[width=0.99\columnwidth]{gSIRF_NO40} 
+{\centering \includegraphics[width=0.99\columnwidth]{gSIRF_NO40_RESP40} 
 
 }
 
-\caption{Figure E.2: Models estimated with new ordering of variables, impact on carry trade (\textit{CT}) in each model (structural impulse responses)}\label{fig:FigureE2}
+\caption{Figure E.2: Models estimated with new ordering of variables, carry trade (\textit{CT}) responses in each model (structural impulse responses)}\label{fig:FigureE2}
 \end{figure}
 
 \pagebreak
 
 \begin{figure}[!ht]
 
-{\centering \includegraphics[width=0.99\columnwidth]{gCOIRF_NO40_RESP40} 
+{\centering \includegraphics[width=0.99\columnwidth]{gCOIRF_NO40} 
 
 }
 
@@ -875,7 +877,7 @@ As shown by Figures \ref{fig:FigureE1} to \ref{fig:FigureE4}, results do not cha
 
 \begin{figure}[!ht]
 
-{\centering \includegraphics[width=0.99\columnwidth]{gSIRF_NO40_RESP40} 
+{\centering \includegraphics[width=0.99\columnwidth]{gSIRF_NO40} 
 
 }
 

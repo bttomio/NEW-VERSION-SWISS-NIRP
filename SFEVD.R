@@ -101,11 +101,12 @@ colnames(SFEVD_USD_IMP_SMUSD) <- col_names
 
 SFEVD_USD_RESP_CT <- cbind(select(SFEVD_USD_CT, IRDUSDSPOT),
                            select(SFEVD_USD_CT, VIX),
+                           select(SFEVD_USD_CT, CT),
                            select(SFEVD_USD_CT, USDCHF),
                            select(SFEVD_USD_CT, SMUSD),
                            select(SFEVD_USD_CT, SM))
 
-SFEVD_USD <- cbind(SFEVD_USD_IMP_CT, SFEVD_USD_RESP_CT)
+SFEVD_USD <- cbind(SFEVD_USD_IMP_CT, SFEVD_USD_RESP_CT[-3])
 
 #### SFEVD - EUR ####
 
@@ -205,11 +206,12 @@ colnames(SFEVD_EUR_IMP_SMEUR) <- col_names
 
 SFEVD_EUR_RESP_CT <- cbind(select(SFEVD_EUR_CT, IRDEURSPOT),
                            select(SFEVD_EUR_CT, VIX),
+                           select(SFEVD_EUR_CT, CT),
                            select(SFEVD_EUR_CT, EURCHF),
                            select(SFEVD_EUR_CT, SMEUR),
                            select(SFEVD_EUR_CT, SM))
 
-SFEVD_EUR <- cbind(SFEVD_EUR_IMP_CT, SFEVD_EUR_RESP_CT)
+SFEVD_EUR <- cbind(SFEVD_EUR_IMP_CT, SFEVD_EUR_RESP_CT[-3])
 
 #### SFEVD - JPY ####
 
@@ -309,11 +311,12 @@ colnames(SFEVD_JPY_IMP_SMJPY) <- col_names
 
 SFEVD_JPY_RESP_CT <- cbind(select(SFEVD_JPY_CT, IRDJPYSPOT),
                            select(SFEVD_JPY_CT, VIX),
+                           select(SFEVD_JPY_CT, CT),
                            select(SFEVD_JPY_CT, JPYCHF),
                            select(SFEVD_JPY_CT, SMJPY),
                            select(SFEVD_JPY_CT, SM))
 
-SFEVD_JPY <- cbind(SFEVD_JPY_IMP_CT, SFEVD_JPY_RESP_CT)
+SFEVD_JPY <- cbind(SFEVD_JPY_IMP_CT, SFEVD_JPY_RESP_CT[-3])
 
 #### SFEVD - GBP ####
 
@@ -413,15 +416,16 @@ colnames(SFEVD_GBP_IMP_SMGBP) <- col_names
 
 SFEVD_GBP_RESP_CT <- cbind(select(SFEVD_GBP_CT, IRDGBPSPOT),
                            select(SFEVD_GBP_CT, VIX),
+                           select(SFEVD_GBP_CT, CT),
                            select(SFEVD_GBP_CT, GBPCHF),
                            select(SFEVD_GBP_CT, SMGBP),
                            select(SFEVD_GBP_CT, SM))
 
-SFEVD_GBP <- cbind(SFEVD_GBP_IMP_CT, SFEVD_GBP_RESP_CT)
+SFEVD_GBP <- cbind(SFEVD_GBP_IMP_CT, SFEVD_GBP_RESP_CT[-3])
 
 # ALL TOGETHER ####
 
-colnames <- c("Steps", "$IRD_{i}$", "$VIX$", "$CT$", "$ER_{i}$", "$FSM_{i}$", "$SM$", 
+colnames <- c("Steps", "$IRD_{i}$", "$VIX$", "$CT$", "$ER_{i}$", "$FSM_{i}$", "$SM$",
               "$IRD_{i}$", "$VIX$", "$ER_{i}$", "$FSM_{i}$", "$SM$")
 
 dflist <- list(SFEVD_USD = SFEVD_USD, SFEVD_EUR = SFEVD_EUR, SFEVD_JPY = SFEVD_JPY, SFEVD_GBP = SFEVD_GBP)
