@@ -1,0 +1,757 @@
+
+@article{ranaldo_safe_2010,
+	title = {Safe Haven Currencies},
+	volume = {14},
+	issn = {1572-3097},
+	abstract = {Abstract.  We study high-frequency exchange rates over the period 1993–2008. Based on the recent literature on volatility and liquidity risk premia, we use a fa},
+	pages = {385--407},
+	number = {3},
+	journaltitle = {Review of Finance},
+	shortjournal = {Rev Financ},
+	author = {Ranaldo, Angelo and Söderlind, Paul},
+	urldate = {2020-01-08},
+	date = {2010-07-01},
+	langid = {english},
+	file = {Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\4V364HEE\\1592162.html:text/html}
+}
+
+@report{gubler_carry_2014,
+	title = {Carry trade activities: A multivariate threshold model analysis},
+	shorttitle = {Carry Trade Activities},
+	abstract = {In this empirical study, we analyze the relationship between carry trade positions and some key financial as well as macroeconomic variables using a multivariate threshold model. It is often stated that the Swiss franc serves as a funding currency. We therefore focus on carry trades based on the {USD}/{CHF} and {EUR}/{CHF} currency pairs over the period from 1995 to mid-2008. We conclude that carry trades are driven to a large extent by changes in investors' risk sentiment, movements in stock market prices and exchange rate fluctuations. The adjustments of carry trade positions to unexpected movements in these variables vary between periods of high and low interest-rate differentials ({IRD}). While a positive shock to the {IRD} is followed by a rise in carry trade positions during a period of low {IRD}, it will trigger a decline in these positions during a period of high {IRD}. These results suggest that the shock to the {IRD} itself is not enough to compensate investors for the increased foreign exchange risk. Moreover, a positive stock market price shock is associated with a rise in carry trade positions, since investors may use stock portfolios as collateral for liquidity. A sudden unwinding of carry trades leads to significant Swiss franc appreciation. Furthermore, carry trade activities 'Granger-cause' the nominal exchange rate in periods of low {IRD}. The Granger causality test results further indicate feedback trading.},
+	number = {2014-06},
+	institution = {Swiss National Bank},
+	type = {Working Paper},
+	author = {Gubler, Matthias},
+	date = {2014},
+	keywords = {Bootstrap Method, Carry Trades, Generalized Impulse Response Functions, Granger Causality, Multivariate Threshold Model, Tsay Test},
+	file = {RePEc Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\XFYD8E9P\\2014-06.html:text/html}
+}
+
+@online{commodity_futures_trading_commission_explanatory_2020,
+	title = {Explanatory Notes},
+	url = {https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm},
+	author = {Commodity Futures Trading Commission},
+	urldate = {2020-01-10},
+	date = {2020}
+}
+
+@article{houthakker_can_1957,
+	title = {Can Speculators Forecast Prices?},
+	volume = {39},
+	issn = {0034-6535},
+	pages = {143--151},
+	number = {2},
+	journaltitle = {The Review of Economics and Statistics},
+	author = {Houthakker, H. S.},
+	urldate = {2020-01-10},
+	date = {1957}
+}
+
+@article{chalupa_foreign_1982,
+	title = {Foreign currency futures: reducing foreign exchange risk},
+	shorttitle = {Foreign currency futures},
+	pages = {3--11},
+	journaltitle = {Economic Perspectives},
+	author = {Chalupa, Karel V.},
+	urldate = {2020-01-10},
+	date = {1982},
+	file = {RePEc Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\JWBQG6IN\\y_3a1982_3ai_3awin_3ap_3a3-11_3an_3av.6no.3.html:text/html}
+}
+
+@article{goldstein_foreign_1983,
+	title = {Foreign currency futures: some further aspects},
+	shorttitle = {Foreign currency futures},
+	pages = {3--13},
+	issue = {nov},
+	journaltitle = {Economic Perspectives},
+	author = {Goldstein, Henry N.},
+	urldate = {2020-01-10},
+	date = {1983},
+	file = {6780823.pdf:C\:\\Users\\Bruno\\Zotero\\storage\\4TTYA3HP\\6780823.pdf:application/pdf;RePEc Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\DLNU6ZF8\\y_3a1983_3ai_3anov_3ap_3a3-13_3an_3av.7no.6.html:text/html}
+}
+
+@article{adrangi_futures_1998,
+	title = {Futures Commitments and Exchange Rate Volatility},
+	volume = {25},
+	issn = {1468-5957},
+	abstract = {It is commonly suggested that certain groups of futures traders, such as speculators and small traders, exacerbate cash market volatility. Empirical research on the subject has been conducted in context of the relationship between price volatility and futures volume or open interest and fails to satisfactorily resolve such an issue. This paper examines the relationship between exchange rate variability and futures trading activity in the context of disaggregated open interest. The data and techniques employed allow for more specific inferences regarding which group of traders contribute to exchange volatility. The results suggest that while ‘typical’ levels of futures commitments are not destabilizing, surges in the level of commitments of large speculators and small traders causes exchange rate volatility. The actual release of the commitment-of-traders data, however, has no impact on spot prices.},
+	pages = {501--520},
+	number = {3},
+	journaltitle = {Journal of Business Finance \& Accounting},
+	author = {Adrangi, Bahram and Chatruth, Arjun},
+	urldate = {2020-01-13},
+	date = {1998},
+	langid = {english},
+	keywords = {commitments, currency, futures, speculation, volatility},
+	file = {Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\FTSFKGAQ\\Adrangi and Chatruth - 1998 - Futures Commitments and Exchange Rate Volatility.pdf:application/pdf;Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\J3KRXDU7\\1468-5957.html:text/html}
+}
+
+@article{brunnermeier_carry_2008,
+	title = {Carry Trades and Currency Crashes},
+	volume = {23},
+	issn = {0889-3365},
+	pages = {313--348},
+	journaltitle = {{NBER} Macroeconomics Annual},
+	shortjournal = {{NBER} Macroeconomics Annual},
+	author = {Brunnermeier, Markus K. and Nagel, Stefan and Pedersen, Lasse H.},
+	urldate = {2020-01-14},
+	date = {2008-01-01},
+	file = {Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\HY5UAPMN\\Brunnermeier et al. - 2008 - Carry Trades and Currency Crashes.pdf:application/pdf;Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\453RN979\\593088.html:text/html}
+}
+
+@article{mogford_information_2006,
+	title = {The information content of aggregate data on financial futures positions},
+	pages = {9},
+	journaltitle = {Bank of England Quarterly Bulletin},
+	author = {Mogford, Caroline and Pain, Darren},
+	date = {2006},
+	langid = {english},
+	file = {Mogford and Pain - 2006 - Bank of England Quarterly Bulletin Spring 2006.pdf:C\:\\Users\\Bruno\\Zotero\\storage\\7YQ9CRKV\\Mogford and Pain - 2006 - Bank of England Quarterly Bulletin Spring 2006.pdf:application/pdf}
+}
+
+@article{chang_interday_1997,
+	title = {Interday variations in volume, variance and participation of large speculators},
+	volume = {21},
+	issn = {0378-4266},
+	abstract = {We use data uniquely available from the Commodity Futures Trading Commission ({CFTC}) to document the intraweek trading patterns of large speculators in five futures markets. These markets include futures traded against the Standard and Poor's 500 stock index, Treasury Bonds, gold, corn, and soybeans. We also examine the influence of large speculator trades on the patterns of volume and volatility for the contracts in our sample. Though we detect the familiar U-shaped and inverted U-shaped patterns across weekdays for volatility and aggregate volume, the association between volume and volatility becomes stronger when we separate large speculator volume from volume associated with other traders. The coefficient on large speculator volume is much larger than the coefficient on other volume in these regressions. Compared with total volume, large speculator volume is greater on Mondays than on the other days of the week in all five markets.},
+	pages = {797--810},
+	number = {6},
+	journaltitle = {Journal of Banking \& Finance},
+	shortjournal = {Journal of Banking \& Finance},
+	author = {Chang, Eric C. and Michael Pinegar, J. and Schachter, Barry},
+	urldate = {2020-01-14},
+	date = {1997-06-01},
+	langid = {english},
+	keywords = {Futures, Large speculators, Volatility, Volume},
+	file = {ScienceDirect Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\YULBVZUU\\Chang et al. - 1997 - Interday variations in volume, variance and partic.pdf:application/pdf;ScienceDirect Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\6XPCEPVH\\S0378426697000071.html:text/html}
+}
+
+@report{mulligan_reassessing_2018,
+	title = {Reassessing the information content of the Commitments of Traders positioning data for exchange rate changes},
+	abstract = {There is a large literature focused on exchange rate forecasting. A common finding is that it is difficult to systematically predict exchange rate movements, consistent with the results of Meese and Rogoff (1983), who showed that it is difficult to beat a random walk forecast. This note heads down the same well-worn path, but assesses the usefulness of the Commitments of Traders ({COT}) positioning data for understanding and predicting exchange rate movements. {COT} data has been used extensively in research assessing the impact of speculation in commodity markets, but there has been comparatively little recent research into the usefulness of this data for thinking about foreign exchange market developments. {COT} data also provides classifications of trading entities that allow the trading behaviour of different groups of traders (such as hedgers and speculators), and their respective market impact, to be examined. This note focuses on the positioning of speculative traders who are thought to express their beliefs of future currency movements through futures positions. The {COT} data is available at weekly frequency and aggregates holdings of futures in key {US} markets. The lag between the collection of the {COT} data and its publication may in fact limit its information content. For example, assuming markets are informationally efficient, new information is expected to be quickly incorporated into spot exchange rates and futures positions at the same time. Therefore, the data cannot provide insight as to whether exchange rates change contemporaneously as futures positions are opened or closed (in real-time). The key question examined in this note is what the information content of {COT} positioning data is for major currencies, and at what horizon is positioning data best for forecasting exchange rate changes. As has been found by earlier studies, our results suggest that futures positioning data can help with interpretation of historical exchange rate changes, although its use as a predictor of exchange rates is limited. However, higher frequency positioning data, such as hourly or daily data, may in fact have predictive power.},
+	number = {{AN}2018/03},
+	institution = {Reserve Bank of New Zealand},
+	author = {Mulligan, Nicholas and Steenkamp, Daan},
+	urldate = {2020-01-14},
+	date = {2018-03},
+	langid = {english},
+	file = {Fullext PDF:C\:\\Users\\Bruno\\Zotero\\storage\\UP2CLYBX\\Mulligan and Steenkamp - 2018 - Reassessing the information content of the Commitm.pdf:application/pdf;Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\RHAKFAHJ\\2018-03.html:text/html}
+}
+
+@incollection{curcuru_measuring_2011,
+	title = {Measuring carry trade activity},
+	volume = {34},
+	abstract = {No abstract is available for this item.},
+	pages = {436--453},
+	booktitle = {{IFC} Bulletins chapters},
+	publisher = {Bank for International Settlements},
+	author = {Curcuru, Stephanie and Vega, Clara and Hoek, Jasper},
+	urldate = {2020-01-15},
+	date = {2011},
+	langid = {english},
+	file = {Fullext PDF:C\:\\Users\\Bruno\\Zotero\\storage\\MRQECN2Z\\Curcuru et al. - 2011 - Measuring carry trade activity.pdf:application/pdf;Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\AX59KFLA\\34-31.html:text/html}
+}
+
+@book{bank_for_international_settlements_currency_2015,
+	title = {Currency carry trades in Latin America},
+	isbn = {{ARRAY}(0x4489b9e8)},
+	series = {{BIS} Papers},
+	abstract = {This report seeks to shed light on the characteristics of currency carry trades in Latin America. Partly reflecting the degree of financial market integration and development, as well as the effects of regulation, carry trades in the region have typically been implemented by taking long forward positions in foreign exchange derivatives markets (offshore or onshore), or in some cases through the acquisition of domestic debt securities in destination currencies. Carry trades have traditionally been implemented at short investment horizons by highly leveraged investors such as hedge funds. However, interviews with market participants have indicated that currency carry trade strategies and investor composition have changed significantly in Latin America since the global financial crisis due to the reduced attractiveness of carry trade investments, shortage of financing for risky, highly leveraged investments like carry trades, and the effects of regulation. Partly as a result, in recent years real money investors who rely less on leverage and who have longer investment horizons have reportedly played a larger role in cross-border portfolio investment, while the relative importance of hedge funds has been declining.},
+	number = {81},
+	publisher = {Bank for International Settlements},
+	author = {{Bank for International Settlements}},
+	date = {2015}
+}
+
+@article{rossi_dangerous_2019,
+	title = {The dangerous ineffectiveness of negative interest rates: the case of Switzerland},
+	volume = {7},
+	issn = {2049-5331, 2049-5323},
+	shorttitle = {The dangerous ineffectiveness of negative interest rates},
+	abstract = {This paper argues that the negative interest rate adopted by the Swiss National Bank in 2015 has elicited a series of negative consequences across the Swiss economy. It has led an increasing number of agents to invest their savings in the real-estate market, whose prices have overheated, threatening the eruption of a housing crisis. It has also induced a number of financial institutions to turn to riskier businesses in an attempt to continue to earn some returns, thereby increasing financial fragility at systemic level. The paper suggests that a small Tobin tax on all Swiss-franc purchases may contribute to the support of domestic economic activities much better than negative rates of interest.},
+	pages = {220--232},
+	number = {2},
+	journaltitle = {Review of Keynesian Economics},
+	author = {Rossi, Sergio},
+	urldate = {2020-01-15},
+	date = {2019-04-01},
+	langid = {american},
+	file = {Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\I7ENK3FI\\roke.2019.02.07.html:text/html}
+}
+
+@article{galati_evidence_2007,
+	title = {Evidence of carry trade activity},
+	abstract = {Interest rate differentials have been a driving force behind exchange rate movements in recent years. This has focused market attention on the role of currency carry trade positions, and on the possibility that a sudden unwinding might adversely affect financial stability. However, carry trades are notoriously difficult to track in the available data. This special feature first outlines the investor base and trading strategies used in carry trades, and then explores various sources of data to gauge activity.},
+	journaltitle = {{BIS} Quarterly Review},
+	author = {Galati, Gabriele and Heath, Alexandra and {McGuire}, Patrick},
+	date = {2007},
+	langid = {english},
+	file = {Fullext PDF:C\:\\Users\\Bruno\\Zotero\\storage\\J68YLPET\\Galati et al. - 2007 - Evidence of carry trade activity.pdf:application/pdf;Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\EI3N77WK\\0709e.html:text/html}
+}
+
+@article{klitgaard_exchange_2004,
+	title = {Exchange rate changes and net positions of speculators in the futures market},
+	abstract = {Traders, strategists, and other participants in the currency markets continuously seek to understand and interpret short-term exchange rate movements. One data set frequently used in those efforts is a weekly report of net futures market positions held by speculators on the Chicago Mercantile Exchange. In this article, the authors pursue a transaction-oriented line of research to track short-term exchange rate moves. They examine the data set for six currencies over a ten-year period and document a strong contemporaneous relationship between weekly changes in speculators' net positions and exchange rates. The authors find that knowing what speculators did over a given week gives one a 75 percent probability of correctly guessing an exchange rate's direction over that week. One explanation for this relationship is that these speculators-acting on their interpretation of public and private information-have some success anticipating how underlying demand will move exchange rates from their prevailing levels in the very short term.},
+	pages = {17--28},
+	journaltitle = {Economic Policy Review},
+	author = {Klitgaard, Thomas and Weir, Laura},
+	urldate = {2020-01-15},
+	date = {2004},
+	langid = {english},
+	keywords = {Futures, Foreign exchange rates, Speculation},
+	file = {Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\FCSIP5UX\\y2004imayp17-28nv.10no.1.html:text/html}
+}
+
+@article{kugler_puzzle_2002,
+	title = {The Puzzle of the Swiss Interest Rate Island: Stylized Facts and a New Interpretation},
+	volume = {57},
+	shorttitle = {The Puzzle of the Swiss Interest Rate Island},
+	abstract = {This paper contributes to the debate about the puzzle of the Swiss Interest Rate Island. It starts out by establishing some stylized facts about the nature of the puzzle. First it shows that long run real returns on Swiss Euro Deposits have been significantly lower than in any other major currency. A decomposition of return differentials into deviations from uncovered interest rate parity and deviations from purchasing power parity reveals that the former contributes most to the puzzle. Two implications follow from these stylized facts: (i) since the puzzle is present in Euro Deposit rates it cannot be due to local factors such as banking secrecy, and (ii) solutions to the puzzle have to provide an explanation for a long run failure of uncovered interest rate parity rather than for real appreciation. Historical evidence is presented that suggests the puzzle may be attributed to a reverse peso problem. The paper discusses the consequences of this interpretation for Swiss monetary and exchange rate policy. Diese Arbeit leistet einen Beitrag zu der Debatte über das Rätsel "Zinsinsel Schweiz" indem es stilisierte Fakten über die Natur dieses Rätsels dokumentiert. Als erstes wird aufgezeigt, dass die langfristigen realen Erträge auf Schweizer Euro Einlagen deutlich niedriger waren als in anderen Hauptwährungen. Eine Zerlegung der Ertragsunterschiede in Abweichungen von der ungedeckten Zinsparität und Abweichungen von Kaufkraftparität enthüllt, dass der erste Faktor den Hauptanteil am Rätsel trägt. Zwei Folgerungen ergeben sich daraus: (i) nachdem sich dieses Rätsel in Euro Einlagen zeigt, kann es nicht durch nationale Eigenschaften wie z.B. das Bankgeheimnis verursacht werden, und (ii) Lösungen für dieses Rätsel müssen eine Erklärung für das langfristige Versagen der ungedeckten Zinsparität liefern und nicht für die reale Wertsteigerung. Aufgrund von historischen Datenreihen folgern wir, dass das Rätsel auf ein "Peso Problem" zurückzuführen ist und d{\textless}br{\textgreater}{\textless}small{\textgreater}(This abstract was borrowed from another version of this item.){\textless}/small{\textgreater}},
+	pages = {49--64},
+	number = {1},
+	journaltitle = {Aussenwirtschaft},
+	author = {Kugler, Peter and Weder, Beatrice},
+	urldate = {2020-01-15},
+	date = {2002},
+	langid = {english},
+	file = {Fullext PDF:C\:\\Users\\Bruno\\Zotero\\storage\\BRMJUKDP\\Kugler and Weder - 2002 - The Puzzle of the Swiss Interest Rate Island Styl.pdf:application/pdf;Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\EALF75ID\\2002570149-64.html:text/html}
+}
+
+@article{kang_tale_2020,
+	title = {A Tale of Two Premiums: The Role of Hedgers and Speculators in Commodity Futures Markets},
+	volume = {75},
+	rights = {© 2019 the American Finance Association},
+	issn = {1540-6261},
+	shorttitle = {A Tale of Two Premiums},
+	abstract = {This paper studies the dynamic interaction between the net positions of traders and risk premiums in commodity futures markets. Short-term position changes are driven mainly by the liquidity demands of noncommercial traders, while long-term variation is driven primarily by the hedging demands of commercial traders. These two components influence expected futures returns with opposite signs. The gains from providing liquidity by commercials largely offset the premium they pay for obtaining price insurance.},
+	pages = {377--417},
+	number = {1},
+	journaltitle = {The Journal of Finance},
+	author = {Kang, Wenjin and Rouwenhorst, K. Geert and Tang, Ke},
+	urldate = {2020-01-15},
+	date = {2020},
+	langid = {english},
+	file = {Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\88UQBMQY\\jofi.html:text/html}
+}
+
+@article{chen_impacts_2016,
+	title = {Impacts of {OPEC}'s political risk on the international crude oil prices: An empirical analysis based on the {SVAR} models},
+	volume = {57},
+	issn = {0140-9883},
+	shorttitle = {Impacts of {OPEC}'s political risk on the international crude oil prices},
+	abstract = {The impacts of {OPEC}'s political risk on the fluctuations of international crude oil prices have caused widespread concern and analyzing the impacts is of great significance to the investment decisions and risk aversion strategies in the crude oil markets. Therefore, using the International Country Risk Guide ({ICRG}) index as a proxy for the countries' political risk situation, we empirically investigate the impacts of {OPEC}'s political risk on the Brent crude oil prices, based on several Structural Vector Autoregression ({SVAR}) models. The main empirical results indicate that: (1) The political risk of {OPEC} countries does have a significant and positive influence on Brent crude oil prices in the sample period from January 1998 to September 2014, and the most significant positive influences appear in about one and a half year and last about a year. (2) {OPEC}'s integrated political risk contributes to 17.58\% of the oil price fluctuations in the sample period, which is only lesser than that of the oil demand shocks (34.64\%). (3) Compared with the political risk of {OPEC} countries in North Africa and South America, the political risk of {OPEC} countries in the Middle East contributes most to the oil price fluctuations. (4) Among the eight components of the political risk in {OPEC}, the internal conflicts contribute most to the oil price fluctuations in the sample period.},
+	pages = {42--49},
+	journaltitle = {Energy Economics},
+	shortjournal = {Energy Economics},
+	author = {Chen, Hao and Liao, Hua and Tang, Bao-Jun and Wei, Yi-Ming},
+	urldate = {2020-01-15},
+	date = {2016-06-01},
+	langid = {english},
+	keywords = {Oil price, {OPEC}, Political risk, {SVAR}},
+	file = {ScienceDirect Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\CW5LW8WL\\Chen et al. - 2016 - Impacts of OPEC's political risk on the internatio.pdf:application/pdf;ScienceDirect Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\FKI5DF6C\\S0140988316300974.html:text/html}
+}
+
+@article{toda_statistical_1995,
+	title = {Statistical inference in vector autoregressions with possibly integrated processes},
+	volume = {66},
+	issn = {0304-4076},
+	abstract = {This paper shows how we can estimate {VAR}'s formulated in levels and test general restrictions on the parameter matrices even if the processes may be integrated or cointegrated of an arbitrary order. We can apply a usual lag selection procedure to a possibly integrated or cointegrated {VAR} since the standard asymptotic theory is valid (as far as the order of integration of the process does not exceed the true lag length of the model). Having determined a lag length k, we then estimate a (k + dmax)th-order {VAR} where dmax is the maximal order of integration that we suspect might occur in the process. The coefficient matrices of the last dmax lagged vectors in the model are ignored (since these are regarded as zeros), and we can test linear or nonlinear restrictions on the first k coefficient matrices using the standard asymptotic theory.},
+	pages = {225--250},
+	number = {1},
+	journaltitle = {Journal of Econometrics},
+	shortjournal = {Journal of Econometrics},
+	author = {Toda, Hiro Y. and Yamamoto, Taku},
+	urldate = {2020-01-15},
+	date = {1995-03-01},
+	langid = {english},
+	keywords = {Cointegration, Hypothesis testing, Lag order selection, Unit roots, Vector autoregressions},
+	file = {ScienceDirect Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\P8YLV2ZU\\0304407694016168.html:text/html}
+}
+
+@article{clemente_testing_1998,
+	title = {Testing for a unit root in variables with a double change in the mean},
+	volume = {59},
+	issn = {0165-1765},
+	abstract = {This paper extends the Perron and Vogelsang (1992) statistics to the case of two changes in the mean. After deriving the new asymptotic distributions, we tabulate them for finite samples and illustrate their performance by analysing the long-term {UK} and the {US} real interest rate.},
+	pages = {175--182},
+	number = {2},
+	journaltitle = {Economics Letters},
+	shortjournal = {Economics Letters},
+	author = {Clemente, Jesús and Montañés, Antonio and Reyes, Marcelo},
+	urldate = {2020-01-15},
+	date = {1998-05-01},
+	langid = {english},
+	keywords = {Real interest rate, Structural break, Unit root tests, Wiener Process},
+	file = {ScienceDirect Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\7QFTYZCJ\\Clemente et al. - 1998 - Testing for a unit root in variables with a double.pdf:application/pdf;ScienceDirect Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\LWUSGBXV\\S0165176598000524.html:text/html}
+}
+
+@article{amiri_granger_2012,
+	title = {Granger causality between total expenditure on health and {GDP} in {OECD}: Evidence from the Toda–Yamamoto approach},
+	volume = {116},
+	issn = {0165-1765},
+	shorttitle = {Granger causality between total expenditure on health and {GDP} in {OECD}},
+	abstract = {In this paper, a modified version of the Granger causality test proposed by Toda and Yamamoto is used to investigate causality between {GDP} and healthcare expenditure in {OECD} countries. The findings indicate that bidirectional Granger causality is predominant.},
+	pages = {541--544},
+	number = {3},
+	journaltitle = {Economics Letters},
+	shortjournal = {Economics Letters},
+	author = {Amiri, Arshia and Ventelou, Bruno},
+	urldate = {2020-01-15},
+	date = {2012-09-01},
+	langid = {english},
+	keywords = {{GDP}, Healthcare expenditure, {OECD}, Toda–Yamamoto causality},
+	file = {ScienceDirect Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\B462C2QM\\Amiri and Ventelou - 2012 - Granger causality between total expenditure on hea.pdf:application/pdf;ScienceDirect Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\DUPHVJ6H\\S0165176512001814.html:text/html}
+}
+
+@article{farhi_rare_2016,
+	title = {Rare Disasters and Exchange Rates},
+	volume = {131},
+	issn = {0033-5533},
+	abstract = {Abstract.   We propose a new model of exchange rates, based on the hypothesis that the possibility of rare but extreme disasters is an important determinant of},
+	pages = {1--52},
+	number = {1},
+	journaltitle = {The Quarterly Journal of Economics},
+	shortjournal = {Q J Econ},
+	author = {Farhi, Emmanuel and Gabaix, Xavier},
+	urldate = {2020-01-20},
+	date = {2016-02-01},
+	langid = {english},
+	file = {Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\XUK4BQVE\\Farhi and Gabaix - 2016 - Rare Disasters and Exchange Rates.pdf:application/pdf;Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\HRCMF6EZ\\2461203.html:text/html}
+}
+
+@article{clarida_currency_2009,
+	title = {Currency carry trade regimes: Beyond the Fama regression},
+	volume = {28},
+	issn = {0261-5606},
+	shorttitle = {Currency carry trade regimes},
+	abstract = {We show that carry trade strategies resemble {FX} option strategies that sell out of the money puts on high interest rate currencies. Both strategies collect premiums to generate persistent excess returns that unwind sharply when volatility increases. We also show that the widely documented negative slope coefficient in regressions of exchange rate depreciation on forward currency premiums is an artifact of the volatility regime. In high volatility regimes, the so-called Fama regression produces a positive coefficient greater than unity. We finally document the existence of an intuitive co-movement between currency risk premiums and yield curve risk factors.},
+	pages = {1375--1389},
+	number = {8},
+	journaltitle = {Journal of International Money and Finance},
+	shortjournal = {Journal of International Money and Finance},
+	author = {Clarida, Richard and Davis, Josh and Pedersen, Niels},
+	urldate = {2020-01-20},
+	date = {2009-12-01},
+	langid = {english},
+	keywords = {Currency carry trade, Fama, Risk premium, Yield curve risk premia},
+	file = {ScienceDirect Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\LFB4JT6T\\Clarida et al. - 2009 - Currency carry trade regimes Beyond the Fama regr.pdf:application/pdf;ScienceDirect Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\M4RGQTPY\\S0261560609000965.html:text/html}
+}
+
+@article{cenedese_foreign_2014,
+	title = {Foreign exchange risk and the predictability of carry trade returns},
+	volume = {42},
+	issn = {0378-4266},
+	abstract = {This paper provides an empirical investigation of the time-series predictive ability of foreign exchange risk measures on the return to the carry trade, a popular investment strategy that borrows in low-interest currencies and lends in high-interest currencies. Using quantile regressions, we find that higher market variance is significantly related to large future carry trade losses, which is consistent with the unwinding of the carry trade in times of high volatility. The decomposition of market variance into average variance and average correlation shows that the predictive power of market variance is primarily due to average variance since average correlation is not significantly related to carry trade returns. Finally, a new version of the carry trade that conditions on market variance generates performance gains net of transaction costs.},
+	pages = {302--313},
+	journaltitle = {Journal of Banking \& Finance},
+	shortjournal = {Journal of Banking \& Finance},
+	author = {Cenedese, Gino and Sarno, Lucio and Tsiakas, Ilias},
+	urldate = {2020-01-20},
+	date = {2014-05-01},
+	langid = {english},
+	keywords = {Carry trade, Average correlation, Average variance, Exchange rates, Market variance, Quantile regression},
+	file = {ScienceDirect Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\JL872ERY\\Cenedese et al. - 2014 - Foreign exchange risk and the predictability of ca.pdf:application/pdf;ScienceDirect Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\ZGNTKUT2\\S0378426614000545.html:text/html}
+}
+
+@article{darvas_leveraged_2009,
+	title = {Leveraged carry trade portfolios},
+	volume = {33},
+	issn = {0378-4266},
+	abstract = {Studying all possible pairs of 11 major currencies and 11 portfolios in 1976–2008 we show that, when there is no leverage, carry trade is significantly profitable for most currency pairs and portfolios. Positive returns do not diminish in time providing a strong case against the hypothesis of uncovered interest rate parity. We explain these findings with the leveraged nature of carry trade: leverage may increase profitability but it materially increases downside risk. We argue that market inefficiency is related to the level of leverage.},
+	pages = {944--957},
+	number = {5},
+	journaltitle = {Journal of Banking \& Finance},
+	shortjournal = {Journal of Banking \& Finance},
+	author = {Darvas, Zsolt},
+	urldate = {2020-01-20},
+	date = {2009-05-01},
+	langid = {english},
+	keywords = {Uncovered interest rate parity, Bootstrap, Currency market, Diversification, Leverage},
+	file = {ScienceDirect Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\2FYVD4AE\\Darvas - 2009 - Leveraged carry trade portfolios.pdf:application/pdf;ScienceDirect Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\KPUIJBXF\\S0378426608002367.html:text/html}
+}
+
+@report{dodd_brazils_2007,
+	title = {Brazil's derivatives markets: hedging, Central Bank intervention and regulation},
+	abstract = {No abstract is available for this item.},
+	number = {20},
+	institution = {Naciones Unidas Comisión Económica para América Latina y el Caribe ({CEPAL})},
+	type = {Series Históricas},
+	author = {Dodd, Randall and Griffith-Jones, Stephany},
+	date = {2007-12},
+	keywords = {{BANCOS} {CENTRALES}, {CAPITAL} {MARKETS}, {MERCADOS} {DE} {CAPITAL}, {MOVIMIENTOS} {DE} {CAPITAL}, {VALORES} {DE} {DERIVADOS}}
+}
+
+@article{prates_capital_2017,
+	title = {Capital account regulation in Brazil: An assessment of the 2009-2013 period},
+	volume = {37},
+	issn = {0101-3157},
+	shorttitle = {Capital account regulation in Brazil},
+	pages = {108--129},
+	number = {1},
+	journaltitle = {Brazilian Journal of Political Economy},
+	author = {Prates, Daniela Magalhães and Paula, Luiz Fernando De},
+	urldate = {2020-01-20},
+	date = {2017-03},
+	langid = {english},
+	file = {Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\AAEP7CNP\\Prates et al. - 2017 - Capital account regulation in Brazil An assessmen.pdf:application/pdf;Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\XB5KY2UZ\\scielo.html:text/html}
+}
+
+@article{fritz_new_2014,
+	title = {The new {IMF} approach to capital account management and its blind spots: lessons from Brazil and South Korea},
+	volume = {28},
+	issn = {0269-2171},
+	shorttitle = {The new {IMF} approach to capital account management and its blind spots},
+	abstract = {As emerging economies experience a boom in capital inflows, governments are increasingly concerned about their downsides. Even the {IMF} (International Monetary Fund), long a stalwart proponent of financial liberalization, has engaged in a new debate on capital flow management. Drawing lessons from empirical case studies on Brazil and South Korea, this paper finds that the new {IMF} framework remains insufficient in two main aspects. First, by defining ‘capital flow management measures’ ({CFMs}) as a temporary instrument embedded in an overall strategy of financial opening, the organization insists on the general advantages of financial liberalization, which poses serious limits to emerging economies’ policy space. Second, the Fund keeps on stressing a separation of prudential financial regulation, which should be permanent, and temporary {CFMs}. Yet, the case studies presented here show that, especially for emerging markets with rather open and sophisticated domestic financial markets, both types of measures are interdependent and overlapping. Additionally, we demonstrate the relevance of a third type of regulation, lying on foreign exchange ({FX}) derivatives instruments, which may also be required to effectively manage foreign investors’ portfolio reallocations and their impact.},
+	pages = {210--239},
+	number = {2},
+	journaltitle = {International Review of Applied Economics},
+	author = {Fritz, Barbara and Prates, Daniela},
+	urldate = {2020-01-20},
+	date = {2014-03-04},
+	keywords = {current account adjustment, financial markets and the macroeconomy, government policy and regulation, policy coordination, policy designs and consistency, policy objectives, short-term capital movements},
+	file = {Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\5EB5KQBW\\Fritz and Prates - 2014 - The new IMF approach to capital account management.pdf:application/pdf;Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\5KHWMH4P\\02692171.2013.html:text/html}
+}
+
+@article{doskov_empirical_2015,
+	title = {Empirical evidence on the currency carry trade, 1900–2012},
+	volume = {51},
+	issn = {0261-5606},
+	abstract = {Most of the currency literature investigates the risk and return characteristics of the currency carry trade after the collapse of the Bretton Woods system. In order to gauge the long-term currency carry premium, we extend the sample to 20 currencies over the period 1900 to 2012. We find modest Sharpe ratios in the range of 0.2–0.4 for carry trading over this period. This is markedly lower than the Sharpe ratios above 0.6 reported for recent sample periods. We document that carry trading occasionally incurs substantial losses, which fits well with risk-based explanations for deviations from uncovered interest parity. We find that large carry trading losses do not necessarily coincide with large losses in global equity markets. Our results help to better understand the source and nature of excess returns on the carry trade.},
+	pages = {370--389},
+	journaltitle = {Journal of International Money and Finance},
+	shortjournal = {Journal of International Money and Finance},
+	author = {Doskov, Nikolay and Swinkels, Laurens},
+	urldate = {2020-01-20},
+	date = {2015-03-01},
+	langid = {english},
+	keywords = {Currency carry trade, Currency crisis, Foreign exchange, Forward discount},
+	file = {ScienceDirect Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\5KRT5MZZ\\Doskov and Swinkels - 2015 - Empirical evidence on the currency carry trade, 19.pdf:application/pdf;ScienceDirect Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\23RKW4XP\\S0261560614002150.html:text/html}
+}
+
+@article{menkhoff_carry_2012,
+	title = {Carry Trades and Global Foreign Exchange Volatility},
+	volume = {67},
+	rights = {© 2012 the American Finance Association},
+	issn = {1540-6261},
+	abstract = {We investigate the relation between global foreign exchange ({FX}) volatility risk and the cross section of excess returns arising from popular strategies that borrow in low interest rate currencies and invest in high interest rate currencies, so-called “carry trades.” We find that high interest rate currencies are negatively related to innovations in global {FX} volatility, and thus deliver low returns in times of unexpected high volatility, when low interest rate currencies provide a hedge by yielding positive returns. Furthermore, we show that volatility risk dominates liquidity risk and our volatility risk proxy also performs well for pricing returns of other portfolios.},
+	pages = {681--718},
+	number = {2},
+	journaltitle = {The Journal of Finance},
+	author = {Menkhoff, Lukas and Sarno, Lucio and Schmeling, Maik and Schrimpf, Andreas},
+	urldate = {2020-01-20},
+	date = {2012},
+	langid = {english},
+	file = {Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\VXMKRKC2\\Menkhoff et al. - 2012 - Carry Trades and Global Foreign Exchange Volatilit.pdf:application/pdf;Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\CPPQD2HU\\j.1540-6261.2012.01728.html:text/html}
+}
+
+@article{burnside_returns_2007,
+	title = {The Returns to Currency Speculation in Emerging Markets},
+	volume = {97},
+	pages = {333--338},
+	number = {2},
+	journaltitle = {American Economic Review},
+	author = {Burnside, Craig and Eichenbaum, Martin and Rebelo, Sergio},
+	date = {2007-05}
+}
+
+@article{hameed_exchange_2018,
+	title = {Exchange rate behaviour with negative interest rates: Some early negative observations},
+	volume = {23},
+	rights = {© 2018 Asian Development Bank Institute ({ADBI}) Pacific Economic Review © 2018 John Wiley \& Sons Australia, Ltd},
+	issn = {1468-0106},
+	shorttitle = {Exchange rate behaviour with negative interest rates},
+	abstract = {This paper examines exchange rate behaviour during the recent period with negative nominal interest rates. We use a daily panel of data of 61 currencies from January 2010 to May 2016; during this time five economies (Denmark, {EMU}, Japan, Sweden and Switzerland) experienced negative nominal interest rates. We examine both effective exchange rates and bilateral rates, the latter typically measured against the Swiss franc because Switzerland has had the longest period of negative nominal rates. We examine exchange rate volatility, exchange rate changes, deviations from uncovered interest parity, and profits from the carry trade. We find that negative interest rates seem to have little effect on observable exchange rate behaviour.},
+	pages = {27--42},
+	number = {1},
+	journaltitle = {Pacific Economic Review},
+	author = {Hameed, Allaudeen and Rose, Andrew K.},
+	urldate = {2020-01-21},
+	date = {2018},
+	langid = {english},
+	file = {Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\YXRFQR5D\\Hameed and Rose - 2018 - Exchange rate behaviour with negative interest rat.pdf:application/pdf;Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\992SV7RY\\1468-0106.html:text/html}
+}
+
+@report{jordan_monetary_2016,
+	title = {Monetary policy using negative interest rates: a status report},
+	url = {https://www.snb.ch/en/mmr/speeches/id/ref_20161024_tjn/source/ref_20161024_tjn.en.pdf},
+	type = {Speech},
+	author = {Jordan, Thomas},
+	urldate = {2020-01-22},
+	date = {2016}
+}
+
+@report{goda_determinants_2019,
+	title = {Determinants of real exchange rate movements in 15 emerging market economies},
+	abstract = {Previous work has established that an appreciation of the real exchange rate ({REER}) contributes to premature deindustrialization, less productive investment and dependence on commodity booms and busts in emerging markets economies ({EME}). From the previous literature, it is less clear however what the most important drivers for the cyclical {REER} movements in {EME} are. The main aim of this study is to provide empirical evidence about the determinants of the {REER} movements of 15 emerging markets during the last two decades, using statistical analysis and a dynamic panel fixed effects model approach. Our analysis shows that although \&quot;commodity\&quot; and \&quot;industrial\&quot; {EME} are heterogeneous, {REER} volatility tends to be higher among the former. Yet, {REER} volatility between emerging and advanced countries does not differ very much, apart from a few {EME} countries. Countries that had more stable {REER} trend fared better than those that had a depreciating or appreciating trend (with the notable exception of China). As theoretically expected, commodity prices are an important structural driver of {REER} movements in \&quot;commodity {EME}\&quot;. Moreover, the results confirm the existence of the Harrod-Balassa-Samuelson effect, and show the importance of financial inflows. Further, exchange rate regimes and the intervention of central banks were partially successful to avoid more substantial appreciations (depreciations). Finally, we find that lower country risk and, at least in some periods, growing broad money has led to {REER} appreciations.},
+	number = {128/2019},
+	institution = {Berlin School of Economics and Law, Institute for International Political Economy ({IPE})},
+	type = {{IPE} Working Papers},
+	author = {Goda, Thomas and Priewe, Jan},
+	date = {2019},
+	keywords = {{CapitalInflows}, Commodity Prices, Foreign Exchange Rate Policy, Global Risk, Real Exchange Rate}
+}
+
+@article{kay_implications_2018,
+	title = {Implications of Central banks’ negative policy rates on financial stability},
+	volume = {10},
+	issn = {1757-6385},
+	pages = {310--320},
+	number = {2},
+	journaltitle = {Journal of Financial Economic Policy},
+	shortjournal = {J of Financial Ec Policy},
+	author = {Kay, Benjamin S.},
+	urldate = {2020-01-22},
+	date = {2018-05-08},
+	langid = {english}
+}
+
+@article{jochum_strange_2005,
+	title = {A Strange Animal? The Swiss Franc Exchange Rate as a \&quot;Captured\&quot; Random Walk},
+	volume = {141},
+	abstract = {The paper aims to describe the behavior of the Swiss Franc - Deutsch Mark exchange rate between January 1980 and December 1998. Contrary to research results provided for other currencies a random walk is not sufficient to describe the empirical characteristics of the Swiss Franc. A regime switching approach shows that changes in the spot rate levels alternate between two regimes: a random walk and an autoregressive process. Mean reverting forces exist that \&quot;capture\&quot; the random walk within elastic bounds. Equally, we find that the volatility of the process is better described by a regime switching model and that low levels of volatility are associated with exchange rate movements close to a level of 0.80 {SFR} per {DEM}.},
+	pages = {527--553},
+	issue = {{IV}},
+	journaltitle = {Swiss Journal of Economics and Statistics ({SJES})},
+	author = {Jochum, Christian and Savioz, Marcel R.},
+	date = {2005-12},
+	keywords = {nominal exchange rate, random walk, regime switching}
+}
+
+@article{spronk_carry_2013,
+	title = {Carry trade and foreign exchange rate puzzles},
+	volume = {60},
+	issn = {0014-2921},
+	abstract = {This article demonstrates that carry trade is part of the explanation of foreign exchange rate puzzles. We introduce carry traders in a heterogeneous agent model in addition to fundamentalists and chartists. Our model has the ability to produce the stylized facts observed in empirical exchange rates, such as heavy tails, excess volatility, and volatility clustering, as well as the negative relationship between market volatility and carry trade activity. We find that the interaction between carry traders and chartists provides an explanation for the forward premium puzzle. This effect is strengthened by chartists, who extrapolate the trend induced by carry trade.},
+	pages = {17--31},
+	journaltitle = {European Economic Review},
+	shortjournal = {European Economic Review},
+	author = {Spronk, Richard and Verschoor, Willem F. C. and Zwinkels, Remco C. J.},
+	urldate = {2020-01-23},
+	date = {2013-05-01},
+	langid = {english},
+	keywords = {Exchange rates, Carry trades, Forward premium puzzle, Heterogeneous agent model, Market volatility},
+	file = {ScienceDirect Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\XLS7D9HW\\Spronk et al. - 2013 - Carry trade and foreign exchange rate puzzles.pdf:application/pdf;ScienceDirect Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\URPSKMV7\\S0014292113000147.html:text/html}
+}
+
+@incollection{agrippino_funding_2013,
+	title = {Funding Flows and Credit in Carry Trade Economies},
+	url = {https://ho.website.rba.gov.au/publications/confs/2013/pdf/mirandaagrippino-rey.pdf},
+	booktitle = {Liquidity and Funding Markets},
+	publisher = {Reserve Bank of Australia},
+	author = {Agrippino, Silvia Miranda and Rey, Helene},
+	editor = {Heath, Alexandra and Lilley, Matthew and Manning, Mark},
+	date = {2013},
+	keywords = {volatility, asset prices, capital flow, credit, currency markets, funds flow, interest rates, international capital movement, monetary policy}
+}
+
+@article{nishigaki_relationship_2007,
+	title = {Relationship between the yen carry trade and the related financial variables},
+	volume = {13},
+	pages = {1--7},
+	number = {2},
+	journaltitle = {Economics Bulletin},
+	author = {Nishigaki, Hideki},
+	date = {2007}
+}
+
+@article{hartzmark_returns_1987,
+	title = {Returns to Individual Traders of Futures: Aggregate Results},
+	volume = {95},
+	issn = {0022-3808},
+	shorttitle = {Returns to Individual Traders of Futures},
+	pages = {1292--1306},
+	number = {6},
+	journaltitle = {Journal of Political Economy},
+	shortjournal = {Journal of Political Economy},
+	author = {Hartzmark, Michael L.},
+	urldate = {2020-03-09},
+	date = {1987-12-01},
+	file = {Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\CDVAVV7H\\261516.html:text/html}
+}
+
+@book{donnelly_art_2019,
+	location = {Hoboken},
+	title = {The art of currency trading: A professional's guide to the foreign exchange market},
+	series = {Wiley trading},
+	publisher = {Wiley},
+	author = {Donnelly, Brent},
+	date = {2019}
+}
+
+@article{perron_nonstationarity_1992,
+	title = {Nonstationarity and Level Shifts With an Application to Purchasing Power Parity},
+	volume = {10},
+	issn = {0735-0015},
+	abstract = {This study considers testing for a unit root in a time series characterized by a structural change in its mean. The analysis is in the spirit of Perron (1990a), who showed that the existence of such a shift in a stationary time series biases the usual tests for a unit root toward nonrejection. The approach is, however, different given that we suppose the date of the change to be unknown. The statistic of interest is then the minimal t statistic over all possible breakpoints in regressions similar to those proposed by Perron (1990a). Other related statistics are also discussed. We derive and tabulate the asymptotic distributions of interest. Most of the emphasis, however, is given to the tabulation of finite-sample critical values using simulation experiments. Particular attention is given to the effect, on the finite-sample critical values, of various procedures to select the appropriate order of the estimated autoregressions. We apply the tests to analyze the issue of purchasing power parity between the United States and the United Kingdom and also between the United States and Finland, whose real exchange rates are characterized by apparent shifts in level when using particular price indexes.},
+	pages = {301--320},
+	number = {3},
+	journaltitle = {Journal of Business \& Economic Statistics},
+	shortjournal = {Journal of Business \& Economic Statistics},
+	author = {Perron, Pierre and Vogelsang, Timothy J.},
+	urldate = {2020-03-11},
+	date = {1992-07-01},
+	note = {Publisher: Taylor \& Francis},
+	file = {Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\7MPJXXPF\\07350015.1992.html:text/html}
+}
+
+@article{guillaumin_forecasting_2017,
+	title = {Forecasting inflation in Switzerland after the crisis: the usefulness of a monetary and financial condition index},
+	volume = {2017},
+	journaltitle = {Cahier de recherche du Creg},
+	author = {Guillaumin, Cyriac and Vallet, Guillaume},
+	date = {2017}
+}
+
+@book{ryan_quantmod_2020,
+	title = {quantmod: Quantitative Financial Modelling Framework},
+	url = {https://CRAN.R-project.org/package=quantmod},
+	author = {Ryan, Jeffrey A. and Ulrich, Joshua M.},
+	date = {2020}
+}
+
+@book{perlin_batchgetsymbols_2020,
+	title = {{BatchGetSymbols}: Downloads and Organizes Financial Data for Multiple Tickers},
+	url = {https://CRAN.R-project.org/package=BatchGetSymbols},
+	author = {Perlin, Marcelo},
+	date = {2020}
+}
+
+@article{tomio_carry_2020,
+	title = {Carry trade in developing and developed countries: A Granger causality analysis with the Toda-Yamamoto approach},
+	volume = {40},
+	pages = {2154--2164},
+	number = {3},
+	journaltitle = {Economics Bulletin},
+	author = {Tomio, Bruno Thiago},
+	date = {2020}
+}
+
+@article{grisse_financial_2015,
+	title = {On financial risk and the safe haven characteristics of Swiss franc exchange rates},
+	volume = {32},
+	issn = {0927-5398},
+	abstract = {We analyse bilateral Swiss franc exchange rate returns in an asset pricing framework to evaluate the Swiss franc's safe haven characteristics. A “safe haven” currency is a currency that offers hedging value against global risk, both on average and in particular in crisis episodes. To explore these issues we estimate the relationship between exchange rate returns and risk factors in augmented {UIP} regressions, using recently developed econometric methods to account for the possibility that the regression coefficients may be changing over time. Our results highlight that in response to increases in global risk the Swiss franc appreciates against typical carry trade investment currencies such as the Australian dollar, but depreciates against the {US} dollar, the Yen and the British pound. Thus, the Swiss franc exhibits safehaven characteristics against many, but not all other currencies. We find statistically significant time variation in the relationship between Swiss franc returns and risk factors, with this link becoming stronger in times of stress.},
+	pages = {153--164},
+	journaltitle = {Journal of Empirical Finance},
+	shortjournal = {Journal of Empirical Finance},
+	author = {Grisse, Christian and Nitschka, Thomas},
+	urldate = {2020-10-17},
+	date = {2015-06-01},
+	langid = {english},
+	keywords = {Exchange rate, Risk factors, Safe haven, Swiss franc, Uncovered interest rate parity},
+	file = {ScienceDirect Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\6GSLCZVR\\Grisse and Nitschka - 2015 - On financial risk and the safe haven characteristi.pdf:application/pdf;ScienceDirect Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\VRIE69S2\\S0927539815000249.html:text/html}
+}
+
+@article{curcuru_uncovered_2014,
+	title = {Uncovered Equity Parity and rebalancing in international portfolios},
+	volume = {47},
+	issn = {0261-5606},
+	abstract = {Portfolio rebalancing is a key driver of the Uncovered Equity Parity ({UEP}) condition. According to {UEP}, when foreign equity holdings outperform domestic holdings, domestic investors are exposed to higher exchange rate exposure and hence repatriate some of the foreign equity to decrease their exchange rate risk. By doing so, foreign currency is sold, leading to foreign currency depreciation. We examine the relationship between U.S. investors' portfolio reallocations and returns and find some evidence consistent with {UEP}: Portfolio shifts are related to past returns in the underlying equity markets. But we argue that a motive other than reducing currency risk exposure is likely behind this rebalancing. In particular, U.S. investors rebalance away from equity markets that recently performed well and move into equity markets just prior to relatively strong performance, suggesting tactical reallocations to increase returns rather than reduce risk.},
+	pages = {86--99},
+	journaltitle = {Journal of International Money and Finance},
+	shortjournal = {Journal of International Money and Finance},
+	author = {Curcuru, Stephanie E. and Thomas, Charles P. and Warnock, Francis E. and Wongswan, Jon},
+	urldate = {2020-10-17},
+	date = {2014-10-01},
+	langid = {english},
+	keywords = {Equity portfolios, Exchange rate determination, International returns},
+	file = {ScienceDirect Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\KE5B66YH\\Curcuru et al. - 2014 - Uncovered Equity Parity and rebalancing in interna.pdf:application/pdf;ScienceDirect Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\7HF5LYT7\\S026156061400076X.html:text/html}
+}
+
+@article{girardin_january_2019,
+	title = {The January effect in the foreign exchange market: Evidence for seasonal equity carry trades},
+	volume = {81},
+	issn = {0264-9993},
+	shorttitle = {The January effect in the foreign exchange market},
+	abstract = {In this study, we investigate monthly seasonality in the foreign exchange market. Given the well-known recurrent higher returns in some month than in others in stock markets around the world, we consider it likely that a seasonal outperformance of a country’s stock market over another is associated with similar seasonal patterns in capital flows and exchange rates. A seasonal profit (carry trade) opportunity can be created by the simultaneous appreciation of a country’s currency and the outperformance of its stock market. By focusing on the world’s key currency pairs, the {US} dollar-Deutsche mark and the {US} dollar-euro, and by using a Markov-switching framework, we document persistent January and December effects in the foreign exchange market from 1971 to 2017. Analysis of the German-{US} stock returns differential and their bilateral capital flows reveal similar month effects in 65\% of the whole sample.},
+	pages = {422--439},
+	journaltitle = {Economic Modelling},
+	shortjournal = {Economic Modelling},
+	author = {Girardin, Eric and Salimi Namin, Fatemeh},
+	urldate = {2020-10-17},
+	date = {2019-09-01},
+	langid = {english},
+	keywords = {Carry trade, Foreign currency market, Markov-switching, Month effect, Seasonality, {UEP}},
+	file = {ScienceDirect Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\M4HIK3K6\\Girardin and Salimi Namin - 2019 - The January effect in the foreign exchange market.pdf:application/pdf;ScienceDirect Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\BXDPS6N8\\S0264999318308551.html:text/html}
+}
+
+@article{dupuy_attractive_2021,
+	title = {Attractive and non-attractive currencies},
+	volume = {110},
+	issn = {0261-5606},
+	abstract = {In the foreign exchange market, time-varying transaction costs and interest rates may define the time-varying set of attractive currencies for investors. Our study shows that when the currencies are attractive, they tend to deviate from the uncovered interest rate parity and to comove with the global stochastic discount factor ({SDF}). Inversely, when they are non-attractive, currencies tend to conform more closely to uncovered interest parity and do not comove with the global {SDF}. As a consequence, both investors and policy makers may want to know the status of a currency as it conveys important information about the future return of the currency. We illustrate our point in a sample including 26 currencies over the period 1985--2017.},
+	pages = {102253},
+	journaltitle = {Journal of International Money and Finance},
+	shortjournal = {Journal of International Money and Finance},
+	author = {Dupuy, Philippe and James, Jessica and Marsh, Ian W.},
+	urldate = {2020-10-19},
+	date = {2021-02-01},
+	langid = {english},
+	keywords = {Carry trade, Exchange rate, Risk premium, Bid-ask spread},
+	file = {ScienceDirect Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\YXT6NP6J\\Dupuy et al. - 2021 - Attractive and non-attractive currencies.pdf:application/pdf;ScienceDirect Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\UUVX3AX5\\S0261560620302096.html:text/html}
+}
+
+@article{hossfeld_carry_2015,
+	title = {Carry funding and safe haven currencies: A threshold regression approach},
+	volume = {59},
+	issn = {0261-5606},
+	url = {http://www.sciencedirect.com/science/article/pii/S0261560615001205},
+	shorttitle = {Carry funding and safe haven currencies},
+	abstract = {We analyze which currencies can be regarded as safe haven currencies. Our empirical approach allows us to distinguish between a low- and high-stress regime, and to control for the impact of carry trade reversals and other fundamental determinants. We therefore address the question of whether a supposed safe haven currency only appreciates in times of crises because carry trades are unwound, in which the corresponding currency has served as funding currency, or whether it possesses “true” safe haven qualities; i.e. it provides a hedge in stressful times even after controlling for the impact of carry trade reversals. The latter issue has largely been brushed aside in the extant literature but has important policy implications for the justification of central bank {FX} interventions in times of crises. According to the estimation results, two currencies, the Swiss franc and (to a lesser extent) the {US} dollar, qualify as safe haven currencies, and the euro serves as a hedge currency. Results for the yen support its role as a carry funding vehicle, but not necessarily that of a safe haven currency. While the focus is on effective exchange rates, the paper also contains a separate analysis of bilateral euro-based exchange rates, given the euro's prominent role during the euro area sovereign debt crisis.},
+	pages = {185--202},
+	journaltitle = {Journal of International Money and Finance},
+	shortjournal = {Journal of International Money and Finance},
+	author = {Hossfeld, Oliver and {MacDonald}, Ronald},
+	urldate = {2020-10-21},
+	date = {2015-12-01},
+	langid = {english},
+	keywords = {Carry trade, Safe haven, Nonlinear regression, Threshold model},
+	file = {ScienceDirect Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\UJ2VGHYV\\Hossfeld and MacDonald - 2015 - Carry funding and safe haven currencies A thresho.pdf:application/pdf;ScienceDirect Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\YVFK8LZA\\S0261560615001205.html:text/html}
+}
+
+@article{breedon_carry_2016,
+	title = {Carry Trades, Order Flow, and the Forward Bias Puzzle},
+	volume = {48},
+	rights = {© 2016 The Ohio State University},
+	issn = {1538-4616},
+	abstract = {We investigate the relation between foreign exchange ({FX}) order flow and the forward bias. We outline a decomposition of the forward bias according to which a negative correlation between interest rate differentials and order flow creates a time-varying risk premium consistent with that bias. Using 10 years of data on {FX} order flow, we find that more than half of the forward bias is accounted for by order flow—with the rest being explained by expectational errors. We also find that carry trading increases currency-crash risk in that order flow generates negative skewness in {FX} returns.},
+	pages = {1113--1134},
+	number = {6},
+	journaltitle = {Journal of Money, Credit and Banking},
+	author = {Breedon, Francis and Rime, Dagfinn and Vitale, Paolo},
+	urldate = {2020-10-22},
+	date = {2016},
+	langid = {english},
+	note = {\_eprint: https://onlinelibrary.wiley.com/doi/pdf/10.1111/jmcb.12328},
+	keywords = {carry trade, F31, forward premium puzzle, {FX} microstructure, G14, G15, survey data},
+	file = {Full Text PDF:C\:\\Users\\Bruno\\Zotero\\storage\\N8M8HPWP\\Breedon et al. - 2016 - Carry Trades, Order Flow, and the Forward Bias Puz.pdf:application/pdf;Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\S8CQZQFN\\jmcb.html:text/html}
+}
+
+@article{accominotti_currency_2019,
+	title = {Currency Regimes and the Carry Trade},
+	volume = {54},
+	issn = {0022-1090, 1756-6916},
+	abstract = {This study exploits a new long-run data set of daily bid and offered exchange rates in spot and forward markets from 1919 to the present to analyze carry returns in fixed and floating currency regimes. We first find that outsized carry returns occur exclusively in the floating regime, being zero in the fixed regime. Second, we show that fixed-to-floating regime shifts are associated with negative returns to a carry strategy implemented only on floating currencies, robust to the inclusion of volatility risks. These shifts are typically characterized by global flight-to-safety events that represent bad times for carry traders.},
+	pages = {2233--2260},
+	number = {5},
+	journaltitle = {Journal of Financial and Quantitative Analysis},
+	author = {Accominotti, Olivier and Cen, Jason and Chambers, David and Marsh, Ian W.},
+	urldate = {2020-10-22},
+	date = {2019-10},
+	langid = {english},
+	note = {Publisher: Cambridge University Press},
+	file = {Accepted Version:C\:\\Users\\Bruno\\Zotero\\storage\\NLMNWWPK\\Accominotti et al. - 2019 - Currency Regimes and the Carry Trade.pdf:application/pdf;Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\BMQH9XNX\\8FBB342DE04B880E7F6FFC83D10427B5.html:text/html}
+}
+
+@online{reviglio_covid-19_2020,
+	title = {Covid-19 and the ‘safe asset trap’},
+	url = {https://www.omfif.org/2020/08/covid-19-and-the-safe-asset-trap/},
+	abstract = {Pandemic policy response could end safe asset shortage},
+	titleaddon = {{OMFIF}},
+	author = {Reviglio, Edoardo},
+	urldate = {2020-10-25},
+	date = {2020-08-03},
+	langid = {british},
+	file = {Snapshot:C\:\\Users\\Bruno\\Zotero\\storage\\I72C2VPC\\covid-19-and-the-safe-asset-trap.html:text/html}
+}
