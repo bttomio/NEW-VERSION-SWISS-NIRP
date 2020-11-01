@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.21 (TeX Live 2020/W32TeX) (preloaded format=pdflatex 2020.10.12)  25 OCT 2020 23:32
+This is pdfTeX, Version 3.14159265-2.6-1.40.21 (TeX Live 2020/W32TeX) (preloaded format=pdflatex 2020.10.12)  1 NOV 2020 10:24
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -808,84 +808,85 @@ Overfull \hbox (12.40945pt too wide) in paragraph at lines 178--196
  []
 
 [6] [7] [8] [9] [10]
-<gCOIRF40_RESP40.png, id=283, 722.7pt x 361.35pt>
+<gCOIRF40_RESP40.png, id=284, 722.7pt x 361.35pt>
 File: gCOIRF40_RESP40.png Graphic file (type png)
 <use gCOIRF40_RESP40.png>
 Package pdftex.def Info: gCOIRF40_RESP40.png  used on input line 284.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
 [11 <./gCOIRF40_RESP40.png>]
-<gCOIRF40.png, id=300, 722.7pt x 361.35pt>
+<gCOIRF40.png, id=301, 722.7pt x 361.35pt>
 File: gCOIRF40.png Graphic file (type png)
 <use gCOIRF40.png>
 Package pdftex.def Info: gCOIRF40.png  used on input line 306.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-[12] [13 <./gCOIRF40.png>] [14] [15] [16] [17] [18] [19] [20] [21] [22] [23]
-<PLOTALL-larger.png, id=399, 867.24pt x 867.24pt>
+[12] [13 <./gCOIRF40.png>] [14] [15] [16] [17] [18] [19] [20] [21] [22] [23] [2
+4]
+<PLOTALL-larger.png, id=404, 867.24pt x 867.24pt>
 File: PLOTALL-larger.png Graphic file (type png)
 <use PLOTALL-larger.png>
-Package pdftex.def Info: PLOTALL-larger.png  used on input line 616.
+Package pdftex.def Info: PLOTALL-larger.png  used on input line 619.
 (pdftex.def)             Requested size: 465.06055pt x 465.06055pt.
-[24 <./PLOTALL-larger.png>] [25] [26]
-<gSTAB.png, id=427, 722.7pt x 361.35pt>
+[25 <./PLOTALL-larger.png>] [26] [27]
+<gSTAB.png, id=432, 722.7pt x 361.35pt>
 File: gSTAB.png Graphic file (type png)
 <use gSTAB.png>
-Package pdftex.def Info: gSTAB.png  used on input line 744.
+Package pdftex.def Info: gSTAB.png  used on input line 747.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-[27 <./gSTAB.png>]
-<gSIRF40.png, id=433, 722.7pt x 361.35pt>
+[28 <./gSTAB.png>]
+<gSIRF40.png, id=438, 722.7pt x 361.35pt>
 File: gSIRF40.png Graphic file (type png)
 <use gSIRF40.png>
-Package pdftex.def Info: gSIRF40.png  used on input line 763.
+Package pdftex.def Info: gSIRF40.png  used on input line 766.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-<gSIRF40_RESP40.png, id=434, 722.7pt x 361.35pt>
+<gSIRF40_RESP40.png, id=439, 722.7pt x 361.35pt>
 File: gSIRF40_RESP40.png Graphic file (type png)
 <use gSIRF40_RESP40.png>
-Package pdftex.def Info: gSIRF40_RESP40.png  used on input line 772.
+Package pdftex.def Info: gSIRF40_RESP40.png  used on input line 775.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-[28 <./gSIRF40.png> <./gSIRF40_RESP40.png>]
+[29 <./gSIRF40.png> <./gSIRF40_RESP40.png>]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9> on input line 810.
-[29]
-<gCOIRF_NO40_RESP40.png, id=462, 722.7pt x 361.35pt>
+(Font)              <9> on input line 813.
+[30]
+<gCOIRF_NO40_RESP40.png, id=467, 722.7pt x 361.35pt>
 File: gCOIRF_NO40_RESP40.png Graphic file (type png)
 <use gCOIRF_NO40_RESP40.png>
-Package pdftex.def Info: gCOIRF_NO40_RESP40.png  used on input line 859.
+Package pdftex.def Info: gCOIRF_NO40_RESP40.png  used on input line 862.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-<gSIRF_NO40_RESP40.png, id=463, 722.7pt x 361.35pt>
+<gSIRF_NO40_RESP40.png, id=468, 722.7pt x 361.35pt>
 File: gSIRF_NO40_RESP40.png Graphic file (type png)
 <use gSIRF_NO40_RESP40.png>
-Package pdftex.def Info: gSIRF_NO40_RESP40.png  used on input line 868.
+Package pdftex.def Info: gSIRF_NO40_RESP40.png  used on input line 871.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-[30 <./gCOIRF_NO40_RESP40.png> <./gSIRF_NO40_RESP40.png>]
-<gCOIRF_NO40.png, id=471, 722.7pt x 361.35pt>
+[31 <./gCOIRF_NO40_RESP40.png> <./gSIRF_NO40_RESP40.png>]
+<gCOIRF_NO40.png, id=477, 722.7pt x 361.35pt>
 File: gCOIRF_NO40.png Graphic file (type png)
 <use gCOIRF_NO40.png>
-Package pdftex.def Info: gCOIRF_NO40.png  used on input line 879.
+Package pdftex.def Info: gCOIRF_NO40.png  used on input line 882.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-<gSIRF_NO40.png, id=472, 722.7pt x 361.35pt>
+<gSIRF_NO40.png, id=478, 722.7pt x 361.35pt>
 File: gSIRF_NO40.png Graphic file (type png)
 <use gSIRF_NO40.png>
-Package pdftex.def Info: gSIRF_NO40.png  used on input line 888.
+Package pdftex.def Info: gSIRF_NO40.png  used on input line 891.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-[31 <./gCOIRF_NO40.png> <./gSIRF_NO40.png>]
-<gCOIRF_ROB1_ALL_FINAL.png, id=483, 722.7pt x 1445.4pt>
+[32 <./gCOIRF_NO40.png> <./gSIRF_NO40.png>]
+<gCOIRF_ROB1_ALL_FINAL.png, id=488, 722.7pt x 1445.4pt>
 File: gCOIRF_ROB1_ALL_FINAL.png Graphic file (type png)
 <use gCOIRF_ROB1_ALL_FINAL.png>
-Package pdftex.def Info: gCOIRF_ROB1_ALL_FINAL.png  used on input line 901.
+Package pdftex.def Info: gCOIRF_ROB1_ALL_FINAL.png  used on input line 904.
 (pdftex.def)             Requested size: 279.67944pt x 559.3589pt.
-[32 <./gCOIRF_ROB1_ALL_FINAL.png>]
-<gSIRF_ROB1_ALL_FINAL.png, id=491, 722.7pt x 1445.4pt>
+[33 <./gCOIRF_ROB1_ALL_FINAL.png>]
+<gSIRF_ROB1_ALL_FINAL.png, id=496, 722.7pt x 1445.4pt>
 File: gSIRF_ROB1_ALL_FINAL.png Graphic file (type png)
 <use gSIRF_ROB1_ALL_FINAL.png>
-Package pdftex.def Info: gSIRF_ROB1_ALL_FINAL.png  used on input line 912.
+Package pdftex.def Info: gSIRF_ROB1_ALL_FINAL.png  used on input line 915.
 (pdftex.def)             Requested size: 279.67944pt x 559.3589pt.
-[33 <./gSIRF_ROB1_ALL_FINAL.png>] (./Manuscript---New.aux)
+[34 <./gSIRF_ROB1_ALL_FINAL.png>] (./Manuscript---New.aux)
 Package rerunfilecheck Info: File `Manuscript---New.out' has not changed.
 (rerunfilecheck)             Checksum: 0F217A94E73A8AD3BA06BAF2F8B7A83C;3549.
  ) 
 Here is how much of TeX's memory you used:
- 14265 strings out of 481861
- 213785 string characters out of 5929295
+ 14267 strings out of 481861
+ 213818 string characters out of 5929295
  551631 words of memory out of 5000000
  30129 multiletter control sequences out of 15000+600000
  639954 words of font info for 98 fonts, out of 8000000 for 9000
@@ -917,10 +918,10 @@ pfb><c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lm
 ri9.pfb><c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/l
 m/lmsy10.pfb><c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/pub
 lic/lm/lmsy8.pfb>
-Output written on Manuscript---New.pdf (33 pages, 4012999 bytes).
+Output written on Manuscript---New.pdf (34 pages, 4013429 bytes).
 PDF statistics:
- 602 PDF objects out of 1000 (max. 8388607)
- 519 compressed objects within 6 object streams
- 157 named destinations out of 1000 (max. 500000)
+ 607 PDF objects out of 1000 (max. 8388607)
+ 523 compressed objects within 6 object streams
+ 159 named destinations out of 1000 (max. 500000)
  197 words of extra memory for PDF output out of 10000 (max. 10000000)
 

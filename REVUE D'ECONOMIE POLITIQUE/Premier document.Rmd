@@ -1,0 +1,54 @@
+---
+title: "Carry trade and negative policy rates in Switzerland"
+date: "10/26/2020"
+author:
+- Bruno Thiago Tomio^[Universidade de Blumenau and Université Grenoble Alpes, Centre de Recherche en Économie de Grenoble (CREG), CS 40700, 38058 Grenoble Cedex 9, bttomio@furb.br]
+- Guillaume Vallet^[Université Grenoble Alpes, Centre de Recherche en Économie de Grenoble (CREG), CS 40700, 38058 Grenoble Cedex 9, guillaume.vallet@univ-grenoble-alpes.fr (Corresponding author)]
+output:
+  bookdown::pdf_book:
+    fig_caption: yes
+    keep_tex: yes
+    number_sections: yes
+    toc: no
+header-includes:
+- \usepackage{subfig}
+- \usepackage{booktabs}
+- \usepackage{longtable}
+- \usepackage{array}
+- \usepackage{multirow}
+- \usepackage{wrapfig}
+- \usepackage{float}
+- \usepackage{colortbl}
+- \usepackage{pdflscape}
+- \usepackage{tabu}
+- \usepackage{threeparttable}
+- \usepackage{threeparttablex}
+- \usepackage[normalem]{ulem}
+- \usepackage{makecell}
+- \usepackage{xcolor}
+- \usepackage{caption}
+- \usepackage{soul}
+- \usepackage{multirow}
+fontsize: 12pt
+linestretch: 1.5
+abstract: 'Recently, the Swiss National Bank (SNB) stunned the world of central banking twice by anchoring the Swiss franc to the euro and setting negative policy rates. This article aims to investigate the behaviour of the Swiss franc carry trade in the period of negative policy rates in Switzerland. We focus on four major currencies: US dollar, euro, Japanese yen, and British pound. Using a structural vector autoregressive model (SVAR) for each major currency, we examine the linkages between the Swiss franc carry trade activity and five financial variables: interest rate differential between Switzerland and major currency, global market sentiment, nominal exchange rates, Swiss stock market index, and major currency stock market index. Results show evidence that the carry trade is impacted differently in each model. Additionnaly, for the euro model, we find support that the carry trade activity appreciates the Swiss franc, contradicting the SNB policy of a cheaper Swiss franc. We also show that the impacts of the Swiss franc carry trade entail far-reaching systemic risks as financial markets are closely intertwined. The SNB would benefit from solidifying its macro-prudential supervision by establishing new instruments capable of forecasting the impact of trends in financial variables on its monetary policy.'
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+```
+
+
+*Keywords*: Carry trade; Negative interest rate policy; Market volatility; Swiss franc; SVAR model
+
+*JEL Codes*: E43; E44; E52; F31; F37
+
+\newpage
+
+## Carry trade et taux directeurs négatifs en Suisse {.unnumbered}
+
+*Résumé*
+
+> Récemment, la Banque nationale suisse (BNS) a stupéfié le monde des banques centrales à deux reprises en ancrant le franc suisse à l'euro et en fixant des taux directeurs négatifs. Cet article vise à étudier le comportement du carry trade en franc suisse en période de taux directeurs négatifs en Suisse. Nous nous concentrons sur quatre principales devises: le dollar américain, l'euro, le yen japonais et la livre sterling. À l'aide d'un modèle vectoriel autorégressif structurel (SVAR), nous examinons pour chaque devise principale les liens entre l'activité de carry trade en franc suisse et cinq variables financières: différentiel de taux d'intérêt entre la Suisse et les principales devises, sentiment du marché mondial, taux de change nominaux, indice boursier suisse et indices boursiers des devises principales. Les résultats montrent que le carry trade est affecté différemment dans chaque modèle. De plus, pour le modèle de l'euro, nous constatons que l'activité de carry trade apprécie le franc suisse, ce qui contrecarre la politique de la BNS d'un franc suisse plus faible. Nous montrons également que les impacts du carry trade en franc suisse comportent des risques systémiques de grande envergure, les marchés financiers étant étroitement liés. La BNS gagnerait à solidifier sa surveillance macroprudentielle en mettant en place de nouveaux instruments capables de prévoir l'impact de l'évolution des variables financières sur sa politique monétaire.
+
+*Mots clefs*: Carry trade; Taux directeur négatif; Volatilité de marché; franc suisse; modèle SVAR
