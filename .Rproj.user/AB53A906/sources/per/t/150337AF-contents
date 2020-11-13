@@ -1,0 +1,23 @@
+---
+title: 'Untitled'
+output: 
+  pdf_document:
+    latex_engine: xelatex
+header-includes:
+  - \newfontfamily\comicfont[Path=C:/Users/Bruno/AppData/Local/Microsoft/Windows/Fonts/]{Montserrat}
+#  - \newfontfamily\comicfont[Path=C:/Users/Bruno/AppData/Local/Microsoft/Windows/Fonts/]{montserrat-v14-latin-300.ttf}
+  - \newenvironment{ctable}{\comicfont }{}
+  - \newenvironment{capctable}[1][t]{\begin{table}[#1]\centering\comicfont}{\end{table}}
+---
+
+```{r}
+library(knitr)
+library(kableExtra)
+kable(head(mtcars), booktabs=TRUE, align = "c") %>% 
+  kable_styling(table.envir="ctable", font_size=12) %>%
+  row_spec(0, bold = T, color = "white", background = "gray")
+kable(head(mtcars), booktabs=TRUE, align = "c", 
+      caption = "This table floats", table.envir = "capctable") %>% 
+  kable_styling(font_size=12) %>%
+  row_spec(0, bold = T, color = "white", background = "gray")
+```

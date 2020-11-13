@@ -1,8 +1,8 @@
 ---
 title: "Carry trade and negative policy rates in Switzerland"
 author:
-- Bruno Thiago Tomio^[Université Grenoble Alpes, Centre de Recherche en Économie de Grenoble (CREG), and Universidade de Blumenau, bttomio@furb.br (Corresponding author)]
-- Guillaume Vallet^[Université Grenoble Alpes, Centre de Recherche en Économie de Grenoble (CREG), guillaume.vallet@univ-grenoble-alpes.fr]
+- Bruno Thiago Tomio^[Université Grenoble Alpes, Centre de Recherche en Économie de Grenoble (CREG), and Universidade de Blumenau, `bttomio@furb.br` (Corresponding author)]
+- Guillaume Vallet^[Université Grenoble Alpes, Centre de Recherche en Économie de Grenoble (CREG), `guillaume.vallet@univ-grenoble-alpes.fr`]
 output:
   bookdown::pdf_book:
     fig_caption: yes
@@ -116,7 +116,7 @@ mutate_all(linebreak) %>%
 kable("latex", caption = "Description of variables", booktabs = T, linesep = "", position = "!ht", align = "clc", escape = F) %>%
   column_spec(2, width = "11,5cm") %>%
     footnote(
-    general = paste0("Yahoo Finance data is gathered using the R package quantmod (function GetSymbols), developed by (ref:abel-citation1). The R package BatchGetSymbols, written by (ref:abel-citation2), was used to confirm that the collected data was clean. R code used to collect data can be supplied upon request. All variables are in natural logarithms, execpt the interest rate differentials. Check Appendix (ref:appendixa) for more details on the data."),
+    general = paste0("Yahoo Finance data is gathered using the R package quantmod (function GetSymbols), developed by (ref:abel-citation1). The R package BatchGetSymbols, written by (ref:abel-citation2), was used to confirm that the collected data was clean. R code used to collect data can be supplied upon request. All variables are in natural logarithms, except the interest rate differentials. Check Appendix (ref:appendixa) for more details on the data."),
     general_title = "Notes:",
     footnote_as_chunk = T,
     escape = F,
@@ -203,7 +203,7 @@ In the following subsections, we address two key questions and their hypotheses.
 
 We test the hypothesis that the models for the four major currencies (US dollar, euro, Japanese yen, and British) present similar results. Only two similarities are found: (1) an increase in the market sentiment shock impacts negatively the Swiss franc carry trade activity in the US dollar, the euro, and the Japanese yen models; (2) a higher foreign stock market index impacts positively the carry trade for the US dollar and the Japanese yen models. Therefore, our hypothesis is partially validated. With Figure \@ref(fig:Figure1), we assess the cumulative^[See Figure \@ref(fig:FigureD1) in Appendix \@ref(appendixd) for the structural impulse-response functions (non-cumulative).] responses of carry trade to the impulses (shocks) of interest rate differentials, market sentiment, exchange rates, foreign stock market indexes, and Swiss market index.
 
-````{r Figure1, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Cumulative structural responses to the carry trade (\\textit{CT}) impulse in each model", fig.pos="h"}
+````{r Figure1, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Cumulative structural carry trade (\\textit{CT}) responses to variables impulses in each model", fig.pos="h"}
 knitr::include_graphics("gCOIRF40_RESP40.png")
 ```
 
@@ -219,7 +219,7 @@ Figure \@ref(fig:Figure2) provides the cumulative^[See Figure \@ref(fig:FigureD2
 
 With the negative interest rate policy, the SNB is extending the role of the Swiss franc as a funding currency. In this scenario, an increase in the Swiss franc carry trade activity is very plausible. With statistically significant for the euro, a higher carry trade activity (impulse in carry trade) leads to an appreciation in the Swiss franc in the currency pair EUR/CHF. Moreover, this result may be related to the characteristics of the euro^[We do not take into account the EUR/CHF peg because it ended in January 2015, while the initial date of negative interest rate policy in Switzerland is December 18, 2014. @accominotti_currency_2019 investigate the impact of currency regime shifting on the carry trade activity. They suggest that the fixed-to-floating regime switch by the SNB created carry trade losses, starting a global fight-to-safety phenomenon.]. @hossfeld_carry_2015 do not classify the euro as a safe heaven currency, as the Swiss franc, the US dollar, and the British pound. They rather conclude that the euro is a hedge currency. As far as the Japanese yen is concerned, they point out that it is a "carry funding vehicle", not a safe heaven currency.
 
-````{r Figure2, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Cumulative structural carry trade (\\textit{CT}) responses in each model", fig.pos="!ht"}
+````{r Figure2, out.width='0.99\\columnwidth', fig.align = "center", fig.cap = "Cumulative structural variables responses to carry trade (\\textit{CT}) impulses in each model", fig.pos="!ht"}
 knitr::include_graphics("gCOIRF40.png")
 ```
 
@@ -283,7 +283,7 @@ Other two robustness checks are computed, as presented in Appendix \@ref(appendi
 Main conclusions and policy implications {#five}
 ==========================
 
-The present paper takes a novel approach to the study of the Swiss carry trade using data from real positions (volumes) by speculators in the US futures market. In a complementary way, we explore four different major currencies (US dollar, euro, Japanese yen, and British pound) to explore the behaviour of carry trade in the context of a negative interest rate policy.
+The present paper takes a novel approach to the study of the Swiss carry trade using data from real positions (volumes) by speculators in the US futures market. In a complementary way, we explore four different major currencies (US dollar, euro, Japanese yen, and British pound) to investigate the behaviour of carry trade in the context of a negative interest rate policy.
 
 We initially formulated two key research questions with one hypothesis for each. Our first key question was set to investigate the determinants of the Swiss franc carry trade activity in a period of negative policy interest rates. In terms of hypothesis, we set that the Swiss franc carry trade is impacted differently by the four major currencies. Second, we formulated one key question about how the carry trade activity impacts the other variables (interest rate differential between Switzerland and major currency, global market sentiment, nominal exchange rates, Swiss stock market index, and major currency stock market index). For this question, we tested the hypothesis that the Swiss franc carry trade activity depreciates the Swiss franc. This hypothesis was formulated taking into consideration the SNB exchange rate policies. By seeking to foster the international competitively of Swiss firms and to avoid deflation for the whole economy, the SNB is very keen to depreciate the Swiss franc in relation to other currencies.  
 
@@ -488,13 +488,13 @@ knitr::include_graphics("gSIRF40_RESP40.png")
 
 In the first robustness check, we follow the results of the Granger causality tests on Table \@ref(tab:TableE1) to re-estimate the models with a new ordering: 
 
-(1) USD model, $IRD_{i}$$\rightarrow$$VIX$$\rightarrow$$ER_{i}$$\rightarrow$$FSM_{i}$$\rightarrow$$SM$$\rightarrow$$CT$; 
+1) USD model, $IRD_{USD}$$\rightarrow$$VIX$$\rightarrow$$ER_{USD}$$\rightarrow$$FSM_{USD}$$\rightarrow$$SM$$\rightarrow$$CT$; 
 
-(2) EUR model, $IRD_{i}$$\rightarrow$$VIX$$\rightarrow$$SM$$\rightarrow$$CT$$\rightarrow$$FSM_{i}$$\rightarrow$$ER_{i}$; 
+2) EUR model, $IRD_{EUR}$$\rightarrow$$VIX$$\rightarrow$$SM$$\rightarrow$$CT$$\rightarrow$$FSM_{EUR}$$\rightarrow$$ER_{EUR}$; 
 
-(3) JPY model, $IRD_{i}$$\rightarrow$$VIX$$\rightarrow$$ER_{i}$$\rightarrow$$SM_{i}$$\rightarrow$$SM$$\rightarrow$$CT$; 
+3) JPY model, $IRD_{JPY}$$\rightarrow$$VIX$$\rightarrow$$ER_{JPY}$$\rightarrow$$SM_{JPY}$$\rightarrow$$SM$$\rightarrow$$CT$; 
 
-(4) GBP model, $CT$$\rightarrow$$IRD_{i}$$\rightarrow$$VIX$$\rightarrow$$ER_{i}$$\rightarrow$$SM_{i}$$\rightarrow$$SM$. 
+4) GBP model, $CT$$\rightarrow$$IRD_{GBP}$$\rightarrow$$VIX$$\rightarrow$$ER_{GBP}$$\rightarrow$$SM_{GBP}$$\rightarrow$$SM$. 
 
 As shown by Figures \@ref(fig:FigureE1) to \@ref(fig:FigureE4), results do not change significantly.
 

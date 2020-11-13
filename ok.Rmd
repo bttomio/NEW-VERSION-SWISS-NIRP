@@ -1,38 +1,23 @@
 ---
-title: "Untitled"
-author: "Bruno Thiago Tomio"
-date: "9/30/2020"
-output: pdf_document
+title: 'Untitled'
+output: 
+  pdf_document:
+    latex_engine: xelatex
+header-includes:
+  - \newfontfamily\comicfont[Path=C:/Users/Bruno/AppData/Local/Microsoft/Windows/Fonts/]{Montserrat}
+#  - \newfontfamily\comicfont[Path=C:/Users/Bruno/AppData/Local/Microsoft/Windows/Fonts/]{montserrat-v14-latin-300.ttf}
+  - \newenvironment{ctable}{\comicfont }{}
+  - \newenvironment{capctable}[1][t]{\begin{table}[#1]\centering\comicfont}{\end{table}}
 ---
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
-```
-
-## R Markdown
-
-This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
-
-When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
-
-```{r cars}
-summary(cars)
-```
-
-## Including Plots
-
-You can also embed plots, for example:
-
-```{r pressure, echo=FALSE}
-plot(pressure)
-```
-
-Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
-
-```{r two-tables, results='asis'}
+```{r}
 library(knitr)
-t1 = kable(mtcars, format='html', output = FALSE)
-t2 = kable(iris, format='html', output = FALSE)
-cat(c('<table><tr valign="top"><td>', t1, '</td><td>', t2, '</td><tr></table>'),
-    sep = '')
+library(kableExtra)
+kable(head(mtcars), booktabs=TRUE, align = "c") %>% 
+  kable_styling(table.envir="ctable", font_size=12) %>%
+  row_spec(0, bold = T, color = "white", background = "gray")
+kable(head(mtcars), booktabs=TRUE, align = "c", 
+      caption = "This table floats", table.envir = "capctable") %>% 
+  kable_styling(font_size=12) %>%
+  row_spec(0, bold = T, color = "white", background = "gray")
 ```

@@ -1,11 +1,11 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.21 (TeX Live 2020/W32TeX) (preloaded format=pdflatex 2020.10.12)  1 NOV 2020 10:24
+This is pdfTeX, Version 3.14159265-2.6-1.40.21 (TeX Live 2020/W32TeX) (preloaded format=pdflatex 2020.11.10)  13 NOV 2020 10:42
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
 **Manuscript---New.tex
 (./Manuscript---New.tex
-LaTeX2e <2020-10-01> patch level 1
-L3 programming layer <2020-10-05> xparse <2020-03-03> (c:/Users/Bruno/AppData/R
+LaTeX2e <2020-10-01> patch level 2
+L3 programming layer <2020-10-27> xparse <2020-03-03> (c:/Users/Bruno/AppData/R
 oaming/TinyTeX/texmf-dist/tex/latex/base/article.cls
 Document Class: article 2020/04/10 v1.4m Standard LaTeX document class
 (c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/size12.clo
@@ -460,11 +460,11 @@ Package: subfig 2005/06/28 ver: 1.3 subfig package
 
 (c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/caption/caption.st
 y
-Package: caption 2020/09/12 v3.5b Customizing captions (AR)
+Package: caption 2020/10/26 v3.5g Customizing captions (AR)
 
 (c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/caption/caption3.s
 ty
-Package: caption3 2020/09/17 v2.1b caption3 kernel (AR)
+Package: caption3 2020/10/21 v2.2e caption3 kernel (AR)
 \captionmargin=\dimen177
 \captionmargin@=\dimen178
 \captionwidth=\dimen179
@@ -771,6 +771,16 @@ File: ts1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 117.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
+17.
+(c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/t1lmtt.fd
+File: t1lmtt.fd 2009/10/30 v1.6 Font defs for Latin Modern
+)
+Underfull \hbox (badness 10000) in paragraph at lines 117--117
+[][]\T1/lmr/m/n/10 Université Greno-ble Alpes, Cen-tre de Recherche en Économie
+ de Greno-ble (CREG),
+ []
+
 [1
 
 {c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdfte
@@ -808,37 +818,37 @@ Overfull \hbox (12.40945pt too wide) in paragraph at lines 178--196
  []
 
 [6] [7] [8] [9] [10]
-<gCOIRF40_RESP40.png, id=284, 722.7pt x 361.35pt>
+<gCOIRF40_RESP40.png, id=282, 722.7pt x 361.35pt>
 File: gCOIRF40_RESP40.png Graphic file (type png)
 <use gCOIRF40_RESP40.png>
 Package pdftex.def Info: gCOIRF40_RESP40.png  used on input line 284.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
 [11 <./gCOIRF40_RESP40.png>]
-<gCOIRF40.png, id=301, 722.7pt x 361.35pt>
+<gCOIRF40.png, id=299, 722.7pt x 361.35pt>
 File: gCOIRF40.png Graphic file (type png)
 <use gCOIRF40.png>
 Package pdftex.def Info: gCOIRF40.png  used on input line 306.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
 [12] [13 <./gCOIRF40.png>] [14] [15] [16] [17] [18] [19] [20] [21] [22] [23] [2
 4]
-<PLOTALL-larger.png, id=404, 867.24pt x 867.24pt>
+<PLOTALL-larger.png, id=402, 867.24pt x 867.24pt>
 File: PLOTALL-larger.png Graphic file (type png)
 <use PLOTALL-larger.png>
 Package pdftex.def Info: PLOTALL-larger.png  used on input line 619.
 (pdftex.def)             Requested size: 465.06055pt x 465.06055pt.
 [25 <./PLOTALL-larger.png>] [26] [27]
-<gSTAB.png, id=432, 722.7pt x 361.35pt>
+<gSTAB.png, id=430, 722.7pt x 361.35pt>
 File: gSTAB.png Graphic file (type png)
 <use gSTAB.png>
 Package pdftex.def Info: gSTAB.png  used on input line 747.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
 [28 <./gSTAB.png>]
-<gSIRF40.png, id=438, 722.7pt x 361.35pt>
+<gSIRF40.png, id=436, 722.7pt x 361.35pt>
 File: gSIRF40.png Graphic file (type png)
 <use gSIRF40.png>
 Package pdftex.def Info: gSIRF40.png  used on input line 766.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-<gSIRF40_RESP40.png, id=439, 722.7pt x 361.35pt>
+<gSIRF40_RESP40.png, id=437, 722.7pt x 361.35pt>
 File: gSIRF40_RESP40.png Graphic file (type png)
 <use gSIRF40_RESP40.png>
 Package pdftex.def Info: gSIRF40_RESP40.png  used on input line 775.
@@ -847,35 +857,35 @@ Package pdftex.def Info: gSIRF40_RESP40.png  used on input line 775.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <9> on input line 813.
 [30]
-<gCOIRF_NO40_RESP40.png, id=467, 722.7pt x 361.35pt>
+<gCOIRF_NO40_RESP40.png, id=465, 722.7pt x 361.35pt>
 File: gCOIRF_NO40_RESP40.png Graphic file (type png)
 <use gCOIRF_NO40_RESP40.png>
 Package pdftex.def Info: gCOIRF_NO40_RESP40.png  used on input line 862.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-<gSIRF_NO40_RESP40.png, id=468, 722.7pt x 361.35pt>
+<gSIRF_NO40_RESP40.png, id=466, 722.7pt x 361.35pt>
 File: gSIRF_NO40_RESP40.png Graphic file (type png)
 <use gSIRF_NO40_RESP40.png>
 Package pdftex.def Info: gSIRF_NO40_RESP40.png  used on input line 871.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
 [31 <./gCOIRF_NO40_RESP40.png> <./gSIRF_NO40_RESP40.png>]
-<gCOIRF_NO40.png, id=477, 722.7pt x 361.35pt>
+<gCOIRF_NO40.png, id=475, 722.7pt x 361.35pt>
 File: gCOIRF_NO40.png Graphic file (type png)
 <use gCOIRF_NO40.png>
 Package pdftex.def Info: gCOIRF_NO40.png  used on input line 882.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
-<gSIRF_NO40.png, id=478, 722.7pt x 361.35pt>
+<gSIRF_NO40.png, id=476, 722.7pt x 361.35pt>
 File: gSIRF_NO40.png Graphic file (type png)
 <use gSIRF_NO40.png>
 Package pdftex.def Info: gSIRF_NO40.png  used on input line 891.
 (pdftex.def)             Requested size: 465.06274pt x 232.53137pt.
 [32 <./gCOIRF_NO40.png> <./gSIRF_NO40.png>]
-<gCOIRF_ROB1_ALL_FINAL.png, id=488, 722.7pt x 1445.4pt>
+<gCOIRF_ROB1_ALL_FINAL.png, id=486, 722.7pt x 1445.4pt>
 File: gCOIRF_ROB1_ALL_FINAL.png Graphic file (type png)
 <use gCOIRF_ROB1_ALL_FINAL.png>
 Package pdftex.def Info: gCOIRF_ROB1_ALL_FINAL.png  used on input line 904.
 (pdftex.def)             Requested size: 279.67944pt x 559.3589pt.
 [33 <./gCOIRF_ROB1_ALL_FINAL.png>]
-<gSIRF_ROB1_ALL_FINAL.png, id=496, 722.7pt x 1445.4pt>
+<gSIRF_ROB1_ALL_FINAL.png, id=494, 722.7pt x 1445.4pt>
 File: gSIRF_ROB1_ALL_FINAL.png Graphic file (type png)
 <use gSIRF_ROB1_ALL_FINAL.png>
 Package pdftex.def Info: gSIRF_ROB1_ALL_FINAL.png  used on input line 915.
@@ -885,13 +895,13 @@ Package rerunfilecheck Info: File `Manuscript---New.out' has not changed.
 (rerunfilecheck)             Checksum: 0F217A94E73A8AD3BA06BAF2F8B7A83C;3549.
  ) 
 Here is how much of TeX's memory you used:
- 14267 strings out of 481861
- 213818 string characters out of 5929295
- 551631 words of memory out of 5000000
- 30129 multiletter control sequences out of 15000+600000
- 639954 words of font info for 98 fonts, out of 8000000 for 9000
+ 14325 strings out of 481441
+ 214866 string characters out of 5919001
+ 554943 words of memory out of 5000000
+ 30605 multiletter control sequences out of 15000+600000
+ 640273 words of font info for 99 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 62i,18n,70p,1381b,376s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 68i,18n,76p,1381b,376s stack positions out of 5000i,500n,10000p,200000b,80000s
 {c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ec.e
 nc}{c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mat
 hit.enc}{c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/l
@@ -917,10 +927,11 @@ c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmri12.
 pfb><c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lm
 ri9.pfb><c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/l
 m/lmsy10.pfb><c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/pub
-lic/lm/lmsy8.pfb>
-Output written on Manuscript---New.pdf (34 pages, 4013429 bytes).
+lic/lm/lmsy8.pfb><c:/Users/Bruno/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1
+/public/lm/lmtt10.pfb>
+Output written on Manuscript---New.pdf (34 pages, 4035157 bytes).
 PDF statistics:
- 607 PDF objects out of 1000 (max. 8388607)
+ 608 PDF objects out of 1000 (max. 8388607)
  523 compressed objects within 6 object streams
  159 named destinations out of 1000 (max. 500000)
  197 words of extra memory for PDF output out of 10000 (max. 10000000)
