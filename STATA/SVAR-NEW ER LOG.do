@@ -318,6 +318,86 @@ pwcorr $levelvar, sig
 
 ********************************************************************************
 
+**************************************
+******* USING FIRST DIFFERENCE *******
+******** ONLY FOR GLOBAL SVAR ********
+**************************************
+
+******I(1):::::
+* IRDUSDSPOT IRDEURSPOT IRDJPYSPOT 
+* LCTR 
+* LSMUSD LSMEUR LSMJPY LSMGBP
+* LEURCHF LCHFJPY LGBPCHF
+* LSM 
+***************
+*5% CLEMIO*
+*12 LAGS MAX*
+
+set more off
+
+matrix A1 = (1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 \ ., 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 \ ., ., 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 \ ., ., ., 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 \ ., ., ., ., 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 \ ., ., ., ., ., 1, 0, 0, 0, 0, 0, 0, 0, 0, 0 \ ., ., ., ., ., ., 1, 0, 0, 0, 0, 0, 0, 0, 0 \ ., ., ., ., ., ., ., 1, 0, 0, 0, 0, 0, 0, 0 \ ., ., ., ., ., ., ., ., 1, 0, 0, 0, 0, 0, 0 \ ., ., ., ., ., ., ., ., ., 1, 0, 0, 0, 0, 0 \ ., ., ., ., ., ., ., ., ., ., 1, 0, 0, 0, 0 \ ., ., ., ., ., ., ., ., ., ., ., 1, 0, 0, 0 \ ., ., ., ., ., ., ., ., ., ., ., ., 1, 0, 0 \ ., ., ., ., ., ., ., ., ., ., ., ., ., 1, 0 \ ., ., ., ., ., ., ., ., ., ., ., ., ., ., 1) 
+
+matrix B1 = (., 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 \ 0, ., 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 \ 0, 0, ., 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 \ 0, 0, 0, ., 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 \ 0, 0, 0, 0, ., 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 \ 0, 0, 0, 0, 0, ., 0, 0, 0, 0, 0, 0, 0, 0, 0 \ 0, 0, 0, 0, 0, 0, ., 0, 0, 0, 0, 0, 0, 0, 0 \ 0, 0, 0, 0, 0, 0, 0, ., 0, 0, 0, 0, 0, 0, 0 \ 0, 0, 0, 0, 0, 0, 0, 0, ., 0, 0, 0, 0, 0, 0 \ 0, 0, 0, 0, 0, 0, 0, 0, 0, ., 0, 0, 0, 0, 0 \ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ., 0, 0, 0, 0 \ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ., 0, 0, 0 \ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ., 0, 0 \ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ., 0 \ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, .) 
+
+* GENERATE LAGS
+
+foreach i of varlist $levelvar {
+   forvalues j=1/13 {
+    gen `i'_`j'NI=l`j'.`i' if NI==1
+  }
+}
+*SECOND STEP
+
+quietly: svar IRDUSDSPOT IRDEURSPOT IRDJPYSPOT IRDGBPSPOT LVIX LCTR LUSDCHF LEURCHF LCHFJPY LGBPCHF LSMUSD LSMEUR LSMJPY LSMGBP LSM if NI==1, lags(1/6) small aeq(A1) beq(B1) lutstats
+
+varsoc
+putexcel B3=matrix(r(lm)) using resultsNIGLOBAL, sheet("ROBUST") modify
+
+varlmar, mlag(6)
+putexcel B3=matrix(r(stats)) using resultsNIGLOBAL, sheet("LAG-LENGTH") modify
+
+*************************** STABLE!
+
+quietly: svar DIRDUSDSPOT DIRDEURSPOT DIRDJPYSPOT IRDGBPSPOT LVIX DLCTR LUSDCHF DLEURCHF DLCHFJPY DLGBPCHF DLSMUSD DLSMEUR DLSMJPY DLSMGBP DLSM if NI==1, lags(1/2) small aeq(A1) beq(B1) lutstats
+putexcel A1=matrix(e(A), names) using resultsNIGLOBAL, sheet("SVAR-MATRICES") modify
+putexcel A1=matrix(r(table), names) using resultsNIGLOBAL, sheet("SVAR-MATRICES-NIUSD") modify
+
+vargranger
+putexcel C3=matrix(r(gstats)) using resultsNIGLOBAL, sheet("GRANGER_NIUSD") modify
+
+varwle
+putexcel C3=matrix(r(p)) using resultsNIGLOBAL, sheet("VARWLE_NIUSD") modify
+
+varstable, graph
+graph save Graph "$data\CHF - NIGLOBAL - Stability.gph", replace
+graph export "$data\CHF - NIGLOBAL - Stability.pdf", as(pdf) replace
+
+*THIRD STEP
+
+irf create NIGLOBAL, set(newresults) step(5) replace
+
+irf graph sirf, xlabel(0(4)40) irf(NIGLOBAL) yline(0,lcolor(black)) byopts(yrescale) response(DLCTR)
+graph save Graph "$data\CHF - NIGLOBAL - SIRF - Response CT.gph", replace
+graph export "$data\CHF - NIGLOBAL - SIRF - Response CT.pdf", as(pdf) replace
+
+irf graph sirf, xlabel(0(4)40) irf(NIGLOBAL) yline(0,lcolor(black)) byopts(yrescale) impulse(DLCTR)
+graph save Graph "$data\CHF - NIGLOBAL - SIRF - Impulse CT.gph", replace
+graph export "$data\CHF - NIGLOBAL - SIRF - Impulse CT.pdf", as(pdf) replace
+
+irf graph coirf, xlabel(0(4)40) irf(NIGLOBAL) yline(0,lcolor(black)) byopts(yrescale) response(DLCTR)
+graph save Graph "$data\CHF - NIGLOBAL - COIRF - Response CT.gph", replace
+graph export "$data\CHF - NIGLOBAL - COIRF - Response CT.pdf", as(pdf) replace
+
+irf graph coirf, xlabel(0(4)40) irf(NIGLOBAL) yline(0,lcolor(black)) byopts(yrescale) impulse(DLCTR)
+graph save Graph "$data\CHF - NIGLOBAL - COIRF - Impulse CT.gph", replace
+graph export "$data\CHF - NIGLOBAL - COIRF - Impulse CT.pdf", as(pdf) replace
+
+irf table sfevd, irf(NIGLOBAL) impulse(DIRDUSDSPOT DIRDEURSPOT DIRDJPYSPOT IRDGBPSPOT LVIX DLCTR LUSDCHF DLEURCHF DLCHFJPY DLGBPCHF DLSMUSD DLSMEUR DLSMJPY DLSMGBP DLSM) response(DIRDUSDSPOT DIRDEURSPOT DIRDJPYSPOT IRDGBPSPOT LVIX DLCTR LUSDCHF DLEURCHF DLCHFJPY DLGBPCHF DLSMUSD DLSMEUR DLSMJPY DLSMGBP DLSM) noci std
+irf table sirf, irf(NIGLOBAL) impulse(DIRDUSDSPOT DIRDEURSPOT DIRDJPYSPOT IRDGBPSPOT LVIX DLCTR LUSDCHF DLEURCHF DLCHFJPY DLGBPCHF DLSMUSD DLSMEUR DLSMJPY DLSMGBP DLSM) response(DIRDUSDSPOT DIRDEURSPOT DIRDJPYSPOT IRDGBPSPOT LVIX DLCTR LUSDCHF DLEURCHF DLCHFJPY DLGBPCHF DLSMUSD DLSMEUR DLSMJPY DLSMGBP DLSM) nostd
+irf table coirf, irf(NIGLOBAL) impulse(DIRDUSDSPOT DIRDEURSPOT DIRDJPYSPOT IRDGBPSPOT LVIX DLCTR LUSDCHF DLEURCHF DLCHFJPY DLGBPCHF DLSMUSD DLSMEUR DLSMJPY DLSMGBP DLSM) response(DIRDUSDSPOT DIRDEURSPOT DIRDJPYSPOT IRDGBPSPOT LVIX DLCTR LUSDCHF DLEURCHF DLCHFJPY DLGBPCHF DLSMUSD DLSMEUR DLSMJPY DLSMGBP DLSM) nostd
+
+********************************************************************************
+
 ***************
 *************NIUSD
 ***************
@@ -331,13 +411,6 @@ matrix A1 = (1, 0, 0, 0, 0, 0 \ ., 1, 0, 0, 0, 0 \ ., ., 1, 0, 0, 0 \ ., ., ., 1
 
 matrix B1 = (., 0, 0, 0, 0, 0 \ 0, ., 0, 0, 0, 0 \ 0, 0, ., 0, 0, 0 \ 0, 0, 0, ., 0, 0 \ 0, 0, 0, 0, ., 0 \ 0, 0, 0, 0, 0, .)
 
-* GENERATE LAGS
-
-foreach i of varlist $levelvar {
-   forvalues j=1/13 {
-    gen `i'_`j'NI=l`j'.`i' if NI==1
-  }
-}
 *FIRST STEP (L2, LR; L1, FPE, AIC, HQIC, SBIC)
 
 quietly: svar IRDUSDSPOT LVIX LCTR LUSDCHF LSMUSD LSM if NI==1, exog(USME) lags(1/12) small aeq(A1) beq(B1) lutstats
@@ -368,7 +441,7 @@ graph export "$data\CHF - NIUSD - Stability.pdf", as(pdf) replace
 
 *THIRD STEP
 
-irf create NIUSD, set(newresults) step(40) bs replace
+irf create NIUSD, step(40) bs replace
 
 irf graph sirf, xlabel(0(4)40) irf(NIUSD) yline(0,lcolor(black)) byopts(yrescale) response(LCTR)
 graph save Graph "$data\CHF - NIUSD - SIRF - Response CT.gph", replace
@@ -389,6 +462,8 @@ graph export "$data\CHF - NIUSD - COIRF - Impulse CT.pdf", as(pdf) replace
 irf table sfevd, irf(NIUSD) impulse(IRDUSDSPOT LVIX LCTR LUSDCHF LSMUSD LSM) response(IRDUSDSPOT LVIX LCTR LUSDCHF LSMUSD LSM) noci std
 irf table sirf, irf(NIUSD) impulse(IRDUSDSPOT LVIX LCTR LUSDCHF LSMUSD LSM) response(IRDUSDSPOT LVIX LCTR LUSDCHF LSMUSD LSM) nostd
 irf table coirf, irf(NIUSD) impulse(IRDUSDSPOT LVIX LCTR LUSDCHF LSMUSD LSM) response(IRDUSDSPOT LVIX LCTR LUSDCHF LSMUSD LSM) nostd
+
+********************************************************************************
 
 ***************
 *************NIEUR
@@ -455,6 +530,8 @@ irf table sfevd, irf(NIEUR) impulse(IRDEURSPOT LVIX LCTR LEURCHF LSMEUR LSM) res
 irf table sirf, irf(NIEUR) impulse(IRDEURSPOT LVIX LCTR LEURCHF LSMEUR LSM) response(IRDEURSPOT LVIX LCTR LEURCHF LSMEUR LSM) nostd
 irf table coirf, irf(NIEUR) impulse(IRDEURSPOT LVIX LCTR LEURCHF LSMEUR LSM) response(IRDEURSPOT LVIX LCTR LEURCHF LSMEUR LSM) nostd
 
+********************************************************************************
+
 ***************
 *************NIJPY (EXCLUDE, NEGATIVE INT. RATE!) -> FUN. CURRENCY
 ***************
@@ -519,6 +596,8 @@ graph export "$data\CHF - NIJPY - COIRF - Impulse CT.pdf", as(pdf) replace
 irf table sfevd, irf(NIJPY) impulse(IRDJPYSPOT LVIX LCTR LCHFJPY LSMJPY LSM) response(IRDJPYSPOT LVIX LCTR LCHFJPY LSMJPY LSM) noci std
 irf table sirf, irf(NIJPY) impulse(IRDJPYSPOT LVIX LCTR LCHFJPY LSMJPY LSM) response(IRDJPYSPOT LVIX LCTR LCHFJPY LSMJPY LSM) nostd
 irf table coirf, irf(NIJPY) impulse(IRDJPYSPOT LVIX LCTR LCHFJPY LSMJPY LSM) response(IRDJPYSPOT LVIX LCTR LCHFJPY LSMJPY LSM) nostd
+
+********************************************************************************
 
 ***************
 *************NIGBP
