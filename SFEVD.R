@@ -5,7 +5,7 @@ library(cowplot)
 
 #### SFEVD - USD ####
 
-SFEVD_USD_df <- read_excel("STATA/NEW ER (LOG)/FEVDS.xlsx", sheet = "USD")
+SFEVD_USD_df <- read_excel("STATA - FINAL - LEVEL (LF)/FEVDS.xlsx", sheet = "USD")
 
 IRDUSDSPOT_seq <- seq(from = 12, by = 8, length.out = 5)
 SFEVD_USD_IRDUSDSPOT <- SFEVD_USD_df[c(IRDUSDSPOT_seq),c(3, 6, 9, 12, 15, 18)]
@@ -110,7 +110,7 @@ SFEVD_USD <- cbind(SFEVD_USD_IMP_CT, SFEVD_USD_RESP_CT[-3])
 
 #### SFEVD - EUR ####
 
-SFEVD_EUR_df <- read_excel("STATA/NEW ER (LOG)/FEVDS.xlsx", sheet = "EUR")
+SFEVD_EUR_df <- read_excel("STATA - FINAL - LEVEL (LF)/FEVDS.xlsx", sheet = "EUR")
 
 IRDEURSPOT_seq <- seq(from = 12, by = 8, length.out = 5)
 SFEVD_EUR_IRDEURSPOT <- SFEVD_EUR_df[c(IRDEURSPOT_seq),c(3, 6, 9, 12, 15, 18)]
@@ -215,7 +215,7 @@ SFEVD_EUR <- cbind(SFEVD_EUR_IMP_CT, SFEVD_EUR_RESP_CT[-3])
 
 #### SFEVD - JPY ####
 
-SFEVD_JPY_df <- read_excel("STATA/NEW ER (LOG)/FEVDS.xlsx", sheet = "JPY")
+SFEVD_JPY_df <- read_excel("STATA - FINAL - LEVEL (LF)/FEVDS.xlsx", sheet = "JPY")
 
 IRDJPYSPOT_seq <- seq(from = 12, by = 8, length.out = 5)
 SFEVD_JPY_IRDJPYSPOT <- SFEVD_JPY_df[c(IRDJPYSPOT_seq),c(3, 6, 9, 12, 15, 18)]
@@ -320,7 +320,7 @@ SFEVD_JPY <- cbind(SFEVD_JPY_IMP_CT, SFEVD_JPY_RESP_CT[-3])
 
 #### SFEVD - GBP ####
 
-SFEVD_GBP_df <- read_excel("STATA/NEW ER (LOG)/FEVDS.xlsx", sheet = "GBP")
+SFEVD_GBP_df <- read_excel("STATA - FINAL - LEVEL (LF)/FEVDS.xlsx", sheet = "GBP")
 
 IRDGBPSPOT_seq <- seq(from = 12, by = 8, length.out = 5)
 SFEVD_GBP_IRDGBPSPOT <- SFEVD_GBP_df[c(IRDGBPSPOT_seq),c(3, 6, 9, 12, 15, 18)]
