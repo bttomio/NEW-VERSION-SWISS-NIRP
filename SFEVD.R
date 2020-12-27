@@ -425,7 +425,7 @@ SFEVD_GBP <- cbind(SFEVD_GBP_IMP_CT, SFEVD_GBP_RESP_CT[-3])
 
 # ALL TOGETHER ####
 
-colnames <- c("Steps", "$IRD_{i}$", "$VIX$", "$CT$", "$ER_{i}$", "$FSM_{i}$", "$SM$",
+colnames <- c("Steps", "$IRD_{i}$", "$VIX$", "$CT_{i}$", "$ER_{i}$", "$FSM_{i}$", "$SM$",
               "$IRD_{i}$", "$VIX$", "$ER_{i}$", "$FSM_{i}$", "$SM$")
 
 dflist <- list(SFEVD_USD = SFEVD_USD, SFEVD_EUR = SFEVD_EUR, SFEVD_JPY = SFEVD_JPY, SFEVD_GBP = SFEVD_GBP)
